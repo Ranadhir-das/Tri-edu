@@ -43,6 +43,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "modules.common.middleware.RequestIdMiddleware",
+    "modules.common.middleware.SecurityHeadersMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -202,9 +203,10 @@ REST_FRAMEWORK = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "EdTech Platform API",
     "DESCRIPTION": (
-        "Commercial Multi-Tenant Coaching ERP + LMS + Assessments + LiveKit Interactive Classrooms API (Gate H)"
+        "Commercial Multi-Tenant Coaching ERP + LMS + Assessments + LiveKit "
+        "Interactive Classrooms API (Gate I Hardened)"
     ),
-    "VERSION": "1.3.0",
+    "VERSION": "1.4.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SCHEMA_PATH_PREFIX": "/api/v1",
     "COMPONENT_SPLIT_REQUEST": True,

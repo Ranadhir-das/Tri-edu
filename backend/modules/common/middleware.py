@@ -26,6 +26,26 @@ class RequestIdMiddleware:
         return response
 
 
+class SecurityHeadersMiddleware:
+    """Apply commercial API security headers and strict no-store caching on authenticated API payloads."""
+
+    def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
+        self.get_response = get_response
+
+    def __call__(self, request: HttpRequest) -> HttpResponse:
+        response = self.get_response(request)
+        response.setdefault("X-Content-Type-Options", "nosniff")
+        response.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.setdefault("Permissions-Policy", "geolocation=(), payment=(), usb=()")
+        path = request.path or ""
+        if path.startswith("/api/v1/") and not path.startswith("/api/v1/docs"):
+            response.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+            if path not in {"/api/v1/auth/csrf"}:
+                response.setdefault("Cache-Control", "no-store, private")
+                response.setdefault("Pragma", "no-cache")
+        return response
+
+
 class TenantRlsCleanupMiddleware:
     """Guarantees PostgreSQL RLS session variables are cleared after every request."""
 

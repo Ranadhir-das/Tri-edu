@@ -2974,6 +2974,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** @description Deep readiness probe checking PostgreSQL connectivity and NOBYPASSRLS runtime posture. */
         get: operations["health_ready_retrieve"];
         put?: never;
         post?: never;
@@ -3665,6 +3666,10 @@ export interface components {
         HealthStatus: {
             status: string;
             database?: string;
+            rls_role_safe?: boolean;
+            subsystems?: {
+                [key: string]: unknown;
+            };
         };
         ImportDryRunRequest: {
             /** @default students.csv */

@@ -1,4 +1,4 @@
-name: CI — EdTech Platform Gate E Foundation
+name: CI — EdTech Platform Full Monorepo (Gates E–I)
 
 on:
   pull_request:
@@ -46,12 +46,14 @@ jobs:
             ALTER DEFAULT PRIVILEGES FOR ROLE edtech_migrator IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO edtech_app;
             ALTER DEFAULT PRIVILEGES FOR ROLE edtech_migrator IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO edtech_app;
           "
-      - name: Lint, typecheck & security static scan
+      - name: Lint, typecheck, OpenAPI & security static scan
         working-directory: backend
         run: |
           ruff check .
           mypy config modules
           bandit -r config modules -ll
+          pip-audit -r requirements.txt
+          DJANGO_DB_ROLE=app python manage.py spectacular --validate --fail-on-warn --file /tmp/openapi-ci.yaml
       - name: Run migrations (migrator role) & PostgreSQL RLS test suite (app role)
         working-directory: backend
         env:
@@ -87,3 +89,4 @@ jobs:
       - run: pnpm test:web
       - run: pnpm test:mobile
       - run: pnpm build:web
+      - run: pnpm audit --audit-level=moderate
