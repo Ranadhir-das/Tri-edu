@@ -84,9 +84,16 @@ Canonical slashless paths under `/api/v1/institutes/current/`:
 - **Attendance (`attendance/*`):** `GET staff`, `POST staff/check-in`, `POST staff/{id}/check-out`, `GET/POST staff/corrections`, `POST staff/corrections/{id}/review`, `GET/PUT sessions/{id}/register`, `POST sessions/{id}/register/finalize`, `POST sessions/{id}/qr-token`, `POST qr-checkin`, `GET/POST corrections`, `POST corrections/{id}/review`, `GET my`, `GET wards/{student_membership_id}`, `GET students/{student_profile_id}`.
 - **Manual Fee Management (`finance/*`):** `GET overview`, `GET/POST plans`, `GET/POST agreements`, `GET students/{student_profile_id}/ledger`, `GET/POST concessions`, `POST concessions/{id}/review`, `GET/POST payments`, `POST payments/{id}/reverse`, `GET receipts/{id}`, `GET my`, `GET wards/{student_membership_id}`.
 - **Notices & Outbox (`notices`, `notices/*`):** `GET/POST notices`, `POST notices/{id}/{publish,archive}`, `GET notices/inbox`, `POST notices/inbox/{id}/read`, `GET/PATCH notices/preferences`, `GET/POST notices/outbox`.
-- **Reports & Scoped Exports (`reports/*`):** `GET enrollment`, `GET attendance`, `GET finance`, `GET exports/{enrollment,attendance,finance}`.
+- **Reports & Scoped Exports (`reports/*`):** `GET enrollment`, `GET attendance`, `GET finance`, `GET academics`, `GET exports/{enrollment,attendance,finance,academics}`.
 
-## 4. Planned Future Endpoints (Documented — NOT Exposed as Placeholder APIs in Gate F)
-- **Gate G:** `/resources`, `/files/upload-intents`, `/files/{id}/download`, `/assignments`, `/submissions`, `/questions`, `/exams`, `/attempts`, `/results`, `/sync/delta`, `/sync/mutations`.
+## 4. Gate G Implemented Endpoints (Live & Validated in OpenAPI 3.1 v1.2.0)
+
+Canonical slashless paths under `/api/v1/institutes/current/`:
+
+- **Private File Storage & Learning Resources (`content/*`):** `GET storage-usage`, `GET files`, `POST upload-intents`, `POST upload-intents/{intent_id}/upload`, `POST files/{file_asset_id}/quarantine-review` *(requires `lms.file.approve_quarantine`)*, `GET files/{file_asset_id}/download` *(authenticated immediate-revocation stream)*, `POST files/{file_asset_id}/download-grant` *(60s signed grant)*, `GET files/signed/{grant_token}`, `GET/POST resources`, `GET resources/{id}`, `POST resources/{id}/{versions,publish,archive}`, `GET offline-manifest`.
+- **Homework & Assignments (`assignments`, `assignments/*`):** `GET/POST assignments`, `GET assignments/{id}`, `POST assignments/{id}/{publish,close,archive}`, `GET assignments/{id}/submissions` *(grading queue + `not_submitted_students`)*, `GET/PUT assignments/{id}/my-submission`, `POST assignments/{id}/submit`, `POST assignments/submissions/{id}/{grade,return,publish-feedback}`, `GET assignments/wards/{student_membership_id}`.
+- **Question Bank, Timed Examinations & Controlled Results (`assessments/*`):** `GET/POST banks`, `GET/POST questions` *(strictly staff-only)*, `POST questions/{id}/versions`, `GET/POST exams`, `GET exams/{id}`, `POST exams/{id}/publish`, `GET/POST exams/{id}/accommodations`, `GET exams/{id}/attempts` *(staff grading queue)*, `POST exams/{id}/start` *(student start/resume — zero answer keys)*, `GET attempts/{id}`, `PUT attempts/{id}/answers` *(serialized idempotent autosave)*, `POST attempts/{id}/submit`, `POST attempts/{id}/events`, `POST attempt-answers/{id}/grade`, `POST exams/{id}/publish-results` *(requires `assessments.result.publish`)*, `GET results`, `POST results/{id}/amend`, `GET my/results`, `GET my/results/{id}`, `GET my/progress`, `GET wards/{student_membership_id}/{results,results/{id},progress}`.
+
+## 5. Planned Future Endpoints (Documented — NOT Exposed as Placeholder APIs in Gate G)
 - **Gate H:** `/sessions/{id}/live-token`, `/webhooks/livekit`, `/recordings/{id}/playback` (P1).
 - **Gate J:** `/webhooks/payments/{provider}` (P2).

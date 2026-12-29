@@ -51,4 +51,9 @@ If you later want Docker Compose, `uv`, or native Android/iOS emulators on this 
     & "C:\Program Files\PostgreSQL\18\bin\pg_restore.exe" -h 127.0.0.1 -p 5433 -U postgres -d edtech_platform_restore --no-owner --role=edtech_migrator E:\edtech-platform\.local\backups\pre_gate_f_dev.dump
     ```
   - Pre-Gate F backup verified: `.local/backups/pre_gate_f_dev.dump` (`165,006` bytes, `316` TOC entries, `pg_restore --list` exit `0`).
+  - **Pre-Gate G Backup & Isolated Recovery Drill Verified (2026-12-29):**
+    - Backup artifact: `.local/backups/pre_gate_g_dev.dump` (`619,557` bytes, `1,174` TOC items, SHA-256 `a676919ee1b07729a46821e84b9ceb56b6a40d403577678ac8c4cae035e4435e`).
+    - Restored into isolated `edtech_platform_restore_g` (`pg_restore` exit `0`), verified restored counts (`9` institutes, `2` students, `4` payments, `55` RLS tables, `90` composite FKs, `8` triggers, `edtech_app` fail-closed `0` rows without context), and dropped `edtech_platform_restore_g` cleanly.
+  - **Post-Gate G Clean-DB Fresh Migration Verified (2026-12-29):** Fresh `edtech_platform_migcheck_g` migrated from zero (`38` migrations, exit `0`) -> verified `87` RLS-forced tenant tables, `158` composite FKs, `20` append-only triggers, `edtech_app` `rolbypassrls=false`, fail-closed `0` rows across `assessments_exam`, `content_file_asset`, `assignments_submission`, then dropped cleanly.
+  - **Host Native Mobile Feasibility Audit (2026-12-29):** `JAVA_HOME=C:\Program Files\Java\jdk-17` (`17.0.12 LTS`), `ANDROID_HOME=D:\andrd`, `adb devices` = empty (`0` physical devices), `emulator -list-avds` = `NONE` (`0` AVDs configured), Windows host lacks macOS/Xcode/authorized EAS Build -> native Android & iOS runtimes remain honestly `NOT RUN` (`T-G06` `BLOCKED`).
 - Backup/PITR restore drills and legal counsel review of Indian DPDP Act obligations are mandatory Gate I exit checks before any production launch.

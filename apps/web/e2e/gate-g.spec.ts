@@ -57,12 +57,12 @@ test.describe("Gate G LMS, Assessments, Results & Student Exam Browser E2E Verif
     await expect(page.getByText(/rotational inertia problem set/i)).toBeVisible();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "05-assignments-list.png"), fullPage: true });
 
-    // 06. Split-View Homework Submission & Grading Queue
-    const gradeQueueLink = page.locator("table tbody tr a", { hasText: /grade queue/i }).first();
-    await gradeQueueLink.click();
+    // 06. Split-View Homework Submission & Grading Queue (select HW-01 which has Aarav's submission)
+    const hw1Row = page.locator("table tbody tr", { hasText: /rotational inertia/i }).first();
+    await hw1Row.getByRole("link", { name: /grade queue/i }).click();
     await page.waitForURL("**/institute/assignments/**");
     await expect(page.getByText(/preserved submission versions/i)).toBeVisible();
-    await expect(page.getByText(/private grader notes/i)).toBeVisible();
+    await expect(page.getByText(/private grader notes \(staff-only/i)).toBeVisible();
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "06-assignment-submissions-grading.png"),
       fullPage: true,
@@ -83,6 +83,7 @@ test.describe("Gate G LMS, Assessments, Results & Student Exam Browser E2E Verif
     // 09. Examination Builder & List
     await page.goto("/institute/exams");
     await expect(page.getByRole("heading", { name: /examinations & conventional assessment builder/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: /physics chapter test/i }).first()).toBeVisible();
     await page.click('button:has-text("+ Build Examination")');
     await expect(page.getByText(/assemble new examination draft/i)).toBeVisible();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "09-exam-builder-list.png"), fullPage: true });
@@ -178,6 +179,7 @@ test.describe("Gate G LMS, Assessments, Results & Student Exam Browser E2E Verif
       .first();
     await expect(startLink).toBeVisible();
     await startLink.click();
+    await page.waitForURL("**/student/exams/**");
 
     if (page.url().includes("/student/exams/") && !page.url().includes("/attempts/")) {
       await expect(page.getByText(/examination rules & integrity disclosure/i)).toBeVisible();
@@ -187,8 +189,7 @@ test.describe("Gate G LMS, Assessments, Results & Student Exam Browser E2E Verif
       await page.locator('input[type="checkbox"]').check();
       await page.click('button:has-text("Start Timed Examination")');
       await page.waitForURL("**/student/exams/attempts/**");
-    } else {
-      // Fallback if re-running against an already-started attempt: capture instructions directly via exam ID
+    } else if (!fs.existsSync(path.join(SCREENSHOT_DIR, "16-student-exam-instructions.png"))) {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, "16-student-exam-instructions.png"), fullPage: true });
     }
 

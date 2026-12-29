@@ -79,6 +79,7 @@ export default function StudentExamAttemptRunnerPage() {
 
   const seqRef = useRef(1);
   const versionRef = useRef(1);
+  const saveChainRef = useRef<Promise<void>>(Promise.resolve());
 
   useEffect(() => {
     let active = true;
@@ -141,41 +142,44 @@ export default function StudentExamAttemptRunnerPage() {
   }, []);
 
   const persistAnswer = useCallback(
-    async (vitemId: string, nextVal: LocalAnswerState) => {
-      setSaveState("SAVING");
-      try {
-        const res = await apiRequest<{
-          data: {
-            attempt_version: number;
-            remaining_seconds: number;
-            expired_finalized: boolean;
-            status: string;
-          };
-        }>(`/api/v1/institutes/current/assessments/attempts/${params.attemptId}/answers`, {
-          method: "PUT",
-          body: {
-            expected_attempt_version: versionRef.current,
-            client_op_id: `web-save-${nextVal.client_seq}-${Date.now()}`,
-            answers: [{ version_item_id: vitemId, ...nextVal }],
-          },
-        });
-        versionRef.current = res.data.attempt_version;
-        setRemainingSec(res.data.remaining_seconds);
-        setSaveState("SAVED");
-        setError("");
-        if (res.data.expired_finalized) {
-          setReceipt({
-            receipt_reference: `SUB-${params.attemptId.slice(0, 8).toUpperCase()}`,
-            submitted_at: new Date().toISOString(),
-            status: res.data.status,
-            results_visibility_note:
-              "Server deadline reached. All acknowledged answers were automatically finalized.",
+    (vitemId: string, nextVal: LocalAnswerState) => {
+      // Serialize autosave writes sequentially so rapid clicks never race on expected_attempt_version
+      saveChainRef.current = saveChainRef.current.then(async () => {
+        setSaveState("SAVING");
+        try {
+          const res = await apiRequest<{
+            data: {
+              attempt_version: number;
+              remaining_seconds: number;
+              expired_finalized: boolean;
+              status: string;
+            };
+          }>(`/api/v1/institutes/current/assessments/attempts/${params.attemptId}/answers`, {
+            method: "PUT",
+            body: {
+              expected_attempt_version: versionRef.current,
+              client_op_id: `web-save-${nextVal.client_seq}-${Date.now()}`,
+              answers: [{ version_item_id: vitemId, ...nextVal }],
+            },
           });
+          versionRef.current = res.data.attempt_version;
+          setRemainingSec(res.data.remaining_seconds);
+          setSaveState("SAVED");
+          setError("");
+          if (res.data.expired_finalized) {
+            setReceipt({
+              receipt_reference: `SUB-${params.attemptId.slice(0, 8).toUpperCase()}`,
+              submitted_at: new Date().toISOString(),
+              status: res.data.status,
+              results_visibility_note:
+                "Server deadline reached. All acknowledged answers were automatically finalized.",
+            });
+          }
+        } catch (err) {
+          setSaveState("ERROR");
+          setError(err instanceof ApiClientError ? err.message : "Autosave paused — check connection and retry.");
         }
-      } catch (err) {
-        setSaveState("ERROR");
-        setError(err instanceof ApiClientError ? err.message : "Autosave paused — check connection and retry.");
-      }
+      });
     },
     [params.attemptId],
   );

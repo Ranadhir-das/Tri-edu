@@ -807,11 +807,11 @@ class Command(BaseCommand):
 
         # 3. Question Bank & Two Examinations (one PUBLISHED RESULT w/ Revision + one LIVE OPEN)
         with rls_tenant_context(inst.id):
-            has_bank = QuestionBank.objects.filter(
+            bank = QuestionBank.objects.filter(
                 institute=inst, name="Physics — Mechanics & Rotational Dynamics"
-            ).exists()
-        if not has_bank:
-            now = timezone.now()
+            ).first()
+        now = timezone.now()
+        if bank is None:
             bank = create_question_bank(
                 ctx=teacher_ctx,
                 subject_id=phy.id,
@@ -887,8 +887,26 @@ class Command(BaseCommand):
                 chapter="Rotational Motion",
                 default_marks=Decimal("6.00"),
             )
+        else:
+            with rls_tenant_context(inst.id):
+                qvs_by_type = {
+                    qv.question.question_type: qv
+                    for qv in QuestionVersion.objects.select_related("question").filter(
+                        institute=inst, question__bank=bank, version_number=1
+                    )
+                }
+                qv1 = qvs_by_type[Question.QuestionType.SINGLE_CHOICE]
+                qv2 = qvs_by_type[Question.QuestionType.MULTI_SELECT]
+                qv3 = qvs_by_type[Question.QuestionType.TRUE_FALSE]
+                qv4 = qvs_by_type[Question.QuestionType.NUMERIC]
+                qv5 = qvs_by_type[Question.QuestionType.LONG_DESCRIPTIVE]
 
-            # Exam 1: Graded & Published Result (with 1 audited amendment) so Results/Progress/Reports show real records
+        # Exam 1: Graded & Published Result (with 1 audited amendment)
+        with rls_tenant_context(inst.id):
+            exam1 = Exam.objects.filter(
+                institute=inst, title="Physics Unit Test 1 — Kinematics & Dynamics"
+            ).first()
+        if exam1 is None:
             exam1 = create_exam(
                 ctx=teacher_ctx,
                 branch_id=b1.id,
@@ -913,6 +931,14 @@ class Command(BaseCommand):
                 release_answer_key_after_publish=True,
             )
             _, ver1 = publish_exam(ctx=teacher_ctx, exam_id=exam1.id)
+        else:
+            with rls_tenant_context(inst.id):
+                ver1 = exam1.versions.order_by("-version_number").first()
+                assert ver1 is not None
+
+        with rls_tenant_context(inst.id):
+            has_ex1_att = exam1.attempts.exists()
+        if not has_ex1_att:
             att1 = start_or_resume_exam_attempt(ctx=student_ctx, exam_id=exam1.id)
             with rls_tenant_context(inst.id):
                 vitems1 = list(ver1.items.select_related("question_version__question").order_by("display_order"))
@@ -955,7 +981,12 @@ class Command(BaseCommand):
                 approved_feedback="Strong proof and clear diagram (+0.50 awarded on re-evaluation).",
             )
 
-            # Exam 2: OPEN live examination ready for browser student to take & Teacher to grade!
+        # Exam 2: OPEN live examination ready for browser student to take & Teacher to grade!
+        with rls_tenant_context(inst.id):
+            has_ex2 = Exam.objects.filter(
+                institute=inst, title="Physics Chapter Test — Rotational Dynamics"
+            ).exists()
+        if not has_ex2:
             exam2 = create_exam(
                 ctx=teacher_ctx,
                 branch_id=b1.id,
