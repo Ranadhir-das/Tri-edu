@@ -27,6 +27,118 @@ export interface MobileMePayload {
   memberships: MobileMembership[];
 }
 
+export interface MobileSessionRow {
+  id: string;
+  branch: string;
+  branch_code: string;
+  batch: string;
+  batch_code: string;
+  batch_name: string;
+  subject_name: string;
+  teacher_name: string;
+  classroom_name: string | null;
+  teaching_mode: string;
+  scheduled_start_at: string;
+  scheduled_end_at: string;
+  status: string;
+}
+
+export interface MobileBatchRow {
+  id: string;
+  code: string;
+  name: string;
+  course_name: string;
+  capacity: number;
+  active_enrollment_count: number;
+}
+
+export interface MobileRegisterRecord {
+  id: string;
+  enrollment: string;
+  student_name: string;
+  admission_number: string;
+  status: "UNMARKED" | "PRESENT" | "ABSENT" | "LATE" | "EXCUSED";
+  qr_checked_in: boolean;
+}
+
+export interface MobileRegisterPayload {
+  register: {
+    id: string;
+    session: string;
+    status: "DRAFT" | "FINALIZED";
+    version: number;
+  };
+  records: MobileRegisterRecord[];
+  summary: {
+    present: number;
+    late: number;
+    absent: number;
+    excused: number;
+    unmarked: number;
+    attendance_pct: number | null;
+  };
+}
+
+export interface MobileAttendanceHistory {
+  summary: {
+    present: number;
+    late: number;
+    absent: number;
+    excused: number;
+    unmarked: number;
+    attendance_pct: number | null;
+  };
+  records: Array<{
+    id: string;
+    session_start_at: string;
+    batch_name: string;
+    subject_name: string;
+    status: string;
+    qr_checked_in: boolean;
+  }>;
+}
+
+export interface MobileFeeLedgerPayload {
+  summary: {
+    currency: string;
+    total_payable: string;
+    total_paid: string;
+    outstanding_balance: string;
+    agreement_count: number;
+  } | null;
+  agreements: Array<{
+    id: string;
+    agreement_number: string;
+    plan_name_snapshot: string;
+    net_payable_amount: string;
+    paid_amount: string;
+    outstanding_balance: string;
+    status: string;
+  }>;
+  payments: Array<{
+    id: string;
+    amount: string;
+    currency: string;
+    payment_date: string;
+    payment_method: string;
+    status: string;
+    receipt_id: string | null;
+    receipt_number: string | null;
+  }>;
+}
+
+export interface MobileInboxPayload {
+  unread_count: number;
+  notifications: Array<{
+    id: string;
+    category: string;
+    title: string;
+    body: string;
+    is_read: boolean;
+    created_at: string;
+  }>;
+}
+
 export class MobileApiError extends Error {
   constructor(
     message: string,
@@ -168,6 +280,148 @@ export class MobileApiClient {
       data: Array<{ id: string; student_membership_id: string; student_name: string; relationship_type: string }>;
     }>("/institutes/current/guardian-links/my-wards");
     return res.data;
+  }
+
+  // ---- Gate F Connected ERP Endpoints ----
+
+  async getSessions(wardStudentMembershipId?: string): Promise<MobileSessionRow[]> {
+    const q = wardStudentMembershipId
+      ? `?ward_student_membership_id=${encodeURIComponent(wardStudentMembershipId)}`
+      : "";
+    const res = await this.request<{ data: MobileSessionRow[] }>(
+      `/institutes/current/academics/sessions${q}`,
+    );
+    return res.data;
+  }
+
+  async getBatches(): Promise<MobileBatchRow[]> {
+    const res = await this.request<{ data: MobileBatchRow[] }>("/institutes/current/academics/batches");
+    return res.data;
+  }
+
+  async getBatchRoster(batchId: string): Promise<{
+    batch: MobileBatchRow;
+    enrollments: Array<{ id: string; student_name: string; admission_number: string; status: string }>;
+  }> {
+    const res = await this.request<{
+      data: {
+        batch: MobileBatchRow;
+        enrollments: Array<{ id: string; student_name: string; admission_number: string; status: string }>;
+      };
+    }>(`/institutes/current/academics/batches/${batchId}/roster`);
+    return res.data;
+  }
+
+  async startSession(sessionId: string): Promise<MobileSessionRow> {
+    const res = await this.request<{ data: MobileSessionRow }>(
+      `/institutes/current/academics/sessions/${sessionId}/start`,
+      { method: "POST", body: {} },
+    );
+    return res.data;
+  }
+
+  async completeSession(sessionId: string): Promise<MobileSessionRow> {
+    const res = await this.request<{ data: MobileSessionRow }>(
+      `/institutes/current/academics/sessions/${sessionId}/complete`,
+      { method: "POST", body: {} },
+    );
+    return res.data;
+  }
+
+  async getStaffAttendance(): Promise<
+    Array<{ id: string; work_date: string; check_in_at: string; check_out_at: string | null; status: string }>
+  > {
+    const res = await this.request<{
+      data: Array<{ id: string; work_date: string; check_in_at: string; check_out_at: string | null; status: string }>;
+    }>("/institutes/current/attendance/staff");
+    return res.data;
+  }
+
+  async staffCheckIn(branchId: string, notes = ""): Promise<{ id: string; status: string }> {
+    const res = await this.request<{ data: { id: string; status: string } }>(
+      "/institutes/current/attendance/staff/check-in",
+      { method: "POST", body: { branch_id: branchId, notes } },
+    );
+    return res.data;
+  }
+
+  async staffCheckOut(workAttendanceId: string): Promise<{ id: string; check_out_at: string | null }> {
+    const res = await this.request<{ data: { id: string; check_out_at: string | null } }>(
+      `/institutes/current/attendance/staff/${workAttendanceId}/check-out`,
+      { method: "POST", body: {} },
+    );
+    return res.data;
+  }
+
+  async getSessionRegister(sessionId: string): Promise<MobileRegisterPayload> {
+    const res = await this.request<{ data: MobileRegisterPayload }>(
+      `/institutes/current/attendance/sessions/${sessionId}/register`,
+    );
+    return res.data;
+  }
+
+  async saveRegisterDraft(
+    sessionId: string,
+    payload: {
+      entries: Array<{ enrollment_id: string; status: string }>;
+      expected_version?: number;
+      client_op_id: string;
+    },
+  ): Promise<MobileRegisterPayload> {
+    const res = await this.request<{ data: MobileRegisterPayload }>(
+      `/institutes/current/attendance/sessions/${sessionId}/register`,
+      { method: "PUT", body: payload },
+    );
+    return res.data;
+  }
+
+  async finalizeRegister(sessionId: string): Promise<MobileRegisterPayload> {
+    const res = await this.request<{ data: MobileRegisterPayload }>(
+      `/institutes/current/attendance/sessions/${sessionId}/register/finalize`,
+      { method: "POST" },
+    );
+    return res.data;
+  }
+
+  async submitQrCheckIn(token: string): Promise<{ id: string; checked_in_at: string }> {
+    const res = await this.request<{ data: { id: string; checked_in_at: string } }>(
+      "/institutes/current/attendance/qr-checkin",
+      { method: "POST", body: { token } },
+    );
+    return res.data;
+  }
+
+  async getMyAttendance(): Promise<MobileAttendanceHistory> {
+    const res = await this.request<{ data: MobileAttendanceHistory }>("/institutes/current/attendance/my");
+    return res.data;
+  }
+
+  async getWardAttendance(studentMembershipId: string): Promise<MobileAttendanceHistory> {
+    const res = await this.request<{ data: MobileAttendanceHistory }>(
+      `/institutes/current/attendance/wards/${studentMembershipId}`,
+    );
+    return res.data;
+  }
+
+  async getMyFees(): Promise<MobileFeeLedgerPayload> {
+    const res = await this.request<{ data: MobileFeeLedgerPayload }>("/institutes/current/finance/my");
+    return res.data;
+  }
+
+  async getWardFees(studentMembershipId: string): Promise<MobileFeeLedgerPayload> {
+    const res = await this.request<{ data: MobileFeeLedgerPayload }>(
+      `/institutes/current/finance/wards/${studentMembershipId}`,
+    );
+    return res.data;
+  }
+
+  async getInbox(): Promise<MobileInboxPayload> {
+    const res = await this.request<{ data: MobileInboxPayload }>("/institutes/current/notices/inbox");
+    return res.data;
+  }
+
+  async markInboxRead(notificationId: string): Promise<void> {
+    await this.request(`/institutes/current/notices/inbox/${notificationId}/read`, { method: "POST" });
   }
 
   async logout(): Promise<void> {

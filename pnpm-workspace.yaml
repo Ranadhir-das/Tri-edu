@@ -6,3 +6,6 @@ allowBuilds:
   esbuild: true
   sharp: true
   "@tailwindcss/oxide": true
+
+overrides:
+  "@expo/fingerprint>minimatch": "^11.0.28"

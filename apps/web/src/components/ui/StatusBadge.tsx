@@ -14,11 +14,79 @@ const STYLES: Record<Variant, string> = {
 
 export function inferStatusVariant(status: string): Variant {
   const s = status.toUpperCase();
-  if (["ACTIVE", "VERIFIED", "ACCEPTED", "CONNECTED", "READY", "HEALTHY"].includes(s)) return "success";
-  if (["PENDING", "INVITED", "TRIAL", "GRACE", "PENDING_VERIFICATION", "PROVISIONING"].includes(s))
+  if (
+    [
+      "ACTIVE",
+      "VERIFIED",
+      "ACCEPTED",
+      "CONNECTED",
+      "READY",
+      "HEALTHY",
+      "CONVERTED",
+      "COMPLETED",
+      "SETTLED",
+      "PAID",
+      "PUBLISHED",
+      "FINALIZED",
+      "PRESENT",
+      "APPROVED",
+      "DELIVERED",
+    ].includes(s)
+  ) {
+    return "success";
+  }
+  if (
+    [
+      "PENDING",
+      "INVITED",
+      "TRIAL",
+      "GRACE",
+      "PENDING_VERIFICATION",
+      "PROVISIONING",
+      "PARTIAL",
+      "LATE",
+      "DRAFT",
+      "SCHEDULED",
+      "COUNSELLING_SCHEDULED",
+      "ADMISSION_PENDING",
+      "RETRYING",
+    ].includes(s)
+  ) {
     return "warning";
-  if (["SUSPENDED", "REVOKED", "DEACTIVATED", "REJECTED", "FAILED", "CANCELLED"].includes(s)) return "danger";
-  if (["READ_ONLY", "PLATFORM", "TENANT"].includes(s)) return "info";
+  }
+  if (
+    [
+      "SUSPENDED",
+      "REVOKED",
+      "DEACTIVATED",
+      "REJECTED",
+      "FAILED",
+      "CANCELLED",
+      "ABSENT",
+      "REVERSED",
+      "OVERDUE",
+      "WITHDRAWN",
+    ].includes(s)
+  ) {
+    return "danger";
+  }
+  if (
+    [
+      "READ_ONLY",
+      "PLATFORM",
+      "TENANT",
+      "STARTED",
+      "EXCUSED",
+      "NEW",
+      "CONTACTED",
+      "INTERESTED",
+      "PHYSICAL",
+      "ONLINE",
+      "HYBRID",
+    ].includes(s)
+  ) {
+    return "info";
+  }
   return "neutral";
 }
 
