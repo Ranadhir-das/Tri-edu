@@ -1,0 +1,21 @@
+{
+  "name": "edtech-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24.3.0 <27.0.0"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @edtech/web dev",
+    "build:web": "pnpm --filter @edtech/web build",
+    "lint:web": "pnpm --filter @edtech/web lint",
+    "typecheck:web": "pnpm --filter @edtech/web typecheck",
+    "test:web": "pnpm --filter @edtech/web test",
+    "test:e2e": "pnpm --filter @edtech/web test:e2e",
+    "typecheck:mobile": "pnpm --filter @edtech/mobile typecheck",
+    "test:mobile": "pnpm --filter @edtech/mobile test",
+    "generate:api": "pnpm --filter @edtech/api-client generate",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

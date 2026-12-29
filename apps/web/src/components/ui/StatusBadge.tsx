@@ -1,0 +1,34 @@
+"use client";
+
+import React from "react";
+
+type Variant = "success" | "warning" | "danger" | "info" | "neutral";
+
+const STYLES: Record<Variant, string> = {
+  success: "bg-[#F0FDF4] text-[#166534] border-[#BBF7D0]",
+  warning: "bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]",
+  danger: "bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]",
+  info: "bg-[#EFF6FF] text-[#1E3A8A] border-[#BFDBFE]",
+  neutral: "bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]",
+};
+
+export function inferStatusVariant(status: string): Variant {
+  const s = status.toUpperCase();
+  if (["ACTIVE", "VERIFIED", "ACCEPTED", "CONNECTED", "READY", "HEALTHY"].includes(s)) return "success";
+  if (["PENDING", "INVITED", "TRIAL", "GRACE", "PENDING_VERIFICATION", "PROVISIONING"].includes(s))
+    return "warning";
+  if (["SUSPENDED", "REVOKED", "DEACTIVATED", "REJECTED", "FAILED", "CANCELLED"].includes(s)) return "danger";
+  if (["READ_ONLY", "PLATFORM", "TENANT"].includes(s)) return "info";
+  return "neutral";
+}
+
+export function StatusBadge({ label, variant }: { label: string; variant?: Variant }) {
+  const resolved = variant ?? inferStatusVariant(label);
+  return (
+    <span
+      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium tracking-wide ${STYLES[resolved]}`}
+    >
+      {label.replaceAll("_", " ")}
+    </span>
+  );
+}

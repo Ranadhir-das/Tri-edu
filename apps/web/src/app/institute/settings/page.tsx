@@ -1,0 +1,125 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { apiRequest, ApiClientError } from "@/lib/api";
+import { AppShell } from "@/components/layout/AppShell";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { ErrorBanner, LoadingSkeleton } from "@/components/ui/StateViews";
+
+export default function InstituteSettingsPage() {
+  const [name, setName] = useState("");
+  const [timezone, setTimezone] = useState("Asia/Kolkata");
+  const [currency, setCurrency] = useState("INR");
+  const [requireMfa, setRequireMfa] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [saved, setSaved] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    void (async () => {
+      try {
+        const res = await apiRequest<{
+          data: {
+            institute: { name: string; timezone: string; currency: string };
+            settings: { require_staff_mfa: boolean };
+          };
+        }>("/api/v1/institutes/current/");
+        setName(res.data.institute.name);
+        setTimezone(res.data.institute.timezone);
+        setCurrency(res.data.institute.currency);
+        setRequireMfa(res.data.settings.require_staff_mfa);
+      } catch (err) {
+        setError(err instanceof ApiClientError ? err.message : "Failed to load settings.");
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, []);
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setSaved("");
+    try {
+      await apiRequest("/api/v1/institutes/current/", {
+        method: "PATCH",
+        body: { name, timezone, currency, settings: { require_staff_mfa: requireMfa } },
+      });
+      setSaved("Institute settings saved and recorded in tenant audit log.");
+    } catch (err) {
+      setError(err instanceof ApiClientError ? err.message : "Could not save settings.");
+    }
+  };
+
+  return (
+    <AppShell surface="institute">
+      <PageHeader
+        breadcrumbs={[{ label: "Institute", href: "/institute" }, { label: "Settings" }]}
+        title="Institute Profile & Settings"
+        description="Configure institute display details, timezone, currency, and administrative security defaults."
+      />
+      {error ? <ErrorBanner message={error} /> : null}
+      {saved ? (
+        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+          {saved}
+        </div>
+      ) : null}
+      {loading ? (
+        <LoadingSkeleton rows={4} />
+      ) : (
+        <form onSubmit={handleSave} className="max-w-xl rounded-lg border border-[#CBD5E1] bg-white p-6 space-y-4">
+          <div>
+            <label htmlFor="set-name" className="block text-sm font-medium text-[#0B1324]">
+              Institute Display Name
+            </label>
+            <input
+              id="set-name"
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+            />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="set-tz" className="block text-sm font-medium text-[#0B1324]">
+                Timezone
+              </label>
+              <input
+                id="set-tz"
+                type="text"
+                value={timezone}
+                onChange={(e) => setTimezone(e.target.value)}
+                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label htmlFor="set-curr" className="block text-sm font-medium text-[#0B1324]">
+                Currency
+              </label>
+              <input
+                id="set-curr"
+                type="text"
+                maxLength={3}
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value.toUpperCase())}
+                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+              />
+            </div>
+          </div>
+          <label className="flex items-center gap-2 text-sm text-[#334155]">
+            <input type="checkbox" checked={requireMfa} onChange={(e) => setRequireMfa(e.target.checked)} />
+            Require MFA for privileged administrative staff
+          </label>
+          <button
+            type="submit"
+            className="rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+          >
+            Save Changes
+          </button>
+        </form>
+      )}
+    </AppShell>
+  );
+}

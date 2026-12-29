@@ -1,0 +1,16 @@
+{
+  "name": "@edtech/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/tokens.ts",
+  "exports": {
+    ".": "./src/tokens.ts",
+    "./css": "./src/tokens.css"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,40 @@
+:root {
+  --ed-ink-950: #0b1324;
+  --ed-navy-900: #0f172a;
+  --ed-navy-800: #1e293b;
+  --ed-navy-700: #334155;
+  --ed-canvas: #f7f8fa;
+  --ed-surface: #ffffff;
+  --ed-surface-subtle: #f1f5f9;
+  --ed-border-default: #cbd5e1;
+  --ed-border-subtle: #e2e8f0;
+  --ed-text-primary: #0b1324;
+  --ed-text-secondary: #475569;
+  --ed-text-muted: #64748b;
+  --ed-teal-700: #0f766e;
+  --ed-teal-800: #115e59;
+  --ed-teal-600: #0d9488;
+  --ed-teal-50: #f0fdfa;
+  --ed-teal-border: #99f6e4;
+  --ed-focus-ring: #0d9488;
+
+  --ed-success-text: #166534;
+  --ed-success-bg: #f0fdf4;
+  --ed-success-border: #bbf7d0;
+  --ed-warning-text: #92400e;
+  --ed-warning-bg: #fffbeb;
+  --ed-warning-border: #fde68a;
+  --ed-danger-text: #991b1b;
+  --ed-danger-bg: #fef2f2;
+  --ed-danger-border: #fecaca;
+  --ed-info-text: #1e3a8a;
+  --ed-info-bg: #eff6ff;
+  --ed-info-border: #bfdbfe;
+  --ed-neutral-text: #334155;
+  --ed-neutral-bg: #f1f5f9;
+  --ed-neutral-border: #cbd5e1;
+
+  --ed-radius-sm: 6px;
+  --ed-radius-md: 8px;
+  --ed-radius-lg: 10px;
+}
