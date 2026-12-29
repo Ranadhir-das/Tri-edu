@@ -122,7 +122,7 @@ export default function FeesAndFinancePage() {
   const [payAgreementId, setPayAgreementId] = useState("");
   const [payAmount, setPayAmount] = useState("");
   const [payDate, setPayDate] = useState(new Date().toISOString().slice(0, 10));
-  const [payMethod, setPayMethod] = useState("UPI_MANUAL");
+  const [payMethod, setPayMethod] = useState("MANUAL_UPI_REF");
   const [payRef, setPayRef] = useState("");
   const [payNotes, setPayNotes] = useState("");
 
@@ -132,7 +132,7 @@ export default function FeesAndFinancePage() {
 
   // Concession request state
   const [concAgrId, setConcAgrId] = useState("");
-  const [concType, setConcType] = useState("FIXED_AMOUNT");
+  const [concType, setConcType] = useState("FIXED");
   const [concValue, setConcValue] = useState("2000.00");
   const [concReason, setConcReason] = useState("");
 
@@ -905,8 +905,8 @@ export default function FeesAndFinancePage() {
                       className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                     >
                       <option value="CASH">Cash</option>
-                      <option value="UPI_MANUAL">UPI Reference (Manually Recorded)</option>
-                      <option value="BANK_TRANSFER_MANUAL">Bank Transfer Ref (Manually Recorded)</option>
+                      <option value="MANUAL_UPI_REF">UPI Reference (Manually Recorded)</option>
+                      <option value="BANK_TRANSFER_REF">Bank Transfer Ref (Manually Recorded)</option>
                       <option value="CHEQUE">Cheque</option>
                       <option value="OTHER_OFFLINE">Other Offline Method</option>
                     </select>
@@ -1020,7 +1020,7 @@ export default function FeesAndFinancePage() {
                       onChange={(e) => setConcType(e.target.value)}
                       className="rounded-md border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs"
                     >
-                      <option value="FIXED_AMOUNT">Fixed INR</option>
+                      <option value="FIXED">Fixed INR</option>
                       <option value="PERCENTAGE">Percentage %</option>
                     </select>
                     <input

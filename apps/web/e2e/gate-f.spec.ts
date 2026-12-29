@@ -6,15 +6,16 @@ const SCREENSHOT_DIR = path.resolve(__dirname, "../../../docs/evidence/screensho
 fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
 const DEMO_PASSWORD = process.env.E2E_DEMO_PASSWORD || "DemoPass!2026#Safe";
-const OWNER_EMAIL = "owner.apex@demo.edtech.local";
-const TEACHER_EMAIL = "teacher.apex@demo.edtech.local";
-const ACCOUNTANT_EMAIL = "accountant.apex@demo.edtech.local";
+const OWNER_EMAIL = "owner.a@demo.edtech.local";
+const TEACHER_EMAIL = "teacher.a@demo.edtech.local";
+const ACCOUNTANT_EMAIL = "accountant.a@demo.edtech.local";
 const UNIQUE = Date.now().toString().slice(-5);
 
 test.describe("Gate F Coaching ERP Browser E2E & Real Screenshot Verification", () => {
   test("verifies end-to-end ERP modules, RBAC isolation, and captures all 19 real running web screenshots", async ({
     browser,
   }) => {
+    test.setTimeout(120000);
     const context = await browser.newContext({ viewport: { width: 1366, height: 860 } });
     const page = await context.newPage();
 
@@ -25,7 +26,7 @@ test.describe("Gate F Coaching ERP Browser E2E & Real Screenshot Verification", 
     await page.click('button[type="submit"]');
     await page.waitForURL("**/institute");
 
-    await expect(page.getByRole("heading", { name: /apex academy/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /apex science academy/i })).toBeVisible();
     await expect(page.getByText(/active students/i)).toBeVisible();
     // Confirm HttpOnly cookie session — zero localStorage tokens
     expect(await page.evaluate(() => window.localStorage.length)).toBe(0);
@@ -160,6 +161,7 @@ test.describe("Gate F Coaching ERP Browser E2E & Real Screenshot Verification", 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/institute/fees");
     await expect(page.getByRole("heading", { name: /manual fee management/i })).toBeVisible();
+    await expect(page.getByText(/total net payable/i)).toBeVisible();
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "19-responsive-mobile-width-web.png"),
       fullPage: true,
@@ -176,7 +178,7 @@ test.describe("Gate F Coaching ERP Browser E2E & Real Screenshot Verification", 
     await page.click('button[type="submit"]');
     await page.waitForURL("**/teacher");
     await expect(page.getByRole("heading", { name: /welcome,/i })).toBeVisible();
-    await expect(page.getByText(/assigned class sessions/i)).toBeVisible();
+    await expect(page.getByRole("heading", { name: /assigned class sessions/i })).toBeVisible();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "10-teacher-dashboard.png"), fullPage: true });
 
     // Verify Teacher is denied Finance administration (403)

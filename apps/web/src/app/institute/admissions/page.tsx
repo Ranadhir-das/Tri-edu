@@ -265,43 +265,40 @@ export default function AdmissionsEnquiriesPage() {
           ) : (
             <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-                  <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
+                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
+                  <thead className="bg-[#F1F5F9] uppercase text-[#475569]">
                     <tr>
-                      <th className="px-4 py-3">Prospect &amp; Course</th>
-                      <th className="px-4 py-3">Branch &amp; Source</th>
-                      <th className="px-4 py-3">Follow-Up</th>
-                      <th className="px-4 py-3">Stage</th>
-                      <th className="px-4 py-3 text-right">Actions</th>
+                      <th className="px-3 py-2.5">Prospect &amp; Course</th>
+                      <th className="px-2.5 py-2.5">Branch</th>
+                      <th className="px-2.5 py-2.5">Stage</th>
+                      <th className="px-3 py-2.5 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E2E8F0]">
                     {rows.map((enq) => (
                       <tr key={enq.id}>
-                        <td className="px-4 py-3">
-                          <p className="font-medium text-[#0B1324]">{enq.student_name}</p>
+                        <td className="px-3 py-2.5">
+                          <p className="text-sm font-medium text-[#0B1324]">{enq.student_name}</p>
                           <p className="text-xs text-[#64748B]">
-                            {enq.interested_course_name || "General"} · {enq.student_email || enq.student_phone || "No contact"}
+                            {enq.interested_course_name || "General"}
+                            {enq.next_follow_up_date ? ` · FU: ${enq.next_follow_up_date}` : ""}
                           </p>
                         </td>
-                        <td className="px-4 py-3 text-xs text-[#475569]">
+                        <td className="px-2.5 py-2.5 whitespace-nowrap text-xs text-[#475569]">
                           <p className="font-mono font-medium text-[#0B1324]">{enq.interested_branch_code}</p>
-                          <p>{enq.source.replaceAll("_", " ")}</p>
+                          <p className="text-[11px]">{enq.source.replaceAll("_", " ")}</p>
                         </td>
-                        <td className="px-4 py-3 font-mono text-xs text-[#475569]">
-                          {enq.next_follow_up_date || "—"}
-                        </td>
-                        <td className="px-4 py-3">
+                        <td className="px-2.5 py-2.5 whitespace-nowrap">
                           <StatusBadge label={enq.status} />
                         </td>
-                        <td className="px-4 py-3 text-right">
+                        <td className="px-3 py-2.5 whitespace-nowrap text-right">
                           <div className="flex justify-end gap-1.5">
                             {enq.status === "CONVERTED" && enq.converted_student_id ? (
                               <Link
                                 href={`/institute/students/${enq.converted_student_id}`}
                                 className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:border-[#0F766E]"
                               >
-                                View Student
+                                Student
                               </Link>
                             ) : hasPermission("admissions.manage") && enq.status !== "CLOSED" ? (
                               <>
@@ -312,7 +309,7 @@ export default function AdmissionsEnquiriesPage() {
                                     onClick={() => handleAdvanceStatus(enq, "INTERESTED")}
                                     className="rounded border border-[#CBD5E1] bg-white px-2 py-1 text-xs font-medium text-[#334155]"
                                   >
-                                    Mark Interested
+                                    Interested
                                   </button>
                                 ) : null}
                                 <button

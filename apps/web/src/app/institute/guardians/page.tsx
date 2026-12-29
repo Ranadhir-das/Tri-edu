@@ -189,30 +189,30 @@ export default function GuardiansVerificationPage() {
           ) : (
             <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-                  <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
+                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
+                  <thead className="bg-[#F1F5F9] uppercase text-[#475569]">
                     <tr>
-                      <th className="px-4 py-3">Guardian</th>
-                      <th className="px-4 py-3">Student</th>
-                      <th className="px-4 py-3">Relation</th>
-                      <th className="px-4 py-3">Status</th>
-                      <th className="px-4 py-3 text-right">Action</th>
+                      <th className="px-3 py-2.5">Guardian</th>
+                      <th className="px-2.5 py-2.5">Student &amp; Relation</th>
+                      <th className="px-2.5 py-2.5">Status</th>
+                      <th className="px-3 py-2.5 text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E2E8F0]">
                     {rows.map((r) => (
                       <tr key={r.id}>
-                        <td className="px-4 py-3">
-                          <p className="font-medium text-[#0B1324]">{r.guardian_name}</p>
-                          <p className="text-xs text-[#64748B]">{r.guardian_email}</p>
+                        <td className="px-3 py-2.5">
+                          <p className="text-sm font-medium text-[#0B1324]">{r.guardian_name}</p>
+                          <p className="text-[11px] text-[#64748B]">{r.guardian_email}</p>
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-2.5 py-2.5">
                           <p className="font-medium text-[#0B1324]">{r.student_name}</p>
-                          <p className="font-mono text-xs text-[#64748B]">{r.admission_number}</p>
+                          <p className="font-mono text-[11px] text-[#64748B]">
+                            {r.admission_number} · {r.relationship_type.replaceAll("_", " ")}
+                          </p>
                         </td>
-                        <td className="px-4 py-3 text-xs text-[#334155]">{r.relationship_type.replaceAll("_", " ")}</td>
-                        <td className="px-4 py-3"><StatusBadge label={r.status} /></td>
-                        <td className="px-4 py-3 text-right">
+                        <td className="px-2.5 py-2.5 whitespace-nowrap"><StatusBadge label={r.status} /></td>
+                        <td className="px-3 py-2.5 whitespace-nowrap text-right">
                           {hasPermission("admissions.manage") ? (
                             <div className="flex justify-end gap-1.5">
                               {r.status === "PENDING_VERIFICATION" ? (

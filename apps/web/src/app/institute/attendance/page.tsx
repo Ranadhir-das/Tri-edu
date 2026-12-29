@@ -47,7 +47,7 @@ interface RegisterPayload {
     absent: number;
     excused: number;
     unmarked: number;
-    attendance_pct: number | null;
+    attendance_percentage: number | null;
   };
 }
 
@@ -453,7 +453,10 @@ function ClassroomAttendanceInner() {
                 <div className="rounded-lg border border-[#CBD5E1] bg-white p-3">
                   <p className="text-[11px] uppercase text-[#64748B]">Attendance %</p>
                   <p className="font-mono text-xl font-semibold text-[#0B1324]">
-                    {registerData.summary.attendance_pct !== null ? `${registerData.summary.attendance_pct}%` : "—"}
+                    {registerData.summary.attendance_percentage !== null &&
+                    registerData.summary.attendance_percentage !== undefined
+                      ? `${registerData.summary.attendance_percentage}%`
+                      : "—"}
                   </p>
                 </div>
               </div>

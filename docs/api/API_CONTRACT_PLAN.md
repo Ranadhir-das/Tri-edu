@@ -75,8 +75,18 @@ Stable Error Codes: `authentication_required` (401), `invalid_credentials` (401)
 
 ---
 
-## 3. Planned Future Endpoints (Documented — NOT Exposed as Placeholder APIs in Gate E)
-- **Gate F:** `/enquiries`, `/admissions`, `/imports`, `/academic-years`, `/courses`, `/subjects`, `/batches`, `/enrollments`, `/teacher-assignments`, `/timetable`, `/sessions`, `/attendance`, `/staff-attendance`, `/fee-plans`, `/invoices`, `/payments`, `/payments/{id}/reverse`, `/receipts`, `/student-ledgers`, `/notices`, `/notifications`, `/reports`.
+## 3. Gate F Implemented Endpoints (Live & Validated in OpenAPI 3.1)
+
+Canonical slashless paths under `/api/v1/institutes/current/`:
+
+- **Admissions, Students & Guardians (`admissions/*`):** `GET/POST enquiries`, `GET/PATCH enquiries/{id}`, `POST enquiries/{id}/reopen`, `POST enquiries/{id}/convert`, `GET/POST students`, `GET/PATCH students/{id}`, `GET/POST guardians`, `POST guardians/{id}/verify`, `POST guardians/{id}/revoke`, `GET imports/template`, `GET imports`, `POST imports/dry-run`, `POST imports/{id}/commit`, `GET imports/{id}/errors`.
+- **Academics, Teachers, Batches & Timetable (`academics/*`):** `GET/POST academic-years`, `GET/POST subjects`, `GET/POST courses`, `GET/POST classrooms`, `GET/POST batches`, `GET batches/{id}/roster`, `GET/POST teachers`, `GET/POST teacher-assignments`, `POST teacher-assignments/{id}/end`, `GET/POST enrollments`, `POST enrollments/{id}/transfer`, `POST enrollments/{id}/status`, `GET/POST timetable-slots`, `GET/POST timetable-exceptions`, `POST timetable-slots/generate-sessions`, `GET/POST sessions`, `GET sessions/{id}`, `POST sessions/{id}/{reschedule,substitute,start,complete,cancel}`.
+- **Attendance (`attendance/*`):** `GET staff`, `POST staff/check-in`, `POST staff/{id}/check-out`, `GET/POST staff/corrections`, `POST staff/corrections/{id}/review`, `GET/PUT sessions/{id}/register`, `POST sessions/{id}/register/finalize`, `POST sessions/{id}/qr-token`, `POST qr-checkin`, `GET/POST corrections`, `POST corrections/{id}/review`, `GET my`, `GET wards/{student_membership_id}`, `GET students/{student_profile_id}`.
+- **Manual Fee Management (`finance/*`):** `GET overview`, `GET/POST plans`, `GET/POST agreements`, `GET students/{student_profile_id}/ledger`, `GET/POST concessions`, `POST concessions/{id}/review`, `GET/POST payments`, `POST payments/{id}/reverse`, `GET receipts/{id}`, `GET my`, `GET wards/{student_membership_id}`.
+- **Notices & Outbox (`notices`, `notices/*`):** `GET/POST notices`, `POST notices/{id}/{publish,archive}`, `GET notices/inbox`, `POST notices/inbox/{id}/read`, `GET/PATCH notices/preferences`, `GET/POST notices/outbox`.
+- **Reports & Scoped Exports (`reports/*`):** `GET enrollment`, `GET attendance`, `GET finance`, `GET exports/{enrollment,attendance,finance}`.
+
+## 4. Planned Future Endpoints (Documented — NOT Exposed as Placeholder APIs in Gate F)
 - **Gate G:** `/resources`, `/files/upload-intents`, `/files/{id}/download`, `/assignments`, `/submissions`, `/questions`, `/exams`, `/attempts`, `/results`, `/sync/delta`, `/sync/mutations`.
 - **Gate H:** `/sessions/{id}/live-token`, `/webhooks/livekit`, `/recordings/{id}/playback` (P1).
 - **Gate J:** `/webhooks/payments/{provider}` (P2).

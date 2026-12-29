@@ -99,7 +99,7 @@ export default function StudentTodayScreen() {
             My Attendance Summary
           </Text>
           <Text style={{ fontSize: 18, fontWeight: "700", color: colors.textPrimary }}>
-            {att.summary.attendance_pct !== null ? `${att.summary.attendance_pct}%` : "No finalized classes yet"}
+            {att.summary.attendance_percentage !== null ? `${att.summary.attendance_percentage}%` : "No finalized classes yet"}
           </Text>
           <Text style={{ fontSize: 12, color: colors.textSecondary }}>
             Present {att.summary.present} · Late {att.summary.late} · Absent {att.summary.absent}

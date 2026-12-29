@@ -108,8 +108,22 @@ erDiagram
 
 ---
 
-## 4. Gates F–I Planned Schema Extensions (Documented — NOT Migrated in Gate E)
-- **Gate F Migrations:** `admissions` (`Enquiry`, `Admission`, `StudentProfile`, `StaffProfile`, `ImportJob`, `EnrollmentHistory`), `academics` (`AcademicYear`, `Course`, `Subject`, `Batch`, `BatchSubject`, `TeacherAssignment`, `Enrollment`, `Classroom`, `TimetableRule`, `ClassSession`), `attendance` (`StaffAttendance`, `ClassAttendance`, `CheckInEvidence`, `PresenceInterval`, `AttendanceCorrection`), `billing` (`FeePlan`, `StudentFeeAgreement`, `Invoice`, `InvoiceLine`, `Installment`, `Payment`, `PaymentAllocation`, `Receipt`, `Concession`, `Reversal` — fixed decimal/integer minor units, row locking, no gateway), `notifications` (`Notice`, `NoticeAudience`, `Notification`, `DeviceRegistration`, `DeliveryAttempt`, `OutboxEvent`), `reports` (`ExportJob`, `JobExecution`).
+## 4. Gate F Implemented Schema Extensions (Migrated & Verified on PG18)
+
+All 45 Gate F tenant-owned tables (bringing the platform total to **55 RLS-forced tenant tables**, **90 composite tenant-consistent foreign keys**, and **8 append-only PostgreSQL trigger-protected tables**) enforce `FORCE ROW LEVEL SECURITY` for non-owner `edtech_app`:
+
+- **`modules/admissions` (`admissions/migrations/0001_initial`, `0002_rls_and_composite_fks` — 8 RLS tables, 10 composite FKs, 3 append-only triggers):**
+  `admissions_enquiry`, `admissions_enquiry_activity` *(append-only)*, `admissions_student_profile` *(minimized PII, unique institute-level `admission_number`)*, `admissions_student_history` *(append-only)*, `admissions_guardian_verification_event` *(append-only)*, `admissions_import_job`, `admissions_import_row_result`, `admissions_admission_sequence`. Reconciled with existing `identity_guardian_relationship` (`identity/migrations/0003_*` — zero duplicate guardian model).
+- **`modules/academics` (`academics/migrations/0001_initial`, `0002_rls_and_composite_fks` — 14 RLS tables, 30 composite FKs, 1 append-only trigger):**
+  `academics_academic_year`, `academics_subject`, `academics_course`, `academics_course_subject`, `academics_classroom`, `academics_batch`, `academics_teacher_profile`, `academics_teacher_subject_expertise`, `academics_teacher_assignment`, `academics_batch_enrollment` *(concurrency-locked capacity + non-destructive historical batch transfers preserving fees/attendance)*, `academics_timetable_slot`, `academics_timetable_exception`, `academics_class_session`, `academics_class_session_history` *(append-only)*.
+- **`modules/attendance` (`attendance/migrations/0001_initial`, `0002_rls_and_composite_fks` — 7 RLS tables, 16 composite FKs):**
+  `attendance_teacher_work`, `attendance_teacher_correction`, `attendance_student_register` *(optimistic `version` + `last_sync_op_id`)*, `attendance_student_record` *(initializes strictly `UNMARKED`)*, `attendance_qr_token`, `attendance_qr_checkin` *(evidence only)*, `attendance_student_correction`.
+- **`modules/billing` (`billing/migrations/0001_initial`, `0002_rls_and_composite_fks` — 12 RLS tables, 21 composite FKs, 3 append-only triggers):**
+  `billing_fee_plan`, `billing_fee_plan_component`, `billing_student_fee_agreement` *(frozen snapshot, `Decimal(12,2)` INR, `REJECT_OVERPAYMENT` policy)*, `billing_fee_installment`, `billing_fee_concession`, `billing_manual_payment` *(explicit `MANUALLY_RECORDED_NOT_GATEWAY_VERIFIED`, idempotency key)*, `billing_payment_allocation`, `billing_fee_receipt_sequence`, `billing_fee_receipt` *(append-only, non-GST disclaimer)*, `billing_payment_reversal` *(append-only)*, `billing_fee_ledger` *(append-only Debit/Credit/Running Balance journal)*, `billing_agreement_sequence`.
+- **`modules/notifications` (`notifications/migrations/0001_initial`, `0002_rls_and_composite_fks` — 4 RLS tables, 7 composite FKs):**
+  `notifications_notice`, `notifications_outbox_event` *(DB-backed transactional outbox w/ idempotency, retries & lock-screen PII/fee redaction)*, `notifications_user_notification`, `notifications_preference`.
+
+### Planned Future Schema Extensions (Gates G–I — NOT Migrated in Gate F)
 - **Gate G Migrations:** `content` (`Resource`, `ResourceVersion`, `FileAsset`, `ResourceAudience`), `assignments` (`Assignment`, `Submission`, `SubmissionVersion`, `Feedback`), `assessments` (`Question`, `QuestionVersion`, `QuestionBank`, `Exam`, `ExamVersion`, `ExamItem`, `Attempt`, `Answer`, `Grade`, `ResultPublication`, `ResultRevision`).
 - **Gate H Migrations:** `live_classes` (`LiveSession`, `ParticipantEvent`, `RecordingAsset` [P1], `WebhookEvent`).
 - **Gate I/Operations:** `RetentionPolicy`, `ConsentRecord`, query-plan review and partitioning assessment for `audit_event` and attendance/event logs.

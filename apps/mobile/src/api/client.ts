@@ -75,7 +75,7 @@ export interface MobileRegisterPayload {
     absent: number;
     excused: number;
     unmarked: number;
-    attendance_pct: number | null;
+    attendance_percentage: number | null;
   };
 }
 
@@ -86,7 +86,7 @@ export interface MobileAttendanceHistory {
     absent: number;
     excused: number;
     unmarked: number;
-    attendance_pct: number | null;
+    attendance_percentage: number | null;
   };
   records: Array<{
     id: string;

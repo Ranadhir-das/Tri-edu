@@ -61,7 +61,7 @@ export default function GuardianAttendanceScreen() {
           }}
         >
           <Text style={{ fontSize: 18, fontWeight: "700", color: colors.textPrimary }}>
-            {att.summary.attendance_pct !== null ? `${att.summary.attendance_pct}% Attendance` : "No finalized classes"}
+            {att.summary.attendance_percentage !== null ? `${att.summary.attendance_percentage}% Attendance` : "No finalized classes"}
           </Text>
           <Text style={{ fontSize: 12, color: colors.textSecondary }}>
             Present {att.summary.present} · Late {att.summary.late} · Absent {att.summary.absent}
