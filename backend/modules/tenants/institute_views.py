@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import csv
-import io
 from uuid import UUID
 
 from django.db.models import Q
@@ -527,14 +525,16 @@ class InstituteAuditExportView(APIView):
             ip_address=ctx.ip_address,
         )
 
-        buf = io.StringIO()
-        writer = csv.writer(buf)
-        writer.writerow(["id", "created_at", "action", "actor_email", "target_type", "target_id", "reason"])
-        for ev in events:
-            writer.writerow(
+        from modules.common.csv_utils import render_safe_csv
+
+        csv_body = render_safe_csv(
+            ["id", "created_at", "action", "actor_email", "target_type", "target_id", "reason"],
+            [
                 [ev.id, ev.created_at.isoformat(), ev.action, ev.actor_email, ev.target_type, ev.target_id, ev.reason]
-            )
-        resp = HttpResponse(buf.getvalue(), content_type="text/csv; charset=utf-8")
+                for ev in events
+            ],
+        )
+        resp = HttpResponse(csv_body, content_type="text/csv; charset=utf-8")
         resp["Content-Disposition"] = (
             f'attachment; filename="audit-{ctx.institute.slug}-{timezone.now().strftime("%Y%m%d")}.csv"'
         )

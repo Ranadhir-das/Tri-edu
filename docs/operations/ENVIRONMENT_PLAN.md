@@ -38,4 +38,17 @@ If you later want Docker Compose, `uv`, or native Android/iOS emulators on this 
 
 ## 4. Operations, Backup & Legal Review Readiness
 - Production settings require explicit `DJANGO_SECRET_KEY`, `DATABASE_URL` (`edtech_app`), `DATABASE_MIGRATOR_URL` (`edtech_migrator`), `VALKEY_URL`, `DJANGO_ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, and `DJANGO_DEBUG=false` (startup fails closed if invalid).
+- **Local Pre-Migration Backup & Restoration Procedure (Isolated Port 5433 Cluster):**
+  - Because all tenant-owned tables enforce `FORCE ROW LEVEL SECURITY` (even against table owner `edtech_migrator`), logical backups MUST run under a dedicated backup role with `BYPASSRLS` (isolated `postgres` on local port `5433`) so zero RLS-protected rows are silently omitted.
+  - **Backup command:**
+    ```powershell
+    & "C:\Program Files\PostgreSQL\18\bin\pg_dump.exe" -h 127.0.0.1 -p 5433 -U postgres -Fc -f E:\edtech-platform\.local\backups\pre_gate_f_dev.dump edtech_platform_dev
+    & "C:\Program Files\PostgreSQL\18\bin\pg_restore.exe" --list E:\edtech-platform\.local\backups\pre_gate_f_dev.dump
+    ```
+  - **Restore command (into a clean recovery database or full rollback after stopping Django):**
+    ```powershell
+    & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h 127.0.0.1 -p 5433 -U postgres -d postgres -c "DROP DATABASE IF EXISTS edtech_platform_restore;" -c "CREATE DATABASE edtech_platform_restore OWNER edtech_migrator;"
+    & "C:\Program Files\PostgreSQL\18\bin\pg_restore.exe" -h 127.0.0.1 -p 5433 -U postgres -d edtech_platform_restore --no-owner --role=edtech_migrator E:\edtech-platform\.local\backups\pre_gate_f_dev.dump
+    ```
+  - Pre-Gate F backup verified: `.local/backups/pre_gate_f_dev.dump` (`165,006` bytes, `316` TOC entries, `pg_restore --list` exit `0`).
 - Backup/PITR restore drills and legal counsel review of Indian DPDP Act obligations are mandatory Gate I exit checks before any production launch.

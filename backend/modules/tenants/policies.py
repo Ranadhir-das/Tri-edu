@@ -174,6 +174,110 @@ def require_permission(ctx: RequestContext, codename: str) -> None:
         )
 
 
+NON_STAFF_ROLE_CATEGORIES = frozenset({"STUDENT", "GUARDIAN"})
+
+
+def is_staff_context(ctx: RequestContext) -> bool:
+    if ctx.support_grant_id is not None:
+        return True
+    if ctx.membership is None:
+        return False
+    return ctx.membership.role.role_category not in NON_STAFF_ROLE_CATEGORIES
+
+
+def is_student_context(ctx: RequestContext) -> bool:
+    return ctx.membership is not None and ctx.membership.role.role_category == "STUDENT"
+
+
+def is_guardian_context(ctx: RequestContext) -> bool:
+    return ctx.membership is not None and ctx.membership.role.role_category == "GUARDIAN"
+
+
+def is_teacher_context(ctx: RequestContext) -> bool:
+    return ctx.membership is not None and ctx.membership.role.role_category in {
+        "TEACHER",
+        "TEACHING_ASSISTANT",
+    }
+
+
+def require_staff_permission(ctx: RequestContext, codename: str) -> None:
+    if not is_staff_context(ctx):
+        raise DomainError(
+            "This operation is restricted to authorized institute staff.",
+            code="permission_denied",
+            status_code=status.HTTP_403_FORBIDDEN,
+        )
+    require_permission(ctx, codename)
+
+
+def require_any_staff_permission(ctx: RequestContext, *codenames: str) -> None:
+    if not is_staff_context(ctx):
+        raise DomainError(
+            "This operation is restricted to authorized institute staff.",
+            code="permission_denied",
+            status_code=status.HTTP_403_FORBIDDEN,
+        )
+    if not any(ctx.has_permission(c) for c in codenames):
+        raise DomainError(
+            f"Missing required permission ({' or '.join(codenames)}).",
+            code="permission_denied",
+            status_code=status.HTTP_403_FORBIDDEN,
+        )
+
+
+def has_finance_staff_access(ctx: RequestContext) -> bool:
+    return is_staff_context(ctx) and (
+        ctx.has_permission("finance.read") or ctx.has_permission("finance.manage")
+    )
+
+
+def require_verified_guardian_for_student(ctx: RequestContext, student_membership_id: UUID) -> object:
+    """Verify active Guardian context + VERIFIED, date-valid, non-revoked GuardianRelationship."""
+    from datetime import date
+
+    from modules.common.context import rls_tenant_context
+    from modules.identity.models import GuardianRelationship
+
+    if ctx.institute is None or not is_guardian_context(ctx) or ctx.membership is None:
+        raise DomainError(
+            "Verified guardian context is required.",
+            code="permission_denied",
+            status_code=status.HTTP_403_FORBIDDEN,
+        )
+    today = date.today()
+    with rls_tenant_context(ctx.institute.id):
+        rel = (
+            GuardianRelationship.objects.select_related("student_membership__user")
+            .filter(
+                institute=ctx.institute,
+                guardian_membership=ctx.membership,
+                student_membership_id=student_membership_id,
+                status=GuardianRelationship.Status.VERIFIED,
+                revoked_at__isnull=True,
+            )
+            .first()
+        )
+        if rel is None:
+            raise DomainError(
+                "No verified guardian relationship exists for this student.",
+                code="guardian_access_denied",
+                status_code=status.HTTP_403_FORBIDDEN,
+            )
+        if rel.effective_from and rel.effective_from > today:
+            raise DomainError(
+                "Guardian access is not yet effective.",
+                code="guardian_access_denied",
+                status_code=status.HTTP_403_FORBIDDEN,
+            )
+        if rel.effective_to and rel.effective_to < today:
+            raise DomainError(
+                "Guardian relationship has expired.",
+                code="guardian_access_denied",
+                status_code=status.HTTP_403_FORBIDDEN,
+            )
+        return rel
+
+
 def require_branch_access(ctx: RequestContext, branch_id: UUID) -> None:
     if not ctx.can_access_branch(branch_id):
         raise DomainError(

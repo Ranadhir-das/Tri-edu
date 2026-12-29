@@ -15,6 +15,7 @@ urlpatterns = [
     path("api/v1/platform/", include("modules.tenants.platform_urls")),
     path("api/v1/institutes/current", CurrentInstituteDetailView.as_view(), name="institute-current"),
     path("api/v1/institutes/current/", include("modules.tenants.institute_urls")),
+    path("api/v1/institutes/current/admissions/", include("modules.admissions.urls")),
 ]
 
 if getattr(settings, "EXPOSE_OPENAPI_SCHEMA", False):

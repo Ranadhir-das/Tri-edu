@@ -213,6 +213,7 @@ class GuardianRelationship(TimestampedModel):
         VERIFIED = "VERIFIED", "Verified"
         REJECTED = "REJECTED", "Rejected"
         REVOKED = "REVOKED", "Revoked"
+        EXPIRED = "EXPIRED", "Expired"
 
     class RelationshipType(models.TextChoices):
         MOTHER = "MOTHER", "Mother"
@@ -242,7 +243,9 @@ class GuardianRelationship(TimestampedModel):
         default=Status.PENDING_VERIFICATION,
         db_index=True,
     )
+    is_primary = models.BooleanField(default=False)
     is_restricted = models.BooleanField(default=False)
+    restriction_notes = models.CharField(max_length=255, blank=True, default="")
     effective_from = models.DateField(null=True, blank=True)
     effective_to = models.DateField(null=True, blank=True)
     verified_by = models.ForeignKey(
@@ -253,14 +256,29 @@ class GuardianRelationship(TimestampedModel):
         related_name="verified_guardian_links",
     )
     verified_at = models.DateTimeField(null=True, blank=True)
+    revoked_by = models.ForeignKey(
+        User,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="revoked_guardian_links",
+    )
     revoked_at = models.DateTimeField(null=True, blank=True)
+    revocation_reason = models.CharField(max_length=255, blank=True, default="")
 
     class Meta:
         db_table = "identity_guardian_relationship"
         constraints = [
+            models.UniqueConstraint(fields=["institute", "id"], name="uq_guardian_rel_inst_id"),
             models.CheckConstraint(
                 condition=~Q(guardian_membership=F("student_membership")),
                 name="chk_guardian_not_same_membership",
+            ),
+            models.CheckConstraint(
+                condition=Q(effective_to__isnull=True)
+                | Q(effective_from__isnull=True)
+                | Q(effective_to__gte=F("effective_from")),
+                name="chk_guardian_effective_dates",
             ),
             models.UniqueConstraint(
                 fields=["institute", "guardian_membership", "student_membership"],

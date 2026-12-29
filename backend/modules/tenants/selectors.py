@@ -104,6 +104,7 @@ def list_verified_wards_for_guardian(ctx: RequestContext) -> QuerySet[GuardianRe
             institute_id=ctx.institute_id,
             guardian_membership_id=ctx.membership.id,
             status=GuardianRelationship.Status.VERIFIED,
+            revoked_at__isnull=True,
             is_restricted=False,
         )
         .filter(Q(effective_from__isnull=True) | Q(effective_from__lte=today))

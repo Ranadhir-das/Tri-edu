@@ -115,6 +115,13 @@ def seed_institute_roles(institute: Institute) -> dict[str, Role]:
     return roles_by_code
 
 
+def sync_all_institutes_permissions() -> None:
+    """Idempotently sync catalog permissions onto all existing institutes' built-in system roles."""
+    ensure_permission_catalog()
+    for inst in Institute.objects.all():
+        seed_institute_roles(inst)
+
+
 @transaction.atomic
 def create_institute_with_bootstrap(
     *,
