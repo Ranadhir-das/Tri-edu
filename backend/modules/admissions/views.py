@@ -487,7 +487,11 @@ class StudentImportJobDetailView(APIView):
 
 
 class StudentImportJobCommitView(APIView):
-    @extend_schema(operation_id="admissions_import_commit", responses={200: OpenApiTypes.OBJECT})
+    @extend_schema(
+        operation_id="admissions_import_commit",
+        request=None,
+        responses={200: OpenApiTypes.OBJECT},
+    )
     def post(self, request: Request, job_id: UUID) -> Response:
         ctx = resolve_tenant_context(request)
         job = commit_student_import_job(ctx=ctx, job_id=job_id)

@@ -643,6 +643,9 @@ def record_manual_payment(
             description=f"Receipt {rcpt_no} ({payment_method} — manually recorded)",
             actor=ctx.user,
         )
+        from modules.notifications.events import emit_payment_receipt_issued
+
+        emit_payment_receipt_issued(receipt)
 
     record_audit_event(
         scope=AuditEvent.Scope.TENANT,

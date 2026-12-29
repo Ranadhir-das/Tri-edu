@@ -4,6 +4,7 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 from modules.common.views import HealthLiveView, HealthReadyView
 from modules.identity.views import MeProfileView
+from modules.notifications.views import NoticeListCreateView
 from modules.tenants.institute_views import CurrentInstituteDetailView
 
 urlpatterns = [
@@ -19,6 +20,9 @@ urlpatterns = [
     path("api/v1/institutes/current/academics/", include("modules.academics.urls")),
     path("api/v1/institutes/current/attendance/", include("modules.attendance.urls")),
     path("api/v1/institutes/current/finance/", include("modules.billing.urls")),
+    path("api/v1/institutes/current/notices", NoticeListCreateView.as_view(), name="notifications-notices"),
+    path("api/v1/institutes/current/notices/", include("modules.notifications.urls")),
+    path("api/v1/institutes/current/reports/", include("modules.reports.urls")),
 ]
 
 if getattr(settings, "EXPOSE_OPENAPI_SCHEMA", False):

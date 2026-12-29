@@ -244,6 +244,826 @@ export interface paths {
         patch: operations["institute_current_update"];
         trace?: never;
     };
+    "/api/v1/institutes/current/academics/academic-years": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_years_list"];
+        put?: never;
+        post: operations["academics_years_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_batches_list"];
+        put?: never;
+        post: operations["academics_batches_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/batches/{batch_id}/roster": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Authorized batch student roster & assigned teachers. */
+        get: operations["academics_batch_roster"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/classrooms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_classrooms_list"];
+        put?: never;
+        post: operations["academics_classrooms_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_courses_list"];
+        put?: never;
+        post: operations["academics_courses_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/enrollments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_enrollments_list"];
+        put?: never;
+        post: operations["academics_enrollments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/enrollments/{enrollment_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["academics_enrollment_status"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/enrollments/{enrollment_id}/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["academics_enrollment_transfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_sessions_list"];
+        put?: never;
+        post: operations["academics_sessions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_session_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/sessions/{session_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["academics_session_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/sessions/{session_id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["academics_session_complete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/sessions/{session_id}/reschedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["academics_session_reschedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/sessions/{session_id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["academics_session_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/sessions/{session_id}/substitute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["academics_session_substitute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_subjects_list"];
+        put?: never;
+        post: operations["academics_subjects_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/teacher-assignments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_teacher_assignments_list"];
+        put?: never;
+        post: operations["academics_teacher_assignments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/teacher-assignments/{assignment_id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["academics_teacher_assignment_end"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/teachers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_teachers_list"];
+        put?: never;
+        post: operations["academics_teacher_profile_upsert"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/timetable-exceptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_timetable_exceptions_list"];
+        put?: never;
+        post: operations["academics_timetable_exceptions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/timetable-slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["academics_timetable_slots_list"];
+        put?: never;
+        post: operations["academics_timetable_slots_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/academics/timetable-slots/generate-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["academics_timetable_generate_sessions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/enquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admissions_enquiries_list"];
+        put?: never;
+        post: operations["admissions_enquiries_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/enquiries/{enquiry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admissions_enquiry_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["admissions_enquiry_update"];
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/enquiries/{enquiry_id}/convert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admissions_enquiry_convert"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/enquiries/{enquiry_id}/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admissions_enquiry_reopen"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/guardians": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admissions_guardians_list"];
+        put?: never;
+        post: operations["admissions_guardians_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/guardians/{relationship_id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admissions_guardian_history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/guardians/{relationship_id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admissions_guardian_revoke"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/guardians/{relationship_id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admissions_guardian_verify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admissions_imports_list"];
+        put?: never;
+        post: operations["admissions_imports_dry_run"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/imports/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admissions_import_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/imports/{job_id}/commit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["admissions_import_commit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/imports/{job_id}/error-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admissions_import_error_report"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/imports/template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admissions_import_template"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/students": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admissions_students_list"];
+        put?: never;
+        post: operations["admissions_students_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/admissions/students/{student_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["admissions_student_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["admissions_student_update"];
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["attendance_student_corrections_list"];
+        put?: never;
+        post: operations["attendance_student_corrections_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/corrections/{correction_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["attendance_student_correction_review"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/my": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Student self-scoped attendance history and percentage. */
+        get: operations["attendance_student_my"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/qr-checkin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["attendance_student_qr_checkin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/sessions/{session_id}/qr-token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["attendance_session_qr_generate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/sessions/{session_id}/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["attendance_session_register_get"];
+        put: operations["attendance_session_register_save_draft"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/sessions/{session_id}/register/finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["attendance_session_register_finalize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["attendance_staff_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/staff/{work_attendance_id}/check-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["attendance_staff_checkout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/staff/check-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["attendance_staff_checkin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/staff/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["attendance_staff_corrections_list"];
+        put?: never;
+        post: operations["attendance_staff_corrections_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/staff/corrections/{correction_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["attendance_staff_correction_review"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/students/{student_profile_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Authorized staff lookup of a specific student's attendance history. */
+        get: operations["attendance_staff_student_history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/attendance/wards/{student_membership_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Verified-guardian-scoped attendance view for a single linked child. */
+        get: operations["attendance_guardian_ward"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/institutes/current/audit-events": {
         parameters: {
             query?: never;
@@ -301,6 +1121,187 @@ export interface paths {
         };
         /** @description Protected tenant-scoped audit CSV export proving authorization enforcement on exports. */
         get: operations["institute_audit_export"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/finance/agreements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["billing_agreements_list"];
+        put?: never;
+        post: operations["billing_agreements_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/finance/concessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["billing_concessions_list"];
+        put?: never;
+        post: operations["billing_concessions_request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/finance/concessions/{concession_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["billing_concession_review"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/finance/my": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Student self-scoped fee agreements, dues, and receipts. */
+        get: operations["billing_student_my_fees"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/finance/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Real calculated finance dashboard metrics reconciled against agreements, payments & installments. */
+        get: operations["billing_finance_overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/finance/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["billing_payments_list"];
+        put?: never;
+        post: operations["billing_payments_record"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/finance/payments/{payment_id}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["billing_payment_reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/finance/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["billing_fee_plans_list"];
+        put?: never;
+        post: operations["billing_fee_plans_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/finance/receipts/{receipt_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Authorized immutable fee receipt view (finance staff, own student, or verified guardian only). */
+        get: operations["billing_receipt_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/finance/students/{student_profile_id}/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Full reconciled student fee ledger (agreements, installments, payments, receipts, concessions, journal). */
+        get: operations["billing_student_ledger"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/finance/wards/{student_membership_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Verified-guardian-scoped fee dues and receipts for a linked child. */
+        get: operations["billing_guardian_ward_fees"];
         put?: never;
         post?: never;
         delete?: never;
@@ -407,6 +1408,120 @@ export interface paths {
         patch: operations["institute_membership_update"];
         trace?: never;
     };
+    "/api/v1/institutes/current/notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["notifications_notices_list"];
+        put?: never;
+        post: operations["notifications_notices_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/notices/{notice_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["notifications_notice_archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/notices/{notice_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["notifications_notice_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/notices/inbox": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["notifications_inbox_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/notices/inbox/{notification_id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["notifications_inbox_mark_read"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/notices/outbox": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Inspect and locally process transactional outbox events for this tenant. */
+        get: operations["notifications_outbox_list"];
+        put?: never;
+        /** @description Inspect and locally process transactional outbox events for this tenant. */
+        post: operations["notifications_outbox_process"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/notices/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["notifications_preferences_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["notifications_preferences_update"];
+        trace?: never;
+    };
     "/api/v1/institutes/current/permissions": {
         parameters: {
             query?: never;
@@ -415,6 +1530,74 @@ export interface paths {
             cookie?: never;
         };
         get: operations["institute_permissions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/reports/attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Real teacher & student attendance aggregates, daily absences & chronic-absence indicators. */
+        get: operations["reports_attendance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/reports/enrollment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Real enrollment, admissions conversion, branch/course breakdown & batch capacity utilization. */
+        get: operations["reports_enrollment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/reports/exports/{report_type}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Scoped, formula-injection-protected, audited CSV report export. */
+        get: operations["reports_export_csv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/reports/finance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Scoped financial collections, dues, overdue installments, concessions & reversals report. */
+        get: operations["reports_finance"];
         put?: never;
         post?: never;
         delete?: never;
@@ -731,6 +1914,70 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AcademicYearCreateRequest: {
+            code: string;
+            name: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            /** @default ACTIVE */
+            status: components["schemas"]["LifecycleStatusEnum"];
+        };
+        AgreementCreateRequest: {
+            /** Format: uuid */
+            student_profile_id: string;
+            /** Format: uuid */
+            fee_plan_id?: string | null;
+            /** @default  */
+            plan_name: string;
+            installments: components["schemas"]["FeeInstallmentInputRequest"][];
+            /** @default  */
+            notes: string;
+        };
+        /**
+         * @description * `INSTITUTE_ALL` - Entire Institute
+         *     * `BRANCH` - Specific Branch
+         *     * `BATCH` - Specific Batch
+         *     * `TEACHERS` - Teachers & Faculty
+         *     * `STUDENTS` - Students
+         *     * `GUARDIANS` - Verified Guardians
+         *     * `FINANCE_RECIPIENTS` - Fee Account Holders (Students & Verified Guardians)
+         * @enum {string}
+         */
+        AudienceTypeEnum: "INSTITUTE_ALL" | "BRANCH" | "BATCH" | "TEACHERS" | "STUDENTS" | "GUARDIANS" | "FINANCE_RECIPIENTS";
+        BatchCreateRequest: {
+            /** Format: uuid */
+            branch_id: string;
+            /** Format: uuid */
+            academic_year_id: string;
+            /** Format: uuid */
+            course_id: string;
+            code: string;
+            name: string;
+            capacity: number;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            /** @default ACTIVE */
+            status: components["schemas"]["BatchStatusEnum"];
+        };
+        /**
+         * @description * `DRAFT` - Draft
+         *     * `ACTIVE` - Active
+         *     * `COMPLETED` - Completed
+         *     * `ARCHIVED` - Archived
+         * @enum {string}
+         */
+        BatchStatusEnum: "DRAFT" | "ACTIVE" | "COMPLETED" | "ARCHIVED";
+        /**
+         * @description * `ONE_TIME` - One-Time
+         *     * `MONTHLY` - Monthly Installments
+         *     * `CUSTOM_INSTALLMENTS` - Custom Installments
+         * @enum {string}
+         */
+        BillingCycleEnum: "ONE_TIME" | "MONTHLY" | "CUSTOM_INSTALLMENTS";
         BranchCreateRequest: {
             code: string;
             name: string;
@@ -749,21 +1996,299 @@ export interface components {
          *     * `ARCHIVED` - Archived
          * @enum {string}
          */
-        BranchUpdateStatusEnum: "ACTIVE" | "INACTIVE" | "ARCHIVED";
+        BranchStatusEnum: "ACTIVE" | "INACTIVE" | "ARCHIVED";
+        /**
+         * @description * `GENERAL` - General
+         *     * `ACADEMIC` - Academic
+         *     * `ATTENDANCE` - Attendance
+         *     * `FINANCE` - Finance
+         *     * `URGENT` - Urgent
+         * @enum {string}
+         */
+        CategoryEnum: "GENERAL" | "ACADEMIC" | "ATTENDANCE" | "FINANCE" | "URGENT";
+        ClassSessionActionRequest: {
+            /** @default  */
+            notes: string;
+            /** @default  */
+            reason: string;
+        };
+        ClassSessionCreateRequest: {
+            /** Format: uuid */
+            batch_id: string;
+            /** Format: uuid */
+            subject_id: string;
+            /** Format: uuid */
+            teacher_membership_id: string;
+            /** Format: uuid */
+            classroom_id?: string | null;
+            /** @default PHYSICAL */
+            teaching_mode: components["schemas"]["TeachingModeEnum"];
+            /** Format: date-time */
+            scheduled_start_at: string;
+            /** Format: date-time */
+            scheduled_end_at: string;
+            /** @default  */
+            topic: string;
+        };
+        ClassSessionRescheduleRequest: {
+            /** Format: date-time */
+            new_start_at: string;
+            /** Format: date-time */
+            new_end_at: string;
+            reason: string;
+            /** Format: uuid */
+            classroom_id?: string | null;
+        };
+        ClassSessionSubstituteRequest: {
+            /** Format: uuid */
+            substitute_teacher_membership_id: string;
+            reason: string;
+        };
+        ClassroomCreateRequest: {
+            /** Format: uuid */
+            branch_id: string;
+            code: string;
+            name: string;
+            /** @default 40 */
+            capacity: number;
+            /** @default PHYSICAL */
+            room_type: components["schemas"]["RoomTypeEnum"];
+        };
         /**
          * @description * `MOBILE_ANDROID` - MOBILE_ANDROID
          *     * `MOBILE_IOS` - MOBILE_IOS
          * @enum {string}
          */
         ClientTypeEnum: "MOBILE_ANDROID" | "MOBILE_IOS";
+        /**
+         * @description * `ADMISSION` - Admission Fee
+         *     * `TUITION` - Tuition Fee
+         *     * `STUDY_MATERIAL` - Study Material
+         *     * `LAB` - Lab Fee
+         *     * `EXAM_FEE` - Test Series / Exam Fee
+         *     * `OTHER` - Other Authorized Fee
+         * @enum {string}
+         */
+        ComponentTypeEnum: "ADMISSION" | "TUITION" | "STUDY_MATERIAL" | "LAB" | "EXAM_FEE" | "OTHER";
+        ConcessionRequestRequest: {
+            /** Format: uuid */
+            agreement_id: string;
+            concession_type: components["schemas"]["ConcessionTypeEnum"];
+            /** Format: decimal */
+            requested_value: string;
+            reason: string;
+        };
+        ConcessionReviewRequest: {
+            approve: boolean;
+            /** @default  */
+            review_note: string;
+        };
+        /**
+         * @description * `FIXED` - Fixed Amount
+         *     * `PERCENTAGE` - Percentage
+         * @enum {string}
+         */
+        ConcessionTypeEnum: "FIXED" | "PERCENTAGE";
+        CorrectionReviewRequest: {
+            approve: boolean;
+            /** @default  */
+            review_note: string;
+        };
+        CourseCreateRequest: {
+            code: string;
+            name: string;
+            /** @default  */
+            academic_level: string;
+            /** @default  */
+            description: string;
+            /** @default ACTIVE */
+            status: components["schemas"]["LifecycleStatusEnum"];
+            subject_ids?: string[];
+        };
         CustomRoleCreateRequest: {
             code: string;
             name: string;
             permissions: string[];
         };
+        EnquiryConvertRequest: {
+            /** Format: uuid */
+            primary_branch_id?: string | null;
+            email?: string;
+            phone?: string;
+            /** Format: date */
+            date_of_birth?: string | null;
+            /** Format: date */
+            admission_date?: string | null;
+            /** @default  */
+            admission_number: string;
+            /** @default  */
+            academic_year_label: string;
+            /** Format: uuid */
+            academic_year_id?: string | null;
+            /** Format: uuid */
+            primary_course_id?: string | null;
+            /** @default  */
+            notes: string;
+            /** @default false */
+            invite_guardian: boolean;
+            guardian_email?: string;
+            /** @default  */
+            guardian_name: string;
+            /** @default LEGAL_GUARDIAN */
+            guardian_relationship: components["schemas"]["GuardianRelationshipTypeEnum"];
+        };
+        EnquiryCreateRequest: {
+            /** Format: uuid */
+            interested_branch_id: string;
+            student_name: string;
+            student_email?: string;
+            /** @default  */
+            student_phone: string;
+            /** @default  */
+            guardian_name: string;
+            /** @default  */
+            guardian_phone: string;
+            guardian_email?: string;
+            /** @default WALK_IN */
+            source: components["schemas"]["SourceEnum"];
+            /** @default  */
+            interested_course_name: string;
+            /** Format: uuid */
+            interested_course_id?: string | null;
+            /** Format: uuid */
+            assigned_to_id?: string | null;
+            /** Format: date */
+            next_follow_up_date?: string | null;
+            /** @default  */
+            notes: string;
+        };
+        EnquiryReopenRequest: {
+            reason: string;
+        };
+        /**
+         * @description * `NEW` - New
+         *     * `CONTACTED` - Contacted
+         *     * `COUNSELLING_SCHEDULED` - Counselling Scheduled
+         *     * `INTERESTED` - Interested
+         *     * `ADMISSION_PENDING` - Admission Pending
+         *     * `CONVERTED` - Converted
+         *     * `CLOSED` - Closed
+         * @enum {string}
+         */
+        EnquiryStatusEnum: "NEW" | "CONTACTED" | "COUNSELLING_SCHEDULED" | "INTERESTED" | "ADMISSION_PENDING" | "CONVERTED" | "CLOSED";
+        EnrollmentCreateRequest: {
+            /** Format: uuid */
+            student_profile_id: string;
+            /** Format: uuid */
+            batch_id: string;
+            /** Format: date */
+            effective_from?: string | null;
+        };
+        EnrollmentStatusRequest: {
+            status: components["schemas"]["EnrollmentStatusStatusEnum"];
+            /** @default  */
+            reason: string;
+        };
+        /**
+         * @description * `WITHDRAWN` - WITHDRAWN
+         *     * `COMPLETED` - COMPLETED
+         * @enum {string}
+         */
+        EnrollmentStatusStatusEnum: "WITHDRAWN" | "COMPLETED";
+        EnrollmentTransferRequest: {
+            /** Format: uuid */
+            target_batch_id: string;
+            reason: string;
+            /** Format: date */
+            effective_date?: string | null;
+        };
+        /**
+         * @description * `HOLIDAY` - Holiday
+         *     * `CANCELLED_DAY` - Cancelled Schedule
+         *     * `SPECIAL_SCHEDULE` - Special Schedule
+         * @enum {string}
+         */
+        ExceptionTypeEnum: "HOLIDAY" | "CANCELLED_DAY" | "SPECIAL_SCHEDULE";
+        FeeInstallmentInputRequest: {
+            /** @default  */
+            label: string;
+            /** Format: date */
+            due_date: string;
+            /** Format: decimal */
+            amount_due: string;
+        };
+        FeePlanComponentInputRequest: {
+            component_type: components["schemas"]["ComponentTypeEnum"];
+            label: string;
+            /** Format: decimal */
+            amount: string;
+        };
+        FeePlanCreateRequest: {
+            code: string;
+            name: string;
+            /** Format: uuid */
+            course_id?: string | null;
+            /** Format: uuid */
+            academic_year_id?: string | null;
+            /** @default INR */
+            currency: string;
+            /** @default CUSTOM_INSTALLMENTS */
+            billing_cycle: components["schemas"]["BillingCycleEnum"];
+            components: components["schemas"]["FeePlanComponentInputRequest"][];
+        };
+        GuardianLinkCreateRequest: {
+            /** Format: uuid */
+            student_profile_id: string;
+            /** Format: email */
+            guardian_email: string;
+            guardian_full_name: string;
+            /** @default LEGAL_GUARDIAN */
+            relationship_type: components["schemas"]["GuardianRelationshipTypeEnum"];
+            /** @default false */
+            is_primary: boolean;
+            /** @default false */
+            is_restricted: boolean;
+            /** @default  */
+            restriction_notes: string;
+            /** Format: date */
+            effective_from?: string | null;
+            /** Format: date */
+            effective_to?: string | null;
+            /** @default false */
+            verify_immediately: boolean;
+        };
+        /**
+         * @description * `MOTHER` - Mother
+         *     * `FATHER` - Father
+         *     * `LEGAL_GUARDIAN` - Legal Guardian
+         *     * `OTHER` - Other
+         * @enum {string}
+         */
+        GuardianRelationshipTypeEnum: "MOTHER" | "FATHER" | "LEGAL_GUARDIAN" | "OTHER";
+        GuardianRevokeRequest: {
+            reason: string;
+        };
+        GuardianVerifyRequest: {
+            /** @default  */
+            note: string;
+            /** Format: date */
+            effective_from?: string | null;
+            /** Format: date */
+            effective_to?: string | null;
+            is_restricted?: boolean;
+            restriction_notes?: string;
+        };
         HealthStatus: {
             status: string;
             database?: string;
+        };
+        ImportDryRunRequest: {
+            /** @default students.csv */
+            filename: string;
+            csv_content?: string;
+            /** Format: binary */
+            file?: string;
+            idempotency_key: string;
         };
         InvitationAcceptRequest: {
             /** @default  */
@@ -786,12 +2311,33 @@ export interface components {
             all_branches_access: boolean;
             branch_ids?: string[];
         };
+        /**
+         * @description * `DRAFT` - Draft
+         *     * `ACTIVE` - Active
+         *     * `ARCHIVED` - Archived
+         * @enum {string}
+         */
+        LifecycleStatusEnum: "DRAFT" | "ACTIVE" | "ARCHIVED";
         LoginRequestRequest: {
             /** Format: email */
             email: string;
             password: string;
             /** @default  */
             device_name: string;
+        };
+        ManualPaymentCreateRequest: {
+            /** Format: uuid */
+            agreement_id: string;
+            /** Format: decimal */
+            amount: string;
+            /** Format: date */
+            payment_date: string;
+            payment_method: components["schemas"]["PaymentMethodEnum"];
+            /** @default  */
+            reference_number: string;
+            idempotency_key: string;
+            /** @default  */
+            notes: string;
         };
         /**
          * @description * `INVITED` - Invited
@@ -800,7 +2346,7 @@ export interface components {
          *     * `DEACTIVATED` - Deactivated
          * @enum {string}
          */
-        MembershipUpdateStatusEnum: "INVITED" | "ACTIVE" | "SUSPENDED" | "DEACTIVATED";
+        MembershipStatusEnum: "INVITED" | "ACTIVE" | "SUSPENDED" | "DEACTIVATED";
         MfaCodeRequest: {
             code: string;
         };
@@ -812,6 +2358,22 @@ export interface components {
             device_name: string;
             /** @default MOBILE_ANDROID */
             client_type: components["schemas"]["ClientTypeEnum"];
+        };
+        NoticeCreateRequest: {
+            title: string;
+            body: string;
+            /** @default GENERAL */
+            category: components["schemas"]["CategoryEnum"];
+            /** @default INSTITUTE_ALL */
+            audience_type: components["schemas"]["AudienceTypeEnum"];
+            /** Format: uuid */
+            target_branch_id?: string | null;
+            /** Format: uuid */
+            target_batch_id?: string | null;
+            /** @default true */
+            publish_now: boolean;
+            /** Format: date-time */
+            scheduled_for?: string | null;
         };
         PasswordResetConfirmRequest: {
             token: string;
@@ -827,12 +2389,34 @@ export interface components {
             city?: string;
             timezone?: string;
             is_virtual?: boolean;
-            status?: components["schemas"]["BranchUpdateStatusEnum"];
+            status?: components["schemas"]["BranchStatusEnum"];
         };
         PatchedCustomRoleUpdateRequest: {
             name?: string;
             permissions?: string[];
             is_active?: boolean;
+        };
+        PatchedEnquiryUpdateRequest: {
+            /** Format: uuid */
+            interested_branch_id?: string;
+            /** Format: uuid */
+            assigned_to_id?: string | null;
+            student_name?: string;
+            student_email?: string;
+            student_phone?: string;
+            guardian_name?: string;
+            guardian_phone?: string;
+            guardian_email?: string;
+            source?: components["schemas"]["SourceEnum"];
+            interested_course_name?: string;
+            /** Format: uuid */
+            interested_course_id?: string | null;
+            status?: components["schemas"]["EnquiryStatusEnum"];
+            /** Format: date */
+            next_follow_up_date?: string | null;
+            notes?: string;
+            closed_reason?: string;
+            follow_up_note?: string;
         };
         PatchedInstituteRequest: {
             name?: string;
@@ -843,11 +2427,16 @@ export interface components {
             contact_phone?: string;
         };
         PatchedMembershipUpdateRequest: {
-            status?: components["schemas"]["MembershipUpdateStatusEnum"];
+            status?: components["schemas"]["MembershipStatusEnum"];
             /** Format: uuid */
             role_id?: string;
             all_branches_access?: boolean;
             branch_ids?: string[];
+        };
+        PatchedNotificationPreferenceRequest: {
+            in_app_enabled?: boolean;
+            push_enabled?: boolean;
+            muted_categories?: unknown;
         };
         PatchedPlatformSubscriptionUpdateRequest: {
             /** Format: uuid */
@@ -868,6 +2457,34 @@ export interface components {
             default_storage_gb?: number;
             default_features?: unknown;
             is_active?: boolean;
+        };
+        PatchedStudentUpdateRequest: {
+            /** Format: uuid */
+            primary_branch_id?: string;
+            full_name?: string;
+            contact_phone?: string;
+            /** Format: date */
+            date_of_birth?: string | null;
+            academic_year_label?: string;
+            /** Format: uuid */
+            academic_year_id?: string | null;
+            /** Format: uuid */
+            primary_course_id?: string | null;
+            status?: components["schemas"]["StudentStatusEnum"];
+            notes?: string;
+        };
+        /**
+         * @description * `CASH` - Cash
+         *     * `MANUAL_UPI_REF` - Manual UPI Reference (Offline)
+         *     * `BANK_TRANSFER_REF` - Manual Bank Transfer Reference
+         *     * `CHEQUE` - Cheque
+         *     * `OTHER_OFFLINE` - Other Offline Method
+         * @enum {string}
+         */
+        PaymentMethodEnum: "CASH" | "MANUAL_UPI_REF" | "BANK_TRANSFER_REF" | "CHEQUE" | "OTHER_OFFLINE";
+        PaymentReversalCreateRequest: {
+            reason: string;
+            idempotency_key: string;
         };
         PlatformCreateInstituteRequest: {
             name: string;
@@ -896,6 +2513,13 @@ export interface components {
             /** @default  */
             owner_full_name: string;
         };
+        QrCheckInSubmitRequest: {
+            token: string;
+        };
+        QrTokenCreateRequest: {
+            /** @default 90 */
+            ttl_seconds: number;
+        };
         ReasonRequest: {
             /** @default  */
             reason: string;
@@ -903,6 +2527,27 @@ export interface components {
         RefreshTokenRequest: {
             refresh_token?: string;
         };
+        RegisterMarkItemRequest: {
+            /** Format: uuid */
+            enrollment_id: string;
+            status: components["schemas"]["StudentAttendanceStatusEnum"];
+            /** @default  */
+            note: string;
+        };
+        RegisterSaveDraftRequest: {
+            entries: components["schemas"]["RegisterMarkItemRequest"][];
+            expected_version?: number | null;
+            /** @default  */
+            client_op_id: string;
+        };
+        /**
+         * @description * `PHYSICAL` - Physical Classroom
+         *     * `LAB` - Laboratory
+         *     * `AUDITORIUM` - Seminar / Hall
+         *     * `VIRTUAL` - Virtual Slot
+         * @enum {string}
+         */
+        RoomTypeEnum: "PHYSICAL" | "LAB" | "AUDITORIUM" | "VIRTUAL";
         SaaSPlanRequest: {
             code: string;
             name: string;
@@ -918,6 +2563,111 @@ export interface components {
             /** Format: uuid */
             membership_id: string;
         };
+        SessionGenerateRequest: {
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            /** Format: uuid */
+            batch_id?: string | null;
+        };
+        /**
+         * @description * `WALK_IN` - Walk-In
+         *     * `PHONE` - Phone
+         *     * `WEBSITE` - Website
+         *     * `REFERRAL` - Referral
+         *     * `CAMPAIGN` - Campaign
+         *     * `OTHER` - Other
+         * @enum {string}
+         */
+        SourceEnum: "WALK_IN" | "PHONE" | "WEBSITE" | "REFERRAL" | "CAMPAIGN" | "OTHER";
+        StaffCheckInRequest: {
+            /** Format: uuid */
+            branch_id: string;
+            /** Format: date */
+            work_date?: string | null;
+            /** @default  */
+            notes: string;
+        };
+        StaffCheckOutRequest: {
+            /** @default  */
+            notes: string;
+        };
+        StaffCorrectionCreateRequest: {
+            /** Format: uuid */
+            work_attendance_id: string;
+            proposed_status: components["schemas"]["TeacherWorkStatusEnum"];
+            /** Format: date-time */
+            proposed_check_in_at?: string | null;
+            /** Format: date-time */
+            proposed_check_out_at?: string | null;
+            reason: string;
+        };
+        /**
+         * @description * `UNMARKED` - Unmarked
+         *     * `PRESENT` - Present
+         *     * `ABSENT` - Absent
+         *     * `LATE` - Late
+         *     * `EXCUSED` - Excused
+         * @enum {string}
+         */
+        StudentAttendanceStatusEnum: "UNMARKED" | "PRESENT" | "ABSENT" | "LATE" | "EXCUSED";
+        /**
+         * @description * `PRESENT` - Present
+         *     * `ABSENT` - Absent
+         *     * `LATE` - Late
+         *     * `EXCUSED` - Excused
+         * @enum {string}
+         */
+        StudentCorrectionCreateProposedStatusEnum: "PRESENT" | "ABSENT" | "LATE" | "EXCUSED";
+        StudentCorrectionCreateRequest: {
+            /** Format: uuid */
+            record_id: string;
+            proposed_status: components["schemas"]["StudentCorrectionCreateProposedStatusEnum"];
+            reason: string;
+        };
+        StudentCreateRequest: {
+            /** Format: uuid */
+            primary_branch_id: string;
+            full_name: string;
+            /** Format: email */
+            email: string;
+            /** @default  */
+            phone: string;
+            /** Format: date */
+            date_of_birth?: string | null;
+            /** Format: date */
+            admission_date?: string | null;
+            /** @default  */
+            admission_number: string;
+            /** @default  */
+            academic_year_label: string;
+            /** Format: uuid */
+            academic_year_id?: string | null;
+            /** Format: uuid */
+            primary_course_id?: string | null;
+            /** @default  */
+            notes: string;
+            guardian_email?: string;
+            /** @default  */
+            guardian_name: string;
+            /** @default LEGAL_GUARDIAN */
+            guardian_relationship: components["schemas"]["GuardianRelationshipTypeEnum"];
+            /** @default false */
+            verify_guardian_immediately: boolean;
+        };
+        /**
+         * @description * `ACTIVE` - Active
+         *     * `ON_HOLD` - On Hold
+         *     * `COMPLETED` - Completed
+         *     * `WITHDRAWN` - Withdrawn
+         * @enum {string}
+         */
+        StudentStatusEnum: "ACTIVE" | "ON_HOLD" | "COMPLETED" | "WITHDRAWN";
+        SubjectCreateRequest: {
+            code: string;
+            name: string;
+        };
         SupportGrantCreateRequest: {
             /** Format: uuid */
             institute_id: string;
@@ -927,6 +2677,80 @@ export interface components {
             ticket_reference: string;
             /** @default 60 */
             duration_minutes: number;
+        };
+        TeacherAssignmentCreateRequest: {
+            /** Format: uuid */
+            teacher_membership_id: string;
+            /** Format: uuid */
+            batch_id: string;
+            /** Format: uuid */
+            subject_id: string;
+            /** Format: date */
+            effective_from?: string | null;
+            /** Format: date */
+            effective_to?: string | null;
+            /** @default true */
+            is_primary: boolean;
+        };
+        TeacherProfileUpsertRequest: {
+            /** Format: uuid */
+            membership_id: string;
+            /** @default  */
+            employee_code: string;
+            /** @default  */
+            qualification: string;
+            /** @default  */
+            specialization: string;
+            /** @default  */
+            bio: string;
+            subject_ids?: string[];
+        };
+        /**
+         * @description * `PRESENT` - Present
+         *     * `HALF_DAY` - Half Day
+         *     * `ON_LEAVE` - On Leave
+         *     * `ABSENT` - Absent
+         * @enum {string}
+         */
+        TeacherWorkStatusEnum: "PRESENT" | "HALF_DAY" | "ON_LEAVE" | "ABSENT";
+        /**
+         * @description * `PHYSICAL` - Physical
+         *     * `ONLINE` - Online (Metadata Only — Gate F)
+         *     * `HYBRID` - Hybrid (Metadata Only — Gate F)
+         * @enum {string}
+         */
+        TeachingModeEnum: "PHYSICAL" | "ONLINE" | "HYBRID";
+        TimetableExceptionCreateRequest: {
+            /** Format: uuid */
+            branch_id?: string | null;
+            /** Format: uuid */
+            batch_id?: string | null;
+            /** Format: date */
+            exception_date: string;
+            /** @default HOLIDAY */
+            exception_type: components["schemas"]["ExceptionTypeEnum"];
+            reason: string;
+        };
+        TimetableSlotCreateRequest: {
+            /** Format: uuid */
+            batch_id: string;
+            /** Format: uuid */
+            subject_id: string;
+            /** Format: uuid */
+            teacher_membership_id: string;
+            /** Format: uuid */
+            classroom_id?: string | null;
+            day_of_week: number;
+            /** Format: time */
+            start_time: string;
+            /** Format: time */
+            end_time: string;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_to?: string | null;
+            /** @default PHYSICAL */
+            teaching_mode: components["schemas"]["TeachingModeEnum"];
         };
     };
     responses: never;
@@ -1337,6 +3161,1783 @@ export interface operations {
             };
         };
     };
+    academics_years_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_years_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcademicYearCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AcademicYearCreateRequest"];
+                "multipart/form-data": components["schemas"]["AcademicYearCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_batches_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_batches_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BatchCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["BatchCreateRequest"];
+                "multipart/form-data": components["schemas"]["BatchCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_batch_roster: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                batch_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_classrooms_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_classrooms_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassroomCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClassroomCreateRequest"];
+                "multipart/form-data": components["schemas"]["ClassroomCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_courses_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_courses_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourseCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CourseCreateRequest"];
+                "multipart/form-data": components["schemas"]["CourseCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_enrollments_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_enrollments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnrollmentCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EnrollmentCreateRequest"];
+                "multipart/form-data": components["schemas"]["EnrollmentCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_enrollment_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enrollment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnrollmentStatusRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EnrollmentStatusRequest"];
+                "multipart/form-data": components["schemas"]["EnrollmentStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_enrollment_transfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enrollment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnrollmentTransferRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EnrollmentTransferRequest"];
+                "multipart/form-data": components["schemas"]["EnrollmentTransferRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_sessions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_sessions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassSessionCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClassSessionCreateRequest"];
+                "multipart/form-data": components["schemas"]["ClassSessionCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_session_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_session_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ClassSessionActionRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClassSessionActionRequest"];
+                "multipart/form-data": components["schemas"]["ClassSessionActionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_session_complete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ClassSessionActionRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClassSessionActionRequest"];
+                "multipart/form-data": components["schemas"]["ClassSessionActionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_session_reschedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassSessionRescheduleRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClassSessionRescheduleRequest"];
+                "multipart/form-data": components["schemas"]["ClassSessionRescheduleRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_session_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ClassSessionActionRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClassSessionActionRequest"];
+                "multipart/form-data": components["schemas"]["ClassSessionActionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_session_substitute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassSessionSubstituteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClassSessionSubstituteRequest"];
+                "multipart/form-data": components["schemas"]["ClassSessionSubstituteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_subjects_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_subjects_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubjectCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SubjectCreateRequest"];
+                "multipart/form-data": components["schemas"]["SubjectCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_teacher_assignments_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_teacher_assignments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeacherAssignmentCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TeacherAssignmentCreateRequest"];
+                "multipart/form-data": components["schemas"]["TeacherAssignmentCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_teacher_assignment_end: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assignment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_teachers_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_teacher_profile_upsert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeacherProfileUpsertRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TeacherProfileUpsertRequest"];
+                "multipart/form-data": components["schemas"]["TeacherProfileUpsertRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_timetable_exceptions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_timetable_exceptions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TimetableExceptionCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TimetableExceptionCreateRequest"];
+                "multipart/form-data": components["schemas"]["TimetableExceptionCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_timetable_slots_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_timetable_slots_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TimetableSlotCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TimetableSlotCreateRequest"];
+                "multipart/form-data": components["schemas"]["TimetableSlotCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    academics_timetable_generate_sessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionGenerateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SessionGenerateRequest"];
+                "multipart/form-data": components["schemas"]["SessionGenerateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_enquiries_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_enquiries_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnquiryCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EnquiryCreateRequest"];
+                "multipart/form-data": components["schemas"]["EnquiryCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_enquiry_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enquiry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_enquiry_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enquiry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEnquiryUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEnquiryUpdateRequest"];
+                "multipart/form-data": components["schemas"]["PatchedEnquiryUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_enquiry_convert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enquiry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["EnquiryConvertRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EnquiryConvertRequest"];
+                "multipart/form-data": components["schemas"]["EnquiryConvertRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_enquiry_reopen: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enquiry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnquiryReopenRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EnquiryReopenRequest"];
+                "multipart/form-data": components["schemas"]["EnquiryReopenRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_guardians_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_guardians_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuardianLinkCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GuardianLinkCreateRequest"];
+                "multipart/form-data": components["schemas"]["GuardianLinkCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_guardian_history: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                relationship_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_guardian_revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                relationship_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuardianRevokeRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GuardianRevokeRequest"];
+                "multipart/form-data": components["schemas"]["GuardianRevokeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_guardian_verify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                relationship_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["GuardianVerifyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GuardianVerifyRequest"];
+                "multipart/form-data": components["schemas"]["GuardianVerifyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_imports_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_imports_dry_run: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportDryRunRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ImportDryRunRequest"];
+                "multipart/form-data": components["schemas"]["ImportDryRunRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_import_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_import_commit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_import_error_report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    admissions_import_template: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    admissions_students_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_students_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["StudentCreateRequest"];
+                "multipart/form-data": components["schemas"]["StudentCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_student_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    admissions_student_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedStudentUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedStudentUpdateRequest"];
+                "multipart/form-data": components["schemas"]["PatchedStudentUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_student_corrections_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_student_corrections_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentCorrectionCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["StudentCorrectionCreateRequest"];
+                "multipart/form-data": components["schemas"]["StudentCorrectionCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_student_correction_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                correction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectionReviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CorrectionReviewRequest"];
+                "multipart/form-data": components["schemas"]["CorrectionReviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_student_my: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_student_qr_checkin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QrCheckInSubmitRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["QrCheckInSubmitRequest"];
+                "multipart/form-data": components["schemas"]["QrCheckInSubmitRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_session_qr_generate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["QrTokenCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["QrTokenCreateRequest"];
+                "multipart/form-data": components["schemas"]["QrTokenCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_session_register_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_session_register_save_draft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterSaveDraftRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RegisterSaveDraftRequest"];
+                "multipart/form-data": components["schemas"]["RegisterSaveDraftRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_session_register_finalize: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_staff_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_staff_checkout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                work_attendance_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["StaffCheckOutRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["StaffCheckOutRequest"];
+                "multipart/form-data": components["schemas"]["StaffCheckOutRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_staff_checkin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffCheckInRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["StaffCheckInRequest"];
+                "multipart/form-data": components["schemas"]["StaffCheckInRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_staff_corrections_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_staff_corrections_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffCorrectionCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["StaffCorrectionCreateRequest"];
+                "multipart/form-data": components["schemas"]["StaffCorrectionCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_staff_correction_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                correction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectionReviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CorrectionReviewRequest"];
+                "multipart/form-data": components["schemas"]["CorrectionReviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_staff_student_history: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_profile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    attendance_guardian_ward: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_membership_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     institute_audit_list: {
         parameters: {
             query?: never;
@@ -1473,6 +5074,367 @@ export interface operations {
                 };
                 content: {
                     "application/json": string;
+                };
+            };
+        };
+    };
+    billing_agreements_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_agreements_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgreementCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AgreementCreateRequest"];
+                "multipart/form-data": components["schemas"]["AgreementCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_concessions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_concessions_request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConcessionRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ConcessionRequestRequest"];
+                "multipart/form-data": components["schemas"]["ConcessionRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_concession_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                concession_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConcessionReviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ConcessionReviewRequest"];
+                "multipart/form-data": components["schemas"]["ConcessionReviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_student_my_fees: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_finance_overview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_payments_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_payments_record: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManualPaymentCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManualPaymentCreateRequest"];
+                "multipart/form-data": components["schemas"]["ManualPaymentCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_payment_reverse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                payment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentReversalCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PaymentReversalCreateRequest"];
+                "multipart/form-data": components["schemas"]["PaymentReversalCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_fee_plans_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_fee_plans_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeePlanCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FeePlanCreateRequest"];
+                "multipart/form-data": components["schemas"]["FeePlanCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_receipt_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                receipt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_student_ledger: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_profile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    billing_guardian_ward_fees: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_membership_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };
@@ -1642,7 +5604,319 @@ export interface operations {
             };
         };
     };
+    notifications_notices_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    notifications_notices_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoticeCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["NoticeCreateRequest"];
+                "multipart/form-data": components["schemas"]["NoticeCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    notifications_notice_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    notifications_notice_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    notifications_inbox_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    notifications_inbox_mark_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notification_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    notifications_outbox_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    notifications_outbox_process: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    notifications_preferences_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    notifications_preferences_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedNotificationPreferenceRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedNotificationPreferenceRequest"];
+                "multipart/form-data": components["schemas"]["PatchedNotificationPreferenceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     institute_permissions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    reports_attendance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    reports_enrollment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    reports_export_csv: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_type: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    reports_finance: {
         parameters: {
             query?: never;
             header?: never;

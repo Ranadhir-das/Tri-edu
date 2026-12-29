@@ -214,7 +214,11 @@ class SessionRegisterView(APIView):
 
 
 class SessionRegisterFinalizeView(APIView):
-    @extend_schema(operation_id="attendance_session_register_finalize", responses={200: OpenApiTypes.OBJECT})
+    @extend_schema(
+        operation_id="attendance_session_register_finalize",
+        request=None,
+        responses={200: OpenApiTypes.OBJECT},
+    )
     def post(self, request: Request, session_id: UUID) -> Response:
         ctx = resolve_tenant_context(request)
         reg, absent_records = finalize_session_register(ctx=ctx, session_id=session_id)

@@ -525,6 +525,10 @@ def _register_student_inner(
             expires_at=timezone.now() + settings.INVITATION_TTL,
         )
 
+    from modules.notifications.events import emit_admission_completed
+
+    emit_admission_completed(profile)
+
     return profile, invite_token
 
 
@@ -1057,6 +1061,9 @@ def verify_guardian_link(
             action=GuardianVerificationEvent.Action.VERIFIED,
             note=note.strip() or "Verified by institute staff",
         )
+        from modules.notifications.events import emit_guardian_verified
+
+        emit_guardian_verified(rel)
 
     record_audit_event(
         scope=AuditEvent.Scope.TENANT,

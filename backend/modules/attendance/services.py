@@ -462,6 +462,10 @@ def finalize_session_register(
         locked_reg.save(update_fields=["status", "finalized_by", "finalized_at", "version", "updated_at"])
 
         absent_records = [r for r in records if r.status == StudentAttendanceRecord.Status.ABSENT]
+        if absent_records:
+            from modules.notifications.events import emit_student_absence_alerts
+
+            emit_student_absence_alerts(absent_records)
 
     record_audit_event(
         scope=AuditEvent.Scope.TENANT,

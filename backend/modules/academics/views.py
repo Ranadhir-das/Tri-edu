@@ -390,7 +390,11 @@ class TeacherAssignmentListCreateView(APIView):
 
 
 class TeacherAssignmentEndView(APIView):
-    @extend_schema(operation_id="academics_teacher_assignment_end", responses={200: OpenApiTypes.OBJECT})
+    @extend_schema(
+        operation_id="academics_teacher_assignment_end",
+        request=None,
+        responses={200: OpenApiTypes.OBJECT},
+    )
     def post(self, request: Request, assignment_id: UUID) -> Response:
         ctx = resolve_tenant_context(request)
         assign = end_teacher_assignment(ctx=ctx, assignment_id=assignment_id)

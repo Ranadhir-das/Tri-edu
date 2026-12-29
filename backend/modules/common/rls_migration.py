@@ -75,7 +75,7 @@ def build_rls_and_fk_forward_sql(
                 BEFORE UPDATE OR DELETE ON {t}
                 FOR EACH ROW
                 EXECUTE FUNCTION prevent_audit_event_mutation();
-            """  # noqa: S608
+            """  # noqa: S608  # nosec B608
         )
 
     for table in rls_tables:

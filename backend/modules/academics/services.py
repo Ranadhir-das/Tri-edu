@@ -1282,6 +1282,9 @@ def reschedule_class_session(
             new_end_at=end_utc,
             reason=reason.strip() or "Rescheduled",
         )
+        from modules.notifications.events import emit_session_schedule_change
+
+        emit_session_schedule_change(sess, cancelled=False, reason=reason.strip())
 
     record_audit_event(
         scope=AuditEvent.Scope.TENANT,
@@ -1451,6 +1454,9 @@ def transition_class_session(
             sess.cancellation_reason = clean_reason
             sess.save(update_fields=["status", "cancellation_reason", "updated_at"])
             ev_type = ClassSessionHistory.EventType.CANCELLED
+            from modules.notifications.events import emit_session_schedule_change
+
+            emit_session_schedule_change(sess, cancelled=True, reason=clean_reason)
         else:
             raise DomainError("Unsupported session action.", code="validation_error")
 

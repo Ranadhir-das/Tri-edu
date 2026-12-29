@@ -201,11 +201,23 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "EdTech Platform API",
-    "DESCRIPTION": "Commercial Multi-Tenant Coaching ERP + LMS + Live Teaching Platform API (Gate E Foundation)",
-    "VERSION": "1.0.0",
+    "DESCRIPTION": "Commercial Multi-Tenant Coaching ERP + LMS + Live Teaching Platform API (Gate F Coaching ERP Core)",
+    "VERSION": "1.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SCHEMA_PATH_PREFIX": "/api/v1",
     "COMPONENT_SPLIT_REQUEST": True,
+    "ENUM_NAME_OVERRIDES": {
+        "EnquiryStatusEnum": "modules.admissions.models.Enquiry.Status",
+        "StudentStatusEnum": "modules.admissions.models.StudentProfile.Status",
+        "LifecycleStatusEnum": "modules.academics.models.AcademicYear.Status",
+        "BatchStatusEnum": "modules.academics.models.Batch.Status",
+        "EnrollmentStatusEnum": "modules.academics.models.BatchEnrollment.Status",
+        "GuardianRelationshipTypeEnum": "modules.identity.models.GuardianRelationship.RelationshipType",
+        "MembershipStatusEnum": "modules.tenants.models.InstituteMembership.Status",
+        "BranchStatusEnum": "modules.tenants.models.Branch.Status",
+        "TeacherWorkStatusEnum": "modules.attendance.models.TeacherWorkAttendance.Status",
+        "StudentAttendanceStatusEnum": "modules.attendance.models.StudentAttendanceRecord.Status",
+    },
 }
 
 # Security Headers
