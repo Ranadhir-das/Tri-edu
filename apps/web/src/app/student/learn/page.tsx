@@ -153,12 +153,20 @@ export default function StudentLearnPortalPage() {
         title={`Welcome, ${me?.user.full_name || "Student"}`}
         description="Access verified study materials for your enrolled batches, submit homework with version receipts, and take scheduled timed examinations."
         action={
-          <Link
-            href="/student/results"
-            className="rounded-md bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
-          >
-            View Published Results &amp; Progress
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/student/live-classes"
+              className="rounded-md border border-[#0F766E] bg-white px-3.5 py-2 text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
+            >
+              Live Classrooms
+            </Link>
+            <Link
+              href="/student/results"
+              className="rounded-md bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+            >
+              View Published Results &amp; Progress
+            </Link>
+          </div>
         }
       />
 

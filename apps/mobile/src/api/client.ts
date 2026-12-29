@@ -217,6 +217,37 @@ export interface MobileAcademicProgress {
   }>;
 }
 
+export interface MobileLiveRoom {
+  id: string;
+  class_session_id: string;
+  branch_name: string;
+  batch_name: string;
+  subject_name: string;
+  teaching_mode: string;
+  host_teacher_name: string;
+  livekit_room_name: string;
+  title: string;
+  status: string;
+  scheduled_start_at: string;
+  scheduled_end_at: string;
+  chat_enabled: boolean;
+  student_mic_allowed: boolean;
+  min_attendance_duration_pct: number;
+  livekit_mode: string;
+}
+
+export interface MobileLiveJoinGrant {
+  room_id: string;
+  livekit_room_name: string;
+  ws_url: string;
+  livekit_mode: string;
+  token: string;
+  token_jti: string;
+  participant_identity: string;
+  participant_role: string;
+  expires_at: string;
+}
+
 export class MobileApiError extends Error {
   constructor(
     message: string,
@@ -643,6 +674,85 @@ export class MobileApiClient {
     const res = await this.request<{ data: MobileAcademicProgress }>(
       `/institutes/current/assessments/wards/${studentMembershipId}/progress`,
     );
+    return res.data;
+  }
+
+  // ---- Gate H LiveKit Interactive Classrooms Endpoints ----
+
+  async getLiveRooms(): Promise<{ livekit_mode: string; rooms: MobileLiveRoom[] }> {
+    const res = await this.request<{ data: { livekit_mode: string; rooms: MobileLiveRoom[] } }>(
+      "/institutes/current/live-classes/rooms",
+    );
+    return res.data;
+  }
+
+  async startLiveRoom(roomId: string): Promise<MobileLiveRoom> {
+    const res = await this.request<{ data: MobileLiveRoom }>(
+      `/institutes/current/live-classes/rooms/${roomId}/start`,
+      { method: "POST", body: {} },
+    );
+    return res.data;
+  }
+
+  async endLiveRoom(roomId: string): Promise<MobileLiveRoom> {
+    const res = await this.request<{ data: MobileLiveRoom }>(
+      `/institutes/current/live-classes/rooms/${roomId}/end`,
+      { method: "POST", body: {} },
+    );
+    return res.data;
+  }
+
+  async requestLiveJoinToken(
+    roomId: string,
+    clientPlatform: "android" | "ios" = "android",
+  ): Promise<MobileLiveJoinGrant> {
+    const res = await this.request<{ data: MobileLiveJoinGrant }>(
+      `/institutes/current/live-classes/rooms/${roomId}/join-token`,
+      { method: "POST", body: { client_platform: clientPlatform } },
+    );
+    return res.data;
+  }
+
+  async sendLivePresence(
+    roomId: string,
+    eventType: "JOINED" | "RECONNECTED" | "HEARTBEAT" | "LEFT",
+  ): Promise<{ is_connected: boolean; total_duration_seconds: number }> {
+    const res = await this.request<{
+      data: { is_connected: boolean; total_duration_seconds: number };
+    }>(`/institutes/current/live-classes/rooms/${roomId}/presence`, {
+      method: "POST",
+      body: { event_type: eventType },
+    });
+    return res.data;
+  }
+
+  async toggleLiveHandRaise(
+    roomId: string,
+    raiseHand: boolean,
+    note = "",
+  ): Promise<{ id: string; status: string } | null> {
+    const res = await this.request<{ data: { id: string; status: string } | null }>(
+      `/institutes/current/live-classes/rooms/${roomId}/hands`,
+      { method: "POST", body: { raise_hand: raiseHand, note } },
+    );
+    return res.data;
+  }
+
+  async reconcileLiveAttendanceToDraft(roomId: string): Promise<{
+    applied_to_draft: boolean;
+    register_status: string | null;
+    teacher_finalization_required: boolean;
+  }> {
+    const res = await this.request<{
+      data: {
+        applied_to_draft: boolean;
+        register_status: string | null;
+        teacher_finalization_required: boolean;
+      };
+    }>(`/institutes/current/live-classes/rooms/${roomId}/attendance-reconcile`, {
+      method: "POST",
+      body: { apply_to_draft: true },
+    });
     return res.data;
   }
 

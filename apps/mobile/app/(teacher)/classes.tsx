@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { colors } from "@edtech/design-tokens";
 import { useMobileAuth } from "../../src/auth/AuthContext";
-import { MobileRegisterPayload, MobileSessionRow } from "../../src/api/client";
+import { MobileLiveRoom, MobileRegisterPayload, MobileSessionRow } from "../../src/api/client";
 import { sharedAttendanceDraftStore } from "../../src/offline/attendanceDraftStore";
 import {
   MobileActionButton,
@@ -13,6 +13,8 @@ import {
 export default function TeacherClassesScreen() {
   const { me, client } = useMobileAuth();
   const [sessions, setSessions] = useState<MobileSessionRow[]>([]);
+  const [liveRooms, setLiveRooms] = useState<MobileLiveRoom[]>([]);
+  const [liveMode, setLiveMode] = useState("");
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [register, setRegister] = useState<MobileRegisterPayload | null>(null);
   const [marks, setMarks] = useState<Record<string, string>>({});
@@ -60,7 +62,34 @@ export default function TeacherClassesScreen() {
         if (rows[0]) void openRegister(rows[0].id);
       })
       .catch(() => setSessions([]));
+    void client
+      .getLiveRooms()
+      .then((res) => {
+        setLiveRooms(res.rooms);
+        setLiveMode(res.livekit_mode);
+      })
+      .catch(() => setLiveRooms([]));
   }, [client, openRegister]);
+
+  const handleLiveHostAction = async (roomId: string, action: "start" | "end" | "reconcile") => {
+    if (!client) return;
+    try {
+      if (action === "start") {
+        await client.startLiveRoom(roomId);
+        setStatusMsg("Live classroom started for enrolled students.");
+      } else if (action === "end") {
+        await client.endLiveRoom(roomId);
+        setStatusMsg("Live classroom ended. Reconcile presence into draft register.");
+      } else {
+        await client.reconcileLiveAttendanceToDraft(roomId);
+        setStatusMsg("Online participation synced to DRAFT register. Review & finalize below.");
+      }
+      const fresh = await client.getLiveRooms();
+      setLiveRooms(fresh.rooms);
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : "Live classroom action failed.");
+    }
+  };
 
   const cycleMark = (enrollmentId: string) => {
     const order = ["PRESENT", "ABSENT", "LATE", "EXCUSED"];
@@ -126,6 +155,66 @@ export default function TeacherClassesScreen() {
         <Text style={{ fontSize: 12, color: "#92400E", fontWeight: "600" }}>
           Pending Sync — Local account-scoped draft stored safely
         </Text>
+      ) : null}
+
+      {liveRooms.length > 0 ? (
+        <View
+          style={{
+            backgroundColor: colors.surface,
+            borderWidth: 1,
+            borderColor: colors.borderDefault,
+            borderRadius: 8,
+            padding: 14,
+            gap: 8,
+          }}
+        >
+          <Text style={{ fontSize: 14, fontWeight: "600", color: colors.textPrimary }}>
+            Live Interactive Classrooms ({liveRooms.length})
+          </Text>
+          {liveMode ? (
+            <Text style={{ fontSize: 11, color: colors.textSecondary }}>
+              Transport Mode: {liveMode}
+            </Text>
+          ) : null}
+          {liveRooms.slice(0, 3).map((room) => (
+            <View
+              key={room.id}
+              style={{
+                borderTopWidth: 1,
+                borderTopColor: "#E2E8F0",
+                paddingTop: 8,
+                gap: 6,
+              }}
+            >
+              <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textPrimary }}>
+                {room.title} [{room.status}]
+              </Text>
+              <Text style={{ fontSize: 11, color: colors.textSecondary }}>
+                {room.subject_name} · {room.batch_name} · ≥ {room.min_attendance_duration_pct}% presence
+              </Text>
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                {room.status === "SCHEDULED" ? (
+                  <MobileActionButton
+                    label="Start Live"
+                    onPress={() => handleLiveHostAction(room.id, "start")}
+                  />
+                ) : null}
+                {room.status === "LIVE" ? (
+                  <MobileActionButton
+                    label="End Live"
+                    onPress={() => handleLiveHostAction(room.id, "end")}
+                  />
+                ) : null}
+                {room.status === "ENDED" ? (
+                  <MobileActionButton
+                    label="Sync Attendance to Draft"
+                    onPress={() => handleLiveHostAction(room.id, "reconcile")}
+                  />
+                ) : null}
+              </View>
+            </View>
+          ))}
+        </View>
       ) : null}
 
       {sessions.length === 0 ? (

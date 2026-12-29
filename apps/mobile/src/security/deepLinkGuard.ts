@@ -46,8 +46,8 @@ export function evaluateDeepLink(
     };
   }
 
-  // Hard guard: Guardians can never open Student exam or live-student routes
-  if (authState.activeMode === "GUARDIAN" && /\/(exam|attempt|live-student)/i.test(normalized)) {
+  // Hard guard: Guardians can never open Student exam or live classroom participation routes
+  if (authState.activeMode === "GUARDIAN" && /\/(exam|attempt|live-student|live-class)/i.test(normalized)) {
     return {
       allowed: false,
       targetGroup: null,

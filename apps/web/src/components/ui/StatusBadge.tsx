@@ -31,6 +31,9 @@ export function inferStatusVariant(status: string): Variant {
       "PRESENT",
       "APPROVED",
       "DELIVERED",
+      "LIVE",
+      "LIVEKIT_SERVER",
+      "CALLED_ON",
     ].includes(s)
   ) {
     return "success";
@@ -50,6 +53,8 @@ export function inferStatusVariant(status: string): Variant {
       "COUNSELLING_SCHEDULED",
       "ADMISSION_PENDING",
       "RETRYING",
+      "RAISED",
+      "LOCAL_CONTRACT_SIMULATION",
     ].includes(s)
   ) {
     return "warning";

@@ -309,12 +309,22 @@ export default function TeacherDashboardPage() {
             </div>
           </section>
 
-          <div id="gate-h">
-            <EmptyState
-              title="Live interactive classrooms (Gate H)"
-              description="Backend-issued LiveKit interactive teaching rooms and session participation logs activate in Gate H."
-            />
-          </div>
+          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-semibold text-[#0B1324]">Live Interactive Classrooms</h2>
+                <p className="text-xs text-[#64748B]">
+                  Host scheduled ONLINE and HYBRID classrooms with backend-issued short-lived LiveKit credentials, moderated chat, raise-hand queue, and duration-verified attendance reconciliation.
+                </p>
+              </div>
+              <Link
+                href="/institute/live-classes"
+                className="rounded-md bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+              >
+                Open Live Classrooms →
+              </Link>
+            </div>
+          </section>
         </div>
 
         {/* Right: Context & Notices */}

@@ -34,6 +34,7 @@ import {
   UserCircle,
   UserPlus,
   Users,
+  Video,
   X,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
@@ -85,6 +86,7 @@ export function AppShell({
           title: "Student Learning",
           items: [
             { label: "Learn & Homework", href: "/student/learn", icon: BookOpen },
+            { label: "Live Classrooms", href: "/student/live-classes", icon: Video },
             { label: "Results & Progress", href: "/student/results", icon: Award },
           ],
         },
@@ -100,6 +102,7 @@ export function AppShell({
           title: "Faculty Daily",
           items: [
             { label: "Dashboard & Classes", href: "/teacher", icon: LayoutDashboard },
+            { label: "Live Classrooms", href: "/institute/live-classes", icon: Video },
             { label: "Classroom Attendance", href: "/institute/attendance", icon: ClipboardCheck },
             { label: "Work Attendance", href: "/institute/attendance/staff", icon: Clock },
             { label: "Notices Inbox", href: "/institute/notices", icon: Bell },
@@ -116,11 +119,8 @@ export function AppShell({
           ],
         },
         {
-          title: "Account & Future",
-          items: [
-            { label: "Live Classrooms", href: "/teacher#gate-h", icon: CalendarClock, futureGate: "Gate H" },
-            { label: "Account & MFA", href: "/account", icon: UserCircle },
-          ],
+          title: "Account",
+          items: [{ label: "Account & MFA", href: "/account", icon: UserCircle }],
         },
       ];
     }
@@ -151,6 +151,9 @@ export function AppShell({
       academicItems.push({ label: "Academics & Rooms", href: "/institute/academics", icon: BookOpen });
       academicItems.push({ label: "Batches", href: "/institute/batches", icon: Layers });
       academicItems.push({ label: "Timetable & Classes", href: "/institute/timetable", icon: CalendarClock });
+    }
+    if (hasPermission("live.session.host") || hasPermission("academics.manage")) {
+      academicItems.push({ label: "Live Classrooms", href: "/institute/live-classes", icon: Video });
     }
     if (hasPermission("attendance.manage")) {
       academicItems.push({ label: "Student Attendance", href: "/institute/attendance", icon: ClipboardCheck });
