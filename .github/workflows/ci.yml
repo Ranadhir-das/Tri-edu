@@ -1,0 +1,89 @@
+name: CI — EdTech Platform Gate E Foundation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_postgres_password
+          POSTGRES_DB: edtech_platform_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+      valkey:
+        image: valkey/valkey:8-alpine
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install backend dependencies
+        working-directory: backend
+        run: pip install -r requirements-dev.txt
+      - name: Provision PostgreSQL non-owner RLS roles
+        run: |
+          PGPASSWORD=ci_postgres_password psql -h 127.0.0.1 -p 5433 -U postgres -d edtech_platform_test -c "
+            CREATE ROLE edtech_migrator LOGIN PASSWORD 'ci_migrator_pw' CREATEDB;
+            CREATE ROLE edtech_app LOGIN PASSWORD 'ci_app_pw' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+            ALTER DATABASE edtech_platform_test OWNER TO edtech_migrator;
+            CREATE EXTENSION IF NOT EXISTS citext;
+            GRANT CONNECT ON DATABASE edtech_platform_test TO edtech_app;
+            GRANT USAGE ON SCHEMA public TO edtech_app;
+            ALTER DEFAULT PRIVILEGES FOR ROLE edtech_migrator IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO edtech_app;
+            ALTER DEFAULT PRIVILEGES FOR ROLE edtech_migrator IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO edtech_app;
+          "
+      - name: Lint, typecheck & security static scan
+        working-directory: backend
+        run: |
+          ruff check .
+          mypy config modules
+          bandit -r config modules -ll
+      - name: Run migrations (migrator role) & PostgreSQL RLS test suite (app role)
+        working-directory: backend
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.test
+          DATABASE_HOST: 127.0.0.1
+          DATABASE_PORT: "5433"
+          DATABASE_TEST_NAME: edtech_platform_test
+          DATABASE_MIGRATOR_USER: edtech_migrator
+          DATABASE_MIGRATOR_PASSWORD: ci_migrator_pw
+          DATABASE_APP_USER: edtech_app
+          DATABASE_APP_PASSWORD: ci_app_pw
+          VALKEY_URL: redis://127.0.0.1:6379/1
+        run: |
+          DJANGO_DB_ROLE=migrator python manage.py check
+          DJANGO_DB_ROLE=migrator python manage.py makemigrations --check --dry-run
+          DJANGO_DB_ROLE=migrator python manage.py migrate --noinput
+          pytest -v
+
+  web-and-mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint:web
+      - run: pnpm test:web
+      - run: pnpm test:mobile
+      - run: pnpm build:web

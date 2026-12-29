@@ -1,0 +1,208 @@
+from __future__ import annotations
+
+# Canonical permission catalog aligned to docs/security/RBAC_MATRIX.md
+# Tuple format: (codename, module, description, is_delegatable_to_custom_role, is_platform_only)
+PERMISSION_CATALOG: list[tuple[str, str, str, bool, bool]] = [
+    # Platform-only (never delegatable to institute roles)
+    ("platform.institute.manage", "platform", "Provision, update, activate, and suspend institutes", False, True),
+    ("platform.plan.manage", "platform", "Create and manage SaaS plans and manual quotas", False, True),
+    ("platform.support.manage", "platform", "Create and revoke audited time-limited support grants", False, True),
+    ("platform.audit.read", "platform", "Read platform operational audit logs", False, True),
+    # Institute administration
+    ("tenancy.institute.read", "tenancy", "View institute profile, quotas, and subscription summary", True, False),
+    ("tenancy.institute.manage", "tenancy", "Modify institute profile and operational settings", False, False),
+    ("tenancy.owner.manage", "tenancy", "Assign or manage Institute Owner memberships", False, False),
+    ("tenancy.branch.read", "tenancy", "View branches within authorized scope", True, False),
+    ("tenancy.branch.manage", "tenancy", "Create, update, and activate/deactivate branches", True, False),
+    ("tenancy.role.read", "tenancy", "View institute roles and permission grants", True, False),
+    ("tenancy.role.manage", "tenancy", "Create and edit custom institute roles within privilege ceiling", False, False),
+    ("tenancy.membership.read", "tenancy", "View staff and member directory within scope", True, False),
+    (
+        "tenancy.membership.manage",
+        "tenancy",
+        "Invite staff, assign roles/branch scopes, activate/deactivate memberships",
+        True,
+        False,
+    ),
+    (
+        "tenancy.support_grant.revoke",
+        "tenancy",
+        "Revoke active platform support grants for this institute",
+        False,
+        False,
+    ),
+    # Future-aligned operational permissions (Gate F–H capabilities already modeled in RBAC matrix)
+    ("admissions.manage", "admissions", "Manage enquiries, admissions, and guardian verification", True, False),
+    ("academics.read", "academics", "Read courses, subjects, batches, and timetables within scope", True, False),
+    ("academics.manage", "academics", "Manage courses, batches, teacher assignments, and timetables", True, False),
+    ("attendance.staff.submit", "attendance", "Submit own staff work attendance", True, False),
+    ("attendance.manage", "attendance", "Record and manage student/staff attendance within scope", True, False),
+    ("attendance.correction.approve", "attendance", "Approve student attendance correction requests", False, False),
+    ("lms.content.manage", "content", "Upload and publish scoped learning resources and homework", True, False),
+    ("lms.content.read", "content", "Read authorized published learning resources", True, False),
+    ("assessments.manage", "assessments", "Author question banks, quizzes, and grade assigned attempts", True, False),
+    ("assessments.attempt.take", "assessments", "Take authorized quizzes and examinations", False, False),
+    ("assessments.result.publish", "assessments", "Publish and amend assessment results", False, False),
+    ("assessments.result.read", "assessments", "View published assessment results within scope", True, False),
+    ("live.session.host", "live_classes", "Host and moderate live classrooms", False, False),
+    ("live.session.join", "live_classes", "Join authorized live classrooms as participant", False, False),
+    (
+        "finance.manage",
+        "billing",
+        "Manage manual fee plans, concessions, payments, receipts, and reversals",
+        True,
+        False,
+    ),
+    ("finance.read", "billing", "View fee ledger and receipts within scope", True, False),
+    ("notifications.manage", "notifications", "Send scoped notices and announcements", True, False),
+    ("notifications.read", "notifications", "Read targeted notices and notifications", True, False),
+    ("reports.read", "reports", "View and export authorized operational reports", True, False),
+    ("audit.tenant.read", "audit", "Read and export tenant-scoped audit logs", False, False),
+    ("guardian.wards.read", "identity", "View verified linked ward summary within guardian scope", False, False),
+]
+
+# Initial 10 built-in roles seeded per institute (Section 8 of Gate E prompt)
+BUILT_IN_ROLE_TEMPLATES: dict[str, dict[str, object]] = {
+    "INSTITUTE_OWNER": {
+        "name": "Institute Owner",
+        "category": "INSTITUTE_OWNER",
+        "permissions": [p[0] for p in PERMISSION_CATALOG if not p[4]],
+    },
+    "INSTITUTE_ADMIN": {
+        "name": "Institute Administrator",
+        "category": "INSTITUTE_ADMIN",
+        "permissions": [
+            p[0]
+            for p in PERMISSION_CATALOG
+            if not p[4] and p[0] not in {"tenancy.owner.manage", "tenancy.support_grant.revoke"}
+        ],
+    },
+    "BRANCH_MANAGER": {
+        "name": "Branch Manager",
+        "category": "BRANCH_MANAGER",
+        "permissions": [
+            "tenancy.institute.read",
+            "tenancy.branch.read",
+            "tenancy.branch.manage",
+            "tenancy.role.read",
+            "tenancy.membership.read",
+            "tenancy.membership.manage",
+            "admissions.manage",
+            "academics.read",
+            "academics.manage",
+            "attendance.manage",
+            "attendance.correction.approve",
+            "lms.content.manage",
+            "lms.content.read",
+            "assessments.result.read",
+            "finance.read",
+            "notifications.manage",
+            "notifications.read",
+            "reports.read",
+            "audit.tenant.read",
+        ],
+    },
+    "ACADEMIC_COORDINATOR": {
+        "name": "Academic Coordinator",
+        "category": "ACADEMIC_COORDINATOR",
+        "permissions": [
+            "tenancy.institute.read",
+            "tenancy.branch.read",
+            "admissions.manage",
+            "academics.read",
+            "academics.manage",
+            "attendance.manage",
+            "lms.content.manage",
+            "lms.content.read",
+            "assessments.manage",
+            "assessments.result.read",
+            "notifications.manage",
+            "notifications.read",
+            "reports.read",
+        ],
+    },
+    "ACCOUNTANT": {
+        "name": "Accountant",
+        "category": "ACCOUNTANT",
+        "permissions": [
+            "tenancy.institute.read",
+            "tenancy.branch.read",
+            "finance.manage",
+            "finance.read",
+            "notifications.read",
+            "reports.read",
+            "audit.tenant.read",
+        ],
+    },
+    "RECEPTIONIST": {
+        "name": "Receptionist",
+        "category": "RECEPTIONIST",
+        "permissions": [
+            "tenancy.institute.read",
+            "tenancy.branch.read",
+            "admissions.manage",
+            "academics.read",
+            "attendance.staff.submit",
+            "notifications.read",
+        ],
+    },
+    "TEACHER": {
+        "name": "Teacher",
+        "category": "TEACHER",
+        "permissions": [
+            "tenancy.institute.read",
+            "tenancy.branch.read",
+            "academics.read",
+            "attendance.staff.submit",
+            "attendance.manage",
+            "lms.content.manage",
+            "lms.content.read",
+            "assessments.manage",
+            "assessments.result.read",
+            "live.session.host",
+            "notifications.manage",
+            "notifications.read",
+            "reports.read",
+        ],
+    },
+    "TEACHING_ASSISTANT": {
+        "name": "Teaching Assistant",
+        "category": "TEACHING_ASSISTANT",
+        "permissions": [
+            "tenancy.institute.read",
+            "tenancy.branch.read",
+            "academics.read",
+            "attendance.staff.submit",
+            "lms.content.read",
+            "notifications.read",
+        ],
+    },
+    "STUDENT": {
+        "name": "Student",
+        "category": "STUDENT",
+        "permissions": [
+            "tenancy.institute.read",
+            "academics.read",
+            "lms.content.read",
+            "assessments.attempt.take",
+            "assessments.result.read",
+            "live.session.join",
+            "finance.read",
+            "notifications.read",
+        ],
+    },
+    "GUARDIAN": {
+        "name": "Guardian",
+        "category": "GUARDIAN",
+        "permissions": [
+            "tenancy.institute.read",
+            "guardian.wards.read",
+            "academics.read",
+            "assessments.result.read",
+            "finance.read",
+            "notifications.read",
+        ],
+    },
+}
+
+PRIVILEGED_ROLE_CATEGORIES = frozenset({"INSTITUTE_OWNER", "INSTITUTE_ADMIN"})

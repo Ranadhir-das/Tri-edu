@@ -1,0 +1,40 @@
+[project]
+name = "edtech-platform-backend"
+version = "0.1.0"
+description = "Commercial multi-tenant Coaching ERP + LMS + Live Classroom backend (Django 5.2 LTS)"
+requires-python = ">=3.14,<3.15"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+exclude = [".venv", "**/migrations/**"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "DJ"]
+ignore = ["S101", "DJ001"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S107", "S311"]
+
+[tool.mypy]
+python_version = "3.14"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = false
+exclude = ["^\\.venv/", "/migrations/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "--reuse-db --strict-markers -q"
+markers = [
+    "security: mandatory tenant-isolation, RLS, RBAC, and session security tests",
+    "e2e: full multi-step backend lifecycle tests",
+    "rls: direct PostgreSQL Row-Level Security enforcement proofs",
+]
