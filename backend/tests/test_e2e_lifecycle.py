@@ -130,7 +130,7 @@ def test_full_18_step_gate_e_functional_journey():
     assert l_teacher.status_code == 200
     teacher_client.credentials(HTTP_AUTHORIZATION=f"Bearer {l_teacher.data['data']['access_token']}")
 
-    me_teacher = teacher_client.get("/api/v1/me/")
+    me_teacher = teacher_client.get("/api/v1/me")
     assert me_teacher.status_code == 200
     assert me_teacher.data["data"]["active_membership"]["role_code"] == "TEACHER"
 
@@ -167,5 +167,5 @@ def test_full_18_step_gate_e_functional_journey():
 
     # 17–18. Logout & session revocation work; state persists in PostgreSQL
     assert teacher_client.post("/api/v1/auth/logout", {}, format="json").status_code == 200
-    assert teacher_client.get("/api/v1/me/").status_code == 401
+    assert teacher_client.get("/api/v1/me").status_code == 401
     assert owner_client.get("/api/v1/institutes/current/branches").data["pagination"]["total_count"] == 2

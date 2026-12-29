@@ -207,7 +207,7 @@ def test_07_suspended_institute_denied_protected_functionality(synthetic_world):
         synthetic_world["password"],
         synthetic_world["owner_a_mem"].id,
     )
-    assert owner_client.get("/api/v1/institutes/current/").status_code == 200
+    assert owner_client.get("/api/v1/institutes/current").status_code == 200
 
     ops_ctx = RequestContext(user=synthetic_world["platform_ops"], request_id="suspend-test")
     set_institute_status(
@@ -218,7 +218,7 @@ def test_07_suspended_institute_denied_protected_functionality(synthetic_world):
     )
 
     # Previously valid session is revoked immediately (401)
-    assert owner_client.get("/api/v1/institutes/current/").status_code in {401, 403}
+    assert owner_client.get("/api/v1/institutes/current").status_code in {401, 403}
 
     # Even a fresh login cannot select the suspended institute membership
     fresh_client, _ = mobile_client_for(
@@ -242,7 +242,7 @@ def test_08_revoked_membership_cannot_access_protected_endpoints(synthetic_world
         synthetic_world["password"],
         synthetic_world["teacher_a_mem"].id,
     )
-    assert t_client.get("/api/v1/institutes/current/").status_code == 200
+    assert t_client.get("/api/v1/institutes/current").status_code == 200
 
     owner_ctx = RequestContext(
         user=synthetic_world["owner_a"],
@@ -258,7 +258,7 @@ def test_08_revoked_membership_cannot_access_protected_endpoints(synthetic_world
         status_val="DEACTIVATED",
     )
 
-    assert t_client.get("/api/v1/institutes/current/").status_code in {401, 403}
+    assert t_client.get("/api/v1/institutes/current").status_code in {401, 403}
 
 
 @pytest.mark.security
@@ -381,7 +381,7 @@ def test_12_expired_or_revoked_tokens_are_denied(synthetic_world):
     )
     # Logout revokes session
     assert client.post("/api/v1/auth/logout", {}, format="json").status_code == 200
-    denied = client.get("/api/v1/me/")
+    denied = client.get("/api/v1/me")
     assert denied.status_code == 401
     assert denied.data["error"]["code"] == "session_revoked"
 
@@ -398,7 +398,7 @@ def test_12_expired_or_revoked_tokens_are_denied(synthetic_world):
     )
     c2 = APIClient()
     c2.credentials(HTTP_AUTHORIZATION=f"Bearer {fresh_jwt}")
-    exp_resp = c2.get("/api/v1/me/")
+    exp_resp = c2.get("/api/v1/me")
     assert exp_resp.status_code == 401
     assert exp_resp.data["error"]["code"] == "token_expired"
 
@@ -428,7 +428,7 @@ def test_13_refresh_token_reuse_revokes_entire_family(synthetic_world):
     # Both the legitimate new access token and new refresh token are now revoked!
     c_new = APIClient()
     c_new.credentials(HTTP_AUTHORIZATION=f"Bearer {new_access}")
-    assert c_new.get("/api/v1/me/").status_code == 401
+    assert c_new.get("/api/v1/me").status_code == 401
     assert (
         APIClient().post("/api/v1/auth/refresh", {"refresh_token": new_refresh}, format="json").status_code
         == 401
@@ -480,7 +480,7 @@ def test_15_platform_support_access_scoped_audited_time_limited(synthetic_world)
         synthetic_world["platform_support"].email, synthetic_world["password"]
     )
     # Without grant: denied
-    assert support_client.get("/api/v1/institutes/current/").status_code == 403
+    assert support_client.get("/api/v1/institutes/current").status_code == 403
 
     ops_ctx = RequestContext(user=synthetic_world["platform_ops"], request_id="grant-test")
     # Exceeding 4h (241 min) rejected
@@ -505,7 +505,7 @@ def test_15_platform_support_access_scoped_audited_time_limited(synthetic_world)
 
     # Read-only access with grant succeeds and writes AuditEvent tagged with support_grant_id
     ok_read = support_client.get(
-        "/api/v1/institutes/current/", HTTP_X_SUPPORT_GRANT_ID=str(grant.id)
+        "/api/v1/institutes/current", HTTP_X_SUPPORT_GRANT_ID=str(grant.id)
     )
     assert ok_read.status_code == 200
     assert AuditEvent.objects.filter(
@@ -524,7 +524,7 @@ def test_15_platform_support_access_scoped_audited_time_limited(synthetic_world)
     # Revoking grant immediately blocks further reads
     revoke_support_grant(ctx=ops_ctx, grant_id=grant.id, institute_id=synthetic_world["inst_a"].id)
     after_revoke = support_client.get(
-        "/api/v1/institutes/current/", HTTP_X_SUPPORT_GRANT_ID=str(grant.id)
+        "/api/v1/institutes/current", HTTP_X_SUPPORT_GRANT_ID=str(grant.id)
     )
     assert after_revoke.status_code == 403
 

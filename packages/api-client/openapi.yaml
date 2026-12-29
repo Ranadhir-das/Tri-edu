@@ -334,7 +334,7 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
-  /api/v1/institutes/current/:
+  /api/v1/institutes/current:
     get:
       operationId: institute_current_get
       tags:
@@ -740,7 +740,7 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
-  /api/v1/me/:
+  /api/v1/me:
     get:
       operationId: me_retrieve
       tags:

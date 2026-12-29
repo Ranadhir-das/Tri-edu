@@ -47,7 +47,7 @@ Temporary internal project name: `edtech-platform` (final commercial branding to
 ## Key Local URLs
 - **Web App:** `http://127.0.0.1:3000`
 - **Backend API:** `http://127.0.0.1:8000/api/v1/`
-- **OpenAPI Docs (Local Dev Only):** `http://127.0.0.1:8000/api/v1/docs/`
+- **OpenAPI Docs (Local Dev Only):** `http://127.0.0.1:8000/api/v1/docs` (Schema JSON/YAML: `http://127.0.0.1:8000/api/v1/schema`)
 - **Health & Readiness:** `http://127.0.0.1:8000/health/live` & `http://127.0.0.1:8000/health/ready`
 
 ## Running Verification Suites

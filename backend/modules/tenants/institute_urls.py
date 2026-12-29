@@ -1,7 +1,6 @@
 from django.urls import path
 
 from modules.tenants.institute_views import (
-    CurrentInstituteDetailView,
     GuardianMyWardsView,
     GuardianWardDetailView,
     InstituteAuditExportView,
@@ -18,7 +17,6 @@ from modules.tenants.institute_views import (
 )
 
 urlpatterns = [
-    path("", CurrentInstituteDetailView.as_view(), name="institute-current"),
     path("branches", InstituteBranchListCreateView.as_view(), name="institute-branches"),
     path("branches/<uuid:branch_id>", InstituteBranchDetailView.as_view(), name="institute-branch-detail"),
     path("permissions", InstitutePermissionCatalogView.as_view(), name="institute-permissions"),

@@ -140,12 +140,12 @@ export function AppShell({
                   : "text-slate-300 hover:bg-[#1E293B]/60 hover:text-white"
               }`}
             >
-              <span className="flex items-center gap-2.5">
+              <span className="flex min-w-0 items-center gap-2.5">
                 <Icon className="h-4 w-4 shrink-0 text-slate-400" />
-                {item.label}
+                <span className="truncate">{item.label}</span>
               </span>
               {item.futureGate ? (
-                <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                <span className="shrink-0 whitespace-nowrap rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
                   {item.futureGate}
                 </span>
               ) : null}

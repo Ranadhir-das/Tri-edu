@@ -142,7 +142,7 @@ export class MobileApiClient {
   }
 
   async getMe(): Promise<MobileMePayload> {
-    const res = await this.request<{ data: MobileMePayload }>("/me/");
+    const res = await this.request<{ data: MobileMePayload }>("/me");
     return res.data;
   }
 

@@ -23,7 +23,7 @@ export default function InstituteSettingsPage() {
             institute: { name: string; timezone: string; currency: string };
             settings: { require_staff_mfa: boolean };
           };
-        }>("/api/v1/institutes/current/");
+        }>("/api/v1/institutes/current");
         setName(res.data.institute.name);
         setTimezone(res.data.institute.timezone);
         setCurrency(res.data.institute.currency);
@@ -41,7 +41,7 @@ export default function InstituteSettingsPage() {
     setError("");
     setSaved("");
     try {
-      await apiRequest("/api/v1/institutes/current/", {
+      await apiRequest("/api/v1/institutes/current", {
         method: "PATCH",
         body: { name, timezone, currency, settings: { require_staff_mfa: requireMfa } },
       });

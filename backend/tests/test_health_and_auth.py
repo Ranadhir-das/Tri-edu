@@ -21,7 +21,7 @@ def test_health_live_and_ready(api_client: APIClient):
 
 @pytest.mark.django_db
 def test_openapi_schema_endpoint_returns_valid_openapi(api_client: APIClient):
-    resp = api_client.get("/api/v1/schema/?format=json")
+    resp = api_client.get("/api/v1/schema?format=json")
     assert resp.status_code == 200
     assert resp.data["openapi"].startswith("3.")
     assert "/api/v1/auth/login" in resp.data["paths"]

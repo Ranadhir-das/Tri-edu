@@ -35,9 +35,10 @@ test.describe("Gate E Full Browser E2E Journey & Real Design Verification Screen
     const lsLength = await page.evaluate(() => window.localStorage.length);
     expect(lsLength).toBe(0);
 
-    // 3. Institute Directory
+    // 3. Institute Directory (wait for real PostgreSQL table rows before capture)
     await page.goto("/platform/institutes");
     await expect(page.getByRole("heading", { name: /institute directory/i })).toBeVisible();
+    await expect(page.locator("table tbody tr").first()).toBeVisible();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "03-institute-directory.png"), fullPage: true });
 
     // 4. Institute Onboarding Form & Create Institute A (browser E2E)

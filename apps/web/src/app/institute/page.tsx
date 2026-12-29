@@ -44,7 +44,7 @@ export default function InstituteOverviewPage() {
     setFetching(true);
     setError(null);
     try {
-      const res = await apiRequest<{ data: InstituteOverview }>("/api/v1/institutes/current/");
+      const res = await apiRequest<{ data: InstituteOverview }>("/api/v1/institutes/current");
       setData(res.data);
     } catch (err) {
       if (err instanceof ApiClientError) {
@@ -75,7 +75,7 @@ export default function InstituteOverviewPage() {
       let active = true;
       void (async () => {
         try {
-          const res = await apiRequest<{ data: InstituteOverview }>("/api/v1/institutes/current/");
+          const res = await apiRequest<{ data: InstituteOverview }>("/api/v1/institutes/current");
           if (active) {
             setData(res.data);
             setError(null);

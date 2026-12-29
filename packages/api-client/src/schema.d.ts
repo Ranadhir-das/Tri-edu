@@ -228,7 +228,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/institutes/current/": {
+    "/api/v1/institutes/current": {
         parameters: {
             query?: never;
             header?: never;
@@ -455,7 +455,7 @@ export interface paths {
         patch: operations["institute_role_update"];
         trace?: never;
     };
-    "/api/v1/me/": {
+    "/api/v1/me": {
         parameters: {
             query?: never;
             header?: never;

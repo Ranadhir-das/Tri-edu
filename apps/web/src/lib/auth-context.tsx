@@ -58,7 +58,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refreshMe = useCallback(async (): Promise<MePayload | null> => {
     try {
-      const res = await apiRequest<{ data: MePayload }>("/api/v1/me/");
+      const res = await apiRequest<{ data: MePayload }>("/api/v1/me");
       setMe(res.data);
       return res.data;
     } catch (err) {
@@ -77,7 +77,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let active = true;
     void (async () => {
       try {
-        const res = await apiRequest<{ data: MePayload }>("/api/v1/me/");
+        const res = await apiRequest<{ data: MePayload }>("/api/v1/me");
         if (active) setMe(res.data);
       } catch {
         if (active) setMe(null);

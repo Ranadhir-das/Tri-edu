@@ -154,7 +154,16 @@ export default function InstituteStaffPage() {
       setInvName("");
       await load();
     } catch (err) {
-      setError(err instanceof ApiClientError ? { message: err.message } : { message: "Invitation failed." });
+      if (err instanceof ApiClientError) {
+        const details = err.fieldErrors
+          ? Object.entries(err.fieldErrors)
+              .map(([k, v]) => `${k}: ${v.join(", ")}`)
+              .join(" | ")
+          : "";
+        setError({ message: details ? `${err.message} (${details})` : err.message, status: err.status });
+      } else {
+        setError({ message: "Invitation failed." });
+      }
     } finally {
       setBusy(false);
     }
@@ -333,7 +342,7 @@ export default function InstituteStaffPage() {
             ) : null}
             <button
               type="submit"
-              disabled={busy}
+              disabled={busy || loading || !invRoleId}
               className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
             >
               {busy ? "Sending..." : "Send Invitation"}

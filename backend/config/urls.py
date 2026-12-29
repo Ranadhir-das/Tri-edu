@@ -3,18 +3,22 @@ from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 from modules.common.views import HealthLiveView, HealthReadyView
+from modules.identity.views import MeProfileView
+from modules.tenants.institute_views import CurrentInstituteDetailView
 
 urlpatterns = [
     path("health/live", HealthLiveView.as_view(), name="health-live"),
     path("health/ready", HealthReadyView.as_view(), name="health-ready"),
     path("api/v1/auth/", include("modules.identity.urls")),
+    path("api/v1/me", MeProfileView.as_view(), name="me-profile"),
     path("api/v1/me/", include("modules.identity.me_urls")),
     path("api/v1/platform/", include("modules.tenants.platform_urls")),
+    path("api/v1/institutes/current", CurrentInstituteDetailView.as_view(), name="institute-current"),
     path("api/v1/institutes/current/", include("modules.tenants.institute_urls")),
 ]
 
 if getattr(settings, "EXPOSE_OPENAPI_SCHEMA", False):
     urlpatterns += [
-        path("api/v1/schema/", SpectacularAPIView.as_view(), name="openapi-schema"),
-        path("api/v1/docs/", SpectacularSwaggerView.as_view(url_name="openapi-schema"), name="openapi-docs"),
+        path("api/v1/schema", SpectacularAPIView.as_view(), name="openapi-schema"),
+        path("api/v1/docs", SpectacularSwaggerView.as_view(url_name="openapi-schema"), name="openapi-docs"),
     ]
