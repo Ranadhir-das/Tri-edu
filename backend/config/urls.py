@@ -2,6 +2,7 @@ from django.conf import settings
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
+from modules.assignments.views import AssignmentListCreateView
 from modules.common.views import HealthLiveView, HealthReadyView
 from modules.identity.views import MeProfileView
 from modules.notifications.views import NoticeListCreateView
@@ -22,6 +23,9 @@ urlpatterns = [
     path("api/v1/institutes/current/finance/", include("modules.billing.urls")),
     path("api/v1/institutes/current/notices", NoticeListCreateView.as_view(), name="notifications-notices"),
     path("api/v1/institutes/current/notices/", include("modules.notifications.urls")),
+    path("api/v1/institutes/current/content/", include("modules.content.urls")),
+    path("api/v1/institutes/current/assignments", AssignmentListCreateView.as_view(), name="assignments-root"),
+    path("api/v1/institutes/current/assignments/", include("modules.assignments.urls")),
     path("api/v1/institutes/current/reports/", include("modules.reports.urls")),
 ]
 

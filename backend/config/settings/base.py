@@ -217,8 +217,28 @@ SPECTACULAR_SETTINGS = {
         "BranchStatusEnum": "modules.tenants.models.Branch.Status",
         "TeacherWorkStatusEnum": "modules.attendance.models.TeacherWorkAttendance.Status",
         "StudentAttendanceStatusEnum": "modules.attendance.models.StudentAttendanceRecord.Status",
+        "FileScanStatusEnum": "modules.content.models.FileAsset.ScanStatus",
+        "ResourceStatusEnum": "modules.content.models.Resource.Status",
     },
 }
+
+# Private File Storage & Malware Scanning Configuration (Gate G)
+# Local storage lives strictly in non-public .local/private_storage and is allowed ONLY in dev/test.
+PRIVATE_STORAGE_BACKEND = os.environ.get("PRIVATE_STORAGE_BACKEND", "local")
+PRIVATE_MEDIA_ROOT = Path(
+    os.environ.get("PRIVATE_MEDIA_ROOT", str(BASE_DIR.parent / ".local" / "private_storage"))
+)
+PRIVATE_S3_BUCKET = os.environ.get("PRIVATE_S3_BUCKET", "")
+PRIVATE_S3_ENDPOINT_URL = os.environ.get("PRIVATE_S3_ENDPOINT_URL", "")
+PRIVATE_S3_REGION = os.environ.get("PRIVATE_S3_REGION", "ap-south-1")
+
+# Real external AV scanner (ClamAV daemon) or fail-closed strict quarantine (NEVER fake auto-clean)
+FILE_SCANNER_BACKEND = os.environ.get("FILE_SCANNER_BACKEND", "strict_quarantine")
+CLAMAV_HOST = os.environ.get("CLAMAV_HOST", "")
+CLAMAV_PORT = int(os.environ.get("CLAMAV_PORT", "3310"))
+FILE_UPLOAD_MAX_BYTES = int(os.environ.get("FILE_UPLOAD_MAX_BYTES", str(25 * 1024 * 1024)))
+FILE_UPLOAD_INTENT_TTL_SECONDS = int(os.environ.get("FILE_UPLOAD_INTENT_TTL_SECONDS", "900"))
+FILE_SIGNED_GRANT_TTL_SECONDS = int(os.environ.get("FILE_SIGNED_GRANT_TTL_SECONDS", "60"))
 
 # Security Headers
 X_FRAME_OPTIONS = "DENY"

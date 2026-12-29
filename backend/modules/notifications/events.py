@@ -130,3 +130,98 @@ def emit_payment_receipt_issued(receipt: FeeReceipt) -> None:
         deep_link_path=f"/finance/receipts/{receipt.id}",
         target_membership_ids=targets,
     )
+
+
+def emit_assignment_published(assignment: object) -> None:
+    inst_id = assignment.institute_id  # type: ignore[attr-defined]
+    batch_id = assignment.batch_id  # type: ignore[attr-defined]
+    stu_mems = list(
+        BatchEnrollment.objects.filter(
+            institute_id=inst_id,
+            batch_id=batch_id,
+            status=BatchEnrollment.Status.ACTIVE,
+        ).values_list("student_profile__membership_id", flat=True)
+    )
+    targets = {str(m) for m in stu_mems}
+    for sm in stu_mems:
+        targets.update(_verified_guardian_membership_ids(inst_id, sm))
+    enqueue_notification_event(
+        institute_id=inst_id,
+        event_type=NotificationOutboxEvent.EventType.ASSIGNMENT_PUBLISHED,
+        idempotency_key=f"assignment-published-{assignment.id}",  # type: ignore[attr-defined]
+        in_app_title=f"New Homework: {assignment.title}",  # type: ignore[attr-defined]
+        in_app_body=f"New assignment posted for {assignment.batch.name}. Check due date and instructions.",  # type: ignore[attr-defined]
+        push_safe_title="New Homework Assigned",
+        push_safe_body="A new homework assignment has been published. Open app to view details.",
+        category=Notice.Category.ACADEMIC,
+        deep_link_path="/(student)/learn",
+        target_membership_ids=sorted(targets),
+    )
+
+
+def emit_submission_event(
+    *,
+    submission: object,
+    event_type: str,
+    idempotency_key: str,
+    in_app_title: str,
+    in_app_body: str,
+    push_safe_title: str,
+    push_safe_body: str,
+    include_guardians: bool = True,
+) -> None:
+    inst_id = submission.institute_id  # type: ignore[attr-defined]
+    stu_mem_id = submission.student_profile.membership_id  # type: ignore[attr-defined]
+    targets = [str(stu_mem_id)]
+    if include_guardians:
+        targets += _verified_guardian_membership_ids(inst_id, stu_mem_id)
+    enqueue_notification_event(
+        institute_id=inst_id,
+        event_type=event_type,
+        idempotency_key=idempotency_key,
+        in_app_title=in_app_title,
+        in_app_body=in_app_body,
+        push_safe_title=push_safe_title,
+        push_safe_body=push_safe_body,
+        category=Notice.Category.ACADEMIC,
+        deep_link_path="/(student)/learn",
+        target_membership_ids=targets,
+    )
+
+
+def emit_result_published_event(
+    *,
+    institute_id: UUID,
+    student_membership_id: UUID,
+    result_id: UUID,
+    exam_title: str,
+    is_revision: bool = False,
+) -> None:
+    targets = [str(student_membership_id)] + _verified_guardian_membership_ids(
+        institute_id, student_membership_id
+    )
+    ev_type = (
+        NotificationOutboxEvent.EventType.RESULT_REVISED
+        if is_revision
+        else NotificationOutboxEvent.EventType.RESULT_PUBLISHED
+    )
+    label = "Result Updated" if is_revision else "Result Published"
+    # Strictly exclude marks/scores from lock-screen push_safe_body!
+    enqueue_notification_event(
+        institute_id=institute_id,
+        event_type=ev_type,
+        idempotency_key=f"result-{'rev' if is_revision else 'pub'}-{result_id}-{timezone_stamp()}",
+        in_app_title=f"{label}: {exam_title}",
+        in_app_body=f"Your published assessment result for {exam_title} is ready to view.",
+        push_safe_title=label,
+        push_safe_body="An assessment result update is available. Open app to view securely.",
+        category=Notice.Category.ACADEMIC,
+        deep_link_path="/(student)/results",
+        target_membership_ids=targets,
+    )
+
+
+def timezone_stamp() -> str:
+    from django.utils import timezone
+
+    return timezone.now().strftime("%Y%m%d%H%M%S%f")

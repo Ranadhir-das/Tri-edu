@@ -91,6 +91,15 @@ class NotificationOutboxEvent(TimestampedModel):
         FEE_DUE_UPCOMING = "FEE_DUE_UPCOMING", "Upcoming Fee Due"
         FEE_OVERDUE = "FEE_OVERDUE", "Overdue Fee Reminder"
         PAYMENT_RECEIPT_ISSUED = "PAYMENT_RECEIPT_ISSUED", "Manual Payment Receipt Issued"
+        ASSIGNMENT_PUBLISHED = "ASSIGNMENT_PUBLISHED", "Assignment Published"
+        ASSIGNMENT_DUE_SOON = "ASSIGNMENT_DUE_SOON", "Assignment Due Reminder"
+        ASSIGNMENT_OVERDUE = "ASSIGNMENT_OVERDUE", "Assignment Overdue"
+        SUBMISSION_CONFIRMED = "SUBMISSION_CONFIRMED", "Submission Confirmed"
+        SUBMISSION_RETURNED = "SUBMISSION_RETURNED", "Resubmission Requested"
+        ASSIGNMENT_GRADED = "ASSIGNMENT_GRADED", "Assignment Graded & Feedback Published"
+        EXAM_PUBLISHED = "EXAM_PUBLISHED", "Examination Published"
+        RESULT_PUBLISHED = "RESULT_PUBLISHED", "Examination Result Published"
+        RESULT_REVISED = "RESULT_REVISED", "Examination Result Amended"
 
     class Status(models.TextChoices):
         PENDING = "PENDING", "Pending"

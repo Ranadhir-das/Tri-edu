@@ -14,6 +14,16 @@ if not VALKEY_URL:  # noqa: F405
 if not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS:  # noqa: F405
     raise ImproperlyConfigured("DJANGO_ALLOWED_HOSTS must list explicit hostnames in production.")
 
+if PRIVATE_STORAGE_BACKEND != "s3" or not PRIVATE_S3_BUCKET:  # noqa: F405
+    raise ImproperlyConfigured(
+        "Production requires PRIVATE_STORAGE_BACKEND='s3' and an explicit private PRIVATE_S3_BUCKET."
+    )
+
+if FILE_SCANNER_BACKEND != "clamav" or not CLAMAV_HOST:  # noqa: F405
+    raise ImproperlyConfigured(
+        "Production requires a real malware scanner (FILE_SCANNER_BACKEND='clamav' and CLAMAV_HOST)."
+    )
+
 AUTH_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True

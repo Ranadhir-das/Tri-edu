@@ -59,6 +59,13 @@ PERMISSION_CATALOG: list[tuple[str, str, str, bool, bool]] = [
     ),
     ("lms.content.manage", "content", "Upload and publish scoped learning resources and homework", True, False),
     ("lms.content.read", "content", "Read authorized published learning resources", True, False),
+    (
+        "lms.file.approve_quarantine",
+        "content",
+        "Approve or reject quarantined file uploads after security review",
+        False,
+        False,
+    ),
     ("assessments.manage", "assessments", "Author question banks, quizzes, and grade assigned attempts", True, False),
     ("assessments.attempt.take", "assessments", "Take authorized quizzes and examinations", False, False),
     ("assessments.result.publish", "assessments", "Publish and amend assessment results", False, False),
