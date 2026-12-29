@@ -34,6 +34,10 @@ export default function LoginPage() {
         router.push("/teacher");
         return;
       }
+      if (cat === "STUDENT") {
+        router.push("/student/learn");
+        return;
+      }
       router.push("/institute");
       return;
     }

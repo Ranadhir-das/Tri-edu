@@ -3,6 +3,7 @@ import { Platform } from "react-native";
 import { MobileApiClient, MobileApiError, MobileMePayload } from "../api/client";
 import { createNativeVault } from "../security/secureStorage";
 import { MobileRoleMode, resolveMobileMode } from "../security/deepLinkGuard";
+import { sharedResourceOfflineStore } from "../offline/resourceOfflineStore";
 
 const API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL || "http://10.0.2.2:8000/api/v1";
 
@@ -73,6 +74,9 @@ export function MobileAuthProvider({ children }: { children: React.ReactNode }) 
     async (membershipId: string) => {
       if (!client) throw new Error("Auth client initializing.");
       const data = await client.selectMembership(membershipId);
+      if (data.user.id) {
+        await sharedResourceOfflineStore.wipeAllExceptMembership(data.user.id, membershipId);
+      }
       setMe(data);
       return data;
     },
@@ -80,9 +84,16 @@ export function MobileAuthProvider({ children }: { children: React.ReactNode }) 
   );
 
   const signOut = useCallback(async () => {
-    if (client) await client.logout();
-    setMe(null);
-  }, [client]);
+    const uid = me?.user.id;
+    try {
+      if (client) await client.logout();
+    } finally {
+      if (uid) {
+        await sharedResourceOfflineStore.wipeAllForAccount(uid);
+      }
+      setMe(null);
+    }
+  }, [client, me]);
 
   const mode = resolveMobileMode(me?.active_membership?.role_category);
 

@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
   ArrowLeftRight,
+  Award,
   BarChart3,
   Bell,
   BookOpen,
@@ -15,6 +16,9 @@ import {
   ClipboardList,
   Clock,
   CreditCard,
+  FileCheck2,
+  FileQuestion,
+  FolderLock,
   GitBranch,
   GraduationCap,
   IndianRupee,
@@ -23,6 +27,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  NotebookPen,
   Settings,
   ShieldCheck,
   UserCheck,
@@ -50,7 +55,7 @@ export function AppShell({
   surface,
   children,
 }: {
-  surface: "platform" | "institute" | "teacher";
+  surface: "platform" | "institute" | "teacher" | "student";
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -74,6 +79,21 @@ export function AppShell({
         },
       ];
     }
+    if (surface === "student") {
+      return [
+        {
+          title: "Student Learning",
+          items: [
+            { label: "Learn & Homework", href: "/student/learn", icon: BookOpen },
+            { label: "Results & Progress", href: "/student/results", icon: Award },
+          ],
+        },
+        {
+          title: "Account",
+          items: [{ label: "Account & Sessions", href: "/account", icon: UserCircle }],
+        },
+      ];
+    }
     if (surface === "teacher") {
       return [
         {
@@ -86,9 +106,19 @@ export function AppShell({
           ],
         },
         {
-          title: "Upcoming Modules",
+          title: "Teaching & Assessments",
           items: [
-            { label: "Resources & Exams", href: "/teacher#gate-g", icon: BookOpen, futureGate: "Gate G" },
+            { label: "Learning Resources", href: "/institute/resources", icon: FolderLock },
+            { label: "Homework & Grading", href: "/institute/assignments", icon: NotebookPen },
+            { label: "Question Bank", href: "/institute/question-bank", icon: FileQuestion },
+            { label: "Examinations", href: "/institute/exams", icon: FileCheck2 },
+            { label: "Results Review", href: "/institute/results", icon: Award },
+          ],
+        },
+        {
+          title: "Account & Future",
+          items: [
+            { label: "Live Classrooms", href: "/teacher#gate-h", icon: CalendarClock, futureGate: "Gate H" },
             { label: "Account & MFA", href: "/account", icon: UserCircle },
           ],
         },
@@ -130,6 +160,25 @@ export function AppShell({
     }
     if (academicItems.length > 0) {
       groups.push({ title: "Academics & Attendance", items: academicItems });
+    }
+
+    const lmsItems: NavItem[] = [];
+    if (hasPermission("lms.content.manage") || hasPermission("assessments.manage")) {
+      lmsItems.push({ label: "Learning Overview", href: "/institute/learning", icon: BookOpen });
+    }
+    if (hasPermission("lms.content.manage") || hasPermission("lms.content.read")) {
+      lmsItems.push({ label: "Resource Library", href: "/institute/resources", icon: FolderLock });
+      lmsItems.push({ label: "Homework", href: "/institute/assignments", icon: NotebookPen });
+    }
+    if (hasPermission("assessments.manage")) {
+      lmsItems.push({ label: "Question Bank", href: "/institute/question-bank", icon: FileQuestion });
+      lmsItems.push({ label: "Examinations", href: "/institute/exams", icon: FileCheck2 });
+    }
+    if (hasPermission("assessments.result.read") || hasPermission("assessments.result.publish")) {
+      lmsItems.push({ label: "Results & Amendments", href: "/institute/results", icon: Award });
+    }
+    if (lmsItems.length > 0) {
+      groups.push({ title: "LMS & Assessments", items: lmsItems });
     }
 
     const opsItems: NavItem[] = [];
@@ -197,7 +246,9 @@ export function AppShell({
                 ? "SaaS Operations"
                 : surface === "teacher"
                   ? "Faculty Panel"
-                  : "Institute ERP"}
+                  : surface === "student"
+                    ? "Student Portal"
+                    : "Institute ERP"}
             </p>
           </div>
         </div>

@@ -35,6 +35,8 @@ export default function SelectMembershipPage() {
       await selectMembership(membershipId);
       if (roleCategory === "TEACHER" || roleCategory === "TEACHING_ASSISTANT") {
         router.push("/teacher");
+      } else if (roleCategory === "STUDENT") {
+        router.push("/student/learn");
       } else {
         router.push("/institute");
       }

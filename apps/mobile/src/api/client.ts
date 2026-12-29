@@ -139,6 +139,84 @@ export interface MobileInboxPayload {
   }>;
 }
 
+export interface MobileResourceRow {
+  id: string;
+  title: string;
+  description: string;
+  chapter: string;
+  subject_name: string;
+  resource_type: string;
+  allow_offline_download: boolean;
+  offline_ttl_days: number;
+  external_url: string;
+  current_file_summary: {
+    id: string;
+    original_filename: string;
+    file_size_bytes: number;
+    sha256_checksum: string;
+    is_downloadable: boolean;
+  } | null;
+}
+
+export interface MobileOfflineManifestItem {
+  entitlement_id: string;
+  resource_id: string;
+  title: string;
+  subject_name: string;
+  file_asset_id: string;
+  filename: string;
+  file_size_bytes: number;
+  sha256_checksum: string;
+  expires_at: string | null;
+  revoked: boolean;
+}
+
+export interface MobileAssignmentRow {
+  id: string;
+  title: string;
+  subject_name: string;
+  batch_name: string;
+  due_at: string;
+  max_marks: string | null;
+  status: string;
+  submission_count?: number;
+  graded_count?: number;
+}
+
+export interface MobileStudentExamRow {
+  id: string;
+  title: string;
+  subject_name: string;
+  duration_minutes: number;
+  max_marks: string;
+  max_attempts: number;
+  derived_window_state: string;
+  question_count: number;
+  student_attempts_used: number;
+  active_attempt_id: string | null;
+  accommodation_extra_minutes: number;
+}
+
+export interface MobileAcademicProgress {
+  assessment_count: number;
+  total_published_records: number;
+  average_percentage: string | null;
+  subject_performance: Array<{ subject_name: string; assessment_count: number; average_percentage: string }>;
+  homework_summary: { total: number; submitted: number; graded: number };
+  published_results: Array<{
+    id: string;
+    exam_title: string;
+    subject_name: string;
+    max_marks: string;
+    obtained_marks: string | null;
+    percentage: string | null;
+    grade_label: string;
+    outcome: string;
+    approved_feedback: string;
+    revision_count: number;
+  }>;
+}
+
 export class MobileApiError extends Error {
   constructor(
     message: string,
@@ -422,6 +500,150 @@ export class MobileApiClient {
 
   async markInboxRead(notificationId: string): Promise<void> {
     await this.request(`/institutes/current/notices/inbox/${notificationId}/read`, { method: "POST" });
+  }
+
+  // ---- Gate G Connected LMS, Assignments, Assessments & Offline Endpoints ----
+
+  async getResources(): Promise<MobileResourceRow[]> {
+    const res = await this.request<{ data: MobileResourceRow[] }>("/institutes/current/content/resources");
+    return res.data;
+  }
+
+  async getOfflineManifest(): Promise<MobileOfflineManifestItem[]> {
+    const res = await this.request<{ data: { items: MobileOfflineManifestItem[] } }>(
+      "/institutes/current/content/offline-manifest",
+    );
+    return res.data.items;
+  }
+
+  async downloadPrivateFileBytes(fileAssetId: string): Promise<Uint8Array> {
+    const creds = await this.vault.read();
+    const headers: Record<string, string> = {};
+    if (creds?.accessToken) headers.Authorization = `Bearer ${creds.accessToken}`;
+    const resp = await this.fetchImpl(
+      `${this.baseUrl}/institutes/current/content/files/${fileAssetId}/download`,
+      { method: "GET", headers },
+    );
+    if (!resp.ok) {
+      throw new MobileApiError(`Download denied (${resp.status})`, "download_denied", resp.status);
+    }
+    const buf = await resp.arrayBuffer();
+    return new Uint8Array(buf);
+  }
+
+  async getAssignments(): Promise<MobileAssignmentRow[]> {
+    const res = await this.request<{ data: MobileAssignmentRow[] }>("/institutes/current/assignments");
+    return res.data;
+  }
+
+  async submitAssignment(
+    assignmentId: string,
+    payload: { answer_text: string; idempotency_key: string },
+  ): Promise<{ submission: { id: string; status: string; current_version_number: number } }> {
+    const res = await this.request<{
+      data: { submission: { id: string; status: string; current_version_number: number } };
+    }>(`/institutes/current/assignments/${assignmentId}/submit`, { method: "POST", body: payload });
+    return res.data;
+  }
+
+  async gradeSubmission(
+    submissionId: string,
+    payload: { marks_obtained: string | null; student_feedback: string; publish_feedback: boolean },
+  ): Promise<void> {
+    await this.request(`/institutes/current/assignments/submissions/${submissionId}/grade`, {
+      method: "POST",
+      body: payload,
+    });
+  }
+
+  async getWardHomework(studentMembershipId: string): Promise<
+    Array<{
+      assignment_title: string;
+      subject_name: string;
+      due_at: string;
+      submission_status: string;
+      is_late: boolean;
+      published_marks: string | null;
+      max_marks: string | null;
+      published_feedback: string | null;
+    }>
+  > {
+    const res = await this.request<{
+      data: {
+        homework: Array<{
+          assignment_title: string;
+          subject_name: string;
+          due_at: string;
+          submission_status: string;
+          is_late: boolean;
+          published_marks: string | null;
+          max_marks: string | null;
+          published_feedback: string | null;
+        }>;
+      };
+    }>(`/institutes/current/assignments/wards/${studentMembershipId}`);
+    return res.data.homework;
+  }
+
+  async getExams(): Promise<MobileStudentExamRow[]> {
+    const res = await this.request<{ data: MobileStudentExamRow[] }>("/institutes/current/assessments/exams");
+    return res.data;
+  }
+
+  async startOrResumeAttempt(examId: string): Promise<Record<string, unknown>> {
+    const res = await this.request<{ data: Record<string, unknown> }>(
+      `/institutes/current/assessments/exams/${examId}/start`,
+      { method: "POST" },
+    );
+    return res.data;
+  }
+
+  async autosaveAttempt(
+    attemptId: string,
+    payload: {
+      expected_attempt_version: number;
+      client_op_id: string;
+      answers: Array<{
+        version_item_id: string;
+        selected_option_ids?: string[];
+        numeric_answer_text?: string;
+        descriptive_answer_text?: string;
+        marked_for_review?: boolean;
+        client_seq: number;
+      }>;
+    },
+  ): Promise<{ attempt_version: number; remaining_seconds: number; expired_finalized: boolean }> {
+    const res = await this.request<{
+      data: { attempt_version: number; remaining_seconds: number; expired_finalized: boolean };
+    }>(`/institutes/current/assessments/attempts/${attemptId}/answers`, { method: "PUT", body: payload });
+    return res.data;
+  }
+
+  async submitAttempt(
+    attemptId: string,
+    idempotencyKey: string,
+  ): Promise<{ receipt_reference: string; status: string; submitted_at: string | null }> {
+    const res = await this.request<{
+      data: { receipt_reference: string; status: string; submitted_at: string | null };
+    }>(`/institutes/current/assessments/attempts/${attemptId}/submit`, {
+      method: "POST",
+      body: { idempotency_key: idempotencyKey },
+    });
+    return res.data;
+  }
+
+  async getMyProgress(): Promise<MobileAcademicProgress> {
+    const res = await this.request<{ data: MobileAcademicProgress }>(
+      "/institutes/current/assessments/my/progress",
+    );
+    return res.data;
+  }
+
+  async getWardProgress(studentMembershipId: string): Promise<MobileAcademicProgress> {
+    const res = await this.request<{ data: MobileAcademicProgress }>(
+      `/institutes/current/assessments/wards/${studentMembershipId}/progress`,
+    );
+    return res.data;
   }
 
   async logout(): Promise<void> {

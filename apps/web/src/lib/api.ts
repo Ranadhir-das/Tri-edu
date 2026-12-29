@@ -125,3 +125,37 @@ export async function apiRequest<T>(
 
   return parsed as T;
 }
+
+export async function apiUploadMultipart<T>(path: string, formData: FormData): Promise<T> {
+  const headers: Record<string, string> = { Accept: "application/json" };
+  const csrf = await ensureCsrfToken();
+  if (csrf) headers["X-CSRFToken"] = csrf;
+
+  const resp = await fetch(path, {
+    method: "POST",
+    credentials: "include",
+    headers,
+    body: formData,
+  });
+
+  const text = await resp.text();
+  let parsed: Record<string, unknown> = {};
+  if (text) {
+    try {
+      parsed = JSON.parse(text) as Record<string, unknown>;
+    } catch {
+      parsed = {};
+    }
+  }
+  if (!resp.ok) {
+    const errObj = (parsed.error as Partial<ApiErrorShape>) || {};
+    throw new ApiClientError({
+      code: errObj.code || "api_error",
+      message: errObj.message || `Upload failed with status ${resp.status}.`,
+      status: errObj.status || resp.status,
+      request_id: errObj.request_id || "",
+      field_errors: errObj.field_errors || {},
+    });
+  }
+  return parsed as T;
+}

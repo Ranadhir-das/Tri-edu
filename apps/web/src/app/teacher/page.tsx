@@ -275,10 +275,44 @@ export default function TeacherDashboardPage() {
             )}
           </section>
 
-          <div id="gate-g">
+          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#0B1324]">Teaching, Resources &amp; Assessment Workflows</h2>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <Link
+                href="/institute/resources"
+                className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 hover:border-[#0F766E]"
+              >
+                <p className="text-xs font-semibold text-[#0B1324]">My Learning Resources</p>
+                <p className="mt-0.5 text-[11px] text-[#64748B]">Upload &amp; publish batch notes</p>
+              </Link>
+              <Link
+                href="/institute/assignments"
+                className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 hover:border-[#0F766E]"
+              >
+                <p className="text-xs font-semibold text-[#0B1324]">Homework &amp; Grading</p>
+                <p className="mt-0.5 text-[11px] text-[#64748B]">Review submissions &amp; marks</p>
+              </Link>
+              <Link
+                href="/institute/question-bank"
+                className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 hover:border-[#0F766E]"
+              >
+                <p className="text-xs font-semibold text-[#0B1324]">Question Bank</p>
+                <p className="mt-0.5 text-[11px] text-[#64748B]">Versioned objective &amp; essay items</p>
+              </Link>
+              <Link
+                href="/institute/exams"
+                className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 hover:border-[#0F766E]"
+              >
+                <p className="text-xs font-semibold text-[#0B1324]">Exams &amp; Subjective Queue</p>
+                <p className="mt-0.5 text-[11px] text-[#64748B]">Build tests &amp; grade answers</p>
+              </Link>
+            </div>
+          </section>
+
+          <div id="gate-h">
             <EmptyState
-              title="Resources, homework & assessments (Gate G LMS Module)"
-              description="Study notes, homework submission reviews, question banks, and examination grading queues activate in Gate G."
+              title="Live interactive classrooms (Gate H)"
+              description="Backend-issued LiveKit interactive teaching rooms and session participation logs activate in Gate H."
             />
           </div>
         </div>

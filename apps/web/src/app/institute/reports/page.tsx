@@ -82,6 +82,39 @@ interface FinanceReport {
   overdue_amount: string;
 }
 
+interface AcademicReport {
+  scope: {
+    date_from: string | null;
+    date_to: string | null;
+    published_assessment_count: number;
+  };
+  examination_participation: {
+    total_exams: number;
+    total_attempts: number;
+    pending_manual_grading: number;
+  };
+  published_results: {
+    total_records: number;
+    scored_records: number;
+    passed: number;
+    failed: number;
+    not_attempted: number;
+    average_percentage: string | null;
+    pass_rate_pct: number | null;
+  };
+  marks_distribution: Record<string, number>;
+  subject_performance: Array<{ subject_name: string; scored_count: number; average_percentage: string }>;
+  batch_performance: Array<{ batch_name: string; scored_count: number; average_percentage: string }>;
+  homework_completion: {
+    published_assignments: number;
+    expected_submissions: number;
+    submitted_count: number;
+    missing_count: number;
+    completion_pct: number | null;
+    pending_grading: number;
+  };
+}
+
 interface BranchOption {
   id: string;
   code: string;
@@ -96,6 +129,7 @@ export default function ReportsAndExportsPage() {
   const [dateTo, setDateTo] = useState("");
   const [enrollment, setEnrollment] = useState<EnrollmentReport | null>(null);
   const [attendance, setAttendance] = useState<AttendanceReport | null>(null);
+  const [academics, setAcademics] = useState<AcademicReport | null>(null);
   const [finance, setFinance] = useState<FinanceReport | null>(null);
   const [financeDenied, setFinanceDenied] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -114,14 +148,16 @@ export default function ReportsAndExportsPage() {
     setError(null);
     const q = buildQuery();
     try {
-      const [brRes, enRes, atRes] = await Promise.all([
+      const [brRes, enRes, atRes, acRes] = await Promise.all([
         apiRequest<PaginatedResponse<BranchOption>>("/api/v1/institutes/current/branches?page_size=50"),
         apiRequest<{ data: EnrollmentReport }>(`/api/v1/institutes/current/reports/enrollment${q}`),
         apiRequest<{ data: AttendanceReport }>(`/api/v1/institutes/current/reports/attendance${q}`),
+        apiRequest<{ data: AcademicReport }>(`/api/v1/institutes/current/reports/academics${q}`).catch(() => null),
       ]);
       setBranches(brRes.data);
       setEnrollment(enRes.data);
       setAttendance(atRes.data);
+      if (acRes) setAcademics(acRes.data);
 
       try {
         const fiRes = await apiRequest<{ data: FinanceReport }>(`/api/v1/institutes/current/reports/finance${q}`);
@@ -154,15 +190,17 @@ export default function ReportsAndExportsPage() {
 
     void (async () => {
       try {
-        const [brRes, enRes, atRes] = await Promise.all([
+        const [brRes, enRes, atRes, acRes] = await Promise.all([
           apiRequest<PaginatedResponse<BranchOption>>("/api/v1/institutes/current/branches?page_size=50"),
           apiRequest<{ data: EnrollmentReport }>(`/api/v1/institutes/current/reports/enrollment${q}`),
           apiRequest<{ data: AttendanceReport }>(`/api/v1/institutes/current/reports/attendance${q}`),
+          apiRequest<{ data: AcademicReport }>(`/api/v1/institutes/current/reports/academics${q}`).catch(() => null),
         ]);
         if (!active) return;
         setBranches(brRes.data);
         setEnrollment(enRes.data);
         setAttendance(atRes.data);
+        if (acRes) setAcademics(acRes.data);
         try {
           const fiRes = await apiRequest<{ data: FinanceReport }>(`/api/v1/institutes/current/reports/finance${q}`);
           if (active) {
@@ -270,6 +308,12 @@ export default function ReportsAndExportsPage() {
               className="rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
             >
               Export Attendance CSV
+            </a>
+            <a
+              href={`/api/v1/institutes/current/reports/exports/academics${exportQuery}`}
+              className="rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+            >
+              Export Academics CSV
             </a>
             {!financeDenied && finance ? (
               <a
@@ -415,6 +459,99 @@ export default function ReportsAndExportsPage() {
                   Zero students currently below the {attendance.student_attendance.chronic_threshold_pct}% attendance threshold.
                 </p>
               )}
+            </section>
+          ) : null}
+
+          {/* Academic Performance & Assessments (Gate G) */}
+          {academics ? (
+            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-sm font-semibold text-[#0B1324]">
+                  Academic Performance, Marks Distribution &amp; Homework Completion
+                </h2>
+                <span className="font-mono text-xs text-[#64748B]">
+                  Based on {academics.scope.published_assessment_count} published exam(s) · {academics.published_results.scored_records} scored result(s)
+                </span>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-5">
+                <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                  <p className="text-xs text-[#64748B]">Published Mean Score</p>
+                  <p className="font-mono text-lg font-semibold text-[#0F766E]">
+                    {academics.published_results.average_percentage !== null
+                      ? `${academics.published_results.average_percentage}%`
+                      : "—"}
+                  </p>
+                </div>
+                <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                  <p className="text-xs text-[#64748B]">Pass / Fail / N/A</p>
+                  <p className="font-mono text-sm font-semibold text-[#0B1324]">
+                    {academics.published_results.passed}P · {academics.published_results.failed}F ·{" "}
+                    {academics.published_results.not_attempted}NA
+                  </p>
+                </div>
+                <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                  <p className="text-xs text-[#64748B]">Exam Attempts</p>
+                  <p className="font-mono text-lg font-semibold text-[#0B1324]">
+                    {academics.examination_participation.total_attempts}
+                  </p>
+                </div>
+                <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                  <p className="text-xs text-[#64748B]">Pending Manual Grading</p>
+                  <p className="font-mono text-lg font-semibold text-[#92400E]">
+                    {academics.examination_participation.pending_manual_grading}
+                  </p>
+                </div>
+                <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                  <p className="text-xs text-[#64748B]">Homework Completion</p>
+                  <p className="font-mono text-lg font-semibold text-[#0B1324]">
+                    {academics.homework_completion.completion_pct !== null
+                      ? `${academics.homework_completion.completion_pct}%`
+                      : "—"}
+                  </p>
+                </div>
+              </div>
+              {academics.subject_performance.length > 0 ? (
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div>
+                    <p className="mb-1.5 text-xs font-semibold text-[#475569]">Subject-Wise Published Performance</p>
+                    <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
+                      <thead className="bg-[#F8FAFC] text-[#475569]">
+                        <tr>
+                          <th className="px-3 py-1.5">Subject</th>
+                          <th className="px-3 py-1.5 text-right">Records</th>
+                          <th className="px-3 py-1.5 text-right">Avg %</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#E2E8F0]">
+                        {academics.subject_performance.map((s) => (
+                          <tr key={s.subject_name}>
+                            <td className="px-3 py-1.5 font-medium text-[#0B1324]">{s.subject_name}</td>
+                            <td className="px-3 py-1.5 text-right font-mono">{s.scored_count}</td>
+                            <td className="px-3 py-1.5 text-right font-mono font-semibold text-[#0F766E]">{s.average_percentage}%</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div>
+                    <p className="mb-1.5 text-xs font-semibold text-[#475569]">Marks Distribution Bands</p>
+                    <div className="grid grid-cols-5 gap-2 text-center text-xs">
+                      {[
+                        ["90–100%", academics.marks_distribution["90_100"] ?? 0],
+                        ["75–89%", academics.marks_distribution["75_89"] ?? 0],
+                        ["60–74%", academics.marks_distribution["60_74"] ?? 0],
+                        ["35–59%", academics.marks_distribution["35_59"] ?? 0],
+                        ["<35%", academics.marks_distribution["below_35"] ?? 0],
+                      ].map(([label, cnt]) => (
+                        <div key={String(label)} className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-2">
+                          <p className="text-[10px] text-[#64748B]">{label}</p>
+                          <p className="mt-0.5 font-mono text-sm font-semibold text-[#0B1324]">{cnt}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : null}
             </section>
           ) : null}
 
