@@ -14,6 +14,8 @@ from rest_framework.views import APIView
 
 from modules.academics.models import Batch, BatchEnrollment, TeacherAssignment
 from modules.admissions.models import Enquiry, StudentProfile
+from modules.assessments.models import Exam, ExamAttempt, ExamResult
+from modules.assignments.models import Assignment, Submission
 from modules.attendance.models import StudentAttendanceRecord, TeacherWorkAttendance
 from modules.audit.models import AuditEvent
 from modules.audit.services import record_audit_event
@@ -154,7 +156,10 @@ class EnrollmentReportView(APIView):
                         for r in by_branch
                     ],
                     "batch_utilization": batch_util,
-                    "marks_reports_note": "Marks and assessment performance reports activate in Gate G.",
+                    "marks_reports_note": (
+                        "Academic performance reports are active under "
+                        "/api/v1/institutes/current/reports/academics."
+                    ),
                 }
             )
 
@@ -465,9 +470,49 @@ class ScopedReportCsvExportView(APIView):
                             p.status,
                         ]
                     )
+            elif report_type == "academics":
+                qs_res = ExamResult.objects.select_related(
+                    "exam__branch", "exam__subject", "exam_version", "student_profile"
+                ).filter(
+                    institute=ctx.institute,
+                    result_status=ExamResult.ResultStatus.PUBLISHED,
+                )
+                if branch_filter:
+                    qs_res = qs_res.filter(exam__branch_id=branch_filter)
+                elif not ctx.all_branches_access:
+                    qs_res = qs_res.filter(exam__branch_id__in=ctx.allowed_branch_ids)
+                headers = [
+                    "published_date",
+                    "branch_code",
+                    "subject_name",
+                    "exam_title",
+                    "admission_number",
+                    "student_name",
+                    "max_marks",
+                    "obtained_marks",
+                    "percentage",
+                    "grade_label",
+                    "outcome",
+                ]
+                for res in qs_res[:MAX_EXPORT_ROWS]:
+                    rows.append(
+                        [
+                            res.published_at.date().isoformat() if res.published_at else "",
+                            res.exam.branch.code,
+                            res.exam.subject.name,
+                            res.exam_version.title_snapshot,
+                            res.student_profile.admission_number,
+                            res.student_profile.full_name,
+                            str(res.max_marks),
+                            str(res.obtained_marks) if res.obtained_marks is not None else "",
+                            str(res.percentage) if res.percentage is not None else "",
+                            res.grade_label,
+                            res.outcome,
+                        ]
+                    )
             else:
                 raise DomainError(
-                    "Unsupported report_type. Choose enrollment, attendance, or finance.",
+                    "Unsupported report_type. Choose enrollment, attendance, finance, or academics.",
                     code="validation_error",
                 )
 
@@ -487,3 +532,163 @@ class ScopedReportCsvExportView(APIView):
             f'attachment; filename="report-{report_type}-{ctx.institute.slug}.csv"'
         )
         return resp
+
+
+class AcademicReportView(APIView):
+    """Real scoped examination participation, subject/batch performance, marks distribution & homework completion."""
+
+    @extend_schema(operation_id="reports_academics", responses={200: OpenApiTypes.OBJECT})
+    def get(self, request: Request) -> Response:
+        ctx = resolve_tenant_context(request)
+        require_staff_permission(ctx, "reports.read")
+        assert ctx.institute is not None
+
+        branch_filter = _resolve_branch_filter(ctx, request.query_params.get("branch_id", ""))
+        date_from = _parse_optional_date(request.query_params.get("date_from", ""))
+        date_to = _parse_optional_date(request.query_params.get("date_to", ""))
+
+        with rls_tenant_context(ctx.institute.id):
+            exam_qs = Exam.objects.select_related("branch", "subject").filter(institute=ctx.institute)
+            res_qs = ExamResult.objects.select_related(
+                "exam__branch", "exam__subject", "attempt__enrollment__batch"
+            ).filter(
+                institute=ctx.institute,
+                result_status=ExamResult.ResultStatus.PUBLISHED,
+            )
+            att_qs = ExamAttempt.objects.filter(institute=ctx.institute)
+            hw_qs = Assignment.objects.filter(
+                institute=ctx.institute,
+                status__in=[Assignment.Status.PUBLISHED, Assignment.Status.CLOSED],
+            )
+            sub_qs = Submission.objects.filter(institute=ctx.institute, current_version_number__gte=1)
+
+            if branch_filter is not None:
+                exam_qs = exam_qs.filter(branch_id=branch_filter)
+                res_qs = res_qs.filter(exam__branch_id=branch_filter)
+                att_qs = att_qs.filter(exam__branch_id=branch_filter)
+                hw_qs = hw_qs.filter(branch_id=branch_filter)
+                sub_qs = sub_qs.filter(assignment__branch_id=branch_filter)
+            elif not ctx.all_branches_access:
+                exam_qs = exam_qs.filter(branch_id__in=ctx.allowed_branch_ids)
+                res_qs = res_qs.filter(exam__branch_id__in=ctx.allowed_branch_ids)
+                att_qs = att_qs.filter(exam__branch_id__in=ctx.allowed_branch_ids)
+                hw_qs = hw_qs.filter(branch_id__in=ctx.allowed_branch_ids)
+                sub_qs = sub_qs.filter(assignment__branch_id__in=ctx.allowed_branch_ids)
+
+            if date_from:
+                exam_qs = exam_qs.filter(opens_at__date__gte=date_from)
+                res_qs = res_qs.filter(published_at__date__gte=date_from)
+                hw_qs = hw_qs.filter(due_at__date__gte=date_from)
+            if date_to:
+                exam_qs = exam_qs.filter(opens_at__date__lte=date_to)
+                res_qs = res_qs.filter(published_at__date__lte=date_to)
+                hw_qs = hw_qs.filter(due_at__date__lte=date_to)
+
+            pub_results = list(res_qs)
+            scored = [r for r in pub_results if r.percentage is not None]
+            passed = sum(1 for r in pub_results if r.outcome == ExamResult.Outcome.PASSED)
+            failed = sum(1 for r in pub_results if r.outcome == ExamResult.Outcome.FAILED)
+            not_attempted = sum(1 for r in pub_results if r.outcome == ExamResult.Outcome.NOT_ATTEMPTED)
+            avg_pct = (
+                str(
+                    (
+                        sum((r.percentage for r in scored if r.percentage is not None), Decimal("0.00"))
+                        / Decimal(len(scored))
+                    ).quantize(Decimal("0.01"))
+                )
+                if scored
+                else None
+            )
+            pass_denom = passed + failed
+            pass_rate = round((passed / pass_denom) * 100, 2) if pass_denom > 0 else None
+
+            dist = {"90_100": 0, "75_89": 0, "60_74": 0, "35_59": 0, "below_35": 0}
+            by_subj: dict[str, list[Decimal]] = {}
+            by_batch: dict[str, list[Decimal]] = {}
+            for r in scored:
+                assert r.percentage is not None
+                p = r.percentage
+                if p >= Decimal("90.00"):
+                    dist["90_100"] += 1
+                elif p >= Decimal("75.00"):
+                    dist["75_89"] += 1
+                elif p >= Decimal("60.00"):
+                    dist["60_74"] += 1
+                elif p >= Decimal("35.00"):
+                    dist["35_59"] += 1
+                else:
+                    dist["below_35"] += 1
+                by_subj.setdefault(r.exam.subject.name, []).append(p)
+                if r.attempt and r.attempt.enrollment:
+                    by_batch.setdefault(r.attempt.enrollment.batch.name, []).append(p)
+
+            hw_list = list(hw_qs)
+            expected_hw_subs = 0
+            for hw in hw_list:
+                expected_hw_subs += BatchEnrollment.objects.filter(
+                    institute=ctx.institute,
+                    batch_id=hw.batch_id,
+                    status=BatchEnrollment.Status.ACTIVE,
+                ).count()
+            submitted_hw = sub_qs.count()
+            missing_hw = max(0, expected_hw_subs - submitted_hw)
+            hw_completion = round((submitted_hw / expected_hw_subs) * 100, 2) if expected_hw_subs > 0 else None
+
+            return api_response(
+                {
+                    "scope": {
+                        "date_from": date_from.isoformat() if date_from else None,
+                        "date_to": date_to.isoformat() if date_to else None,
+                        "published_assessment_count": exam_qs.filter(
+                            status=Exam.Status.RESULTS_PUBLISHED
+                        ).count(),
+                    },
+                    "examination_participation": {
+                        "total_exams": exam_qs.count(),
+                        "total_attempts": att_qs.count(),
+                        "pending_manual_grading": att_qs.filter(
+                            status=ExamAttempt.Status.PENDING_MANUAL_GRADING
+                        ).count(),
+                    },
+                    "published_results": {
+                        "total_records": len(pub_results),
+                        "scored_records": len(scored),
+                        "passed": passed,
+                        "failed": failed,
+                        "not_attempted": not_attempted,
+                        "average_percentage": avg_pct,
+                        "pass_rate_pct": pass_rate,
+                    },
+                    "marks_distribution": dist,
+                    "subject_performance": [
+                        {
+                            "subject_name": sname,
+                            "scored_count": len(vals),
+                            "average_percentage": str(
+                                (sum(vals, Decimal("0.00")) / Decimal(len(vals))).quantize(Decimal("0.01"))
+                            ),
+                        }
+                        for sname, vals in sorted(by_subj.items())
+                    ],
+                    "batch_performance": [
+                        {
+                            "batch_name": bname,
+                            "scored_count": len(vals),
+                            "average_percentage": str(
+                                (sum(vals, Decimal("0.00")) / Decimal(len(vals))).quantize(Decimal("0.01"))
+                            ),
+                        }
+                        for bname, vals in sorted(by_batch.items())
+                    ],
+                    "homework_completion": {
+                        "published_assignments": len(hw_list),
+                        "expected_submissions": expected_hw_subs,
+                        "submitted_count": submitted_hw,
+                        "missing_count": missing_hw,
+                        "completion_pct": hw_completion,
+                        "pending_grading": sub_qs.filter(
+                            status=Submission.Status.SUBMITTED
+                        ).count(),
+                    },
+                }
+            )

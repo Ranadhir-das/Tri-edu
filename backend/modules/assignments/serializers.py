@@ -20,6 +20,8 @@ class AssignmentSerializer(serializers.ModelSerializer):
     branch_code = serializers.CharField(source="branch.code", read_only=True)
     teacher_name = serializers.CharField(source="assigned_teacher.user.full_name", read_only=True)
     attachments = serializers.SerializerMethodField()
+    submission_count = serializers.SerializerMethodField()
+    graded_count = serializers.SerializerMethodField()
 
     class Meta:
         model = Assignment
@@ -52,6 +54,8 @@ class AssignmentSerializer(serializers.ModelSerializer):
             "published_at",
             "closed_at",
             "attachments",
+            "submission_count",
+            "graded_count",
             "created_at",
         ]
         read_only_fields = fields
@@ -66,6 +70,12 @@ class AssignmentSerializer(serializers.ModelSerializer):
             }
             for att in obj.attachments.select_related("file_asset").all()
         ]
+
+    def get_submission_count(self, obj: Assignment) -> int:
+        return obj.submissions.filter(current_version_number__gte=1).count()
+
+    def get_graded_count(self, obj: Assignment) -> int:
+        return obj.submissions.filter(status=Submission.Status.GRADED).count()
 
 
 class AssignmentCreateSerializer(serializers.Serializer):
@@ -126,6 +136,12 @@ class SubmissionVersionSerializer(serializers.ModelSerializer):
             }
             for att in obj.attachments.select_related("file_asset").all()
         ]
+
+    def get_submission_count(self, obj: Assignment) -> int:
+        return obj.submissions.filter(current_version_number__gte=1).count()
+
+    def get_graded_count(self, obj: Assignment) -> int:
+        return obj.submissions.filter(status=Submission.Status.GRADED).count()
 
 
 class StudentSubmissionSerializer(serializers.ModelSerializer):

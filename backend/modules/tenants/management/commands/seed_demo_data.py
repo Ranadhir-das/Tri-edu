@@ -198,6 +198,17 @@ class Command(BaseCommand):
             s1_mem=s_a1_mem,
             s2_mem=s_a2_mem,
         )
+        # Seed rich idempotent Gate G fictional LMS + Assessments data for Institute A
+        self._seed_gate_g_lms(
+            inst=inst_a,
+            b1=a_b1,
+            owner=owner_a,
+            owner_mem=owner_a_mem,
+            teacher_user=teacher_a,
+            teacher_mem=teacher_a_mem,
+            s1_user=student_a1,
+            s1_mem=s_a1_mem,
+        )
 
         # Institute B actors
         owner_b = _ensure_user("owner.b@demo.edtech.local", "[DEMO] Kabir Mehta (Owner B)")
@@ -212,7 +223,7 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS(
-                "Seeded synthetic Gate E + Gate F demo fixtures across Institute A & Institute B."
+                "Seeded synthetic Gate E + Gate F + Gate G demo fixtures across Institute A & Institute B."
             )
         )
 
@@ -592,4 +603,390 @@ class Command(BaseCommand):
                 category=Notice.Category.ACADEMIC,
                 audience_type=Notice.AudienceType.INSTITUTE_ALL,
                 publish_now=True,
+            )
+
+    def _seed_gate_g_lms(
+        self,
+        *,
+        inst: Institute,
+        b1: Branch,
+        owner: User,
+        owner_mem: InstituteMembership,
+        teacher_user: User,
+        teacher_mem: InstituteMembership,
+        s1_user: User,
+        s1_mem: InstituteMembership,
+    ) -> None:
+        from datetime import timedelta
+        from decimal import Decimal
+
+        from modules.academics.models import Batch, Course, Subject
+        from modules.admissions.models import StudentProfile
+        from modules.assessments.models import Exam, Question, QuestionBank, QuestionVersion
+        from modules.assessments.services import (
+            amend_published_result,
+            autosave_attempt_answers,
+            create_exam,
+            create_question,
+            create_question_bank,
+            grade_descriptive_answer,
+            grant_exam_accommodation,
+            publish_exam,
+            publish_exam_results,
+            start_or_resume_exam_attempt,
+            submit_exam_attempt,
+        )
+        from modules.assignments.models import Assignment
+        from modules.assignments.services import (
+            create_assignment,
+            grade_submission,
+            submit_student_assignment,
+        )
+        from modules.content.models import FileAsset, Resource
+        from modules.content.services import (
+            complete_upload_intent,
+            create_dev_fixture_clean_file,
+            create_resource,
+            create_upload_intent,
+        )
+
+        owner_ctx = RequestContext(
+            user=owner,
+            request_id="seed-g-owner",
+            institute=inst,
+            membership=owner_mem,
+            permissions=frozenset(
+                {
+                    "lms.content.manage",
+                    "lms.content.read",
+                    "lms.file.approve_quarantine",
+                    "assessments.manage",
+                    "assessments.result.publish",
+                    "assessments.result.read",
+                    "academics.manage",
+                    "reports.read",
+                    "reports.export",
+                }
+            ),
+            all_branches_access=True,
+        )
+        teacher_ctx = RequestContext(
+            user=teacher_user,
+            request_id="seed-g-teacher",
+            institute=inst,
+            membership=teacher_mem,
+            permissions=frozenset(
+                {
+                    "lms.content.manage",
+                    "lms.content.read",
+                    "assessments.manage",
+                    "assessments.result.read",
+                }
+            ),
+            all_branches_access=False,
+            allowed_branch_ids=frozenset({b1.id}),
+        )
+        student_ctx = RequestContext(
+            user=s1_user,
+            request_id="seed-g-student",
+            institute=inst,
+            membership=s1_mem,
+            permissions=frozenset(
+                {"lms.content.read", "assessments.attempt.take", "assessments.result.read"}
+            ),
+            all_branches_access=False,
+            allowed_branch_ids=frozenset({b1.id}),
+        )
+
+        with rls_tenant_context(inst.id):
+            phy = Subject.objects.get(institute=inst, code="PHY")
+            jee = Course.objects.get(institute=inst, code="JEE26")
+            batch1 = Batch.objects.get(institute=inst, code="JEE-N-MORN")
+            sp1 = StudentProfile.objects.get(institute=inst, membership=s1_mem)
+            has_resource = Resource.objects.filter(
+                institute=inst, title="Rotational Dynamics — Revision Notes (PDF)"
+            ).exists()
+
+        # 1. Clean Dev-Fixture Learning Resource + Pending Quarantine Upload Example
+        if not has_resource:
+            sample_pdf = (
+                b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n"
+                b"% [DEMO] Apex Science Academy - Rotational Dynamics Revision Notes\n%%EOF"
+            )
+            clean_file = create_dev_fixture_clean_file(
+                ctx=teacher_ctx,
+                filename="Rotational_Dynamics_Notes.pdf",
+                content_type="application/pdf",
+                raw_bytes=sample_pdf,
+            )
+            create_resource(
+                ctx=teacher_ctx,
+                branch_id=b1.id,
+                subject_id=phy.id,
+                course_id=jee.id,
+                title="Rotational Dynamics — Revision Notes (PDF)",
+                description="Comprehensive formula sheet and solved examples for JEE Morning Alpha.",
+                chapter="Chapter 7: Rotational Motion",
+                resource_type=Resource.ResourceType.NOTE,
+                file_asset_id=clean_file.id,
+                audiences=[{"scope_type": "BATCH", "batch_id": batch1.id}],
+                allow_offline_download=True,
+                publish_now=True,
+            )
+
+            # Second upload intentionally remains QUARANTINED to demonstrate fail-closed security!
+            q_intent, q_token = create_upload_intent(
+                ctx=teacher_ctx,
+                filename="Electromagnetism_Draft_Upload.pdf",
+                content_type="application/pdf",
+                size_bytes=len(sample_pdf),
+                purpose=FileAsset.Purpose.RESOURCE,
+            )
+            complete_upload_intent(
+                ctx=teacher_ctx,
+                intent_id=q_intent.id,
+                upload_token=q_token,
+                raw_bytes=sample_pdf,
+            )
+
+        # 2. Homework Assignments (one graded + one open for live submission)
+        with rls_tenant_context(inst.id):
+            has_hw1 = Assignment.objects.filter(
+                institute=inst, title="HW-01: Rotational Inertia Problem Set"
+            ).exists()
+        if not has_hw1:
+            now = timezone.now()
+            hw1 = create_assignment(
+                ctx=teacher_ctx,
+                batch_id=batch1.id,
+                subject_id=phy.id,
+                title="HW-01: Rotational Inertia Problem Set",
+                description="Solve questions 1-10 from the parallel axis theorem worksheet.",
+                chapter="Chapter 7: Rotational Motion",
+                instructions="Show step-by-step derivations and SI units for every answer.",
+                due_at=now + timedelta(days=3),
+                max_marks=Decimal("20.00"),
+                submission_format=Assignment.SubmissionFormat.BOTH,
+                late_policy=Assignment.LatePolicy.ALLOW_FLAGGED,
+                allow_resubmission=True,
+                publish_now=True,
+            )
+            sub1, _ = submit_student_assignment(
+                ctx=student_ctx,
+                assignment_id=hw1.id,
+                idempotency_key="seed-hw1-aarav-v1",
+                answer_text=(
+                    "1. Using parallel axis theorem I = I_cm + Md^2, for a solid disc about a tangent "
+                    "in its plane I = 5/4 MR^2. All ten problems completed and verified."
+                ),
+            )
+            grade_submission(
+                ctx=teacher_ctx,
+                submission_id=sub1.id,
+                marks_obtained=Decimal("18.50"),
+                student_feedback="Clear derivations and accurate SI units. Minor rounding slip in Q8.",
+                private_grader_notes="Internal faculty note: monitor Q8 calculus shortcut in class.",
+                publish_feedback=True,
+            )
+
+            create_assignment(
+                ctx=teacher_ctx,
+                batch_id=batch1.id,
+                subject_id=phy.id,
+                title="HW-02: Angular Momentum Conservation",
+                description="Submit derivations for two-body rotational collision scenarios.",
+                chapter="Chapter 7: Rotational Motion",
+                instructions="Explain external torque conditions clearly.",
+                due_at=now + timedelta(days=5),
+                max_marks=Decimal("15.00"),
+                submission_format=Assignment.SubmissionFormat.BOTH,
+                late_policy=Assignment.LatePolicy.ALLOW_FLAGGED,
+                allow_resubmission=True,
+                publish_now=True,
+            )
+
+        # 3. Question Bank & Two Examinations (one PUBLISHED RESULT w/ Revision + one LIVE OPEN)
+        with rls_tenant_context(inst.id):
+            has_bank = QuestionBank.objects.filter(
+                institute=inst, name="Physics — Mechanics & Rotational Dynamics"
+            ).exists()
+        if not has_bank:
+            now = timezone.now()
+            bank = create_question_bank(
+                ctx=teacher_ctx,
+                subject_id=phy.id,
+                course_id=jee.id,
+                name="Physics — Mechanics & Rotational Dynamics",
+                description="Curated JEE Main & Advanced chapter assessment bank.",
+            )
+            _, qv1 = create_question(
+                ctx=teacher_ctx,
+                bank_id=bank.id,
+                question_type=Question.QuestionType.SINGLE_CHOICE,
+                prompt_text=(
+                    "What is the moment of inertia of a uniform solid sphere "
+                    "of mass M and radius R about its diameter?"
+                ),
+                options=[
+                    {"id": "opt-a", "text": "(2/5) M R^2"},
+                    {"id": "opt-b", "text": "(2/3) M R^2"},
+                    {"id": "opt-c", "text": "(1/2) M R^2"},
+                    {"id": "opt-d", "text": "M R^2"},
+                ],
+                correct_answer={"correct_option_ids": ["opt-a"]},
+                chapter="Rotational Motion",
+                explanation="Standard integration over spherical shells gives I = (2/5)MR^2.",
+                default_marks=Decimal("4.00"),
+                negative_marks=Decimal("1.00"),
+            )
+            _, qv2 = create_question(
+                ctx=teacher_ctx,
+                bank_id=bank.id,
+                question_type=Question.QuestionType.MULTI_SELECT,
+                prompt_text="Which quantities are conserved for an isolated rigid body with zero net external torque?",
+                options=[
+                    {"id": "ms-1", "text": "Total angular momentum"},
+                    {"id": "ms-2", "text": "Linear momentum (with zero net external force)"},
+                    {"id": "ms-3", "text": "Angular acceleration is non-zero"},
+                ],
+                correct_answer={"correct_option_ids": ["ms-1", "ms-2"]},
+                multi_select_rule=QuestionVersion.MultiSelectRule.PARTIAL_PROPORTIONAL,
+                chapter="Rotational Motion",
+                explanation="Zero net external torque conserves angular momentum.",
+                default_marks=Decimal("4.00"),
+            )
+            _, qv3 = create_question(
+                ctx=teacher_ctx,
+                bank_id=bank.id,
+                question_type=Question.QuestionType.TRUE_FALSE,
+                prompt_text="Torque is the rotational analogue of linear force.",
+                options=[{"id": "tf-t", "text": "True"}, {"id": "tf-f", "text": "False"}],
+                correct_answer={"correct_option_ids": ["tf-t"]},
+                chapter="Rotational Motion",
+                default_marks=Decimal("2.00"),
+            )
+            _, qv4 = create_question(
+                ctx=teacher_ctx,
+                bank_id=bank.id,
+                question_type=Question.QuestionType.NUMERIC,
+                prompt_text="Calculate torque (in N·m) when a 5 N force acts perpendicularly at 2.5 m from the pivot.",
+                options=[],
+                correct_answer={"numeric_value": "12.5"},
+                numeric_tolerance=Decimal("0.0500"),
+                chapter="Rotational Motion",
+                default_marks=Decimal("4.00"),
+            )
+            _, qv5 = create_question(
+                ctx=teacher_ctx,
+                bank_id=bank.id,
+                question_type=Question.QuestionType.LONG_DESCRIPTIVE,
+                prompt_text="State and prove the Parallel Axis Theorem for a planar lamina.",
+                options=[],
+                correct_answer={"reference_answer": "I = I_cm + Md^2 via coordinate shift from center of mass."},
+                grading_rubric="2 marks for statement, 4 marks for integral proof and cross-term vanishing.",
+                chapter="Rotational Motion",
+                default_marks=Decimal("6.00"),
+            )
+
+            # Exam 1: Graded & Published Result (with 1 audited amendment) so Results/Progress/Reports show real records
+            exam1 = create_exam(
+                ctx=teacher_ctx,
+                branch_id=b1.id,
+                course_id=jee.id,
+                subject_id=phy.id,
+                title="Physics Unit Test 1 — Kinematics & Dynamics",
+                exam_type=Exam.ExamType.UNIT_TEST,
+                instructions="Conventional timed test. Server clock is authoritative.",
+                opens_at=now - timedelta(hours=2),
+                closes_at=now + timedelta(hours=2),
+                duration_minutes=30,
+                passing_marks=Decimal("7.00"),
+                batch_ids=[batch1.id],
+                items=[
+                    {"question_version_id": qv1.id, "display_order": 1, "marks": Decimal("4.00")},
+                    {"question_version_id": qv3.id, "display_order": 2, "marks": Decimal("2.00")},
+                    {"question_version_id": qv4.id, "display_order": 3, "marks": Decimal("4.00")},
+                    {"question_version_id": qv5.id, "display_order": 4, "marks": Decimal("6.00")},
+                ],
+                shuffle_questions=False,
+                shuffle_options=False,
+                release_answer_key_after_publish=True,
+            )
+            _, ver1 = publish_exam(ctx=teacher_ctx, exam_id=exam1.id)
+            att1 = start_or_resume_exam_attempt(ctx=student_ctx, exam_id=exam1.id)
+            with rls_tenant_context(inst.id):
+                vitems1 = list(ver1.items.select_related("question_version__question").order_by("display_order"))
+            autosave_attempt_answers(
+                ctx=student_ctx,
+                attempt_id=att1.id,
+                expected_attempt_version=att1.attempt_version,
+                client_op_id="seed-att1-save",
+                answers=[
+                    {"version_item_id": vitems1[0].id, "selected_option_ids": ["opt-a"], "client_seq": 1},
+                    {"version_item_id": vitems1[1].id, "selected_option_ids": ["tf-t"], "client_seq": 2},
+                    {"version_item_id": vitems1[2].id, "numeric_answer_text": "12.50", "client_seq": 3},
+                    {
+                        "version_item_id": vitems1[3].id,
+                        "descriptive_answer_text": (
+                            "By shifting origin to COM, integral of 2*d*x dm = 0 leaving I = I_cm + Md^2."
+                        ),
+                        "client_seq": 4,
+                    },
+                ],
+            )
+            submit_exam_attempt(ctx=student_ctx, attempt_id=att1.id, idempotency_key="seed-att1-submit")
+            with rls_tenant_context(inst.id):
+                desc_ans = att1.answers.get(version_item=vitems1[3])
+            grade_descriptive_answer(
+                ctx=teacher_ctx,
+                attempt_answer_id=desc_ans.id,
+                marks_awarded=Decimal("5.00"),
+                feedback="Strong proof; clearly explained why the cross-term vanishes.",
+                private_examiner_notes="Internal examiner check: full conceptual grasp.",
+            )
+            publish_exam_results(ctx=owner_ctx, exam_id=exam1.id, notes="Initial Unit Test 1 publication")
+            with rls_tenant_context(inst.id):
+                res1 = exam1.results.get(student_profile=sp1)
+            amend_published_result(
+                ctx=owner_ctx,
+                result_id=res1.id,
+                revised_marks=Decimal("15.50"),
+                reason="Re-evaluation granted +0.50 step mark on Parallel Axis diagram.",
+                approved_feedback="Strong proof and clear diagram (+0.50 awarded on re-evaluation).",
+            )
+
+            # Exam 2: OPEN live examination ready for browser student to take & Teacher to grade!
+            exam2 = create_exam(
+                ctx=teacher_ctx,
+                branch_id=b1.id,
+                course_id=jee.id,
+                subject_id=phy.id,
+                title="Physics Chapter Test — Rotational Dynamics",
+                exam_type=Exam.ExamType.CHAPTER_TEST,
+                instructions=(
+                    "Answer all 4 questions within 30 minutes. Answers autosave automatically. "
+                    "No invasive camera/microphone proctoring is active."
+                ),
+                opens_at=now - timedelta(hours=1),
+                closes_at=now + timedelta(days=7),
+                duration_minutes=30,
+                passing_marks=Decimal("8.00"),
+                max_attempts=2,
+                batch_ids=[batch1.id],
+                items=[
+                    {"question_version_id": qv1.id, "display_order": 1, "marks": Decimal("4.00")},
+                    {"question_version_id": qv2.id, "display_order": 2, "marks": Decimal("4.00")},
+                    {"question_version_id": qv4.id, "display_order": 3, "marks": Decimal("4.00")},
+                    {"question_version_id": qv5.id, "display_order": 4, "marks": Decimal("6.00")},
+                ],
+                negative_marking_enabled=True,
+                release_answer_key_after_publish=False,
+            )
+            publish_exam(ctx=teacher_ctx, exam_id=exam2.id)
+            grant_exam_accommodation(
+                ctx=teacher_ctx,
+                exam_id=exam2.id,
+                student_profile_id=sp1.id,
+                extra_minutes=10,
+                reason="Approved reading-time accessibility accommodation.",
             )

@@ -1,9 +1,9 @@
 openapi: 3.0.3
 info:
   title: EdTech Platform API
-  version: 1.1.0
-  description: Commercial Multi-Tenant Coaching ERP + LMS + Live Teaching Platform
-    API (Gate F Coaching ERP Core)
+  version: 1.2.0
+  description: Commercial Multi-Tenant Coaching ERP + LMS + Assessments API (Gate
+    G LMS & Examinations)
 paths:
   /api/v1/auth/csrf:
     get:
@@ -1661,6 +1661,1027 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/v1/institutes/current/assessments/attempt-answers/{attempt_answer_id}/grade:
+    post:
+      operationId: assessments_attempt_answer_grade
+      parameters:
+      - in: path
+        name: attempt_answer_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManualGradeInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ManualGradeInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ManualGradeInputRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffAttemptQueue'
+          description: ''
+  /api/v1/institutes/current/assessments/attempts/{attempt_id}:
+    get:
+      operationId: assessments_attempt_retrieve
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assessments/attempts/{attempt_id}/answers:
+    put:
+      operationId: assessments_attempt_autosave
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AutosaveRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AutosaveRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AutosaveRequestRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assessments/attempts/{attempt_id}/events:
+    post:
+      operationId: assessments_attempt_event_create
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttemptEventInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AttemptEventInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AttemptEventInputRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assessments/attempts/{attempt_id}/submit:
+    post:
+      operationId: assessments_attempt_submit
+      parameters:
+      - in: path
+        name: attempt_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitAttemptRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubmitAttemptRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubmitAttemptRequestRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assessments/banks:
+    get:
+      operationId: assessments_banks_list
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuestionBank'
+          description: ''
+    post:
+      operationId: assessments_banks_create
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuestionBankCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuestionBankCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuestionBankCreateRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuestionBank'
+          description: ''
+  /api/v1/institutes/current/assessments/exams:
+    get:
+      operationId: assessments_exams_list
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: assessments_exams_create
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExamCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExamCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExamCreateRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamStaff'
+          description: ''
+  /api/v1/institutes/current/assessments/exams/{exam_id}:
+    get:
+      operationId: assessments_exams_retrieve
+      parameters:
+      - in: path
+        name: exam_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assessments/exams/{exam_id}/accommodations:
+    get:
+      operationId: assessments_accommodations_list
+      parameters:
+      - in: path
+        name: exam_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ExamAccommodation'
+          description: ''
+    post:
+      operationId: assessments_accommodations_create
+      parameters:
+      - in: path
+        name: exam_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExamAccommodationInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExamAccommodationInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExamAccommodationInputRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamAccommodation'
+          description: ''
+  /api/v1/institutes/current/assessments/exams/{exam_id}/attempts:
+    get:
+      operationId: assessments_exam_attempts_queue
+      description: Staff grading queue showing student attempts and descriptive answers.
+      parameters:
+      - in: path
+        name: exam_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StaffAttemptQueue'
+          description: ''
+  /api/v1/institutes/current/assessments/exams/{exam_id}/publish:
+    post:
+      operationId: assessments_exams_publish
+      parameters:
+      - in: path
+        name: exam_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamVersionStaff'
+          description: ''
+  /api/v1/institutes/current/assessments/exams/{exam_id}/publish-results:
+    post:
+      operationId: assessments_results_publish
+      parameters:
+      - in: path
+        name: exam_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublishResultsInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PublishResultsInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PublishResultsInputRequest'
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultPublication'
+          description: ''
+  /api/v1/institutes/current/assessments/exams/{exam_id}/start:
+    post:
+      operationId: assessments_attempt_start
+      parameters:
+      - in: path
+        name: exam_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assessments/my/progress:
+    get:
+      operationId: assessments_my_progress
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assessments/my/results:
+    get:
+      operationId: assessments_my_results_list
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StudentExamResult'
+          description: ''
+  /api/v1/institutes/current/assessments/my/results/{result_id}:
+    get:
+      operationId: assessments_my_results_retrieve
+      parameters:
+      - in: path
+        name: result_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentExamResult'
+          description: ''
+  /api/v1/institutes/current/assessments/questions:
+    get:
+      operationId: assessments_questions_list
+      description: Strictly staff-only question bank items (never exposed to students/guardians).
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuestionStaff'
+          description: ''
+    post:
+      operationId: assessments_questions_create
+      description: Strictly staff-only question bank items (never exposed to students/guardians).
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuestionCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuestionCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuestionCreateRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuestionStaff'
+          description: ''
+  /api/v1/institutes/current/assessments/questions/{question_id}/versions:
+    post:
+      operationId: assessments_question_versions_create
+      parameters:
+      - in: path
+        name: question_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuestionVersionCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuestionVersionCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuestionVersionCreateRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuestionVersionStaff'
+          description: ''
+  /api/v1/institutes/current/assessments/results:
+    get:
+      operationId: assessments_results_list
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ExamResultStaff'
+          description: ''
+  /api/v1/institutes/current/assessments/results/{result_id}/amend:
+    post:
+      operationId: assessments_results_amend
+      parameters:
+      - in: path
+        name: result_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AmendResultInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AmendResultInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AmendResultInputRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assessments/wards/{student_membership_id}/progress:
+    get:
+      operationId: assessments_ward_progress
+      parameters:
+      - in: path
+        name: student_membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assessments/wards/{student_membership_id}/results:
+    get:
+      operationId: assessments_ward_results_list
+      parameters:
+      - in: path
+        name: student_membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StudentExamResult'
+          description: ''
+  /api/v1/institutes/current/assessments/wards/{student_membership_id}/results/{result_id}:
+    get:
+      operationId: assessments_ward_results_retrieve
+      parameters:
+      - in: path
+        name: result_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: student_membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentExamResult'
+          description: ''
+  /api/v1/institutes/current/assignments:
+    get:
+      operationId: assignments_list
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: assignments_create
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignmentCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssignmentCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssignmentCreateRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assignments/{assignment_id}:
+    get:
+      operationId: assignments_detail
+      parameters:
+      - in: path
+        name: assignment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assignments/{assignment_id}/archive:
+    post:
+      operationId: assignments_archive
+      parameters:
+      - in: path
+        name: assignment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assignments/{assignment_id}/close:
+    post:
+      operationId: assignments_close
+      parameters:
+      - in: path
+        name: assignment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assignments/{assignment_id}/my-submission:
+    get:
+      operationId: assignments_my_submission_get
+      description: Student own submission detail & draft saving (zero private grader
+        notes exposed).
+      parameters:
+      - in: path
+        name: assignment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    put:
+      operationId: assignments_my_submission_draft
+      description: Student own submission detail & draft saving (zero private grader
+        notes exposed).
+      parameters:
+      - in: path
+        name: assignment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmissionDraftRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubmissionDraftRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubmissionDraftRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assignments/{assignment_id}/publish:
+    post:
+      operationId: assignments_publish
+      parameters:
+      - in: path
+        name: assignment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assignments/{assignment_id}/submissions:
+    get:
+      operationId: assignments_submissions_queue
+      description: Teacher/Staff grading queue with submitted, late, graded, and missing-submission
+        rosters.
+      parameters:
+      - in: path
+        name: assignment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assignments/{assignment_id}/submit:
+    post:
+      operationId: assignments_submit
+      parameters:
+      - in: path
+        name: assignment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmissionSubmitRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubmissionSubmitRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubmissionSubmitRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assignments/submissions/{submission_id}/grade:
+    post:
+      operationId: assignments_submission_grade
+      parameters:
+      - in: path
+        name: submission_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmissionGradeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubmissionGradeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubmissionGradeRequest'
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assignments/submissions/{submission_id}/publish-feedback:
+    post:
+      operationId: assignments_submission_publish_feedback
+      parameters:
+      - in: path
+        name: submission_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assignments/submissions/{submission_id}/return:
+    post:
+      operationId: assignments_submission_return
+      parameters:
+      - in: path
+        name: submission_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmissionReturnRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubmissionReturnRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubmissionReturnRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/assignments/wards/{student_membership_id}:
+    get:
+      operationId: assignments_guardian_ward
+      parameters:
+      - in: path
+        name: student_membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/institutes/current/attendance/corrections:
     get:
       operationId: attendance_student_corrections_list
@@ -2185,6 +3206,369 @@ paths:
           multipart/form-data:
             schema:
               $ref: '#/components/schemas/PatchedBranchUpdateRequest'
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/files:
+    get:
+      operationId: content_files_list
+      description: List tenant private FileAssets with quarantine/scan audit metadata.
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/files/{file_asset_id}/download:
+    get:
+      operationId: content_file_download
+      description: Authenticated streaming download endpoint enforcing live membership
+        & instant revocation.
+      parameters:
+      - in: path
+        name: file_asset_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/institutes/current/content/files/{file_asset_id}/download-grant:
+    post:
+      operationId: content_file_download_grant
+      description: Issue a short-lived HMAC signed download grant (60s TTL) after
+        verifying live authorization.
+      parameters:
+      - in: path
+        name: file_asset_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/files/{file_asset_id}/quarantine-review:
+    post:
+      operationId: content_file_quarantine_review
+      description: Privileged audited quarantine review (Owner/Admin with lms.file.approve_quarantine
+        only).
+      parameters:
+      - in: path
+        name: file_asset_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuarantineReviewRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuarantineReviewRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuarantineReviewRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/files/signed/{grant_token}:
+    get:
+      operationId: content_file_signed_download
+      description: Serve private file for a valid short-lived HMAC grant (rechecks
+        live scan/membership/archive).
+      parameters:
+      - in: path
+        name: grant_token
+        schema:
+          type: string
+        required: true
+      tags:
+      - institutes
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/institutes/current/content/offline-manifest:
+    get:
+      operationId: content_student_offline_manifest
+      description: Server-authoritative offline download manifest & entitlement revalidation
+        for mobile students.
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/resources:
+    get:
+      operationId: content_resources_list
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: content_resources_create
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResourceCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResourceCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResourceCreateRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/resources/{resource_id}:
+    get:
+      operationId: content_resource_detail
+      parameters:
+      - in: path
+        name: resource_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/resources/{resource_id}/archive:
+    post:
+      operationId: content_resource_archive
+      parameters:
+      - in: path
+        name: resource_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/resources/{resource_id}/publish:
+    post:
+      operationId: content_resource_publish
+      parameters:
+      - in: path
+        name: resource_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/resources/{resource_id}/versions:
+    post:
+      operationId: content_resource_versions_create
+      parameters:
+      - in: path
+        name: resource_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResourceVersionCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResourceVersionCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResourceVersionCreateRequest'
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/storage-usage:
+    get:
+      operationId: content_storage_usage
+      description: Real institute private storage usage, quota & active scanner/adapter
+        status.
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/upload-intents:
+    post:
+      operationId: content_upload_intents_create
+      description: Initiate a backend-authorized private file upload intent.
+      tags:
+      - institutes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadIntentCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UploadIntentCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UploadIntentCreateRequest'
+        required: true
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/institutes/current/content/upload-intents/{intent_id}/upload:
+    post:
+      operationId: content_upload_intent_complete
+      description: Complete a private upload intent via multipart file upload, running
+        binary & scanner checks.
+      parameters:
+      - in: path
+        name: intent_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - institutes
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: string
+              format: binary
+          application/x-www-form-urlencoded:
+            schema:
+              type: string
+              format: binary
+          application/json:
+            schema:
+              type: string
+              format: binary
       security:
       - EdTechBearerOrCookieAuth: []
       responses:
@@ -2908,6 +4292,23 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/v1/institutes/current/reports/academics:
+    get:
+      operationId: reports_academics
+      description: Real scoped examination participation, subject/batch performance,
+        marks distribution & homework completion.
+      tags:
+      - institutes
+      security:
+      - EdTechBearerOrCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/institutes/current/reports/attendance:
     get:
       operationId: reports_attendance
@@ -3569,6 +4970,102 @@ components:
       required:
       - installments
       - student_profile_id
+    AmendResultInputRequest:
+      type: object
+      properties:
+        revised_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 255
+        approved_feedback:
+          type: string
+          nullable: true
+      required:
+      - reason
+      - revised_marks
+    AssignmentCreateRequest:
+      type: object
+      properties:
+        batch_id:
+          type: string
+          format: uuid
+        subject_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        due_at:
+          type: string
+          format: date-time
+        description:
+          type: string
+          default: ''
+        chapter:
+          type: string
+          default: ''
+          maxLength: 140
+        topic:
+          type: string
+          default: ''
+          maxLength: 140
+        instructions:
+          type: string
+          default: ''
+        max_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          nullable: true
+          default: '10.00'
+        submission_format:
+          allOf:
+          - $ref: '#/components/schemas/SubmissionFormatEnum'
+          default: BOTH
+        late_policy:
+          allOf:
+          - $ref: '#/components/schemas/LatePolicyEnum'
+          default: ALLOW_FLAGGED
+        allow_resubmission:
+          type: boolean
+          default: true
+        max_submissions:
+          type: integer
+          maximum: 20
+          minimum: 1
+          default: 3
+        feedback_visibility:
+          allOf:
+          - $ref: '#/components/schemas/FeedbackVisibilityEnum'
+          default: AFTER_PUBLISH
+        attachment_file_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        publish_now:
+          type: boolean
+          default: false
+      required:
+      - batch_id
+      - due_at
+      - subject_id
+      - title
+    AttemptEventInputRequest:
+      type: object
+      properties:
+        event_type:
+          $ref: '#/components/schemas/EventTypeEnum'
+        metadata:
+          type: object
+          additionalProperties: {}
+      required:
+      - event_type
     AudienceTypeEnum:
       enum:
       - INSTITUTE_ALL
@@ -3587,6 +5084,51 @@ components:
         * `STUDENTS` - Students
         * `GUARDIANS` - Verified Guardians
         * `FINANCE_RECIPIENTS` - Fee Account Holders (Students & Verified Guardians)
+    AutosaveAnswerItemRequest:
+      type: object
+      properties:
+        version_item_id:
+          type: string
+          format: uuid
+        selected_option_ids:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        numeric_answer_text:
+          type: string
+          default: ''
+          maxLength: 64
+        descriptive_answer_text:
+          type: string
+          default: ''
+        marked_for_review:
+          type: boolean
+          default: false
+        client_seq:
+          type: integer
+          minimum: 0
+          default: 0
+      required:
+      - version_item_id
+    AutosaveRequestRequest:
+      type: object
+      properties:
+        expected_attempt_version:
+          type: integer
+          minimum: 1
+          nullable: true
+        client_op_id:
+          type: string
+          default: ''
+          maxLength: 128
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/AutosaveAnswerItemRequest'
+          minItems: 1
+      required:
+      - answers
     BatchCreateRequest:
       type: object
       properties:
@@ -4141,6 +5683,557 @@ components:
       required:
       - reason
       - target_batch_id
+    EventTypeEnum:
+      enum:
+      - FOCUS_LOST_DISCLOSED
+      - RECONNECTED
+      type: string
+      description: |-
+        * `FOCUS_LOST_DISCLOSED` - FOCUS_LOST_DISCLOSED
+        * `RECONNECTED` - RECONNECTED
+    ExamAccommodation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        exam_id:
+          type: string
+          format: uuid
+          readOnly: true
+        student_profile_id:
+          type: string
+          format: uuid
+          readOnly: true
+        student_name:
+          type: string
+          readOnly: true
+        admission_number:
+          type: string
+          readOnly: true
+        extra_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        reason:
+          type: string
+          maxLength: 255
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - admission_number
+      - created_at
+      - exam_id
+      - id
+      - reason
+      - student_name
+      - student_profile_id
+    ExamAccommodationInputRequest:
+      type: object
+      properties:
+        student_profile_id:
+          type: string
+          format: uuid
+        extra_minutes:
+          type: integer
+          maximum: 240
+          minimum: 1
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 255
+      required:
+      - extra_minutes
+      - reason
+      - student_profile_id
+    ExamAttemptStatusEnum:
+      enum:
+      - IN_PROGRESS
+      - SUBMITTED
+      - EXPIRED_FINALIZED
+      - PENDING_MANUAL_GRADING
+      - GRADED
+      type: string
+      description: |-
+        * `IN_PROGRESS` - In Progress
+        * `SUBMITTED` - Submitted
+        * `EXPIRED_FINALIZED` - Expired & Finalized
+        * `PENDING_MANUAL_GRADING` - Pending Manual Grading
+        * `GRADED` - Graded
+    ExamCreateRequest:
+      type: object
+      properties:
+        branch_id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        subject_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        exam_type:
+          allOf:
+          - $ref: '#/components/schemas/ExamTypeEnum'
+          default: CLASS_TEST
+        instructions:
+          type: string
+          default: ''
+        opens_at:
+          type: string
+          format: date-time
+        closes_at:
+          type: string
+          format: date-time
+        duration_minutes:
+          type: integer
+          maximum: 600
+          minimum: 1
+        cap_at_close_time:
+          type: boolean
+          default: true
+        passing_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          default: '0.00'
+        max_attempts:
+          type: integer
+          maximum: 20
+          minimum: 1
+          default: 1
+        shuffle_questions:
+          type: boolean
+          default: true
+        shuffle_options:
+          type: boolean
+          default: true
+        negative_marking_enabled:
+          type: boolean
+          default: false
+        release_answer_key_after_publish:
+          type: boolean
+          default: false
+        batch_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          minItems: 1
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExamItemInputRequest'
+          minItems: 1
+      required:
+      - batch_ids
+      - branch_id
+      - closes_at
+      - course_id
+      - duration_minutes
+      - items
+      - opens_at
+      - subject_id
+      - title
+    ExamItemInputRequest:
+      type: object
+      properties:
+        question_version_id:
+          type: string
+          format: uuid
+        display_order:
+          type: integer
+          minimum: 1
+        marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          nullable: true
+        negative_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          nullable: true
+      required:
+      - question_version_id
+    ExamItemStaff:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        question_version_id:
+          type: string
+          format: uuid
+          readOnly: true
+        question_id:
+          type: string
+          format: uuid
+          readOnly: true
+        question_type:
+          type: string
+          readOnly: true
+        version_number:
+          type: integer
+          readOnly: true
+        prompt_text:
+          type: string
+          readOnly: true
+        display_order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+        negative_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+      required:
+      - id
+      - marks
+      - prompt_text
+      - question_id
+      - question_type
+      - question_version_id
+      - version_number
+    ExamResultOutcomeEnum:
+      enum:
+      - PASSED
+      - FAILED
+      - PENDING_GRADING
+      - ABSENT
+      - NOT_ATTEMPTED
+      type: string
+      description: |-
+        * `PASSED` - Passed
+        * `FAILED` - Failed
+        * `PENDING_GRADING` - Pending Grading
+        * `ABSENT` - Absent
+        * `NOT_ATTEMPTED` - Not Attempted
+    ExamResultStaff:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        exam_id:
+          type: string
+          format: uuid
+          readOnly: true
+        exam_title:
+          type: string
+          readOnly: true
+        subject_name:
+          type: string
+          readOnly: true
+        student_profile_id:
+          type: string
+          format: uuid
+          readOnly: true
+        student_name:
+          type: string
+          readOnly: true
+        admission_number:
+          type: string
+          readOnly: true
+        attempt_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        result_status:
+          $ref: '#/components/schemas/ExamResultStatusEnum'
+        outcome:
+          $ref: '#/components/schemas/ExamResultOutcomeEnum'
+        max_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        obtained_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          nullable: true
+        percentage:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        grade_label:
+          type: string
+          maxLength: 16
+        approved_feedback:
+          type: string
+        private_examiner_notes:
+          type: string
+        publication_version:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        revisions:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResultRevision'
+          readOnly: true
+      required:
+      - admission_number
+      - attempt_id
+      - exam_id
+      - exam_title
+      - id
+      - max_marks
+      - revisions
+      - student_name
+      - student_profile_id
+      - subject_name
+    ExamResultStatusEnum:
+      enum:
+      - DRAFT
+      - UNDER_REVIEW
+      - PUBLISHED
+      - ARCHIVED
+      type: string
+      description: |-
+        * `DRAFT` - Draft Grading
+        * `UNDER_REVIEW` - Under Review
+        * `PUBLISHED` - Published
+        * `ARCHIVED` - Archived
+    ExamStaff:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        branch_id:
+          type: string
+          format: uuid
+          readOnly: true
+        branch_code:
+          type: string
+          readOnly: true
+        course_id:
+          type: string
+          format: uuid
+          readOnly: true
+        course_name:
+          type: string
+          readOnly: true
+        subject_id:
+          type: string
+          format: uuid
+          readOnly: true
+        subject_name:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        exam_type:
+          $ref: '#/components/schemas/ExamTypeEnum'
+        instructions:
+          type: string
+        opens_at:
+          type: string
+          format: date-time
+        closes_at:
+          type: string
+          format: date-time
+        duration_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        cap_at_close_time:
+          type: boolean
+        max_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        passing_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        max_attempts:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        shuffle_questions:
+          type: boolean
+        shuffle_options:
+          type: boolean
+        negative_marking_enabled:
+          type: boolean
+        release_answer_key_after_publish:
+          type: boolean
+        status:
+          $ref: '#/components/schemas/ExamStatusEnum'
+        derived_window_state:
+          type: string
+          readOnly: true
+        published_version_number:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        target_batches:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        draft_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExamItemStaff'
+          readOnly: true
+        versions:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExamVersionStaff'
+          readOnly: true
+        attempt_count:
+          type: integer
+          readOnly: true
+        pending_manual_grading_count:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - attempt_count
+      - branch_code
+      - branch_id
+      - closes_at
+      - course_id
+      - course_name
+      - created_at
+      - derived_window_state
+      - draft_items
+      - id
+      - opens_at
+      - pending_manual_grading_count
+      - subject_id
+      - subject_name
+      - target_batches
+      - title
+      - versions
+    ExamStatusEnum:
+      enum:
+      - DRAFT
+      - PUBLISHED
+      - CLOSED
+      - GRADING
+      - RESULTS_PUBLISHED
+      - ARCHIVED
+      type: string
+      description: |-
+        * `DRAFT` - Draft
+        * `PUBLISHED` - Published
+        * `CLOSED` - Closed
+        * `GRADING` - Grading
+        * `RESULTS_PUBLISHED` - Results Published
+        * `ARCHIVED` - Archived
+    ExamTypeEnum:
+      enum:
+      - PRACTICE_QUIZ
+      - CLASS_TEST
+      - CHAPTER_TEST
+      - UNIT_TEST
+      - MOCK_EXAM
+      - FORMAL_ASSESSMENT
+      type: string
+      description: |-
+        * `PRACTICE_QUIZ` - Practice Quiz
+        * `CLASS_TEST` - Class Test
+        * `CHAPTER_TEST` - Chapter Test
+        * `UNIT_TEST` - Unit Test
+        * `MOCK_EXAM` - Mock Examination
+        * `FORMAL_ASSESSMENT` - Formal Assessment
+    ExamVersionStaff:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        version_number:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        title_snapshot:
+          type: string
+          maxLength: 200
+        opens_at_snapshot:
+          type: string
+          format: date-time
+        closes_at_snapshot:
+          type: string
+          format: date-time
+        duration_minutes_snapshot:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        cap_at_close_time_snapshot:
+          type: boolean
+        max_marks_snapshot:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        passing_marks_snapshot:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        max_attempts_snapshot:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        shuffle_questions_snapshot:
+          type: boolean
+        shuffle_options_snapshot:
+          type: boolean
+        negative_marking_enabled_snapshot:
+          type: boolean
+        release_answer_key_after_publish_snapshot:
+          type: boolean
+        item_count:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - closes_at_snapshot
+      - created_at
+      - duration_minutes_snapshot
+      - id
+      - item_count
+      - max_marks_snapshot
+      - opens_at_snapshot
+      - passing_marks_snapshot
+      - title_snapshot
+      - version_number
     ExceptionTypeEnum:
       enum:
       - HOLIDAY
@@ -4222,6 +6315,14 @@ components:
       - code
       - components
       - name
+    FeedbackVisibilityEnum:
+      enum:
+      - AFTER_PUBLISH
+      - IMMEDIATE
+      type: string
+      description: |-
+        * `AFTER_PUBLISH` - Visible After Explicit Publish
+        * `IMMEDIATE` - Visible Immediately On Grade
     GuardianLinkCreateRequest:
       type: object
       properties:
@@ -4387,6 +6488,14 @@ components:
       - email
       - full_name
       - role_id
+    LatePolicyEnum:
+      enum:
+      - REJECT
+      - ALLOW_FLAGGED
+      type: string
+      description: |-
+        * `REJECT` - Reject Late Submissions
+        * `ALLOW_FLAGGED` - Allow Late (Flagged)
     LifecycleStatusEnum:
       enum:
       - DRAFT
@@ -4415,6 +6524,48 @@ components:
       required:
       - email
       - password
+    ManualGradeInputRequest:
+      type: object
+      properties:
+        marks_awarded:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+        feedback:
+          type: string
+          default: ''
+        private_examiner_notes:
+          type: string
+          default: ''
+      required:
+      - marks_awarded
+    ManualGradingRecord:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        marks_awarded:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+        feedback:
+          type: string
+        private_examiner_notes:
+          type: string
+        graded_by_email:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - graded_by_email
+      - id
+      - marks_awarded
     ManualPaymentCreateRequest:
       type: object
       properties:
@@ -4491,6 +6642,14 @@ components:
       required:
       - email
       - password
+    MultiSelectRuleEnum:
+      enum:
+      - EXACT_MATCH
+      - PARTIAL_PROPORTIONAL
+      type: string
+      description: |-
+        * `EXACT_MATCH` - All-or-Nothing Exact Match
+        * `PARTIAL_PROPORTIONAL` - Proportional Partial Credit (Zero if Wrong Selected)
     NoticeCreateRequest:
       type: object
       properties:
@@ -4895,6 +7054,25 @@ components:
       required:
       - name
       - slug
+    PublishResultsInputRequest:
+      type: object
+      properties:
+        notes:
+          type: string
+          default: ''
+          maxLength: 255
+    PurposeEnum:
+      enum:
+      - RESOURCE
+      - ASSIGNMENT_PROMPT
+      - ASSIGNMENT_SUBMISSION
+      - QUESTION_ATTACHMENT
+      type: string
+      description: |-
+        * `RESOURCE` - Learning Resource
+        * `ASSIGNMENT_PROMPT` - Assignment Attachment
+        * `ASSIGNMENT_SUBMISSION` - Student Submission
+        * `QUESTION_ATTACHMENT` - Question Attachment
     QrCheckInSubmitRequest:
       type: object
       properties:
@@ -4912,6 +7090,329 @@ components:
           maximum: 180
           minimum: 15
           default: 90
+    QuarantineReviewRequest:
+      type: object
+      properties:
+        approve:
+          type: boolean
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 255
+      required:
+      - approve
+      - reason
+    QuestionBank:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        subject_id:
+          type: string
+          format: uuid
+          readOnly: true
+        subject_name:
+          type: string
+          readOnly: true
+        course_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        course_name:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+        question_count:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - course_id
+      - course_name
+      - created_at
+      - id
+      - name
+      - question_count
+      - subject_id
+      - subject_name
+    QuestionBankCreateRequest:
+      type: object
+      properties:
+        subject_id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+          nullable: true
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        description:
+          type: string
+          default: ''
+      required:
+      - name
+      - subject_id
+    QuestionCreateRequest:
+      type: object
+      properties:
+        bank_id:
+          type: string
+          format: uuid
+        question_type:
+          $ref: '#/components/schemas/QuestionTypeEnum'
+        prompt_text:
+          type: string
+          minLength: 1
+        options:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        correct_answer:
+          type: object
+          additionalProperties: {}
+        difficulty:
+          allOf:
+          - $ref: '#/components/schemas/QuestionDifficultyEnum'
+          default: MEDIUM
+        chapter:
+          type: string
+          default: ''
+          maxLength: 140
+        topic:
+          type: string
+          default: ''
+          maxLength: 140
+        explanation:
+          type: string
+          default: ''
+        grading_rubric:
+          type: string
+          default: ''
+        default_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          default: '4.00'
+        negative_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          default: '0.00'
+        multi_select_rule:
+          allOf:
+          - $ref: '#/components/schemas/MultiSelectRuleEnum'
+          default: EXACT_MATCH
+        numeric_tolerance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,4})?$
+          default: '0.0000'
+        attachment_file_id:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - bank_id
+      - prompt_text
+      - question_type
+    QuestionDifficultyEnum:
+      enum:
+      - EASY
+      - MEDIUM
+      - HARD
+      type: string
+      description: |-
+        * `EASY` - Easy
+        * `MEDIUM` - Medium
+        * `HARD` - Hard
+    QuestionStaff:
+      type: object
+      description: Staff-only question representation with all immutable versions.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        bank_id:
+          type: string
+          format: uuid
+          readOnly: true
+        bank_name:
+          type: string
+          readOnly: true
+        subject_id:
+          type: string
+          format: uuid
+          readOnly: true
+        subject_name:
+          type: string
+          readOnly: true
+        chapter:
+          type: string
+          maxLength: 140
+        topic:
+          type: string
+          maxLength: 140
+        question_type:
+          $ref: '#/components/schemas/QuestionTypeEnum'
+        difficulty:
+          $ref: '#/components/schemas/QuestionDifficultyEnum'
+        current_version_number:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/LifecycleStatusEnum'
+        latest_version:
+          allOf:
+          - $ref: '#/components/schemas/QuestionVersionStaff'
+          nullable: true
+          readOnly: true
+        versions:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuestionVersionStaff'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - bank_id
+      - bank_name
+      - created_at
+      - id
+      - latest_version
+      - question_type
+      - subject_id
+      - subject_name
+      - versions
+    QuestionTypeEnum:
+      enum:
+      - SINGLE_CHOICE
+      - MULTI_SELECT
+      - TRUE_FALSE
+      - NUMERIC
+      - SHORT_DESCRIPTIVE
+      - LONG_DESCRIPTIVE
+      type: string
+      description: |-
+        * `SINGLE_CHOICE` - Single Choice
+        * `MULTI_SELECT` - Multiple Select
+        * `TRUE_FALSE` - True / False
+        * `NUMERIC` - Numeric Answer
+        * `SHORT_DESCRIPTIVE` - Short Descriptive
+        * `LONG_DESCRIPTIVE` - Long Descriptive
+    QuestionVersionCreateRequest:
+      type: object
+      properties:
+        prompt_text:
+          type: string
+          minLength: 1
+        options:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        correct_answer:
+          type: object
+          additionalProperties: {}
+        explanation:
+          type: string
+          default: ''
+        grading_rubric:
+          type: string
+          default: ''
+        default_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          default: '4.00'
+        negative_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          default: '0.00'
+        multi_select_rule:
+          allOf:
+          - $ref: '#/components/schemas/MultiSelectRuleEnum'
+          default: EXACT_MATCH
+        numeric_tolerance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,4})?$
+          default: '0.0000'
+      required:
+      - prompt_text
+    QuestionVersionStaff:
+      type: object
+      description: Staff-only version serializer containing answer keys and grading
+        rubrics.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        question_id:
+          type: string
+          format: uuid
+          readOnly: true
+        version_number:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        prompt_text:
+          type: string
+        attachment_file_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        options_json: {}
+        correct_answer_json: {}
+        explanation:
+          type: string
+        grading_rubric:
+          type: string
+        default_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+        negative_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+        multi_select_rule:
+          $ref: '#/components/schemas/MultiSelectRuleEnum'
+        numeric_tolerance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,4})?$
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - attachment_file_id
+      - created_at
+      - id
+      - prompt_text
+      - question_id
+      - version_number
     ReasonRequest:
       type: object
       properties:
@@ -4956,6 +7457,211 @@ components:
           maxLength: 128
       required:
       - entries
+    ResourceAudienceInputRequest:
+      type: object
+      properties:
+        scope_type:
+          $ref: '#/components/schemas/ScopeTypeEnum'
+        branch_id:
+          type: string
+          format: uuid
+          nullable: true
+        course_id:
+          type: string
+          format: uuid
+          nullable: true
+        batch_id:
+          type: string
+          format: uuid
+          nullable: true
+        class_session_id:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - scope_type
+    ResourceCreateRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        subject_id:
+          type: string
+          format: uuid
+        resource_type:
+          allOf:
+          - $ref: '#/components/schemas/ResourceTypeEnum'
+          default: NOTE
+        description:
+          type: string
+          default: ''
+        chapter:
+          type: string
+          default: ''
+          maxLength: 140
+        topic:
+          type: string
+          default: ''
+          maxLength: 140
+        branch_id:
+          type: string
+          format: uuid
+          nullable: true
+        course_id:
+          type: string
+          format: uuid
+          nullable: true
+        category_id:
+          type: string
+          format: uuid
+          nullable: true
+        class_session_id:
+          type: string
+          format: uuid
+          nullable: true
+        file_asset_id:
+          type: string
+          format: uuid
+          nullable: true
+        external_url:
+          type: string
+          default: ''
+          maxLength: 500
+        allow_offline_download:
+          type: boolean
+          default: true
+        offline_ttl_days:
+          type: integer
+          maximum: 365
+          minimum: 1
+          default: 30
+        publish_now:
+          type: boolean
+          default: false
+        audiences:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResourceAudienceInputRequest'
+      required:
+      - audiences
+      - subject_id
+      - title
+    ResourceTypeEnum:
+      enum:
+      - NOTE
+      - PDF
+      - WORKSHEET
+      - IMAGE
+      - DOCUMENT
+      - EXTERNAL_LINK
+      - REFERENCE
+      type: string
+      description: |-
+        * `NOTE` - Study Notes
+        * `PDF` - PDF Document
+        * `WORKSHEET` - Worksheet
+        * `IMAGE` - Diagram / Image
+        * `DOCUMENT` - Document
+        * `EXTERNAL_LINK` - Validated External Link
+        * `REFERENCE` - Reference Material
+    ResourceVersionCreateRequest:
+      type: object
+      properties:
+        file_asset_id:
+          type: string
+          format: uuid
+          nullable: true
+        external_url:
+          type: string
+          default: ''
+          maxLength: 500
+        change_notes:
+          type: string
+          default: ''
+          maxLength: 255
+    ResultPublication:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        exam_id:
+          type: string
+          format: uuid
+          readOnly: true
+        exam_version_id:
+          type: string
+          format: uuid
+          readOnly: true
+        publication_version:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        published_count:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        notes:
+          type: string
+          maxLength: 255
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - exam_id
+      - exam_version_id
+      - id
+      - publication_version
+    ResultRevision:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        revision_version:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        previous_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          nullable: true
+        revised_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        previous_outcome:
+          type: string
+          maxLength: 20
+        revised_outcome:
+          type: string
+          maxLength: 20
+        reason:
+          type: string
+          maxLength: 255
+        amended_by_email:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amended_by_email
+      - created_at
+      - id
+      - previous_outcome
+      - reason
+      - revised_marks
+      - revised_outcome
+      - revision_version
     RoomTypeEnum:
       enum:
       - PHYSICAL
@@ -5003,6 +7709,18 @@ components:
       required:
       - code
       - name
+    ScopeTypeEnum:
+      enum:
+      - BRANCH
+      - COURSE
+      - BATCH
+      - CLASS_SESSION
+      type: string
+      description: |-
+        * `BRANCH` - Branch
+        * `COURSE` - Course
+        * `BATCH` - Batch
+        * `CLASS_SESSION` - Class Session
     SelectMembershipRequest:
       type: object
       properties:
@@ -5043,6 +7761,143 @@ components:
         * `REFERRAL` - Referral
         * `CAMPAIGN` - Campaign
         * `OTHER` - Other
+    StaffAttemptAnswer:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        version_item_id:
+          type: string
+          format: uuid
+          readOnly: true
+        question_type:
+          type: string
+          readOnly: true
+        prompt_text:
+          type: string
+          readOnly: true
+        max_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          readOnly: true
+        grading_rubric:
+          type: string
+          readOnly: true
+        correct_answer_json:
+          readOnly: true
+        selected_option_ids_json: {}
+        numeric_answer_text:
+          type: string
+          maxLength: 64
+        descriptive_answer_text:
+          type: string
+        auto_marks_awarded:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          nullable: true
+        manual_marks_awarded:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          nullable: true
+        final_marks_awarded:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          nullable: true
+        grading_explanation:
+          type: string
+          maxLength: 255
+        is_manually_graded:
+          type: boolean
+        manual_grading_records:
+          type: array
+          items:
+            $ref: '#/components/schemas/ManualGradingRecord'
+          readOnly: true
+      required:
+      - correct_answer_json
+      - grading_rubric
+      - id
+      - manual_grading_records
+      - max_marks
+      - prompt_text
+      - question_type
+      - version_item_id
+    StaffAttemptQueue:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        exam_id:
+          type: string
+          format: uuid
+          readOnly: true
+        exam_version_id:
+          type: string
+          format: uuid
+          readOnly: true
+        student_profile_id:
+          type: string
+          format: uuid
+          readOnly: true
+        student_name:
+          type: string
+          readOnly: true
+        admission_number:
+          type: string
+          readOnly: true
+        attempt_number:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/ExamAttemptStatusEnum'
+        started_at:
+          type: string
+          format: date-time
+        server_deadline_at:
+          type: string
+          format: date-time
+        submitted_at:
+          type: string
+          format: date-time
+          nullable: true
+        objective_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        manual_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        total_marks_obtained:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          nullable: true
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffAttemptAnswer'
+          readOnly: true
+      required:
+      - admission_number
+      - answers
+      - attempt_number
+      - exam_id
+      - exam_version_id
+      - id
+      - server_deadline_at
+      - started_at
+      - student_name
+      - student_profile_id
     StaffCheckInRequest:
       type: object
       properties:
@@ -5199,6 +8054,79 @@ components:
       - email
       - full_name
       - primary_branch_id
+    StudentExamResult:
+      type: object
+      description: STRICT Student/Guardian serializer — omits private_examiner_notes
+        & gates answer-key review.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        exam_id:
+          type: string
+          format: uuid
+          readOnly: true
+        exam_title:
+          type: string
+          readOnly: true
+        subject_name:
+          type: string
+          readOnly: true
+        student_name:
+          type: string
+          readOnly: true
+        result_status:
+          $ref: '#/components/schemas/ExamResultStatusEnum'
+        outcome:
+          $ref: '#/components/schemas/ExamResultOutcomeEnum'
+        max_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        obtained_marks:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          nullable: true
+        percentage:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        grade_label:
+          type: string
+          maxLength: 16
+        approved_feedback:
+          type: string
+        publication_version:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        revisions:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResultRevision'
+          readOnly: true
+        question_review:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+      required:
+      - exam_id
+      - exam_title
+      - id
+      - max_marks
+      - question_review
+      - revisions
+      - student_name
+      - subject_name
     StudentStatusEnum:
       enum:
       - ACTIVE
@@ -5225,6 +8153,77 @@ components:
       required:
       - code
       - name
+    SubmissionDraftRequest:
+      type: object
+      properties:
+        answer_text:
+          type: string
+      required:
+      - answer_text
+    SubmissionFormatEnum:
+      enum:
+      - TEXT
+      - FILE
+      - BOTH
+      type: string
+      description: |-
+        * `TEXT` - Text Answer
+        * `FILE` - File Attachment
+        * `BOTH` - Text and/or File
+    SubmissionGradeRequest:
+      type: object
+      properties:
+        marks_obtained:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          nullable: true
+        student_feedback:
+          type: string
+          default: ''
+        private_grader_notes:
+          type: string
+          default: ''
+        publish_feedback:
+          type: boolean
+          default: false
+    SubmissionReturnRequest:
+      type: object
+      properties:
+        student_feedback:
+          type: string
+          minLength: 1
+        private_grader_notes:
+          type: string
+          default: ''
+      required:
+      - student_feedback
+    SubmissionSubmitRequest:
+      type: object
+      properties:
+        idempotency_key:
+          type: string
+          minLength: 1
+          maxLength: 128
+        answer_text:
+          type: string
+          default: ''
+        attachment_file_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+      required:
+      - idempotency_key
+    SubmitAttemptRequestRequest:
+      type: object
+      properties:
+        idempotency_key:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+      - idempotency_key
     SupportGrantCreateRequest:
       type: object
       properties:
@@ -5399,6 +8398,28 @@ components:
       - start_time
       - subject_id
       - teacher_membership_id
+    UploadIntentCreateRequest:
+      type: object
+      properties:
+        filename:
+          type: string
+          minLength: 1
+          maxLength: 200
+        content_type:
+          type: string
+          minLength: 1
+          maxLength: 120
+        size_bytes:
+          type: integer
+          minimum: 1
+        purpose:
+          allOf:
+          - $ref: '#/components/schemas/PurposeEnum'
+          default: RESOURCE
+      required:
+      - content_type
+      - filename
+      - size_bytes
   securitySchemes:
     EdTechBearerOrCookieAuth:
       type: http

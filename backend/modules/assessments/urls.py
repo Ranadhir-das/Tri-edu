@@ -1,0 +1,97 @@
+from django.urls import path
+
+from modules.assessments.views import (
+    AttemptAnswerManualGradeView,
+    ExamAccommodationListCreateView,
+    ExamAttemptAutosaveView,
+    ExamAttemptDetailView,
+    ExamAttemptEventCreateView,
+    ExamAttemptsStaffQueueView,
+    ExamAttemptStartView,
+    ExamAttemptSubmitView,
+    ExamDetailView,
+    ExamListCreateView,
+    ExamPublishView,
+    ExamResultAmendView,
+    ExamResultsPublishView,
+    ExamResultStaffListView,
+    GuardianWardProgressView,
+    GuardianWardResultDetailView,
+    GuardianWardResultsListView,
+    QuestionBankListCreateView,
+    QuestionListCreateView,
+    QuestionVersionCreateView,
+    StudentOwnProgressView,
+    StudentOwnResultDetailView,
+    StudentOwnResultsListView,
+)
+
+urlpatterns = [
+    path("banks", QuestionBankListCreateView.as_view(), name="assessments-banks"),
+    path("questions", QuestionListCreateView.as_view(), name="assessments-questions"),
+    path(
+        "questions/<uuid:question_id>/versions",
+        QuestionVersionCreateView.as_view(),
+        name="assessments-question-versions",
+    ),
+    path("exams", ExamListCreateView.as_view(), name="assessments-exams"),
+    path("exams/<uuid:exam_id>", ExamDetailView.as_view(), name="assessments-exam-detail"),
+    path("exams/<uuid:exam_id>/publish", ExamPublishView.as_view(), name="assessments-exam-publish"),
+    path(
+        "exams/<uuid:exam_id>/accommodations",
+        ExamAccommodationListCreateView.as_view(),
+        name="assessments-exam-accommodations",
+    ),
+    path(
+        "exams/<uuid:exam_id>/attempts",
+        ExamAttemptsStaffQueueView.as_view(),
+        name="assessments-exam-attempts-queue",
+    ),
+    path("exams/<uuid:exam_id>/start", ExamAttemptStartView.as_view(), name="assessments-attempt-start"),
+    path(
+        "exams/<uuid:exam_id>/publish-results",
+        ExamResultsPublishView.as_view(),
+        name="assessments-results-publish",
+    ),
+    path("attempts/<uuid:attempt_id>", ExamAttemptDetailView.as_view(), name="assessments-attempt-detail"),
+    path(
+        "attempts/<uuid:attempt_id>/answers",
+        ExamAttemptAutosaveView.as_view(),
+        name="assessments-attempt-autosave",
+    ),
+    path(
+        "attempts/<uuid:attempt_id>/submit",
+        ExamAttemptSubmitView.as_view(),
+        name="assessments-attempt-submit",
+    ),
+    path(
+        "attempts/<uuid:attempt_id>/events",
+        ExamAttemptEventCreateView.as_view(),
+        name="assessments-attempt-events",
+    ),
+    path(
+        "attempt-answers/<uuid:attempt_answer_id>/grade",
+        AttemptAnswerManualGradeView.as_view(),
+        name="assessments-attempt-answer-grade",
+    ),
+    path("results", ExamResultStaffListView.as_view(), name="assessments-results-staff"),
+    path("results/<uuid:result_id>/amend", ExamResultAmendView.as_view(), name="assessments-results-amend"),
+    path("my/results", StudentOwnResultsListView.as_view(), name="assessments-my-results"),
+    path("my/results/<uuid:result_id>", StudentOwnResultDetailView.as_view(), name="assessments-my-result-detail"),
+    path("my/progress", StudentOwnProgressView.as_view(), name="assessments-my-progress"),
+    path(
+        "wards/<uuid:student_membership_id>/results",
+        GuardianWardResultsListView.as_view(),
+        name="assessments-ward-results",
+    ),
+    path(
+        "wards/<uuid:student_membership_id>/results/<uuid:result_id>",
+        GuardianWardResultDetailView.as_view(),
+        name="assessments-ward-result-detail",
+    ),
+    path(
+        "wards/<uuid:student_membership_id>/progress",
+        GuardianWardProgressView.as_view(),
+        name="assessments-ward-progress",
+    ),
+]

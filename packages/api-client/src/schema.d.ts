@@ -837,6 +837,572 @@ export interface paths {
         patch: operations["admissions_student_update"];
         trace?: never;
     };
+    "/api/v1/institutes/current/assessments/attempt-answers/{attempt_answer_id}/grade": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assessments_attempt_answer_grade"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/attempts/{attempt_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_attempt_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/attempts/{attempt_id}/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["assessments_attempt_autosave"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/attempts/{attempt_id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assessments_attempt_event_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/attempts/{attempt_id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assessments_attempt_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/banks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_banks_list"];
+        put?: never;
+        post: operations["assessments_banks_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/exams": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_exams_list"];
+        put?: never;
+        post: operations["assessments_exams_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/exams/{exam_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_exams_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/exams/{exam_id}/accommodations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_accommodations_list"];
+        put?: never;
+        post: operations["assessments_accommodations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/exams/{exam_id}/attempts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Staff grading queue showing student attempts and descriptive answers. */
+        get: operations["assessments_exam_attempts_queue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/exams/{exam_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assessments_exams_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/exams/{exam_id}/publish-results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assessments_results_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/exams/{exam_id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assessments_attempt_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/my/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_my_progress"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/my/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_my_results_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/my/results/{result_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_my_results_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Strictly staff-only question bank items (never exposed to students/guardians). */
+        get: operations["assessments_questions_list"];
+        put?: never;
+        /** @description Strictly staff-only question bank items (never exposed to students/guardians). */
+        post: operations["assessments_questions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/questions/{question_id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assessments_question_versions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_results_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/results/{result_id}/amend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assessments_results_amend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/wards/{student_membership_id}/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_ward_progress"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/wards/{student_membership_id}/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_ward_results_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assessments/wards/{student_membership_id}/results/{result_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assessments_ward_results_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assignments_list"];
+        put?: never;
+        post: operations["assignments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments/{assignment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assignments_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments/{assignment_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assignments_archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments/{assignment_id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assignments_close"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments/{assignment_id}/my-submission": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Student own submission detail & draft saving (zero private grader notes exposed). */
+        get: operations["assignments_my_submission_get"];
+        /** @description Student own submission detail & draft saving (zero private grader notes exposed). */
+        put: operations["assignments_my_submission_draft"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments/{assignment_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assignments_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments/{assignment_id}/submissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Teacher/Staff grading queue with submitted, late, graded, and missing-submission rosters. */
+        get: operations["assignments_submissions_queue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments/{assignment_id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assignments_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments/submissions/{submission_id}/grade": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assignments_submission_grade"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments/submissions/{submission_id}/publish-feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assignments_submission_publish_feedback"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments/submissions/{submission_id}/return": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assignments_submission_return"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/assignments/wards/{student_membership_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assignments_guardian_ward"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/institutes/current/attendance/corrections": {
         parameters: {
             query?: never;
@@ -1110,6 +1676,239 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["institute_branch_update"];
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description List tenant private FileAssets with quarantine/scan audit metadata. */
+        get: operations["content_files_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/files/{file_asset_id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Authenticated streaming download endpoint enforcing live membership & instant revocation. */
+        get: operations["content_file_download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/files/{file_asset_id}/download-grant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Issue a short-lived HMAC signed download grant (60s TTL) after verifying live authorization. */
+        post: operations["content_file_download_grant"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/files/{file_asset_id}/quarantine-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Privileged audited quarantine review (Owner/Admin with lms.file.approve_quarantine only). */
+        post: operations["content_file_quarantine_review"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/files/signed/{grant_token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Serve private file for a valid short-lived HMAC grant (rechecks live scan/membership/archive). */
+        get: operations["content_file_signed_download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/offline-manifest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Server-authoritative offline download manifest & entitlement revalidation for mobile students. */
+        get: operations["content_student_offline_manifest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/resources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["content_resources_list"];
+        put?: never;
+        post: operations["content_resources_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/resources/{resource_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["content_resource_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/resources/{resource_id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["content_resource_archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/resources/{resource_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["content_resource_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/resources/{resource_id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["content_resource_versions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/storage-usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Real institute private storage usage, quota & active scanner/adapter status. */
+        get: operations["content_storage_usage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/upload-intents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Initiate a backend-authorized private file upload intent. */
+        post: operations["content_upload_intents_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/content/upload-intents/{intent_id}/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Complete a private upload intent via multipart file upload, running binary & scanner checks. */
+        post: operations["content_upload_intent_complete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/institutes/current/exports/audit": {
@@ -1538,6 +2337,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/institutes/current/reports/academics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Real scoped examination participation, subject/batch performance, marks distribution & homework completion. */
+        get: operations["reports_academics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/institutes/current/reports/attendance": {
         parameters: {
             query?: never;
@@ -1935,6 +2751,53 @@ export interface components {
             /** @default  */
             notes: string;
         };
+        AmendResultInputRequest: {
+            /** Format: decimal */
+            revised_marks: string;
+            reason: string;
+            approved_feedback?: string | null;
+        };
+        AssignmentCreateRequest: {
+            /** Format: uuid */
+            batch_id: string;
+            /** Format: uuid */
+            subject_id: string;
+            title: string;
+            /** Format: date-time */
+            due_at: string;
+            /** @default  */
+            description: string;
+            /** @default  */
+            chapter: string;
+            /** @default  */
+            topic: string;
+            /** @default  */
+            instructions: string;
+            /**
+             * Format: decimal
+             * @default 10.00
+             */
+            max_marks: string | null;
+            /** @default BOTH */
+            submission_format: components["schemas"]["SubmissionFormatEnum"];
+            /** @default ALLOW_FLAGGED */
+            late_policy: components["schemas"]["LatePolicyEnum"];
+            /** @default true */
+            allow_resubmission: boolean;
+            /** @default 3 */
+            max_submissions: number;
+            /** @default AFTER_PUBLISH */
+            feedback_visibility: components["schemas"]["FeedbackVisibilityEnum"];
+            attachment_file_ids?: string[];
+            /** @default false */
+            publish_now: boolean;
+        };
+        AttemptEventInputRequest: {
+            event_type: components["schemas"]["EventTypeEnum"];
+            metadata?: {
+                [key: string]: unknown;
+            };
+        };
         /**
          * @description * `INSTITUTE_ALL` - Entire Institute
          *     * `BRANCH` - Specific Branch
@@ -1946,6 +2809,25 @@ export interface components {
          * @enum {string}
          */
         AudienceTypeEnum: "INSTITUTE_ALL" | "BRANCH" | "BATCH" | "TEACHERS" | "STUDENTS" | "GUARDIANS" | "FINANCE_RECIPIENTS";
+        AutosaveAnswerItemRequest: {
+            /** Format: uuid */
+            version_item_id: string;
+            selected_option_ids?: string[];
+            /** @default  */
+            numeric_answer_text: string;
+            /** @default  */
+            descriptive_answer_text: string;
+            /** @default false */
+            marked_for_review: boolean;
+            /** @default 0 */
+            client_seq: number;
+        };
+        AutosaveRequestRequest: {
+            expected_attempt_version?: number | null;
+            /** @default  */
+            client_op_id: string;
+            answers: components["schemas"]["AutosaveAnswerItemRequest"][];
+        };
         BatchCreateRequest: {
             /** Format: uuid */
             branch_id: string;
@@ -2203,6 +3085,238 @@ export interface components {
             effective_date?: string | null;
         };
         /**
+         * @description * `FOCUS_LOST_DISCLOSED` - FOCUS_LOST_DISCLOSED
+         *     * `RECONNECTED` - RECONNECTED
+         * @enum {string}
+         */
+        EventTypeEnum: "FOCUS_LOST_DISCLOSED" | "RECONNECTED";
+        ExamAccommodation: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly exam_id: string;
+            /** Format: uuid */
+            readonly student_profile_id: string;
+            readonly student_name: string;
+            readonly admission_number: string;
+            extra_minutes?: number;
+            reason: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        ExamAccommodationInputRequest: {
+            /** Format: uuid */
+            student_profile_id: string;
+            extra_minutes: number;
+            reason: string;
+        };
+        /**
+         * @description * `IN_PROGRESS` - In Progress
+         *     * `SUBMITTED` - Submitted
+         *     * `EXPIRED_FINALIZED` - Expired & Finalized
+         *     * `PENDING_MANUAL_GRADING` - Pending Manual Grading
+         *     * `GRADED` - Graded
+         * @enum {string}
+         */
+        ExamAttemptStatusEnum: "IN_PROGRESS" | "SUBMITTED" | "EXPIRED_FINALIZED" | "PENDING_MANUAL_GRADING" | "GRADED";
+        ExamCreateRequest: {
+            /** Format: uuid */
+            branch_id: string;
+            /** Format: uuid */
+            course_id: string;
+            /** Format: uuid */
+            subject_id: string;
+            title: string;
+            /** @default CLASS_TEST */
+            exam_type: components["schemas"]["ExamTypeEnum"];
+            /** @default  */
+            instructions: string;
+            /** Format: date-time */
+            opens_at: string;
+            /** Format: date-time */
+            closes_at: string;
+            duration_minutes: number;
+            /** @default true */
+            cap_at_close_time: boolean;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            passing_marks: string;
+            /** @default 1 */
+            max_attempts: number;
+            /** @default true */
+            shuffle_questions: boolean;
+            /** @default true */
+            shuffle_options: boolean;
+            /** @default false */
+            negative_marking_enabled: boolean;
+            /** @default false */
+            release_answer_key_after_publish: boolean;
+            batch_ids: string[];
+            items: components["schemas"]["ExamItemInputRequest"][];
+        };
+        ExamItemInputRequest: {
+            /** Format: uuid */
+            question_version_id: string;
+            display_order?: number;
+            /** Format: decimal */
+            marks?: string | null;
+            /** Format: decimal */
+            negative_marks?: string | null;
+        };
+        ExamItemStaff: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly question_version_id: string;
+            /** Format: uuid */
+            readonly question_id: string;
+            readonly question_type: string;
+            readonly version_number: number;
+            readonly prompt_text: string;
+            display_order?: number;
+            /** Format: decimal */
+            marks: string;
+            /** Format: decimal */
+            negative_marks?: string;
+        };
+        /**
+         * @description * `PASSED` - Passed
+         *     * `FAILED` - Failed
+         *     * `PENDING_GRADING` - Pending Grading
+         *     * `ABSENT` - Absent
+         *     * `NOT_ATTEMPTED` - Not Attempted
+         * @enum {string}
+         */
+        ExamResultOutcomeEnum: "PASSED" | "FAILED" | "PENDING_GRADING" | "ABSENT" | "NOT_ATTEMPTED";
+        ExamResultStaff: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly exam_id: string;
+            readonly exam_title: string;
+            readonly subject_name: string;
+            /** Format: uuid */
+            readonly student_profile_id: string;
+            readonly student_name: string;
+            readonly admission_number: string;
+            /** Format: uuid */
+            readonly attempt_id: string | null;
+            result_status?: components["schemas"]["ExamResultStatusEnum"];
+            outcome?: components["schemas"]["ExamResultOutcomeEnum"];
+            /** Format: decimal */
+            max_marks: string;
+            /** Format: decimal */
+            obtained_marks?: string | null;
+            /** Format: decimal */
+            percentage?: string | null;
+            grade_label?: string;
+            approved_feedback?: string;
+            private_examiner_notes?: string;
+            publication_version?: number;
+            /** Format: date-time */
+            published_at?: string | null;
+            readonly revisions: components["schemas"]["ResultRevision"][];
+        };
+        /**
+         * @description * `DRAFT` - Draft Grading
+         *     * `UNDER_REVIEW` - Under Review
+         *     * `PUBLISHED` - Published
+         *     * `ARCHIVED` - Archived
+         * @enum {string}
+         */
+        ExamResultStatusEnum: "DRAFT" | "UNDER_REVIEW" | "PUBLISHED" | "ARCHIVED";
+        ExamStaff: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly branch_id: string;
+            readonly branch_code: string;
+            /** Format: uuid */
+            readonly course_id: string;
+            readonly course_name: string;
+            /** Format: uuid */
+            readonly subject_id: string;
+            readonly subject_name: string;
+            title: string;
+            exam_type?: components["schemas"]["ExamTypeEnum"];
+            instructions?: string;
+            /** Format: date-time */
+            opens_at: string;
+            /** Format: date-time */
+            closes_at: string;
+            duration_minutes?: number;
+            cap_at_close_time?: boolean;
+            /** Format: decimal */
+            max_marks?: string;
+            /** Format: decimal */
+            passing_marks?: string;
+            max_attempts?: number;
+            shuffle_questions?: boolean;
+            shuffle_options?: boolean;
+            negative_marking_enabled?: boolean;
+            release_answer_key_after_publish?: boolean;
+            status?: components["schemas"]["ExamStatusEnum"];
+            readonly derived_window_state: string;
+            published_version_number?: number;
+            /** Format: date-time */
+            published_at?: string | null;
+            readonly target_batches: {
+                [key: string]: unknown;
+            }[];
+            readonly draft_items: components["schemas"]["ExamItemStaff"][];
+            readonly versions: components["schemas"]["ExamVersionStaff"][];
+            readonly attempt_count: number;
+            readonly pending_manual_grading_count: number;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `DRAFT` - Draft
+         *     * `PUBLISHED` - Published
+         *     * `CLOSED` - Closed
+         *     * `GRADING` - Grading
+         *     * `RESULTS_PUBLISHED` - Results Published
+         *     * `ARCHIVED` - Archived
+         * @enum {string}
+         */
+        ExamStatusEnum: "DRAFT" | "PUBLISHED" | "CLOSED" | "GRADING" | "RESULTS_PUBLISHED" | "ARCHIVED";
+        /**
+         * @description * `PRACTICE_QUIZ` - Practice Quiz
+         *     * `CLASS_TEST` - Class Test
+         *     * `CHAPTER_TEST` - Chapter Test
+         *     * `UNIT_TEST` - Unit Test
+         *     * `MOCK_EXAM` - Mock Examination
+         *     * `FORMAL_ASSESSMENT` - Formal Assessment
+         * @enum {string}
+         */
+        ExamTypeEnum: "PRACTICE_QUIZ" | "CLASS_TEST" | "CHAPTER_TEST" | "UNIT_TEST" | "MOCK_EXAM" | "FORMAL_ASSESSMENT";
+        ExamVersionStaff: {
+            /** Format: uuid */
+            readonly id: string;
+            version_number: number;
+            title_snapshot: string;
+            /** Format: date-time */
+            opens_at_snapshot: string;
+            /** Format: date-time */
+            closes_at_snapshot: string;
+            duration_minutes_snapshot: number;
+            cap_at_close_time_snapshot?: boolean;
+            /** Format: decimal */
+            max_marks_snapshot: string;
+            /** Format: decimal */
+            passing_marks_snapshot: string;
+            max_attempts_snapshot?: number;
+            shuffle_questions_snapshot?: boolean;
+            shuffle_options_snapshot?: boolean;
+            negative_marking_enabled_snapshot?: boolean;
+            release_answer_key_after_publish_snapshot?: boolean;
+            readonly item_count: number;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
          * @description * `HOLIDAY` - Holiday
          *     * `CANCELLED_DAY` - Cancelled Schedule
          *     * `SPECIAL_SCHEDULE` - Special Schedule
@@ -2236,6 +3350,12 @@ export interface components {
             billing_cycle: components["schemas"]["BillingCycleEnum"];
             components: components["schemas"]["FeePlanComponentInputRequest"][];
         };
+        /**
+         * @description * `AFTER_PUBLISH` - Visible After Explicit Publish
+         *     * `IMMEDIATE` - Visible Immediately On Grade
+         * @enum {string}
+         */
+        FeedbackVisibilityEnum: "AFTER_PUBLISH" | "IMMEDIATE";
         GuardianLinkCreateRequest: {
             /** Format: uuid */
             student_profile_id: string;
@@ -2312,6 +3432,12 @@ export interface components {
             branch_ids?: string[];
         };
         /**
+         * @description * `REJECT` - Reject Late Submissions
+         *     * `ALLOW_FLAGGED` - Allow Late (Flagged)
+         * @enum {string}
+         */
+        LatePolicyEnum: "REJECT" | "ALLOW_FLAGGED";
+        /**
          * @description * `DRAFT` - Draft
          *     * `ACTIVE` - Active
          *     * `ARCHIVED` - Archived
@@ -2324,6 +3450,25 @@ export interface components {
             password: string;
             /** @default  */
             device_name: string;
+        };
+        ManualGradeInputRequest: {
+            /** Format: decimal */
+            marks_awarded: string;
+            /** @default  */
+            feedback: string;
+            /** @default  */
+            private_examiner_notes: string;
+        };
+        ManualGradingRecord: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: decimal */
+            marks_awarded: string;
+            feedback?: string;
+            private_examiner_notes?: string;
+            readonly graded_by_email: string;
+            /** Format: date-time */
+            readonly created_at: string;
         };
         ManualPaymentCreateRequest: {
             /** Format: uuid */
@@ -2359,6 +3504,12 @@ export interface components {
             /** @default MOBILE_ANDROID */
             client_type: components["schemas"]["ClientTypeEnum"];
         };
+        /**
+         * @description * `EXACT_MATCH` - All-or-Nothing Exact Match
+         *     * `PARTIAL_PROPORTIONAL` - Proportional Partial Credit (Zero if Wrong Selected)
+         * @enum {string}
+         */
+        MultiSelectRuleEnum: "EXACT_MATCH" | "PARTIAL_PROPORTIONAL";
         NoticeCreateRequest: {
             title: string;
             body: string;
@@ -2513,12 +3664,185 @@ export interface components {
             /** @default  */
             owner_full_name: string;
         };
+        PublishResultsInputRequest: {
+            /** @default  */
+            notes: string;
+        };
+        /**
+         * @description * `RESOURCE` - Learning Resource
+         *     * `ASSIGNMENT_PROMPT` - Assignment Attachment
+         *     * `ASSIGNMENT_SUBMISSION` - Student Submission
+         *     * `QUESTION_ATTACHMENT` - Question Attachment
+         * @enum {string}
+         */
+        PurposeEnum: "RESOURCE" | "ASSIGNMENT_PROMPT" | "ASSIGNMENT_SUBMISSION" | "QUESTION_ATTACHMENT";
         QrCheckInSubmitRequest: {
             token: string;
         };
         QrTokenCreateRequest: {
             /** @default 90 */
             ttl_seconds: number;
+        };
+        QuarantineReviewRequest: {
+            approve: boolean;
+            reason: string;
+        };
+        QuestionBank: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly subject_id: string;
+            readonly subject_name: string;
+            /** Format: uuid */
+            readonly course_id: string | null;
+            readonly course_name: string;
+            name: string;
+            description?: string;
+            readonly question_count: number;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        QuestionBankCreateRequest: {
+            /** Format: uuid */
+            subject_id: string;
+            /** Format: uuid */
+            course_id?: string | null;
+            name: string;
+            /** @default  */
+            description: string;
+        };
+        QuestionCreateRequest: {
+            /** Format: uuid */
+            bank_id: string;
+            question_type: components["schemas"]["QuestionTypeEnum"];
+            prompt_text: string;
+            options?: {
+                [key: string]: unknown;
+            }[];
+            correct_answer?: {
+                [key: string]: unknown;
+            };
+            /** @default MEDIUM */
+            difficulty: components["schemas"]["QuestionDifficultyEnum"];
+            /** @default  */
+            chapter: string;
+            /** @default  */
+            topic: string;
+            /** @default  */
+            explanation: string;
+            /** @default  */
+            grading_rubric: string;
+            /**
+             * Format: decimal
+             * @default 4.00
+             */
+            default_marks: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            negative_marks: string;
+            /** @default EXACT_MATCH */
+            multi_select_rule: components["schemas"]["MultiSelectRuleEnum"];
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            numeric_tolerance: string;
+            /** Format: uuid */
+            attachment_file_id?: string | null;
+        };
+        /**
+         * @description * `EASY` - Easy
+         *     * `MEDIUM` - Medium
+         *     * `HARD` - Hard
+         * @enum {string}
+         */
+        QuestionDifficultyEnum: "EASY" | "MEDIUM" | "HARD";
+        /** @description Staff-only question representation with all immutable versions. */
+        QuestionStaff: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly bank_id: string;
+            readonly bank_name: string;
+            /** Format: uuid */
+            readonly subject_id: string;
+            readonly subject_name: string;
+            chapter?: string;
+            topic?: string;
+            question_type: components["schemas"]["QuestionTypeEnum"];
+            difficulty?: components["schemas"]["QuestionDifficultyEnum"];
+            current_version_number?: number;
+            status?: components["schemas"]["LifecycleStatusEnum"];
+            readonly latest_version: components["schemas"]["QuestionVersionStaff"] | null;
+            readonly versions: components["schemas"]["QuestionVersionStaff"][];
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `SINGLE_CHOICE` - Single Choice
+         *     * `MULTI_SELECT` - Multiple Select
+         *     * `TRUE_FALSE` - True / False
+         *     * `NUMERIC` - Numeric Answer
+         *     * `SHORT_DESCRIPTIVE` - Short Descriptive
+         *     * `LONG_DESCRIPTIVE` - Long Descriptive
+         * @enum {string}
+         */
+        QuestionTypeEnum: "SINGLE_CHOICE" | "MULTI_SELECT" | "TRUE_FALSE" | "NUMERIC" | "SHORT_DESCRIPTIVE" | "LONG_DESCRIPTIVE";
+        QuestionVersionCreateRequest: {
+            prompt_text: string;
+            options?: {
+                [key: string]: unknown;
+            }[];
+            correct_answer?: {
+                [key: string]: unknown;
+            };
+            /** @default  */
+            explanation: string;
+            /** @default  */
+            grading_rubric: string;
+            /**
+             * Format: decimal
+             * @default 4.00
+             */
+            default_marks: string;
+            /**
+             * Format: decimal
+             * @default 0.00
+             */
+            negative_marks: string;
+            /** @default EXACT_MATCH */
+            multi_select_rule: components["schemas"]["MultiSelectRuleEnum"];
+            /**
+             * Format: decimal
+             * @default 0.0000
+             */
+            numeric_tolerance: string;
+        };
+        /** @description Staff-only version serializer containing answer keys and grading rubrics. */
+        QuestionVersionStaff: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly question_id: string;
+            version_number: number;
+            prompt_text: string;
+            /** Format: uuid */
+            readonly attachment_file_id: string | null;
+            options_json?: unknown;
+            correct_answer_json?: unknown;
+            explanation?: string;
+            grading_rubric?: string;
+            /** Format: decimal */
+            default_marks?: string;
+            /** Format: decimal */
+            negative_marks?: string;
+            multi_select_rule?: components["schemas"]["MultiSelectRuleEnum"];
+            /** Format: decimal */
+            numeric_tolerance?: string;
+            /** Format: date-time */
+            readonly created_at: string;
         };
         ReasonRequest: {
             /** @default  */
@@ -2540,6 +3864,96 @@ export interface components {
             /** @default  */
             client_op_id: string;
         };
+        ResourceAudienceInputRequest: {
+            scope_type: components["schemas"]["ScopeTypeEnum"];
+            /** Format: uuid */
+            branch_id?: string | null;
+            /** Format: uuid */
+            course_id?: string | null;
+            /** Format: uuid */
+            batch_id?: string | null;
+            /** Format: uuid */
+            class_session_id?: string | null;
+        };
+        ResourceCreateRequest: {
+            title: string;
+            /** Format: uuid */
+            subject_id: string;
+            /** @default NOTE */
+            resource_type: components["schemas"]["ResourceTypeEnum"];
+            /** @default  */
+            description: string;
+            /** @default  */
+            chapter: string;
+            /** @default  */
+            topic: string;
+            /** Format: uuid */
+            branch_id?: string | null;
+            /** Format: uuid */
+            course_id?: string | null;
+            /** Format: uuid */
+            category_id?: string | null;
+            /** Format: uuid */
+            class_session_id?: string | null;
+            /** Format: uuid */
+            file_asset_id?: string | null;
+            /** @default  */
+            external_url: string;
+            /** @default true */
+            allow_offline_download: boolean;
+            /** @default 30 */
+            offline_ttl_days: number;
+            /** @default false */
+            publish_now: boolean;
+            audiences: components["schemas"]["ResourceAudienceInputRequest"][];
+        };
+        /**
+         * @description * `NOTE` - Study Notes
+         *     * `PDF` - PDF Document
+         *     * `WORKSHEET` - Worksheet
+         *     * `IMAGE` - Diagram / Image
+         *     * `DOCUMENT` - Document
+         *     * `EXTERNAL_LINK` - Validated External Link
+         *     * `REFERENCE` - Reference Material
+         * @enum {string}
+         */
+        ResourceTypeEnum: "NOTE" | "PDF" | "WORKSHEET" | "IMAGE" | "DOCUMENT" | "EXTERNAL_LINK" | "REFERENCE";
+        ResourceVersionCreateRequest: {
+            /** Format: uuid */
+            file_asset_id?: string | null;
+            /** @default  */
+            external_url: string;
+            /** @default  */
+            change_notes: string;
+        };
+        ResultPublication: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly exam_id: string;
+            /** Format: uuid */
+            readonly exam_version_id: string;
+            publication_version: number;
+            published_count?: number;
+            notes?: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        ResultRevision: {
+            /** Format: uuid */
+            readonly id: string;
+            revision_version: number;
+            /** Format: decimal */
+            previous_marks?: string | null;
+            /** Format: decimal */
+            revised_marks: string;
+            previous_outcome: string;
+            revised_outcome: string;
+            reason: string;
+            readonly amended_by_email: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
         /**
          * @description * `PHYSICAL` - Physical Classroom
          *     * `LAB` - Laboratory
@@ -2559,6 +3973,14 @@ export interface components {
             default_features?: unknown;
             is_active?: boolean;
         };
+        /**
+         * @description * `BRANCH` - Branch
+         *     * `COURSE` - Course
+         *     * `BATCH` - Batch
+         *     * `CLASS_SESSION` - Class Session
+         * @enum {string}
+         */
+        ScopeTypeEnum: "BRANCH" | "COURSE" | "BATCH" | "CLASS_SESSION";
         SelectMembershipRequest: {
             /** Format: uuid */
             membership_id: string;
@@ -2581,6 +4003,57 @@ export interface components {
          * @enum {string}
          */
         SourceEnum: "WALK_IN" | "PHONE" | "WEBSITE" | "REFERRAL" | "CAMPAIGN" | "OTHER";
+        StaffAttemptAnswer: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly version_item_id: string;
+            readonly question_type: string;
+            readonly prompt_text: string;
+            /** Format: decimal */
+            readonly max_marks: string;
+            readonly grading_rubric: string;
+            readonly correct_answer_json: unknown;
+            selected_option_ids_json?: unknown;
+            numeric_answer_text?: string;
+            descriptive_answer_text?: string;
+            /** Format: decimal */
+            auto_marks_awarded?: string | null;
+            /** Format: decimal */
+            manual_marks_awarded?: string | null;
+            /** Format: decimal */
+            final_marks_awarded?: string | null;
+            grading_explanation?: string;
+            is_manually_graded?: boolean;
+            readonly manual_grading_records: components["schemas"]["ManualGradingRecord"][];
+        };
+        StaffAttemptQueue: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly exam_id: string;
+            /** Format: uuid */
+            readonly exam_version_id: string;
+            /** Format: uuid */
+            readonly student_profile_id: string;
+            readonly student_name: string;
+            readonly admission_number: string;
+            attempt_number: number;
+            status?: components["schemas"]["ExamAttemptStatusEnum"];
+            /** Format: date-time */
+            started_at: string;
+            /** Format: date-time */
+            server_deadline_at: string;
+            /** Format: date-time */
+            submitted_at?: string | null;
+            /** Format: decimal */
+            objective_marks?: string;
+            /** Format: decimal */
+            manual_marks?: string;
+            /** Format: decimal */
+            total_marks_obtained?: string | null;
+            readonly answers: components["schemas"]["StaffAttemptAnswer"][];
+        };
         StaffCheckInRequest: {
             /** Format: uuid */
             branch_id: string;
@@ -2656,6 +4129,33 @@ export interface components {
             /** @default false */
             verify_guardian_immediately: boolean;
         };
+        /** @description STRICT Student/Guardian serializer — omits private_examiner_notes & gates answer-key review. */
+        StudentExamResult: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly exam_id: string;
+            readonly exam_title: string;
+            readonly subject_name: string;
+            readonly student_name: string;
+            result_status?: components["schemas"]["ExamResultStatusEnum"];
+            outcome?: components["schemas"]["ExamResultOutcomeEnum"];
+            /** Format: decimal */
+            max_marks: string;
+            /** Format: decimal */
+            obtained_marks?: string | null;
+            /** Format: decimal */
+            percentage?: string | null;
+            grade_label?: string;
+            approved_feedback?: string;
+            publication_version?: number;
+            /** Format: date-time */
+            published_at?: string | null;
+            readonly revisions: components["schemas"]["ResultRevision"][];
+            readonly question_review: {
+                [key: string]: unknown;
+            }[];
+        };
         /**
          * @description * `ACTIVE` - Active
          *     * `ON_HOLD` - On Hold
@@ -2667,6 +4167,40 @@ export interface components {
         SubjectCreateRequest: {
             code: string;
             name: string;
+        };
+        SubmissionDraftRequest: {
+            answer_text: string;
+        };
+        /**
+         * @description * `TEXT` - Text Answer
+         *     * `FILE` - File Attachment
+         *     * `BOTH` - Text and/or File
+         * @enum {string}
+         */
+        SubmissionFormatEnum: "TEXT" | "FILE" | "BOTH";
+        SubmissionGradeRequest: {
+            /** Format: decimal */
+            marks_obtained?: string | null;
+            /** @default  */
+            student_feedback: string;
+            /** @default  */
+            private_grader_notes: string;
+            /** @default false */
+            publish_feedback: boolean;
+        };
+        SubmissionReturnRequest: {
+            student_feedback: string;
+            /** @default  */
+            private_grader_notes: string;
+        };
+        SubmissionSubmitRequest: {
+            idempotency_key: string;
+            /** @default  */
+            answer_text: string;
+            attachment_file_ids?: string[];
+        };
+        SubmitAttemptRequestRequest: {
+            idempotency_key: string;
         };
         SupportGrantCreateRequest: {
             /** Format: uuid */
@@ -2751,6 +4285,13 @@ export interface components {
             effective_to?: string | null;
             /** @default PHYSICAL */
             teaching_mode: components["schemas"]["TeachingModeEnum"];
+        };
+        UploadIntentCreateRequest: {
+            filename: string;
+            content_type: string;
+            size_bytes: number;
+            /** @default RESOURCE */
+            purpose: components["schemas"]["PurposeEnum"];
         };
     };
     responses: never;
@@ -4509,6 +6050,990 @@ export interface operations {
             };
         };
     };
+    assessments_attempt_answer_grade: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_answer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManualGradeInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManualGradeInputRequest"];
+                "multipart/form-data": components["schemas"]["ManualGradeInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffAttemptQueue"];
+                };
+            };
+        };
+    };
+    assessments_attempt_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assessments_attempt_autosave: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutosaveRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AutosaveRequestRequest"];
+                "multipart/form-data": components["schemas"]["AutosaveRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assessments_attempt_event_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttemptEventInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AttemptEventInputRequest"];
+                "multipart/form-data": components["schemas"]["AttemptEventInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assessments_attempt_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitAttemptRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SubmitAttemptRequestRequest"];
+                "multipart/form-data": components["schemas"]["SubmitAttemptRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assessments_banks_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionBank"][];
+                };
+            };
+        };
+    };
+    assessments_banks_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionBankCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["QuestionBankCreateRequest"];
+                "multipart/form-data": components["schemas"]["QuestionBankCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionBank"];
+                };
+            };
+        };
+    };
+    assessments_exams_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assessments_exams_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ExamCreateRequest"];
+                "multipart/form-data": components["schemas"]["ExamCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamStaff"];
+                };
+            };
+        };
+    };
+    assessments_exams_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exam_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assessments_accommodations_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exam_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamAccommodation"][];
+                };
+            };
+        };
+    };
+    assessments_accommodations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exam_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamAccommodationInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ExamAccommodationInputRequest"];
+                "multipart/form-data": components["schemas"]["ExamAccommodationInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamAccommodation"];
+                };
+            };
+        };
+    };
+    assessments_exam_attempts_queue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exam_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffAttemptQueue"][];
+                };
+            };
+        };
+    };
+    assessments_exams_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exam_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamVersionStaff"];
+                };
+            };
+        };
+    };
+    assessments_results_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exam_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PublishResultsInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PublishResultsInputRequest"];
+                "multipart/form-data": components["schemas"]["PublishResultsInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultPublication"];
+                };
+            };
+        };
+    };
+    assessments_attempt_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exam_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assessments_my_progress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assessments_my_results_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentExamResult"][];
+                };
+            };
+        };
+    };
+    assessments_my_results_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                result_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentExamResult"];
+                };
+            };
+        };
+    };
+    assessments_questions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionStaff"][];
+                };
+            };
+        };
+    };
+    assessments_questions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["QuestionCreateRequest"];
+                "multipart/form-data": components["schemas"]["QuestionCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionStaff"];
+                };
+            };
+        };
+    };
+    assessments_question_versions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionVersionCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["QuestionVersionCreateRequest"];
+                "multipart/form-data": components["schemas"]["QuestionVersionCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionVersionStaff"];
+                };
+            };
+        };
+    };
+    assessments_results_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamResultStaff"][];
+                };
+            };
+        };
+    };
+    assessments_results_amend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                result_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AmendResultInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AmendResultInputRequest"];
+                "multipart/form-data": components["schemas"]["AmendResultInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assessments_ward_progress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_membership_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assessments_ward_results_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_membership_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentExamResult"][];
+                };
+            };
+        };
+    };
+    assessments_ward_results_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                result_id: string;
+                student_membership_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentExamResult"];
+                };
+            };
+        };
+    };
+    assignments_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignmentCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AssignmentCreateRequest"];
+                "multipart/form-data": components["schemas"]["AssignmentCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assignment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assignment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_close: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assignment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_my_submission_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assignment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_my_submission_draft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assignment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionDraftRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SubmissionDraftRequest"];
+                "multipart/form-data": components["schemas"]["SubmissionDraftRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assignment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_submissions_queue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assignment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assignment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionSubmitRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SubmissionSubmitRequest"];
+                "multipart/form-data": components["schemas"]["SubmissionSubmitRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_submission_grade: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                submission_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SubmissionGradeRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SubmissionGradeRequest"];
+                "multipart/form-data": components["schemas"]["SubmissionGradeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_submission_publish_feedback: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                submission_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_submission_return: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                submission_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmissionReturnRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SubmissionReturnRequest"];
+                "multipart/form-data": components["schemas"]["SubmissionReturnRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    assignments_guardian_ward: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_membership_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     attendance_student_corrections_list: {
         parameters: {
             query?: never;
@@ -5044,6 +7569,365 @@ export interface operations {
                 "application/json": components["schemas"]["PatchedBranchUpdateRequest"];
                 "application/x-www-form-urlencoded": components["schemas"]["PatchedBranchUpdateRequest"];
                 "multipart/form-data": components["schemas"]["PatchedBranchUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_files_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_file_download: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                file_asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    content_file_download_grant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                file_asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_file_quarantine_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                file_asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuarantineReviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["QuarantineReviewRequest"];
+                "multipart/form-data": components["schemas"]["QuarantineReviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_file_signed_download: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grant_token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    content_student_offline_manifest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_resources_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_resources_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResourceCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ResourceCreateRequest"];
+                "multipart/form-data": components["schemas"]["ResourceCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_resource_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resource_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_resource_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resource_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_resource_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resource_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_resource_versions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                resource_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ResourceVersionCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ResourceVersionCreateRequest"];
+                "multipart/form-data": components["schemas"]["ResourceVersionCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_storage_usage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_upload_intents_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UploadIntentCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UploadIntentCreateRequest"];
+                "multipart/form-data": components["schemas"]["UploadIntentCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    content_upload_intent_complete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                intent_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": string;
+                "application/x-www-form-urlencoded": string;
+                "application/json": string;
             };
         };
         responses: {
@@ -5833,6 +8717,27 @@ export interface operations {
         };
     };
     institute_permissions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    reports_academics: {
         parameters: {
             query?: never;
             header?: never;

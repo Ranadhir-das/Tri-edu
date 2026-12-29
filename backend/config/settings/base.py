@@ -201,8 +201,8 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "EdTech Platform API",
-    "DESCRIPTION": "Commercial Multi-Tenant Coaching ERP + LMS + Live Teaching Platform API (Gate F Coaching ERP Core)",
-    "VERSION": "1.1.0",
+    "DESCRIPTION": "Commercial Multi-Tenant Coaching ERP + LMS + Assessments API (Gate G LMS & Examinations)",
+    "VERSION": "1.2.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SCHEMA_PATH_PREFIX": "/api/v1",
     "COMPONENT_SPLIT_REQUEST": True,
@@ -219,6 +219,17 @@ SPECTACULAR_SETTINGS = {
         "StudentAttendanceStatusEnum": "modules.attendance.models.StudentAttendanceRecord.Status",
         "FileScanStatusEnum": "modules.content.models.FileAsset.ScanStatus",
         "ResourceStatusEnum": "modules.content.models.Resource.Status",
+        "AssignmentStatusEnum": "modules.assignments.models.Assignment.Status",
+        "SubmissionStatusEnum": "modules.assignments.models.Submission.Status",
+        "QuestionTypeEnum": "modules.assessments.models.Question.QuestionType",
+        "QuestionDifficultyEnum": "modules.assessments.models.Question.Difficulty",
+        "MultiSelectRuleEnum": "modules.assessments.models.QuestionVersion.MultiSelectRule",
+        "ExamTypeEnum": "modules.assessments.models.Exam.ExamType",
+        "ExamStatusEnum": "modules.assessments.models.Exam.Status",
+        "ExamAttemptStatusEnum": "modules.assessments.models.ExamAttempt.Status",
+        "AttemptEventTypeEnum": "modules.assessments.models.AttemptEvent.EventType",
+        "ExamResultStatusEnum": "modules.assessments.models.ExamResult.ResultStatus",
+        "ExamResultOutcomeEnum": "modules.assessments.models.ExamResult.Outcome",
     },
 }
 

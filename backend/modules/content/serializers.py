@@ -175,6 +175,7 @@ class ResourceSerializer(serializers.ModelSerializer):
     created_by_name = serializers.CharField(source="created_by.full_name", read_only=True)
     current_file_summary = serializers.SerializerMethodField()
     audiences = ResourceAudienceSerializer(many=True, read_only=True)
+    versions = ResourceVersionSerializer(many=True, read_only=True)
 
     class Meta:
         model = Resource
@@ -205,6 +206,7 @@ class ResourceSerializer(serializers.ModelSerializer):
             "published_at",
             "archived_at",
             "audiences",
+            "versions",
             "created_at",
         ]
         read_only_fields = fields

@@ -4,7 +4,6 @@ from modules.assignments.views import (
     AssignmentArchiveView,
     AssignmentCloseView,
     AssignmentDetailView,
-    AssignmentListCreateView,
     AssignmentPublishView,
     AssignmentSubmissionsQueueView,
     GuardianWardHomeworkView,
@@ -16,7 +15,6 @@ from modules.assignments.views import (
 )
 
 urlpatterns = [
-    path("", AssignmentListCreateView.as_view(), name="assignments-list"),
     path("<uuid:assignment_id>", AssignmentDetailView.as_view(), name="assignments-detail"),
     path("<uuid:assignment_id>/publish", AssignmentPublishView.as_view(), name="assignments-publish"),
     path("<uuid:assignment_id>/close", AssignmentCloseView.as_view(), name="assignments-close"),

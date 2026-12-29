@@ -26,6 +26,7 @@ urlpatterns = [
     path("api/v1/institutes/current/content/", include("modules.content.urls")),
     path("api/v1/institutes/current/assignments", AssignmentListCreateView.as_view(), name="assignments-root"),
     path("api/v1/institutes/current/assignments/", include("modules.assignments.urls")),
+    path("api/v1/institutes/current/assessments/", include("modules.assessments.urls")),
     path("api/v1/institutes/current/reports/", include("modules.reports.urls")),
 ]
 
