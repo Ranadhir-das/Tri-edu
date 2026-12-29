@@ -18,6 +18,7 @@ urlpatterns = [
     path("api/v1/institutes/current/admissions/", include("modules.admissions.urls")),
     path("api/v1/institutes/current/academics/", include("modules.academics.urls")),
     path("api/v1/institutes/current/attendance/", include("modules.attendance.urls")),
+    path("api/v1/institutes/current/finance/", include("modules.billing.urls")),
 ]
 
 if getattr(settings, "EXPOSE_OPENAPI_SCHEMA", False):

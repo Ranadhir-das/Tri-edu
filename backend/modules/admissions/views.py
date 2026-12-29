@@ -276,13 +276,9 @@ class StudentDetailView(APIView):
             # Financial details are strictly hidden unless actor holds explicit finance staff permissions
             finance_summary: dict[str, Any] | None = None
             if has_finance_staff_access(ctx):
-                finance_summary = {
-                    "permitted": True,
-                    "total_payable": "0.00",
-                    "total_paid": "0.00",
-                    "outstanding_balance": "0.00",
-                    "currency": ctx.institute.currency,
-                }
+                from modules.billing.services import get_student_finance_summary_totals
+
+                finance_summary = get_student_finance_summary_totals(ctx.institute.id, student.id)
 
             return api_response(
                 {
