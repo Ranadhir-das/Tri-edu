@@ -2175,6 +2175,246 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/institutes/current/live-classes/rooms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["institutes_current_live_classes_rooms_list"];
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["institutes_current_live_classes_rooms_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/attendance-reconcile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["institutes_current_live_classes_rooms_attendance_reconcile_retrieve"];
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_attendance_reconcile_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_chat_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/chat/{message_id}/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_chat_delete_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/controls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["institutes_current_live_classes_rooms_controls_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_end_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/hands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_hands_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/hands/{hand_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_hands_resolve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/join-token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_join_token_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/participants/{membership_id}/moderate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_participants_moderate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/presence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_presence_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/recording": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_recording_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/institutes/current/live-classes/rooms/{room_id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["institutes_current_live_classes_rooms_start_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/institutes/current/memberships": {
         parameters: {
             query?: never;
@@ -2694,6 +2934,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/webhooks/livekit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Unauthenticated endpoint authenticated strictly via LiveKit HS256 JWT + raw-body SHA-256. */
+        post: operations["webhooks_livekit_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -2792,8 +3049,14 @@ export interface components {
             /** @default false */
             publish_now: boolean;
         };
+        /**
+         * @description * `FOCUS_LOST_DISCLOSED` - FOCUS_LOST_DISCLOSED
+         *     * `RECONNECTED` - RECONNECTED
+         * @enum {string}
+         */
+        AttemptEventInputEventTypeEnum: "FOCUS_LOST_DISCLOSED" | "RECONNECTED";
         AttemptEventInputRequest: {
-            event_type: components["schemas"]["EventTypeEnum"];
+            event_type: components["schemas"]["AttemptEventInputEventTypeEnum"];
             metadata?: {
                 [key: string]: unknown;
             };
@@ -2936,6 +3199,13 @@ export interface components {
             /** @default PHYSICAL */
             room_type: components["schemas"]["RoomTypeEnum"];
         };
+        /**
+         * @description * `web` - web
+         *     * `android` - android
+         *     * `ios` - ios
+         * @enum {string}
+         */
+        ClientPlatformEnum: "web" | "android" | "ios";
         /**
          * @description * `MOBILE_ANDROID` - MOBILE_ANDROID
          *     * `MOBILE_IOS` - MOBILE_IOS
@@ -3084,12 +3354,6 @@ export interface components {
             /** Format: date */
             effective_date?: string | null;
         };
-        /**
-         * @description * `FOCUS_LOST_DISCLOSED` - FOCUS_LOST_DISCLOSED
-         *     * `RECONNECTED` - RECONNECTED
-         * @enum {string}
-         */
-        EventTypeEnum: "FOCUS_LOST_DISCLOSED" | "RECONNECTED";
         ExamAccommodation: {
             /** Format: uuid */
             readonly id: string;
@@ -3444,6 +3708,295 @@ export interface components {
          * @enum {string}
          */
         LifecycleStatusEnum: "DRAFT" | "ACTIVE" | "ARCHIVED";
+        LiveAttendanceRecommendation: {
+            /** Format: uuid */
+            enrollment_id: string;
+            /** Format: uuid */
+            student_profile_id: string;
+            student_name: string;
+            admission_number: string;
+            join_count: number;
+            reconnect_count: number;
+            attended_seconds: number;
+            /** Format: double */
+            presence_pct: number;
+            was_kicked: boolean;
+            recommended_status: string;
+            rationale: string;
+        };
+        LiveAttendanceReconcileRequestRequest: {
+            /** @default false */
+            apply_to_draft: boolean;
+        };
+        LiveAttendanceReconcileResponse: {
+            /** Format: uuid */
+            room_id: string;
+            /** Format: uuid */
+            class_session_id: string;
+            room_status: string;
+            room_duration_seconds: number;
+            min_attendance_duration_pct: number;
+            applied_to_draft: boolean;
+            /** Format: uuid */
+            register_id: string | null;
+            register_status: string | null;
+            teacher_finalization_required: boolean;
+            recommendations: components["schemas"]["LiveAttendanceRecommendation"][];
+        };
+        LiveChatCreateRequest: {
+            body: string;
+        };
+        LiveChatDeleteRequest: {
+            /** @default  */
+            reason: string;
+        };
+        LiveChatMessage: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly sender_membership_id: string;
+            sender_display_name: string;
+            sender_role: components["schemas"]["LiveParticipantRoleEnum"];
+            readonly body: string;
+            is_deleted?: boolean;
+            deletion_reason?: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        LiveHandRaise: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly participant_membership_id: string;
+            participant_display_name: string;
+            status?: components["schemas"]["LiveHandRaiseStatusEnum"];
+            note?: string;
+            /** Format: date-time */
+            raised_at: string;
+            /** Format: date-time */
+            resolved_at?: string | null;
+        };
+        LiveHandRaiseCreateRequest: {
+            /** @default true */
+            raise_hand: boolean;
+            /** @default  */
+            note: string;
+        };
+        /**
+         * @description * `RAISED` - Raised
+         *     * `CALLED_ON` - Called On
+         *     * `LOWERED` - Lowered
+         *     * `DISMISSED` - Dismissed
+         * @enum {string}
+         */
+        LiveHandRaiseStatusEnum: "RAISED" | "CALLED_ON" | "LOWERED" | "DISMISSED";
+        /**
+         * @description * `CALL_ON` - CALL_ON
+         *     * `DISMISS` - DISMISS
+         * @enum {string}
+         */
+        LiveHandResolveActionEnum: "CALL_ON" | "DISMISS";
+        LiveHandResolveRequest: {
+            action: components["schemas"]["LiveHandResolveActionEnum"];
+        };
+        LiveJoinTokenRequestRequest: {
+            /** @default web */
+            client_platform: components["schemas"]["ClientPlatformEnum"];
+        };
+        LiveJoinTokenResponse: {
+            /** Format: uuid */
+            room_id: string;
+            livekit_room_name: string;
+            ws_url: string;
+            livekit_mode: string;
+            token: string;
+            token_jti: string;
+            participant_identity: string;
+            participant_role: string;
+            /** Format: date-time */
+            issued_at: string;
+            /** Format: date-time */
+            expires_at: string;
+            grants: {
+                [key: string]: unknown;
+            };
+        };
+        /**
+         * @description * `ROOM_STARTED` - Room Started
+         *     * `ROOM_ENDED` - Room Ended
+         *     * `ROOM_CANCELLED` - Room Cancelled
+         *     * `MUTE_AUDIO` - Mute Participant Audio
+         *     * `UNMUTE_AUDIO` - Allow Participant Audio
+         *     * `MUTE_VIDEO` - Mute Participant Video
+         *     * `KICK_PARTICIPANT` - Kick Participant
+         *     * `REVOKE_MEMBERSHIP_ACCESS` - Revoke Live Access on Suspension
+         *     * `TOGGLE_CHAT` - Toggle Classroom Chat
+         *     * `TOGGLE_STUDENT_MIC` - Toggle Student Mic Policy
+         *     * `TOGGLE_STUDENT_CAM` - Toggle Student Camera Policy
+         *     * `DELETE_CHAT_MESSAGE` - Delete Chat Message
+         *     * `CALL_ON_HAND` - Call On Raised Hand
+         *     * `DISMISS_HAND` - Dismiss Raised Hand
+         *     * `ATTENDANCE_RECONCILED` - Online Attendance Reconciled to Draft
+         *     * `RECORDING_EGRESS_DENIED` - Recording Egress Denied / Deferred
+         * @enum {string}
+         */
+        LiveModerationActionEnum: "ROOM_STARTED" | "ROOM_ENDED" | "ROOM_CANCELLED" | "MUTE_AUDIO" | "UNMUTE_AUDIO" | "MUTE_VIDEO" | "KICK_PARTICIPANT" | "REVOKE_MEMBERSHIP_ACCESS" | "TOGGLE_CHAT" | "TOGGLE_STUDENT_MIC" | "TOGGLE_STUDENT_CAM" | "DELETE_CHAT_MESSAGE" | "CALL_ON_HAND" | "DISMISS_HAND" | "ATTENDANCE_RECONCILED" | "RECORDING_EGRESS_DENIED";
+        LiveModerationEvent: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly actor_name: string;
+            /** Format: uuid */
+            readonly target_membership_id: string | null;
+            action_type: components["schemas"]["LiveModerationActionEnum"];
+            reason?: string;
+            metadata?: unknown;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `MUTE_AUDIO` - MUTE_AUDIO
+         *     * `UNMUTE_AUDIO` - UNMUTE_AUDIO
+         *     * `MUTE_VIDEO` - MUTE_VIDEO
+         *     * `KICK_PARTICIPANT` - KICK_PARTICIPANT
+         * @enum {string}
+         */
+        LiveParticipantModerateActionEnum: "MUTE_AUDIO" | "UNMUTE_AUDIO" | "MUTE_VIDEO" | "KICK_PARTICIPANT";
+        LiveParticipantModerateRequest: {
+            action: components["schemas"]["LiveParticipantModerateActionEnum"];
+            /** @default  */
+            reason: string;
+        };
+        /**
+         * @description * `HOST` - Host Teacher
+         *     * `CO_HOST` - Authorized Co-Host
+         *     * `STUDENT` - Enrolled Student
+         * @enum {string}
+         */
+        LiveParticipantRoleEnum: "HOST" | "CO_HOST" | "STUDENT";
+        LiveParticipantSession: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly membership_id: string;
+            participant_identity: string;
+            display_name: string;
+            participant_role: components["schemas"]["LiveParticipantRoleEnum"];
+            /** Format: date-time */
+            first_joined_at?: string | null;
+            /** Format: date-time */
+            last_joined_at?: string | null;
+            /** Format: date-time */
+            last_left_at?: string | null;
+            is_connected?: boolean;
+            join_count?: number;
+            reconnect_count?: number;
+            total_duration_seconds?: number;
+            is_audio_muted_by_host?: boolean;
+            is_video_muted_by_host?: boolean;
+            was_kicked?: boolean;
+            /** Format: date-time */
+            kicked_at?: string | null;
+            kicked_reason?: string;
+        };
+        /**
+         * @description * `JOINED` - JOINED
+         *     * `RECONNECTED` - RECONNECTED
+         *     * `HEARTBEAT` - HEARTBEAT
+         *     * `LEFT` - LEFT
+         * @enum {string}
+         */
+        LivePresenceEventEventTypeEnum: "JOINED" | "RECONNECTED" | "HEARTBEAT" | "LEFT";
+        LivePresenceEventRequest: {
+            event_type: components["schemas"]["LivePresenceEventEventTypeEnum"];
+        };
+        LiveRoom: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly class_session_id: string;
+            /** Format: uuid */
+            readonly branch_id: string;
+            readonly branch_name: string;
+            /** Format: uuid */
+            readonly batch_id: string;
+            readonly batch_name: string;
+            readonly batch_code: string;
+            /** Format: uuid */
+            readonly subject_id: string;
+            readonly subject_name: string;
+            readonly teaching_mode: string;
+            /** Format: uuid */
+            readonly host_teacher_membership_id: string;
+            readonly host_teacher_name: string;
+            livekit_room_name: string;
+            title: string;
+            status?: components["schemas"]["LiveRoomStatusEnum"];
+            /** Format: date-time */
+            scheduled_start_at: string;
+            /** Format: date-time */
+            scheduled_end_at: string;
+            /** Format: date-time */
+            started_at?: string | null;
+            /** Format: date-time */
+            ended_at?: string | null;
+            chat_enabled?: boolean;
+            student_mic_allowed?: boolean;
+            student_camera_allowed?: boolean;
+            screen_share_allowed?: boolean;
+            min_attendance_duration_pct?: number;
+            recording_opt_in?: boolean;
+            recording_retention_days?: number;
+            max_participants?: number;
+            /** Format: date-time */
+            attendance_reconciled_at?: string | null;
+            cancellation_reason?: string;
+            readonly livekit_mode: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        LiveRoomCancelRequest: {
+            /** @default  */
+            reason: string;
+        };
+        LiveRoomCreateRequest: {
+            /** Format: uuid */
+            class_session_id: string;
+            /** @default  */
+            title: string;
+            /** @default true */
+            chat_enabled: boolean;
+            /** @default false */
+            student_mic_allowed: boolean;
+            /** @default false */
+            student_camera_allowed: boolean;
+            /** @default true */
+            screen_share_allowed: boolean;
+            /** @default 60 */
+            min_attendance_duration_pct: number;
+            /** @default false */
+            recording_opt_in: boolean;
+            /** @default 30 */
+            recording_retention_days: number;
+            /** @default 120 */
+            max_participants: number;
+        };
+        LiveRoomDetailBundle: {
+            room: components["schemas"]["LiveRoom"];
+            is_host: boolean;
+            livekit_mode: string;
+            participants: components["schemas"]["LiveParticipantSession"][];
+            chat_messages: components["schemas"]["LiveChatMessage"][];
+            hand_raises: components["schemas"]["LiveHandRaise"][];
+            moderation_events: components["schemas"]["LiveModerationEvent"][];
+        };
+        /**
+         * @description * `SCHEDULED` - Scheduled
+         *     * `LIVE` - Live
+         *     * `ENDED` - Ended
+         *     * `CANCELLED` - Cancelled
+         * @enum {string}
+         */
+        LiveRoomStatusEnum: "SCHEDULED" | "LIVE" | "ENDED" | "CANCELLED";
         LoginRequestRequest: {
             /** Format: email */
             email: string;
@@ -3576,6 +4129,12 @@ export interface components {
             currency?: string;
             contact_email?: string;
             contact_phone?: string;
+        };
+        PatchedLiveRoomControlsUpdateRequest: {
+            chat_enabled?: boolean;
+            student_mic_allowed?: boolean;
+            student_camera_allowed?: boolean;
+            screen_share_allowed?: boolean;
         };
         PatchedMembershipUpdateRequest: {
             status?: components["schemas"]["MembershipStatusEnum"];
@@ -8438,6 +8997,430 @@ export interface operations {
             };
         };
     };
+    institutes_current_live_classes_rooms_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveRoom"][];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LiveRoomCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LiveRoomCreateRequest"];
+                "multipart/form-data": components["schemas"]["LiveRoomCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveRoom"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveRoomDetailBundle"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_attendance_reconcile_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveAttendanceReconcileResponse"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_attendance_reconcile_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["LiveAttendanceReconcileRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LiveAttendanceReconcileRequestRequest"];
+                "multipart/form-data": components["schemas"]["LiveAttendanceReconcileRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveAttendanceReconcileResponse"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["LiveRoomCancelRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LiveRoomCancelRequest"];
+                "multipart/form-data": components["schemas"]["LiveRoomCancelRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveRoom"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_chat_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LiveChatCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LiveChatCreateRequest"];
+                "multipart/form-data": components["schemas"]["LiveChatCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveChatMessage"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_chat_delete_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                message_id: string;
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["LiveChatDeleteRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LiveChatDeleteRequest"];
+                "multipart/form-data": components["schemas"]["LiveChatDeleteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveChatMessage"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_controls_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedLiveRoomControlsUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedLiveRoomControlsUpdateRequest"];
+                "multipart/form-data": components["schemas"]["PatchedLiveRoomControlsUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveRoom"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_end_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveRoom"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_hands_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["LiveHandRaiseCreateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LiveHandRaiseCreateRequest"];
+                "multipart/form-data": components["schemas"]["LiveHandRaiseCreateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveHandRaise"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_hands_resolve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                hand_id: string;
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LiveHandResolveRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LiveHandResolveRequest"];
+                "multipart/form-data": components["schemas"]["LiveHandResolveRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveHandRaise"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_join_token_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["LiveJoinTokenRequestRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LiveJoinTokenRequestRequest"];
+                "multipart/form-data": components["schemas"]["LiveJoinTokenRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveJoinTokenResponse"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_participants_moderate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                membership_id: string;
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LiveParticipantModerateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LiveParticipantModerateRequest"];
+                "multipart/form-data": components["schemas"]["LiveParticipantModerateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveParticipantSession"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_presence_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LivePresenceEventRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LivePresenceEventRequest"];
+                "multipart/form-data": components["schemas"]["LivePresenceEventRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveParticipantSession"];
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_recording_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            501: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    institutes_current_live_classes_rooms_start_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                room_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveRoom"];
+                };
+            };
+        };
+    };
     institute_memberships_list: {
         parameters: {
             query?: never;
@@ -9369,6 +10352,39 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    webhooks_livekit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+                "application/x-www-form-urlencoded": {
+                    [key: string]: unknown;
+                };
+                "multipart/form-data": {
+                    [key: string]: unknown;
+                };
+            };
+        };
         responses: {
             200: {
                 headers: {

@@ -100,6 +100,8 @@ class NotificationOutboxEvent(TimestampedModel):
         EXAM_PUBLISHED = "EXAM_PUBLISHED", "Examination Published"
         RESULT_PUBLISHED = "RESULT_PUBLISHED", "Examination Result Published"
         RESULT_REVISED = "RESULT_REVISED", "Examination Result Amended"
+        LIVE_CLASS_STARTED = "LIVE_CLASS_STARTED", "Live Classroom Started"
+        LIVE_CLASS_CANCELLED = "LIVE_CLASS_CANCELLED", "Live Classroom Cancelled"
 
     class Status(models.TextChoices):
         PENDING = "PENDING", "Pending"

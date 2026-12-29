@@ -221,6 +221,55 @@ def emit_result_published_event(
     )
 
 
+def emit_live_class_event(
+    *,
+    institute_id: UUID,
+    batch_id: UUID,
+    room_id: UUID,
+    room_title: str,
+    started: bool,
+    reason: str = "",
+) -> None:
+    """Emit lock-screen-safe live classroom lifecycle notifications (zero tokens or PII)."""
+    stu_mems = list(
+        BatchEnrollment.objects.filter(
+            institute_id=institute_id,
+            batch_id=batch_id,
+            status=BatchEnrollment.Status.ACTIVE,
+        ).values_list("student_profile__membership_id", flat=True)
+    )
+    targets = {str(m) for m in stu_mems}
+    if not started:
+        for sm in stu_mems:
+            targets.update(_verified_guardian_membership_ids(institute_id, sm))
+
+    if not targets:
+        return
+    ev_type = (
+        NotificationOutboxEvent.EventType.LIVE_CLASS_STARTED
+        if started
+        else NotificationOutboxEvent.EventType.LIVE_CLASS_CANCELLED
+    )
+    label = "Live Class Started" if started else "Live Class Cancelled"
+    body = (
+        f"Live classroom '{room_title}' is now open for enrolled students."
+        if started
+        else f"Live classroom '{room_title}' was cancelled ({reason or 'Schedule updated'})."
+    )
+    enqueue_notification_event(
+        institute_id=institute_id,
+        event_type=ev_type,
+        idempotency_key=f"live-room-{'started' if started else 'cancelled'}-{room_id}",
+        in_app_title=f"{label}: {room_title}",
+        in_app_body=body,
+        push_safe_title=label,
+        push_safe_body="A scheduled live classroom status has changed. Open app for details.",
+        category=Notice.Category.ACADEMIC,
+        deep_link_path="/(student)/classes",
+        target_membership_ids=sorted(targets),
+    )
+
+
 def timezone_stamp() -> str:
     from django.utils import timezone
 

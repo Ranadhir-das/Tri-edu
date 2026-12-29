@@ -24,6 +24,25 @@ if FILE_SCANNER_BACKEND != "clamav" or not CLAMAV_HOST:  # noqa: F405
         "Production requires a real malware scanner (FILE_SCANNER_BACKEND='clamav' and CLAMAV_HOST)."
     )
 
+if LIVEKIT_ENABLED:  # noqa: F405
+    if LIVEKIT_MODE != "livekit_server":  # noqa: F405
+        raise ImproperlyConfigured(
+            "Production requires LIVEKIT_MODE='livekit_server' (local simulation is forbidden in production)."
+        )
+    if not LIVEKIT_URL or not LIVEKIT_PUBLIC_WS_URL.startswith("wss://"):  # noqa: F405
+        raise ImproperlyConfigured(
+            "Production requires LIVEKIT_URL and a TLS LIVEKIT_PUBLIC_WS_URL (wss://...) when LIVEKIT_ENABLED=true."
+        )
+    if (
+        not LIVEKIT_API_KEY  # noqa: F405
+        or len(LIVEKIT_API_SECRET) < 32  # noqa: F405
+        or "local_only" in LIVEKIT_API_KEY  # noqa: F405
+        or "local_only" in LIVEKIT_API_SECRET  # noqa: F405
+    ):
+        raise ImproperlyConfigured(
+            "Production requires non-default LIVEKIT_API_KEY and >=32-char LIVEKIT_API_SECRET."
+        )
+
 AUTH_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True

@@ -209,6 +209,16 @@ class Command(BaseCommand):
             s1_user=student_a1,
             s1_mem=s_a1_mem,
         )
+        # Seed rich idempotent Gate H fictional LiveKit Interactive Classrooms data for Institute A
+        self._seed_gate_h_live_classes(
+            inst=inst_a,
+            b1=a_b1,
+            owner=owner_a,
+            teacher_user=teacher_a,
+            teacher_mem=teacher_a_mem,
+            s1_user=student_a1,
+            s1_mem=s_a1_mem,
+        )
 
         # Institute B actors
         owner_b = _ensure_user("owner.b@demo.edtech.local", "[DEMO] Kabir Mehta (Owner B)")
@@ -223,7 +233,7 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS(
-                "Seeded synthetic Gate E + Gate F + Gate G demo fixtures across Institute A & Institute B."
+                "Seeded synthetic Gate E + Gate F + Gate G + Gate H demo fixtures across Institute A & Institute B."
             )
         )
 
@@ -933,8 +943,9 @@ class Command(BaseCommand):
             _, ver1 = publish_exam(ctx=teacher_ctx, exam_id=exam1.id)
         else:
             with rls_tenant_context(inst.id):
-                ver1 = exam1.versions.order_by("-version_number").first()
-                assert ver1 is not None
+                ver1_opt = exam1.versions.order_by("-version_number").first()
+                assert ver1_opt is not None
+                ver1 = ver1_opt
 
         with rls_tenant_context(inst.id):
             has_ex1_att = exam1.attempts.exists()
@@ -1021,3 +1032,157 @@ class Command(BaseCommand):
                 extra_minutes=10,
                 reason="Approved reading-time accessibility accommodation.",
             )
+
+    def _seed_gate_h_live_classes(
+        self,
+        *,
+        inst: Institute,
+        b1: Branch,
+        owner: User,
+        teacher_user: User,
+        teacher_mem: InstituteMembership,
+        s1_user: User,
+        s1_mem: InstituteMembership,
+    ) -> None:
+        from datetime import timedelta
+
+        from modules.academics.models import Batch, ClassSession, Subject, TimetableSlot
+        from modules.live_classes.livekit_adapter import build_opaque_participant_identity
+        from modules.live_classes.models import LiveParticipantSession, LiveRoom
+        from modules.live_classes.services import (
+            issue_live_join_token,
+            post_chat_message,
+            record_participant_presence,
+            schedule_live_room,
+            start_live_room,
+        )
+
+        teacher_ctx = RequestContext(
+            user=teacher_user,
+            request_id="seed-h-teacher",
+            institute=inst,
+            membership=teacher_mem,
+            permissions=frozenset(
+                {"live.session.host", "academics.read", "attendance.manage"}
+            ),
+            all_branches_access=False,
+            allowed_branch_ids=frozenset({b1.id}),
+        )
+
+        now = timezone.now()
+        with rls_tenant_context(inst.id):
+            phy = Subject.objects.get(institute=inst, code="PHY")
+            batch1 = Batch.objects.get(institute=inst, code="JEE-N-MORN")
+            has_live_room = LiveRoom.objects.filter(
+                institute=inst, title="Physics Live Doubt & Rotational Dynamics"
+            ).exists()
+
+        # 1. Active ONLINE Live Classroom (LIVE right now for teacher/student demos & E2E)
+        if not has_live_room:
+            with rls_tenant_context(inst.id):
+                online_sess = ClassSession.objects.create(
+                    institute=inst,
+                    branch=b1,
+                    batch=batch1,
+                    subject=phy,
+                    teacher_membership=teacher_mem,
+                    teaching_mode=TimetableSlot.TeachingMode.ONLINE,
+                    scheduled_start_at=now - timedelta(minutes=15),
+                    scheduled_end_at=now + timedelta(minutes=75),
+                    status=ClassSession.Status.SCHEDULED,
+                    topic="Physics Live Doubt & Rotational Dynamics",
+                    created_by=owner,
+                )
+            room1 = schedule_live_room(
+                ctx=teacher_ctx,
+                class_session_id=online_sess.id,
+                title="Physics Live Doubt & Rotational Dynamics",
+                chat_enabled=True,
+                student_mic_allowed=False,
+                student_camera_allowed=False,
+                min_attendance_duration_pct=60,
+            )
+            start_live_room(ctx=teacher_ctx, room_id=room1.id)
+            issue_live_join_token(ctx=teacher_ctx, room_id=room1.id, client_platform="web")
+            record_participant_presence(ctx=teacher_ctx, room_id=room1.id, event_type="JOINED")
+            post_chat_message(
+                ctx=teacher_ctx,
+                room_id=room1.id,
+                body="Welcome to Rotational Dynamics Live Doubt Session. Raise your hand or post questions in chat.",
+            )
+
+        # 2. Completed HYBRID Live Classroom with realistic multi-interval reconnect telemetry for reconciliation
+        with rls_tenant_context(inst.id):
+            has_ended_room = LiveRoom.objects.filter(
+                institute=inst, title="Physics Hybrid Problem Workshop — Completed"
+            ).exists()
+        if not has_ended_room:
+            past_start = now - timedelta(hours=3)
+            past_end = past_start + timedelta(minutes=60)
+            with rls_tenant_context(inst.id):
+                hybrid_sess = ClassSession.objects.create(
+                    institute=inst,
+                    branch=b1,
+                    batch=batch1,
+                    subject=phy,
+                    teacher_membership=teacher_mem,
+                    teaching_mode=TimetableSlot.TeachingMode.HYBRID,
+                    scheduled_start_at=past_start,
+                    scheduled_end_at=past_end,
+                    actual_start_at=past_start,
+                    actual_end_at=past_end,
+                    status=ClassSession.Status.COMPLETED,
+                    topic="Physics Hybrid Problem Workshop — Completed",
+                    created_by=owner,
+                )
+            room2 = schedule_live_room(
+                ctx=teacher_ctx,
+                class_session_id=hybrid_sess.id,
+                title="Physics Hybrid Problem Workshop — Completed",
+                min_attendance_duration_pct=60,
+            )
+            with rls_tenant_context(inst.id):
+                room2.status = LiveRoom.Status.ENDED
+                room2.started_at = past_start
+                room2.ended_at = past_end
+                room2.started_by = teacher_user
+                room2.ended_by = teacher_user
+                room2.save(
+                    update_fields=[
+                        "status",
+                        "started_at",
+                        "ended_at",
+                        "started_by",
+                        "ended_by",
+                        "updated_at",
+                    ]
+                )
+                # Student A1 joined for two non-overlapping intervals (25m + 22m = 47m / 60m = 78.33%)
+                LiveParticipantSession.objects.create(
+                    institute=inst,
+                    room=room2,
+                    membership=s1_mem,
+                    user=s1_user,
+                    participant_identity=build_opaque_participant_identity(s1_mem.id),
+                    display_name=s1_user.full_name,
+                    participant_role="STUDENT",
+                    first_joined_at=past_start + timedelta(minutes=2),
+                    last_joined_at=past_start + timedelta(minutes=34),
+                    last_left_at=past_start + timedelta(minutes=56),
+                    is_connected=False,
+                    join_count=2,
+                    reconnect_count=1,
+                    intervals_json=[
+                        {
+                            "joined_at": (past_start + timedelta(minutes=2)).isoformat(),
+                            "left_at": (past_start + timedelta(minutes=27)).isoformat(),
+                            "source": "webhook",
+                        },
+                        {
+                            "joined_at": (past_start + timedelta(minutes=34)).isoformat(),
+                            "left_at": (past_start + timedelta(minutes=56)).isoformat(),
+                            "source": "webhook",
+                        },
+                    ],
+                    total_duration_seconds=2820,
+                )

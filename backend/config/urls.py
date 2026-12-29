@@ -5,6 +5,7 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from modules.assignments.views import AssignmentListCreateView
 from modules.common.views import HealthLiveView, HealthReadyView
 from modules.identity.views import MeProfileView
+from modules.live_classes.views import LiveKitWebhookView
 from modules.notifications.views import NoticeListCreateView
 from modules.tenants.institute_views import CurrentInstituteDetailView
 
@@ -27,7 +28,9 @@ urlpatterns = [
     path("api/v1/institutes/current/assignments", AssignmentListCreateView.as_view(), name="assignments-root"),
     path("api/v1/institutes/current/assignments/", include("modules.assignments.urls")),
     path("api/v1/institutes/current/assessments/", include("modules.assessments.urls")),
+    path("api/v1/institutes/current/live-classes/", include("modules.live_classes.urls")),
     path("api/v1/institutes/current/reports/", include("modules.reports.urls")),
+    path("api/v1/webhooks/livekit", LiveKitWebhookView.as_view(), name="livekit-webhook"),
 ]
 
 if getattr(settings, "EXPOSE_OPENAPI_SCHEMA", False):

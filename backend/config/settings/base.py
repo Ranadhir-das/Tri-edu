@@ -201,8 +201,10 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "EdTech Platform API",
-    "DESCRIPTION": "Commercial Multi-Tenant Coaching ERP + LMS + Assessments API (Gate G LMS & Examinations)",
-    "VERSION": "1.2.0",
+    "DESCRIPTION": (
+        "Commercial Multi-Tenant Coaching ERP + LMS + Assessments + LiveKit Interactive Classrooms API (Gate H)"
+    ),
+    "VERSION": "1.3.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SCHEMA_PATH_PREFIX": "/api/v1",
     "COMPONENT_SPLIT_REQUEST": True,
@@ -230,6 +232,10 @@ SPECTACULAR_SETTINGS = {
         "AttemptEventTypeEnum": "modules.assessments.models.AttemptEvent.EventType",
         "ExamResultStatusEnum": "modules.assessments.models.ExamResult.ResultStatus",
         "ExamResultOutcomeEnum": "modules.assessments.models.ExamResult.Outcome",
+        "LiveRoomStatusEnum": "modules.live_classes.models.LiveRoom.Status",
+        "LiveParticipantRoleEnum": "modules.live_classes.models.LiveJoinGrant.ParticipantRole",
+        "LiveHandRaiseStatusEnum": "modules.live_classes.models.LiveHandRaise.Status",
+        "LiveModerationActionEnum": "modules.live_classes.models.LiveModerationEvent.ActionType",
     },
 }
 
@@ -250,6 +256,19 @@ CLAMAV_PORT = int(os.environ.get("CLAMAV_PORT", "3310"))
 FILE_UPLOAD_MAX_BYTES = int(os.environ.get("FILE_UPLOAD_MAX_BYTES", str(25 * 1024 * 1024)))
 FILE_UPLOAD_INTENT_TTL_SECONDS = int(os.environ.get("FILE_UPLOAD_INTENT_TTL_SECONDS", "900"))
 FILE_SIGNED_GRANT_TTL_SECONDS = int(os.environ.get("FILE_SIGNED_GRANT_TTL_SECONDS", "60"))
+
+# LiveKit Interactive Classroom Configuration (Gate H)
+# Production fails closed unless LIVEKIT_MODE='livekit_server' and real credentials are supplied.
+LIVEKIT_ENABLED = os.environ.get("LIVEKIT_ENABLED", "true").lower() == "true"
+LIVEKIT_MODE = os.environ.get("LIVEKIT_MODE", "local_simulation").strip().lower()
+LIVEKIT_URL = os.environ.get("LIVEKIT_URL", "").strip()
+LIVEKIT_PUBLIC_WS_URL = os.environ.get("LIVEKIT_PUBLIC_WS_URL", "ws://127.0.0.1:7880").strip()
+LIVEKIT_API_KEY = os.environ.get("LIVEKIT_API_KEY", "devkey_edtech_local_only").strip()
+LIVEKIT_API_SECRET = os.environ.get(
+    "LIVEKIT_API_SECRET", "devsecret_edtech_local_only_32bytes_min_key"
+).strip()
+LIVEKIT_TOKEN_TTL_SECONDS = int(os.environ.get("LIVEKIT_TOKEN_TTL_SECONDS", "300"))
+LIVEKIT_WEBHOOK_CLOCK_SKEW_SECONDS = int(os.environ.get("LIVEKIT_WEBHOOK_CLOCK_SKEW_SECONDS", "120"))
 
 # Security Headers
 X_FRAME_OPTIONS = "DENY"

@@ -308,6 +308,13 @@ def set_institute_status(
             AuthSession.objects.filter(
                 active_membership_id__in=member_ids, revoked_at__isnull=True
             ).update(revoked_at=now, revoked_reason="institute_suspended")
+        from modules.live_classes.services import revoke_live_access_for_institute
+
+        revoke_live_access_for_institute(
+            institute_id=institute.id,
+            actor_user=ctx.user,
+            reason=institute.suspended_reason,
+        )
     elif new_status == Institute.Status.ACTIVE:
         institute.suspended_reason = ""
         institute.suspended_at = None
@@ -942,6 +949,14 @@ def update_membership(
         AuthSession.objects.filter(
             active_membership_id=membership.id, revoked_at__isnull=True
         ).update(revoked_at=timezone.now(), revoked_reason="membership_revoked")
+        from modules.live_classes.services import revoke_live_access_for_membership
+
+        revoke_live_access_for_membership(
+            institute_id=ctx.institute.id,
+            membership_id=membership.id,
+            actor_user=ctx.user,
+            reason=f"membership_{status_val.lower()}",
+        )
 
     record_audit_event(
         scope=AuditEvent.Scope.TENANT,
