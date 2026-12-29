@@ -1,0 +1,127 @@
+# Database Design & PostgreSQL 18 Isolation Specification (Gate C Finalized)
+
+**Document Status:** Finalized Gate C Schema & Migration Contract  
+**Database Engine:** PostgreSQL 18 (`18.6` verified locally)  
+**Primary Keys:** UUIDv7 (`uuid.uuid7()` in Python 3.14 — monotonic B-tree locality + non-enumerable public IDs)  
+**Timestamps:** UTC `TIMESTAMPTZ` everywhere; Institute/Branch display & deadline evaluation uses explicit IANA timezone column (`Asia/Kolkata` default configurable per institute).
+
+---
+
+## 1. Dual-Role PostgreSQL Security & RLS Configuration
+
+| DB Role | Privileges | Purpose |
+| :--- | :--- | :--- |
+| **`edtech_migrator`** | Table owner, DDL (`CREATE`, `ALTER`, `INDEX`), runs `manage.py migrate` | Schema migrations and RLS policy DDL ONLY (never used by API or Celery runtime). |
+| **`edtech_app`** | `NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS`; `SELECT, INSERT, UPDATE, DELETE` on app tables (except `audit_event`: `SELECT, INSERT` only!) | Runtime Django API, Celery workers, and PostgreSQL test suite. Strictly constrained by `FORCE ROW LEVEL SECURITY`. |
+
+### Fail-Closed RLS Policy Pattern (Applied to Tenant-Owned Tables in Gate E)
+```sql
+ALTER TABLE <tenant_table> ENABLE ROW LEVEL SECURITY;
+ALTER TABLE <tenant_table> FORCE ROW LEVEL SECURITY;
+
+CREATE POLICY tenant_isolation_policy ON <tenant_table>
+    FOR ALL
+    TO edtech_app
+    USING (
+        institute_id = NULLIF(current_setting('app.current_institute_id', true), '')::uuid
+    )
+    WITH CHECK (
+        institute_id = NULLIF(current_setting('app.current_institute_id', true), '')::uuid
+    );
+```
+> **Note on Authentication & Platform Control Plane Tables:** Global identity/control tables (`identity_user`, `identity_auth_session`, `identity_account_invitation`, `identity_password_reset_token`, `identity_mfa_device`, `tenants_saas_plan`, `tenants_institute`, `tenants_permission`) are global metadata tables accessed via strict application policies. Tenant operational tables (`tenants_branch`, `tenants_role`, `tenants_role_grant`, `tenants_membership`, `tenants_branch_scope`, `tenants_tenant_subscription`, `tenants_feature_entitlement`, `tenants_tenant_setting`, `tenants_support_grant`, `identity_guardian_relationship`) enforce PostgreSQL `FORCE ROW LEVEL SECURITY` (with explicit controlled `app.platform_bypass = 'on'` ONLY inside audited platform-provisioning / login-membership-resolution transactions, strictly separate from tenant API requests!).
+
+---
+
+## 2. Gate E Implemented Entity-Relationship Diagram
+
+```mermaid
+erDiagram
+    IDENTITY_USER ||--o{ IDENTITY_AUTH_SESSION : owns
+    IDENTITY_USER ||--o{ IDENTITY_MFA_DEVICE : secures
+    IDENTITY_USER ||--o{ TENANTS_MEMBERSHIP : holds
+    TENANTS_SAAS_PLAN ||--o{ TENANTS_TENANT_SUBSCRIPTION : defines
+    TENANTS_INSTITUTE ||--o{ TENANTS_TENANT_SUBSCRIPTION : subscribes
+    TENANTS_INSTITUTE ||--o{ TENANTS_FEATURE_ENTITLEMENT : enables
+    TENANTS_INSTITUTE ||--o| TENANTS_TENANT_SETTING : configures
+    TENANTS_INSTITUTE ||--o{ TENANTS_BRANCH : operates
+    TENANTS_INSTITUTE ||--o{ TENANTS_ROLE : defines
+    TENANTS_ROLE ||--o{ TENANTS_ROLE_GRANT : grants
+    TENANTS_PERMISSION ||--o{ TENANTS_ROLE_GRANT : catalog
+    TENANTS_INSTITUTE ||--o{ TENANTS_MEMBERSHIP : contains
+    TENANTS_ROLE ||--o{ TENANTS_MEMBERSHIP : assigns
+    TENANTS_MEMBERSHIP ||--o{ TENANTS_BRANCH_SCOPE : restricts
+    TENANTS_BRANCH ||--o{ TENANTS_BRANCH_SCOPE : scopes
+    TENANTS_INSTITUTE ||--o{ IDENTITY_ACCOUNT_INVITATION : invites
+    TENANTS_INSTITUTE ||--o{ IDENTITY_GUARDIAN_RELATIONSHIP : links
+    TENANTS_INSTITUTE ||--o{ TENANTS_SUPPORT_GRANT : authorizes
+    TENANTS_INSTITUTE ||--o{ AUDIT_EVENT : records
+```
+
+---
+
+## 3. Gate E Exact Table Specifications (Implemented in Current Cycle)
+
+### 3.1 `modules/identity`
+1. **`identity_user`** (Custom `AbstractBaseUser` — **NO global `role` field**):
+   - `id UUID PK`, `email CITEXT UNIQUE NOT NULL`, `phone_e164 VARCHAR(20) NULL` (partial unique where non-null), `full_name VARCHAR(150) NOT NULL`, `password VARCHAR(255) NOT NULL` (Argon2id/PBKDF2), `is_active BOOL DEFAULT true`, `is_email_verified BOOL DEFAULT false`, `is_platform_superadmin BOOL DEFAULT false`, `is_platform_support BOOL DEFAULT false`, `is_staff BOOL DEFAULT false`, `token_version INT DEFAULT 1`, `failed_login_count INT DEFAULT 0`, `locked_until TIMESTAMPTZ NULL`, `last_login TIMESTAMPTZ NULL`, `created_at TIMESTAMPTZ`, `updated_at TIMESTAMPTZ`.
+   - Indexes: `UNIQUE (email)`, partial `UNIQUE (phone_e164) WHERE phone_e164 IS NOT NULL`, `INDEX (is_active, is_platform_superadmin)`.
+2. **`identity_mfa_device`**:
+   - `id UUID PK`, `user_id UUID FK(identity_user) UNIQUE`, `totp_secret VARCHAR(64) NOT NULL`, `is_confirmed BOOL DEFAULT false`, `recovery_code_hashes JSONB DEFAULT '[]'`, `confirmed_at TIMESTAMPTZ NULL`, `last_used_step BIGINT NULL` (prevents TOTP replay within 30s window!).
+3. **`identity_auth_session`**:
+   - `id UUID PK`, `user_id UUID FK(identity_user)`, `client_type VARCHAR(16)` (`WEB`/`MOBILE_ANDROID`/`MOBILE_IOS`), `family_id UUID NOT NULL`, `refresh_token_hash CHAR(64) UNIQUE NOT NULL`, `active_membership_id UUID NULL`, `mfa_verified_at TIMESTAMPTZ NULL`, `device_name VARCHAR(120)`, `ip_address INET NULL`, `user_agent VARCHAR(512)`, `expires_at TIMESTAMPTZ NOT NULL`, `rotated_at TIMESTAMPTZ NULL`, `revoked_at TIMESTAMPTZ NULL`, `revoked_reason VARCHAR(64) DEFAULT ''`, `created_at TIMESTAMPTZ`.
+   - Indexes: `INDEX (user_id, revoked_at) WHERE revoked_at IS NULL`, `INDEX (family_id)`, `INDEX (expires_at)`.
+4. **`identity_account_invitation`**:
+   - `id UUID PK`, `institute_id UUID NULL FK(tenants_institute)`, `email CITEXT NOT NULL`, `full_name VARCHAR(150)`, `role_id UUID NULL`, `branch_ids_json JSONB DEFAULT '[]'`, `token_hash CHAR(64) UNIQUE NOT NULL`, `invited_by_id UUID FK(identity_user)`, `status VARCHAR(24)` (`PENDING`/`ACCEPTED`/`EXPIRED`/`REVOKED`), `expires_at TIMESTAMPTZ NOT NULL`, `accepted_at TIMESTAMPTZ NULL`, `accepted_by_id UUID NULL`, `created_at TIMESTAMPTZ`.
+   - Index: `INDEX (email, status)`, `INDEX (institute_id, status)`.
+5. **`identity_password_reset_token`**:
+   - `id UUID PK`, `user_id UUID FK(identity_user)`, `token_hash CHAR(64) UNIQUE NOT NULL`, `expires_at TIMESTAMPTZ NOT NULL`, `used_at TIMESTAMPTZ NULL`, `created_at TIMESTAMPTZ`.
+6. **`identity_guardian_relationship`** *(Foundation model in Gate E; full admissions/verification operational UI in Gate F — Tenant-Scoped + RLS)*:
+   - `id UUID PK`, `institute_id UUID NOT NULL FK(tenants_institute)`, `guardian_membership_id UUID NOT NULL`, `student_membership_id UUID NOT NULL`, `relationship_type VARCHAR(32)`, `status VARCHAR(32)` (`PENDING_VERIFICATION`/`VERIFIED`/`REJECTED`/`REVOKED`), `is_restricted BOOL DEFAULT false`, `effective_from DATE NULL`, `effective_to DATE NULL`, `verified_by_id UUID NULL`, `verified_at TIMESTAMPTZ NULL`, `revoked_at TIMESTAMPTZ NULL`, `created_at TIMESTAMPTZ`, `updated_at TIMESTAMPTZ`.
+   - Constraints: Composite tenant FKs `(institute_id, guardian_membership_id)` & `(institute_id, student_membership_id)` → `tenants_membership(institute_id, id)`; `CHECK (guardian_membership_id <> student_membership_id)`; partial `UNIQUE (institute_id, guardian_membership_id, student_membership_id) WHERE status IN ('PENDING_VERIFICATION', 'VERIFIED')`.
+
+### 3.2 `modules/tenants`
+1. **`tenants_saas_plan`** (Global): `id UUID PK`, `code VARCHAR(64) UNIQUE`, `name VARCHAR(120)`, `description TEXT`, `default_max_branches INT`, `default_max_students INT`, `default_max_staff INT`, `default_storage_gb INT`, `default_features_json JSONB`, `is_active BOOL`, `created_at`, `updated_at`.
+2. **`tenants_institute`** (Global Root): `id UUID PK`, `name VARCHAR(200) NOT NULL`, `slug CITEXT UNIQUE NOT NULL`, `legal_name VARCHAR(200)`, `timezone VARCHAR(64) DEFAULT 'Asia/Kolkata'`, `currency CHAR(3) DEFAULT 'INR'`, `contact_email CITEXT`, `contact_phone VARCHAR(20)`, `status VARCHAR(24)` (`PROVISIONING`/`ACTIVE`/`SUSPENDED`/`ARCHIVED`), `suspended_reason TEXT DEFAULT ''`, `suspended_at TIMESTAMPTZ NULL`, `created_by_id UUID NULL`, `created_at`, `updated_at`.
+3. **`tenants_tenant_subscription`** *(Tenant-Scoped + RLS)*: `id UUID PK`, `institute_id UUID FK`, `plan_id UUID FK(tenants_saas_plan)`, `status VARCHAR(24)` (`ACTIVE`/`TRIAL`/`GRACE`/`SUSPENDED`/`CANCELLED`), `max_branches INT`, `max_students INT`, `max_staff INT`, `max_storage_gb INT`, `starts_on DATE`, `ends_on DATE NULL`, `notes TEXT`, `created_at`, `updated_at`. Partial `UNIQUE (institute_id) WHERE status IN ('ACTIVE','TRIAL','GRACE')`.
+4. **`tenants_feature_entitlement`** *(Tenant-Scoped + RLS)*: `id UUID PK`, `institute_id UUID FK`, `feature_key VARCHAR(64)`, `is_enabled BOOL`, `config_json JSONB`, `UNIQUE (institute_id, feature_key)`.
+5. **`tenants_tenant_setting`** *(Tenant-Scoped + RLS)*: `id UUID PK`, `institute_id UUID UNIQUE FK`, `require_staff_mfa BOOL DEFAULT true`, `default_attendance_threshold_pct INT DEFAULT 75`, `allow_live_recordings BOOL DEFAULT false`, `settings_json JSONB DEFAULT '{}'`, `updated_at`.
+6. **`tenants_branch`** *(Tenant-Scoped + RLS)*: `id UUID PK`, `institute_id UUID NOT NULL FK`, `code VARCHAR(32) NOT NULL`, `name VARCHAR(150) NOT NULL`, `address_line VARCHAR(255)`, `city VARCHAR(100)`, `timezone VARCHAR(64) DEFAULT 'Asia/Kolkata'`, `is_virtual BOOL DEFAULT false`, `status VARCHAR(24)` (`ACTIVE`/`INACTIVE`/`ARCHIVED`), `created_at`, `updated_at`.
+   - Constraints: `UNIQUE (institute_id, id)` (for composite FKs), `UNIQUE (institute_id, code)`. Index: `(institute_id, status)`.
+7. **`tenants_permission`** (Global Seeded Catalog): `codename VARCHAR(100) PK`, `module VARCHAR(40)`, `description VARCHAR(255)`, `is_delegatable_to_custom_role BOOL DEFAULT true`, `is_platform_only BOOL DEFAULT false`.
+8. **`tenants_role`** *(Tenant-Scoped + RLS)*: `id UUID PK`, `institute_id UUID NOT NULL FK`, `code VARCHAR(64) NOT NULL`, `name VARCHAR(120) NOT NULL`, `role_category VARCHAR(32)` (`INSTITUTE_OWNER`/`INSTITUTE_ADMIN`/`BRANCH_MANAGER`/`ACADEMIC_COORDINATOR`/`ACCOUNTANT`/`RECEPTIONIST`/`TEACHER`/`TEACHING_ASSISTANT`/`STUDENT`/`GUARDIAN`/`CUSTOM`), `is_system_role BOOL DEFAULT false`, `is_active BOOL DEFAULT true`, `created_at`, `updated_at`.
+   - Constraints: `UNIQUE (institute_id, id)`, `UNIQUE (institute_id, code)`.
+9. **`tenants_role_grant`** *(Tenant-Scoped + RLS)*: `id UUID PK`, `institute_id UUID NOT NULL FK`, `role_id UUID NOT NULL`, `permission_codename VARCHAR(100) FK(tenants_permission)`.
+   - Constraints: Composite FK `(institute_id, role_id)` → `tenants_role(institute_id, id)`; `UNIQUE (institute_id, role_id, permission_codename)`.
+10. **`tenants_membership`** *(Tenant-Scoped + RLS)*: `id UUID PK`, `institute_id UUID NOT NULL FK`, `user_id UUID NOT NULL FK(identity_user)`, `role_id UUID NOT NULL`, `all_branches_access BOOL DEFAULT false`, `status VARCHAR(24)` (`INVITED`/`ACTIVE`/`SUSPENDED`/`DEACTIVATED`), `permission_version INT DEFAULT 1`, `member_code VARCHAR(64) DEFAULT ''`, `invited_by_id UUID NULL`, `joined_at TIMESTAMPTZ NULL`, `deactivated_at TIMESTAMPTZ NULL`, `created_at`, `updated_at`.
+    - Constraints: `UNIQUE (institute_id, id)`, Composite FK `(institute_id, role_id)` → `tenants_role(institute_id, id)`, partial `UNIQUE (institute_id, user_id, role_id) WHERE status IN ('INVITED', 'ACTIVE', 'SUSPENDED')`. Indexes: `(user_id, status)`, `(institute_id, status)`.
+11. **`tenants_branch_scope`** *(Tenant-Scoped + RLS)*: `id UUID PK`, `institute_id UUID NOT NULL FK`, `membership_id UUID NOT NULL`, `branch_id UUID NOT NULL`.
+    - Constraints: Composite FKs `(institute_id, membership_id)` → `tenants_membership(institute_id, id)` and `(institute_id, branch_id)` → `tenants_branch(institute_id, id)`; `UNIQUE (institute_id, membership_id, branch_id)`.
+12. **`tenants_support_grant`** *(Tenant-Scoped + RLS)*: `id UUID PK`, `institute_id UUID NOT NULL FK`, `support_user_id UUID NOT NULL FK(identity_user)`, `approved_by_id UUID NOT NULL FK(identity_user)`, `reason TEXT NOT NULL`, `ticket_reference VARCHAR(100) NOT NULL`, `access_level VARCHAR(24) DEFAULT 'READ_ONLY'`, `starts_at TIMESTAMPTZ NOT NULL`, `expires_at TIMESTAMPTZ NOT NULL`, `revoked_at TIMESTAMPTZ NULL`, `revoked_by_id UUID NULL`, `created_at TIMESTAMPTZ`.
+    - Constraints: `CHECK (expires_at > starts_at AND expires_at <= starts_at + INTERVAL '4 hours')`.
+
+### 3.3 `modules/audit`
+- **`audit_event`** *(Append-Only — Immutable PG Trigger)*:
+  - `id UUID PK`, `institute_id UUID NULL FK(tenants_institute)`, `actor_user_id UUID NULL`, `support_grant_id UUID NULL`, `scope VARCHAR(16)` (`PLATFORM`/`TENANT`), `action VARCHAR(100) NOT NULL`, `target_type VARCHAR(64)`, `target_id VARCHAR(64)`, `reason TEXT DEFAULT ''`, `metadata_json JSONB DEFAULT '{}'` *(redacted before save)*, `ip_address INET NULL`, `request_id VARCHAR(64)`, `created_at TIMESTAMPTZ NOT NULL`.
+  - PostgreSQL Trigger `prevent_audit_event_mutation` raises an exception on any `UPDATE` or `DELETE`, AND `edtech_app` is granted only `SELECT, INSERT` on `audit_event`.
+  - Indexes: `(scope, created_at DESC)`, `(institute_id, created_at DESC)`, `(institute_id, action, created_at DESC)`.
+
+---
+
+## 4. Gates F–I Planned Schema Extensions (Documented — NOT Migrated in Gate E)
+- **Gate F Migrations:** `admissions` (`Enquiry`, `Admission`, `StudentProfile`, `StaffProfile`, `ImportJob`, `EnrollmentHistory`), `academics` (`AcademicYear`, `Course`, `Subject`, `Batch`, `BatchSubject`, `TeacherAssignment`, `Enrollment`, `Classroom`, `TimetableRule`, `ClassSession`), `attendance` (`StaffAttendance`, `ClassAttendance`, `CheckInEvidence`, `PresenceInterval`, `AttendanceCorrection`), `billing` (`FeePlan`, `StudentFeeAgreement`, `Invoice`, `InvoiceLine`, `Installment`, `Payment`, `PaymentAllocation`, `Receipt`, `Concession`, `Reversal` — fixed decimal/integer minor units, row locking, no gateway), `notifications` (`Notice`, `NoticeAudience`, `Notification`, `DeviceRegistration`, `DeliveryAttempt`, `OutboxEvent`), `reports` (`ExportJob`, `JobExecution`).
+- **Gate G Migrations:** `content` (`Resource`, `ResourceVersion`, `FileAsset`, `ResourceAudience`), `assignments` (`Assignment`, `Submission`, `SubmissionVersion`, `Feedback`), `assessments` (`Question`, `QuestionVersion`, `QuestionBank`, `Exam`, `ExamVersion`, `ExamItem`, `Attempt`, `Answer`, `Grade`, `ResultPublication`, `ResultRevision`).
+- **Gate H Migrations:** `live_classes` (`LiveSession`, `ParticipantEvent`, `RecordingAsset` [P1], `WebhookEvent`).
+- **Gate I/Operations:** `RetentionPolicy`, `ConsentRecord`, query-plan review and partitioning assessment for `audit_event` and attendance/event logs.
+
+---
+
+## 5. Deletion, Archival & Retention Matrix
+
+| Entity Group | Deletion Policy | Retention & Legal Hold Rule |
+| :--- | :--- | :--- |
+| Users, Memberships, Institutes, Branches | **No hard delete** (`DEACTIVATED` / `ARCHIVED` / `SUSPENDED`) | Preserve relational & audit integrity; PII erasure via anonymization workflow after statutory retention expires (subject to legal hold). |
+| Guardian Links, Support Grants | **No hard delete** (`REVOKED` / `EXPIRED`) | Retained permanently for child-safety & compliance auditability. |
+| Audit Events | **Strictly immutable (DB trigger blocks UPDATE/DELETE)** | Retained minimum 7 years (or legal hold). |
+| Auth Sessions, Invitations, Password Resets | Ephemeral cleanup allowed > 90 days post-revocation/expiry | Purged via scheduled hygiene job; revocation events preserved in `audit_event`. |
+| Attendance, Grades, Receipts, Payments *(Gate F/G)* | **Never hard-deleted** (`PROTECT` FK); amended only via audited corrections / revisions / compensating reversals | Statutory academic & tax retention (minimum 7–8 years for financial receipts in India, confirmed with counsel). |
