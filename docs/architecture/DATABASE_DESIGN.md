@@ -137,9 +137,16 @@ All 32 Gate G tenant-owned tables (bringing verified clean-DB platform totals ac
 - **`modules/notifications` (`notifications/migrations/0001_initial`, `0002_rls_and_composite_fks` — 4 RLS tables, 7 composite FKs):**
   `notifications_notice`, `notifications_outbox_event` *(DB-backed transactional outbox w/ idempotency, retries & lock-screen PII/fee redaction)*, `notifications_user_notification`, `notifications_preference`.
 
-### Planned Future Schema Extensions (Gates G–I — NOT Migrated in Gate F)
-- **Gate G Migrations:** `content` (`Resource`, `ResourceVersion`, `FileAsset`, `ResourceAudience`), `assignments` (`Assignment`, `Submission`, `SubmissionVersion`, `Feedback`), `assessments` (`Question`, `QuestionVersion`, `QuestionBank`, `Exam`, `ExamVersion`, `ExamItem`, `Attempt`, `Answer`, `Grade`, `ResultPublication`, `ResultRevision`).
-- **Gate H Migrations:** `live_classes` (`LiveSession`, `ParticipantEvent`, `RecordingAsset` [P1], `WebhookEvent`).
+### Gate H Implemented Schema Extensions (Migrated & Verified on Clean PG18)
+
+All 6 Gate H tenant-owned tables plus 1 global append-only webhook deduplication table (bringing verified clean-DB platform totals across `41` migrations to **93 RLS-forced tenant tables**, **173 composite tenant-consistent foreign keys**, and **23 append-only PostgreSQL mutation-blocking triggers**) enforce `FORCE ROW LEVEL SECURITY` for non-owner `edtech_app` (`rolbypassrls = false`):
+
+- **`modules/live_classes` (`live_classes/migrations/0001_initial`, `0002_rls_and_composite_fks` — 6 RLS tables, 15 composite FKs, 3 append-only triggers):**
+  `live_classes_room` *(1:1 with `ONLINE`/`HYBRID` `ClassSession`, opaque `livekit_room_name`, `SCHEDULED`/`LIVE`/`ENDED`/`CANCELLED`, `min_attendance_duration_pct`, recording opt-in metadata with `T-H03` egress deferred)*, `live_classes_join_grant` *(append-only immutable ledger of short-lived HS256 JWT grants with opaque `m_<membership_uuid_hex>` identities — zero PII)*, `live_classes_participant_session` *(multi-interval `intervals_json`, `join_count`, `reconnect_count`, merged `total_duration_seconds`, `was_kicked` block)*, `live_classes_chat_message` *(moderated classroom chat with soft-delete tombstone)*, `live_classes_hand_raise` *(partial unique constraint allowing max 1 active `RAISED` hand per participant/room)*, `live_classes_moderation_event` *(append-only immutable moderation & lifecycle log)*, and global `live_classes_webhook_event` *(append-only `event_id` deduplication ledger for signed LiveKit webhooks)*.
+- **`modules/notifications` (`notifications/migrations/0004_*`):** Added `LIVE_CLASS_STARTED` and `LIVE_CLASS_CANCELLED` outbox event types with deterministic idempotency keys and lock-screen redaction.
+
+### Planned Future Schema Extensions (Gate H2 / Gate I–J — NOT Migrated in Gate H1)
+- **Gate H2 (P1 Deferred — `T-H03`):** `RecordingAsset`, recording consent & private S3 egress retention lifecycle.
 - **Gate I/Operations:** `RetentionPolicy`, `ConsentRecord`, query-plan review and partitioning assessment for `audit_event` and attendance/event logs.
 
 ---

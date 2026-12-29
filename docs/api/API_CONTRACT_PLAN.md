@@ -94,6 +94,24 @@ Canonical slashless paths under `/api/v1/institutes/current/`:
 - **Homework & Assignments (`assignments`, `assignments/*`):** `GET/POST assignments`, `GET assignments/{id}`, `POST assignments/{id}/{publish,close,archive}`, `GET assignments/{id}/submissions` *(grading queue + `not_submitted_students`)*, `GET/PUT assignments/{id}/my-submission`, `POST assignments/{id}/submit`, `POST assignments/submissions/{id}/{grade,return,publish-feedback}`, `GET assignments/wards/{student_membership_id}`.
 - **Question Bank, Timed Examinations & Controlled Results (`assessments/*`):** `GET/POST banks`, `GET/POST questions` *(strictly staff-only)*, `POST questions/{id}/versions`, `GET/POST exams`, `GET exams/{id}`, `POST exams/{id}/publish`, `GET/POST exams/{id}/accommodations`, `GET exams/{id}/attempts` *(staff grading queue)*, `POST exams/{id}/start` *(student start/resume — zero answer keys)*, `GET attempts/{id}`, `PUT attempts/{id}/answers` *(serialized idempotent autosave)*, `POST attempts/{id}/submit`, `POST attempts/{id}/events`, `POST attempt-answers/{id}/grade`, `POST exams/{id}/publish-results` *(requires `assessments.result.publish`)*, `GET results`, `POST results/{id}/amend`, `GET my/results`, `GET my/results/{id}`, `GET my/progress`, `GET wards/{student_membership_id}/{results,results/{id},progress}`.
 
-## 5. Planned Future Endpoints (Documented — NOT Exposed as Placeholder APIs in Gate G)
-- **Gate H:** `/sessions/{id}/live-token`, `/webhooks/livekit`, `/recordings/{id}/playback` (P1).
-- **Gate J:** `/webhooks/payments/{provider}` (P2).
+## 5. Gate H Implemented Endpoints (Live & Validated in OpenAPI 3.1 v1.3.0)
+
+Canonical slashless paths under `/api/v1/institutes/current/live-classes/` and `/api/v1/webhooks/livekit`:
+
+- **Live Classrooms (`live-classes/*`):**
+  - `GET/POST rooms` — Role-scoped listing (enrolled batch students, assigned teachers, branch/institute admins; Guardians strictly denied `403`) & scheduling bound 1:1 to `ONLINE`/`HYBRID` `ClassSession`
+  - `GET rooms/{room_id}` — Room state bundle (participants, moderated chat, raise-hand queue, host-only immutable moderation log)
+  - `POST rooms/{room_id}/{start,end,cancel}` — Host lifecycle transitions synchronizing linked `ClassSession` & emitting lock-screen-safe notifications
+  - `PATCH rooms/{room_id}/controls` — Host moderation policy toggles (`chat_enabled`, `student_mic_allowed`, `student_camera_allowed`, `screen_share_allowed`)
+  - `POST rooms/{room_id}/join-token` — Issues short-lived (`<= 300s`) LiveKit HS256 JWT with opaque PII-free `m_<membership_uuid_hex>` identity (`roomRecord: false` always); re-validates active institute, membership, enrollment, `LIVE` status, and kick-block on every call
+  - `POST rooms/{room_id}/presence` — Participant `JOINED`/`RECONNECTED`/`HEARTBEAT`/`LEFT` interval telemetry
+  - `POST rooms/{room_id}/participants/{membership_id}/moderate` — Host `MUTE_AUDIO`, `UNMUTE_AUDIO`, `MUTE_VIDEO`, `KICK_PARTICIPANT` (invokes LiveKit `RemoveParticipant` & blocks re-entry)
+  - `POST rooms/{room_id}/chat` | `POST rooms/{room_id}/chat/{message_id}/delete` — Moderated chat & host tombstone deletion
+  - `POST rooms/{room_id}/hands` | `POST rooms/{room_id}/hands/{hand_id}/resolve` — Raise/lower hand & host `CALL_ON`/`DISMISS`
+  - `POST rooms/{room_id}/recording` — Explicit recording gate (`403` when opt-in disabled, `501` `recording_egress_deferred_t_h03` when opted in; zero fake recordings)
+  - `GET/POST rooms/{room_id}/attendance-reconcile` — Multi-interval presence duration calculator & `DRAFT`-only attendance register sync (`409` if register is already `FINALIZED`; teacher finalization remains mandatory)
+- **LiveKit Signed Webhook (`POST /api/v1/webhooks/livekit`):** Unauthenticated route strictly authenticated via HS256 LiveKit JWT + constant-time SHA-256 over exact raw `request.body` bytes (`401` on invalid/tampered signature) with global append-only `event_id` deduplication.
+
+## 6. Planned Future Endpoints (Documented — NOT Exposed as Placeholder APIs in Gate H1)
+- **Gate H2 (P1 Deferred — `T-H03`):** Recording egress start/stop & private S3 playback endpoints.
+- **Gate J (P2 Deferred):** `/webhooks/payments/{provider}` online payment gateway webhooks.
