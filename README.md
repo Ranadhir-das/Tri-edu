@@ -1,6 +1,6 @@
-# EdTech Platform — Multi-Tenant Coaching ERP + LMS + Live Classroom (Gate E Foundation)
+# Tri - Edu — Multi-Tenant Coaching ERP + LMS + Live Classroom
 
-Temporary internal project name: `edtech-platform` (final commercial branding to be decided later).
+Official commercial product name: **Tri - Edu** (local monorepo directory: `edtech-platform`).
 
 ## Architecture Overview
 - **Backend (`backend/`):** Modular Django 5.2 LTS monolith + DRF 3.18 + PostgreSQL 18 (`edtech_migrator` owner vs. non-owner `edtech_app` with `NOBYPASSRLS` and `FORCE ROW LEVEL SECURITY`) + OpenAPI 3.1 (`drf-spectacular`) + Celery 5.7.

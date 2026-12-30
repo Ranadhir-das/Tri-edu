@@ -228,7 +228,7 @@ export default function InstituteLiveClassesPage() {
             <button
               type="button"
               onClick={() => setShowSchedule((v) => !v)}
-              className="rounded-md bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+              className="rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
             >
               {showSchedule ? "Close Scheduler" : "+ Schedule Live Room"}
             </button>
@@ -237,7 +237,7 @@ export default function InstituteLiveClassesPage() {
       />
 
       {/* Honest LiveKit Infrastructure Mode Disclosure */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-3 text-xs">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] px-4 py-3 text-xs">
         <div className="flex items-center gap-2 text-[#334155]">
           <ShieldAlert className="h-4 w-4 shrink-0 text-[#0F766E]" />
           <span>
@@ -255,7 +255,7 @@ export default function InstituteLiveClassesPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
@@ -263,7 +263,7 @@ export default function InstituteLiveClassesPage() {
       {showSchedule ? (
         <form
           onSubmit={handleSchedule}
-          className="mb-6 rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4"
+          className="mb-6 rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4"
         >
           <div>
             <h2 className="text-sm font-semibold text-[#0B1324]">Bind Live Classroom to Scheduled Session</h2>
@@ -272,7 +272,7 @@ export default function InstituteLiveClassesPage() {
             </p>
           </div>
           {sessions.length === 0 ? (
-            <div className="rounded-md border border-[#FDE68A] bg-[#FFFBEB] px-3 py-2.5 text-xs text-[#92400E]">
+            <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-3 py-2.5 text-xs text-[#92400E]">
               All currently scheduled ONLINE/HYBRID class sessions already have live rooms bound. Create a new ONLINE or HYBRID session under{" "}
               <Link href="/institute/timetable" className="font-semibold underline">
                 Timetable &amp; Classes
@@ -287,7 +287,7 @@ export default function InstituteLiveClassesPage() {
                   required
                   value={selectedSessionId}
                   onChange={(e) => setSelectedSessionId(e.target.value)}
-                  className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                 >
                   {sessions.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -302,7 +302,7 @@ export default function InstituteLiveClassesPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Optional custom room title"
-                  className="w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </label>
               <label className="space-y-1 text-xs">
@@ -315,7 +315,7 @@ export default function InstituteLiveClassesPage() {
                   max={100}
                   value={minPct}
                   onChange={(e) => setMinPct(Number(e.target.value))}
-                  className="w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm font-mono"
+                  className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm font-mono"
                 />
               </label>
               <label className="space-y-1 text-xs">
@@ -326,7 +326,7 @@ export default function InstituteLiveClassesPage() {
                   max={500}
                   value={maxParticipants}
                   onChange={(e) => setMaxParticipants(Number(e.target.value))}
-                  className="w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm font-mono"
+                  className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm font-mono"
                 />
               </label>
               <div className="md:col-span-2 flex flex-wrap gap-5 pt-1 text-xs text-[#334155]">
@@ -350,14 +350,14 @@ export default function InstituteLiveClassesPage() {
                 <button
                   type="button"
                   onClick={() => setShowSchedule(false)}
-                  className="rounded-md border border-[#CBD5E1] px-3.5 py-2 text-xs font-medium"
+                  className="rounded-lg border border-[#CBD5E1] px-3.5 py-2 text-xs font-medium"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="rounded-md bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+                  className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
                 >
                   {busy ? "Scheduling..." : "Create Live Room"}
                 </button>
@@ -374,7 +374,7 @@ export default function InstituteLiveClassesPage() {
             key={st || "ALL"}
             type="button"
             onClick={() => setStatusFilter(st)}
-            className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
               statusFilter === st
                 ? "border-[#0F766E] bg-[#0F766E] text-white"
                 : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0F766E]"
@@ -397,7 +397,7 @@ export default function InstituteLiveClassesPage() {
           {rooms.map((r) => (
             <div
               key={r.id}
-              className="flex flex-col justify-between rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4"
+              className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4"
             >
               <div className="space-y-2">
                 <div className="flex flex-wrap items-start justify-between gap-2">
@@ -420,7 +420,7 @@ export default function InstituteLiveClassesPage() {
                   </div>
                 </div>
 
-                <dl className="grid grid-cols-2 gap-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs">
+                <dl className="grid grid-cols-2 gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs">
                   <div>
                     <dt className="text-[#64748B]">Host Teacher</dt>
                     <dd className="font-medium text-[#0B1324]">{r.host_teacher_name}</dd>
@@ -459,14 +459,14 @@ export default function InstituteLiveClassesPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => handleStartRoom(r.id)}
-                      className="rounded-md border border-[#0F766E] bg-white px-3 py-1.5 text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
+                      className="rounded-lg border border-[#0F766E] bg-white px-3 py-1.5 text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
                     >
                       Start Live Class
                     </button>
                   ) : null}
                   <Link
                     href={`/institute/live-classes/${r.id}`}
-                    className="rounded-md bg-[#0F766E] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#115E59]"
+                    className="rounded-lg bg-[#0F766E] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#115E59]"
                   >
                     {r.status === "ENDED" ? "Review & Reconcile →" : "Open Host Studio →"}
                   </Link>

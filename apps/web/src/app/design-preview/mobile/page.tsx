@@ -31,39 +31,39 @@ function PhoneFrame({
   return (
     <div
       data-testid={id}
-      className="flex w-[360px] flex-col overflow-hidden rounded-2xl border-2 border-[#0F172A] bg-[#F7F8FA] shadow-sm"
+      className="flex w-full max-w-[360px] flex-col overflow-hidden rounded-2xl border-2 border-[#0F172A] bg-[#F4F6F9] shadow-sm"
     >
-      <div className="bg-[#FFFBEB] px-3 py-1 text-center text-[10px] font-semibold uppercase tracking-wider text-[#92400E] border-b border-[#FDE68A]">
+      <div className="border-b border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-center text-[10px] font-semibold uppercase tracking-wider text-[#92400E]">
         Web Design Preview — Not Native Android/iOS Runtime Screenshot
       </div>
       <div
-        className="flex items-center justify-between px-4 py-3 text-white"
+        className="flex items-center justify-between gap-2 px-4 py-3 text-white"
         style={{ backgroundColor: colors.navy900 }}
       >
         <span className="truncate text-sm font-semibold">{instituteName}</span>
         <span
-          className="rounded px-2 py-0.5 text-[11px] font-semibold"
+          className="shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold"
           style={{ backgroundColor: colors.teal700 }}
         >
           {roleLabel}
         </span>
       </div>
 
-      <div className="flex-1 space-y-3 p-4 min-h-[420px]">
+      <div className="min-h-[420px] flex-1 space-y-3 p-4">
         <div>
           <h2 className="text-lg font-semibold text-[#0B1324]">{heading}</h2>
           <p className="text-xs text-[#475569]">{subtitle}</p>
         </div>
 
         {extraBanner ? (
-          <div className="rounded-lg border border-[#CBD5E1] bg-white p-3.5">
+          <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <p className="text-[11px] font-semibold uppercase text-[#64748B]">Verified Linked Student(s)</p>
             <p className="mt-1 text-sm font-semibold text-[#0B1324]">{extraBanner}</p>
           </div>
         ) : null}
 
-        <div className="rounded-lg border border-[#CBD5E1] bg-white p-4 space-y-2">
-          <span className="inline-block rounded bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-semibold text-[#475569]">
+        <div className="space-y-2 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <span className="inline-block rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-semibold text-[#475569]">
             {cardGate}
           </span>
           <h3 className="text-sm font-semibold text-[#0B1324]">{cardTitle}</h3>
@@ -71,7 +71,7 @@ function PhoneFrame({
         </div>
       </div>
 
-      <nav className="grid grid-cols-5 border-t border-[#CBD5E1] bg-white px-1 py-2 text-center">
+      <nav className="grid grid-cols-5 border-t border-[#E2E8F0] bg-white px-1 py-2.5 text-center">
         {tabs.map((tab) => (
           <div
             key={tab}
@@ -89,7 +89,7 @@ function PhoneFrame({
 
 export default function MobileDesignPreviewPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-[#F7F8FA] p-6">
+    <main id="main-content" className="min-h-dvh bg-[#F4F6F9] p-4 sm:p-6">
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="border-b border-[#E2E8F0] pb-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#92400E]">
@@ -105,7 +105,7 @@ export default function MobileDesignPreviewPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-6 justify-center">
+        <div className="flex flex-wrap justify-center gap-6">
           <PhoneFrame
             id="preview-teacher-mobile"
             roleLabel="Teacher"

@@ -210,7 +210,7 @@ export default function StudentsDirectoryPage() {
           hasPermission("admissions.manage") ? (
             <a
               href="/api/v1/institutes/current/admissions/imports/template"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
             >
               <Download className="h-3.5 w-3.5" />
               CSV Import Template
@@ -225,7 +225,7 @@ export default function StudentsDirectoryPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
@@ -239,13 +239,13 @@ export default function StudentsDirectoryPage() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, admission #, email..."
               aria-label="Search students"
-              className="w-full max-w-xs rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+              className="w-full max-w-xs rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
             />
             <select
               value={branchFilter}
               onChange={(e) => setBranchFilter(e.target.value)}
               aria-label="Filter by branch"
-              className="rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
             >
               <option value="">All Branches</option>
               {branches.map((b) => (
@@ -256,7 +256,7 @@ export default function StudentsDirectoryPage() {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter student status"
-              className="rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
             >
               <option value="">All Statuses</option>
               <option value="ACTIVE">Active</option>
@@ -271,7 +271,7 @@ export default function StudentsDirectoryPage() {
           ) : rows.length === 0 ? (
             <EmptyState title="No students registered" description="Register a student directly or convert an enquiry." />
           ) : (
-            <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
                   <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
@@ -300,7 +300,7 @@ export default function StudentsDirectoryPage() {
                         <td className="px-4 py-3 text-right">
                           <Link
                             href={`/institute/students/${s.id}`}
-                            className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:border-[#0F766E]"
+                            className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:border-[#0F766E]"
                           >
                             Open Profile
                           </Link>
@@ -315,7 +315,7 @@ export default function StudentsDirectoryPage() {
         </div>
 
         {hasPermission("admissions.manage") ? (
-          <div className="h-fit rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4">
+          <div className="h-fit rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
             <div className="flex gap-2 border-b border-[#E2E8F0] pb-2">
               <button
                 type="button"
@@ -342,7 +342,7 @@ export default function StudentsDirectoryPage() {
                     id="stu-branch"
                     value={regBranch}
                     onChange={(e) => setRegBranch(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                   >
                     {branches.map((b) => (
                       <option key={b.id} value={b.id}>{b.name} ({b.code})</option>
@@ -356,7 +356,7 @@ export default function StudentsDirectoryPage() {
                     required
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -367,7 +367,7 @@ export default function StudentsDirectoryPage() {
                     required
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -376,7 +376,7 @@ export default function StudentsDirectoryPage() {
                     id="stu-phone"
                     value={regPhone}
                     onChange={(e) => setRegPhone(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="border-t border-[#E2E8F0] pt-2">
@@ -385,20 +385,20 @@ export default function StudentsDirectoryPage() {
                     placeholder="Guardian Name"
                     value={regGuardianName}
                     onChange={(e) => setRegGuardianName(e.target.value)}
-                    className="mt-1.5 w-full rounded-md border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
                   />
                   <input
                     type="email"
                     placeholder="Guardian Email"
                     value={regGuardianEmail}
                     onChange={(e) => setRegGuardianEmail(e.target.value)}
-                    className="mt-1.5 w-full rounded-md border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={busy || !regBranch}
-                  className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+                  className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
                 >
                   {busy ? "Admitting..." : "Register Student"}
                 </button>
@@ -414,18 +414,18 @@ export default function StudentsDirectoryPage() {
                     rows={5}
                     value={csvText}
                     onChange={(e) => setCsvText(e.target.value)}
-                    className="w-full rounded-md border border-[#CBD5E1] p-2 font-mono text-xs"
+                    className="w-full rounded-lg border border-[#CBD5E1] p-2 font-mono text-xs"
                   />
                   <button
                     type="submit"
                     disabled={busy}
-                    className="w-full rounded-md border border-[#0F766E] bg-white px-3 py-1.5 text-xs font-medium text-[#0F766E]"
+                    className="w-full rounded-lg border border-[#0F766E] bg-white px-3 py-1.5 text-xs font-medium text-[#0F766E]"
                   >
                     Run Dry-Run Validation
                   </button>
                 </form>
                 {dryRun ? (
-                  <div className="rounded-md border border-[#CBD5E1] bg-[#F8FAFC] p-3 text-xs space-y-2">
+                  <div className="rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-3 text-xs space-y-2">
                     <p className="font-medium text-[#0B1324]">
                       Preview: {dryRun.job.valid_rows} valid / {dryRun.job.invalid_rows} invalid ({dryRun.job.status})
                     </p>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, FileCheck2, FolderLock, HardDrive, NotebookPen, ShieldAlert } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { apiRequest, ApiClientError } from "@/lib/api";
 import { AppShell } from "@/components/layout/AppShell";
@@ -127,13 +128,13 @@ export default function InstituteLearningDashboardPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/institute/resources"
-              className="rounded-md bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+              className="rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#115E59]"
             >
               Upload Study Material
             </Link>
             <Link
               href="/institute/exams"
-              className="rounded-md border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] transition-colors hover:border-[#0F766E]"
             >
               Manage Examinations
             </Link>
@@ -142,7 +143,7 @@ export default function InstituteLearningDashboardPage() {
       />
 
       {error ? (
-        <div className="mb-4">
+        <div className="mb-5">
           <ErrorBanner message={error.message} />
         </div>
       ) : null}
@@ -152,75 +153,125 @@ export default function InstituteLearningDashboardPage() {
       ) : (
         <div className="space-y-6">
           {/* Operational Summary Strip */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
-              <p className="text-xs font-medium text-[#64748B]">Published Resources</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-[#0B1324]">
-                {publishedResources}{" "}
-                <span className="text-xs font-normal text-[#64748B]">/ {resources.length} total</span>
-              </p>
-              <Link href="/institute/resources" className="mt-2 inline-block text-xs font-medium text-[#0F766E] hover:underline">
-                Open Resource Library →
-              </Link>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Published Resources</p>
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#CCFBF1] bg-[#F0FDFA] text-[#0F766E]">
+                  <FolderLock className="h-4 w-4" aria-hidden="true" />
+                </div>
+              </div>
+              <div className="mt-3">
+                <p className="font-mono text-2xl font-semibold text-[#0B1324]">
+                  {publishedResources}{" "}
+                  <span className="text-xs font-normal text-[#64748B]">/ {resources.length} total</span>
+                </p>
+                <Link
+                  href="/institute/resources"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] hover:underline"
+                >
+                  Open Resource Library
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
 
-            <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
-              <p className="text-xs font-medium text-[#64748B]">Active Homework Assignments</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-[#0B1324]">{assignments.length}</p>
-              <Link href="/institute/assignments" className="mt-2 inline-block text-xs font-medium text-[#0F766E] hover:underline">
-                Review Submissions →
-              </Link>
+            <div className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Active Homework</p>
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] text-[#1E3A8A]">
+                  <NotebookPen className="h-4 w-4" aria-hidden="true" />
+                </div>
+              </div>
+              <div className="mt-3">
+                <p className="font-mono text-2xl font-semibold text-[#0B1324]">{assignments.length}</p>
+                <Link
+                  href="/institute/assignments"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] hover:underline"
+                >
+                  Review Submissions
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
 
-            <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
-              <p className="text-xs font-medium text-[#64748B]">Examinations (Open / Pending Grading)</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-[#0B1324]">
-                {openExams} Open{" "}
-                <span className="text-sm font-medium text-[#92400E]">· {pendingManualGrading} pending</span>
-              </p>
-              <Link href="/institute/exams" className="mt-2 inline-block text-xs font-medium text-[#0F766E] hover:underline">
-                Open Assessment Console →
-              </Link>
+            <div className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Examinations</p>
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]">
+                  <FileCheck2 className="h-4 w-4" aria-hidden="true" />
+                </div>
+              </div>
+              <div className="mt-3">
+                <p className="font-mono text-2xl font-semibold text-[#0B1324]">
+                  {openExams} Open
+                  <span className="ml-2 text-xs font-semibold text-[#92400E]">· {pendingManualGrading} pending</span>
+                </p>
+                <Link
+                  href="/institute/exams"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] hover:underline"
+                >
+                  Open Assessment Console
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
 
-            <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
-              <p className="text-xs font-medium text-[#64748B]">Private Storage &amp; Quarantine</p>
-              {storage ? (
-                <>
-                  <p className="mt-1 font-mono text-lg font-semibold text-[#0B1324]">
-                    {formatBytes(storage.used_bytes)}{" "}
-                    <span className="text-xs font-normal text-[#64748B]">({storage.file_count} files)</span>
-                  </p>
-                  <p className="mt-1 text-xs text-[#92400E]">
-                    Quarantined awaiting review: <span className="font-mono font-semibold">{storage.quarantined_count}</span>
-                  </p>
-                </>
-              ) : (
-                <p className="mt-1 text-xs text-[#64748B]">Scoped to administration roles</p>
-              )}
+            <div className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Private Storage</p>
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#334155]">
+                  <HardDrive className="h-4 w-4" aria-hidden="true" />
+                </div>
+              </div>
+              <div className="mt-3">
+                {storage ? (
+                  <>
+                    <p className="font-mono text-xl font-semibold text-[#0B1324]">
+                      {formatBytes(storage.used_bytes)}{" "}
+                      <span className="text-xs font-normal text-[#64748B]">({storage.file_count} files)</span>
+                    </p>
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
+                      <div
+                        className="h-1.5 rounded-full bg-[#0F766E]"
+                        style={{ width: `${Math.min(100, storage.used_pct)}%` }}
+                      />
+                    </div>
+                    <p className="mt-1.5 text-xs text-[#92400E]">
+                      Quarantined awaiting review:{" "}
+                      <span className="font-mono font-semibold">{storage.quarantined_count}</span>
+                    </p>
+                  </>
+                ) : (
+                  <p className="text-xs text-[#64748B]">Scoped to administration roles</p>
+                )}
+              </div>
             </div>
           </div>
 
           {storage && storage.quarantined_count > 0 && hasPermission("lms.file.approve_quarantine") ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs text-[#92400E]">
-              <span>
-                <strong>Fail-Closed Quarantine Active:</strong> {storage.quarantined_count} uploaded file(s) are held in
-                quarantine (scanner: <code className="font-mono">{storage.scanner_backend}</code>) and remain
-                undownloadable until audited review or external ClamAV clearance.
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3.5 text-xs text-[#92400E]">
+              <div className="flex min-w-0 items-start gap-2.5">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="leading-relaxed">
+                  <strong>Fail-Closed Quarantine Active:</strong> {storage.quarantined_count} uploaded file(s) are held in
+                  quarantine (scanner: <code className="font-mono">{storage.scanner_backend}</code>) and remain
+                  undownloadable until audited review or external ClamAV clearance.
+                </span>
+              </div>
               <Link
                 href="/institute/resources#quarantine"
-                className="rounded-md bg-[#92400E] px-3 py-1.5 font-medium text-white hover:bg-[#78350F]"
+                className="shrink-0 rounded-lg bg-[#92400E] px-3.5 py-1.5 font-medium text-white transition-colors hover:bg-[#78350F]"
               >
                 Review Quarantined Files
               </Link>
             </div>
           ) : null}
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Recent Assignments */}
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
-              <div className="flex items-center justify-between">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+              <div className="mb-3 flex items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[#0B1324]">Recent Homework Assignments</h2>
                 <Link href="/institute/assignments" className="text-xs font-medium text-[#0F766E] hover:underline">
                   View all
@@ -231,19 +282,19 @@ export default function InstituteLearningDashboardPage() {
               ) : (
                 <div className="divide-y divide-[#E2E8F0]">
                   {assignments.slice(0, 5).map((a) => (
-                    <div key={a.id} className="flex items-center justify-between gap-2 py-2.5">
-                      <div>
+                    <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                      <div className="min-w-0 flex-1">
                         <Link
                           href={`/institute/assignments/${a.id}`}
-                          className="text-sm font-medium text-[#0B1324] hover:text-[#0F766E]"
+                          className="block truncate text-sm font-medium text-[#0B1324] hover:text-[#0F766E]"
                         >
                           {a.title}
                         </Link>
-                        <p className="text-xs text-[#64748B]">
+                        <p className="mt-0.5 truncate text-xs text-[#64748B]">
                           {a.subject_name} · {a.batch_name} · Due {new Date(a.due_at).toLocaleDateString()}
                         </p>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex shrink-0 items-center gap-2">
                         <span className="font-mono text-xs text-[#475569]">{a.submission_count} sub</span>
                         <StatusBadge label={a.status} />
                       </div>
@@ -254,8 +305,8 @@ export default function InstituteLearningDashboardPage() {
             </section>
 
             {/* Recent Examinations */}
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
-              <div className="flex items-center justify-between">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+              <div className="mb-3 flex items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[#0B1324]">Examinations &amp; Grading Pipeline</h2>
                 <Link href="/institute/results" className="text-xs font-medium text-[#0F766E] hover:underline">
                   Result Publication →
@@ -266,23 +317,23 @@ export default function InstituteLearningDashboardPage() {
               ) : (
                 <div className="divide-y divide-[#E2E8F0]">
                   {exams.slice(0, 5).map((ex) => (
-                    <div key={ex.id} className="flex items-center justify-between gap-2 py-2.5">
-                      <div>
+                    <div key={ex.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                      <div className="min-w-0 flex-1">
                         <Link
                           href={`/institute/exams/${ex.id}`}
-                          className="text-sm font-medium text-[#0B1324] hover:text-[#0F766E]"
+                          className="block truncate text-sm font-medium text-[#0B1324] hover:text-[#0F766E]"
                         >
                           {ex.title}
                         </Link>
-                        <p className="text-xs text-[#64748B]">
+                        <p className="mt-0.5 truncate text-xs text-[#64748B]">
                           {ex.subject_name} · {ex.attempt_count} attempt(s)
                         </p>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex shrink-0 items-center gap-2">
                         <StatusBadge label={ex.derived_window_state} />
                         <Link
                           href={`/institute/exams/${ex.id}/grading`}
-                          className="rounded border border-[#CBD5E1] px-2 py-1 text-[11px] font-medium text-[#0B1324] hover:border-[#0F766E]"
+                          className="rounded-lg border border-[#CBD5E1] px-2.5 py-1 text-[11px] font-medium text-[#0B1324] transition-colors hover:border-[#0F766E]"
                         >
                           Grade ({ex.pending_manual_grading_count})
                         </Link>

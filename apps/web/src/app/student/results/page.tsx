@@ -73,7 +73,7 @@ export default function StudentResultsAndProgressPage() {
       ) : (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
               <p className="text-xs text-[#64748B]">Published Mean Score</p>
               <p className="mt-1 font-mono text-2xl font-semibold text-[#0F766E]">
                 {progress.average_percentage !== null ? `${progress.average_percentage}%` : "—"}
@@ -82,7 +82,7 @@ export default function StudentResultsAndProgressPage() {
                 Across {progress.assessment_count} scored published exam(s)
               </p>
             </div>
-            <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
               <p className="text-xs text-[#64748B]">Homework Completion</p>
               <p className="mt-1 font-mono text-2xl font-semibold text-[#0B1324]">
                 {progress.homework_summary.submitted} / {progress.homework_summary.total}
@@ -91,7 +91,7 @@ export default function StudentResultsAndProgressPage() {
                 {progress.homework_summary.graded} graded with published feedback
               </p>
             </div>
-            <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
               <p className="text-xs text-[#64748B]">Subjects Evaluated</p>
               <p className="mt-1 font-mono text-2xl font-semibold text-[#0B1324]">
                 {progress.subject_performance.length}
@@ -108,7 +108,7 @@ export default function StudentResultsAndProgressPage() {
               description="Draft grading remains hidden until an authorized institute reviewer publishes results."
             />
           ) : (
-            <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
                 <thead className="bg-[#F8FAFC] text-xs uppercase text-[#475569]">
                   <tr>
@@ -141,7 +141,7 @@ export default function StudentResultsAndProgressPage() {
                       <td className="px-4 py-3 text-right">
                         <Link
                           href={`/student/results/${r.id}`}
-                          className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+                          className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
                         >
                           View Breakdown →
                         </Link>

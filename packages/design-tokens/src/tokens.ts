@@ -1,5 +1,5 @@
 /**
- * Shared design tokens for edtech-platform Web & Mobile.
+ * Shared design tokens for Tri - Edu Web & Mobile.
  * Aesthetic: Deep ink/navy primary, clean off-white canvas, white working surfaces,
  * restrained teal accent, WCAG 2.2 AA contrast verified.
  */

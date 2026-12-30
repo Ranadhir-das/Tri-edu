@@ -127,7 +127,7 @@ export default function InstituteRolesPage() {
           {loading ? (
             <LoadingSkeleton rows={6} />
           ) : (
-            <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
                 <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
                   <tr>
@@ -161,7 +161,7 @@ export default function InstituteRolesPage() {
         </div>
 
         {hasPermission("tenancy.role.manage") ? (
-          <form onSubmit={handleCreateRole} className="h-fit rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+          <form onSubmit={handleCreateRole} className="h-fit rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[#0B1324]">Create Custom Least-Privilege Role</h2>
             <p className="text-xs text-[#64748B]">
               Only delegatable institute permissions that you currently possess are selectable.
@@ -172,7 +172,7 @@ export default function InstituteRolesPage() {
               placeholder="Role code (e.g. DESK_COORDINATOR)"
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
-              className="w-full rounded-md border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
             />
             <input
               type="text"
@@ -180,9 +180,9 @@ export default function InstituteRolesPage() {
               placeholder="Role name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
             />
-            <div className="max-h-60 space-y-1.5 overflow-y-auto rounded border border-[#E2E8F0] p-2.5">
+            <div className="max-h-60 space-y-1.5 overflow-y-auto rounded-lg border border-[#E2E8F0] p-2.5">
               {perms.map((p) => (
                 <label key={p.codename} className="flex items-start gap-2 text-xs text-[#334155]">
                   <input
@@ -204,7 +204,7 @@ export default function InstituteRolesPage() {
             </div>
             <button
               type="submit"
-              className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+              className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
             >
               Create Custom Role
             </button>

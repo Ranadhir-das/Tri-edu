@@ -175,7 +175,7 @@ export default function GuardiansVerificationPage() {
 
       {error ? <div className="mb-4"><ErrorBanner message={error.message} onRetry={load} /></div> : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
@@ -187,7 +187,7 @@ export default function GuardiansVerificationPage() {
           ) : rows.length === 0 ? (
             <EmptyState title="No guardian links yet" description="Link a guardian to an enrolled student to begin verification." />
           ) : (
-            <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
                   <thead className="bg-[#F1F5F9] uppercase text-[#475569]">
@@ -230,7 +230,7 @@ export default function GuardiansVerificationPage() {
                                   type="button"
                                   disabled={busy}
                                   onClick={() => setRevokeTarget(r)}
-                                  className="rounded border border-[#FECACA] bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B]"
+                                  className="rounded-lg border border-[#FECACA] bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B]"
                                 >
                                   Revoke
                                 </button>
@@ -248,7 +248,7 @@ export default function GuardiansVerificationPage() {
         </div>
 
         {hasPermission("admissions.manage") ? (
-          <form onSubmit={handleLink} className="h-fit rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+          <form onSubmit={handleLink} className="h-fit rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[#0B1324]">Link &amp; Invite Guardian</h2>
             <div>
               <label htmlFor="g-stu" className="block text-xs font-medium text-[#475569]">Student *</label>
@@ -256,7 +256,7 @@ export default function GuardiansVerificationPage() {
                 id="g-stu"
                 value={studentId}
                 onChange={(e) => setStudentId(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
               >
                 {students.map((s) => (
                   <option key={s.id} value={s.id}>{s.full_name} ({s.admission_number})</option>
@@ -270,7 +270,7 @@ export default function GuardiansVerificationPage() {
                 required
                 value={gName}
                 onChange={(e) => setGName(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -281,7 +281,7 @@ export default function GuardiansVerificationPage() {
                 required
                 value={gEmail}
                 onChange={(e) => setGEmail(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -290,7 +290,7 @@ export default function GuardiansVerificationPage() {
                 id="g-rel"
                 value={relType}
                 onChange={(e) => setRelType(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
               >
                 <option value="MOTHER">Mother</option>
                 <option value="FATHER">Father</option>
@@ -301,7 +301,7 @@ export default function GuardiansVerificationPage() {
             <button
               type="submit"
               disabled={busy || !studentId}
-              className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
             >
               Create Pending Link
             </button>

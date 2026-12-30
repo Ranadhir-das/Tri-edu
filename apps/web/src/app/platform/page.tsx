@@ -3,7 +3,17 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Plus } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  Building2,
+  ClipboardList,
+  CreditCard,
+  GitBranch,
+  KeyRound,
+  Plus,
+  ShieldAlert,
+} from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { apiRequest, ApiClientError } from "@/lib/api";
 import { AppShell } from "@/components/layout/AppShell";
@@ -99,7 +109,7 @@ export default function PlatformDashboardPage() {
         action={
           <Link
             href="/platform/institutes/new"
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#115E59]"
           >
             <Plus className="h-4 w-4" />
             Onboard Institute
@@ -107,54 +117,144 @@ export default function PlatformDashboardPage() {
         }
       />
 
-      {error ? <ErrorBanner message={error.message} requestId={error.requestId} onRetry={load} /> : null}
+      {error ? (
+        <div className="mb-5">
+          <ErrorBanner message={error.message} requestId={error.requestId} onRetry={load} />
+        </div>
+      ) : null}
 
       {overview ? (
         <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Live KPI Summary Cards */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {[
-              { label: "Total Institutes", value: overview.total_institutes, sub: `${overview.active_institutes} active` },
-              { label: "Suspended Institutes", value: overview.suspended_institutes, sub: "Access blocked immediately" },
-              { label: "Total Provisioned Branches", value: overview.total_branches, sub: "Across all active tenants" },
-              { label: "Active SaaS Plans", value: overview.active_plans, sub: "Manual quota templates" },
+              {
+                label: "Total Institutes",
+                value: overview.total_institutes,
+                sub: `${overview.active_institutes} active tenants`,
+                icon: Building2,
+                tone: "bg-[#F0FDFA] text-[#0F766E] border-[#CCFBF1]",
+              },
+              {
+                label: "Suspended Institutes",
+                value: overview.suspended_institutes,
+                sub: "Access blocked immediately",
+                icon: ShieldAlert,
+                tone:
+                  overview.suspended_institutes > 0
+                    ? "bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]"
+                    : "bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]",
+              },
+              {
+                label: "Provisioned Branches",
+                value: overview.total_branches,
+                sub: "Across all active tenants",
+                icon: GitBranch,
+                tone: "bg-[#EFF6FF] text-[#1E3A8A] border-[#BFDBFE]",
+              },
+              {
+                label: "Active SaaS Plans",
+                value: overview.active_plans,
+                sub: "Manual quota templates",
+                icon: CreditCard,
+                tone: "bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]",
+              },
               {
                 label: "Active Support Grants",
                 value: overview.active_support_grants,
-                sub: "Time-limited <=4h read-only",
+                sub: "Time-limited ≤4h read-only",
+                icon: KeyRound,
+                tone:
+                  overview.active_support_grants > 0
+                    ? "bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]"
+                    : "bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]",
               },
-            ].map((item) => (
-              <div key={item.label} className="rounded-lg border border-[#CBD5E1] bg-white p-4">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#64748B]">{item.label}</p>
-                <p className="mt-2 text-2xl font-semibold text-[#0B1324] tabular-nums">{item.value}</p>
-                <p className="mt-1 text-xs text-[#475569]">{item.sub}</p>
-              </div>
-            ))}
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">{item.label}</p>
+                    <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${item.tone}`}>
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                  </div>
+                  <div className="mt-3">
+                    <p className="text-2xl font-semibold tracking-tight text-[#0B1324] tabular-nums">{item.value}</p>
+                    <p className="mt-1 text-xs text-[#64748B]">{item.sub}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
-          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5">
-            <h2 className="text-sm font-semibold text-[#0B1324]">Quick Operational Workflows</h2>
-            <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          {/* Operational Workflows Panel */}
+          <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-semibold text-[#0B1324]">Quick Operational Workflows</h2>
+                <p className="mt-0.5 text-xs text-[#64748B]">
+                  Tenant lifecycle, manual plan subscriptions, audited support windows, and health diagnostics.
+                </p>
+              </div>
               <Link
-                href="/platform/institutes"
-                className="rounded-md border border-[#E2E8F0] p-3 text-sm hover:border-[#0F766E] hover:bg-[#F0FDFA]"
+                href="/platform/health"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#334155] transition-colors hover:border-[#0F766E] hover:text-[#0F766E]"
               >
-                <p className="font-medium text-[#0B1324]">Institute Directory</p>
-                <p className="mt-0.5 text-xs text-[#475569]">Search, inspect quotas, activate or suspend tenants</p>
+                <Activity className="h-3.5 w-3.5" />
+                System Health
               </Link>
-              <Link
-                href="/platform/support-grants"
-                className="rounded-md border border-[#E2E8F0] p-3 text-sm hover:border-[#0F766E] hover:bg-[#F0FDFA]"
-              >
-                <p className="font-medium text-[#0B1324]">Audited Support Access</p>
-                <p className="mt-0.5 text-xs text-[#475569]">Issue ticket-linked, revocable read-only grants</p>
-              </Link>
-              <Link
-                href="/platform/audit"
-                className="rounded-md border border-[#E2E8F0] p-3 text-sm hover:border-[#0F766E] hover:bg-[#F0FDFA]"
-              >
-                <p className="font-medium text-[#0B1324]">Platform Audit Trail</p>
-                <p className="mt-0.5 text-xs text-[#475569]">Inspect immutable tenant provisioning &amp; security events</p>
-              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  href: "/platform/institutes",
+                  title: "Institute Directory",
+                  desc: "Search, inspect quotas, activate or suspend tenants",
+                  icon: Building2,
+                },
+                {
+                  href: "/platform/plans",
+                  title: "SaaS Plans & Quotas",
+                  desc: "Manage manual branch, student, and staff plan tiers",
+                  icon: CreditCard,
+                },
+                {
+                  href: "/platform/support-grants",
+                  title: "Audited Support Access",
+                  desc: "Issue ticket-linked, revocable read-only grants",
+                  icon: KeyRound,
+                },
+                {
+                  href: "/platform/audit",
+                  title: "Platform Audit Trail",
+                  desc: "Inspect immutable tenant provisioning & security events",
+                  icon: ClipboardList,
+                },
+              ].map((tile) => {
+                const Icon = tile.icon;
+                return (
+                  <Link
+                    key={tile.href}
+                    href={tile.href}
+                    className="group flex flex-col justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]/60 p-4 transition-all hover:border-[#0F766E] hover:bg-[#F0FDFA]/50"
+                  >
+                    <div>
+                      <div className="mb-3 flex items-center justify-between">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#334155] transition-colors group-hover:border-[#99F6E4] group-hover:text-[#0F766E]">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </div>
+                        <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0F766E]" />
+                      </div>
+                      <p className="text-sm font-semibold text-[#0B1324]">{tile.title}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#475569]">{tile.desc}</p>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         </div>

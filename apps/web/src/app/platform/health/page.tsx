@@ -34,13 +34,13 @@ export default function PlatformHealthPage() {
         description="Live verification of Django API liveness and PostgreSQL 18 connectivity."
       />
       <div className="grid gap-4 sm:grid-cols-2 max-w-2xl">
-        <div className="rounded-lg border border-[#CBD5E1] bg-white p-5">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
           <p className="text-xs uppercase text-[#64748B]">API Liveness (/health/live)</p>
           <div className="mt-2">
             <StatusBadge label={live === "ok" ? "HEALTHY" : live} />
           </div>
         </div>
-        <div className="rounded-lg border border-[#CBD5E1] bg-white p-5">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
           <p className="text-xs uppercase text-[#64748B]">Database Readiness (/health/ready)</p>
           <div className="mt-2 flex items-center gap-2">
             <StatusBadge label={ready.status} />

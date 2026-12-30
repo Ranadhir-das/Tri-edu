@@ -122,7 +122,7 @@ export default function StudentLiveClassesPage() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {rooms.map((r) => (
-            <div key={r.id} className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <div key={r.id} className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
@@ -149,14 +149,14 @@ export default function StudentLiveClassesPage() {
                 {r.status === "LIVE" ? (
                   <Link
                     href={`/student/live-classes/${r.id}`}
-                    className="rounded-md bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+                    className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
                   >
                     Enter Classroom &amp; Pre-Join Check →
                   </Link>
                 ) : r.status === "ENDED" ? (
                   <Link
                     href={`/student/live-classes/${r.id}`}
-                    className="rounded-md border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-medium text-[#0B1324]"
+                    className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-medium text-[#0B1324]"
                   >
                     View Session Summary
                   </Link>

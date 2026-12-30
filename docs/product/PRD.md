@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD)
 
-**Product Temporary Internal Name:** `edtech-platform` *(Final commercial branding to be decided later)*  
+**Commercial Product Name:** **Tri - Edu** *(workspace folder: `edtech-platform`)*  
 **Authoritative Source:** `EdTech_Master_Development_Plan.md` v1.0 (29 December 2026)  
 **Document Status:** Approved Gate B / Finalized Gate C Scope Baseline  
 **Dedicated Workspace:** `E:\edtech-platform\`
@@ -9,7 +9,7 @@
 
 ## 1. Approved Product Vision & Confirmed Scope
 
-`edtech-platform` is a greenfield, commercial, multi-tenant **Coaching ERP + Learning Management System (LMS) + Live Interactive Classroom** SaaS platform for coaching institutes, teachers, students, and verified parents/guardians.
+**Tri - Edu** is a greenfield, commercial, multi-tenant **Coaching ERP + Learning Management System (LMS) + Live Interactive Classroom** SaaS platform for coaching institutes, teachers, students, and verified parents/guardians.
 
 ### Confirmed Product Decisions (Locked)
 - Commercial multi-tenant SaaS supporting multiple independent coaching institutes.

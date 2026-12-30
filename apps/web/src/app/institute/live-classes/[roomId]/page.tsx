@@ -462,14 +462,14 @@ export default function LiveRoomHostStudioPage() {
                 type="button"
                 disabled={busy}
                 onClick={handleStart}
-                className="rounded-md bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+                className="rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
               >
                 Start Live Class
               </button>
             ) : null}
             {room.status === "LIVE" ? (
               confirmEnd ? (
-                <div className="flex items-center gap-1.5 rounded-md border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-1">
+                <div className="flex items-center gap-1.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-1">
                   <span className="text-xs font-medium text-[#991B1B]">End for all?</span>
                   <button
                     type="button"
@@ -482,7 +482,7 @@ export default function LiveRoomHostStudioPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmEnd(false)}
-                    className="rounded border border-[#CBD5E1] bg-white px-2 py-1 text-xs"
+                    className="rounded-lg border border-[#CBD5E1] bg-white px-2 py-1 text-xs"
                   >
                     Cancel
                   </button>
@@ -491,7 +491,7 @@ export default function LiveRoomHostStudioPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmEnd(true)}
-                  className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2 text-xs font-medium text-[#991B1B] hover:bg-[#FEE2E2]"
+                  className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2 text-xs font-medium text-[#991B1B] hover:bg-[#FEE2E2]"
                 >
                   End Classroom
                 </button>
@@ -507,7 +507,7 @@ export default function LiveRoomHostStudioPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
@@ -516,7 +516,7 @@ export default function LiveRoomHostStudioPage() {
         {/* Main Stage + Moderation + Attendance Reconciliation */}
         <div className="space-y-6 xl:col-span-2">
           {/* Studio Stage & Pre-Flight Controls */}
-          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4">
+          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Radio className={`h-4 w-4 ${room.status === "LIVE" ? "text-[#166534]" : "text-[#64748B]"}`} />
@@ -526,21 +526,21 @@ export default function LiveRoomHostStudioPage() {
                 <button
                   type="button"
                   onClick={handleCheckRecordingGate}
-                  className="rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#475569] hover:border-[#0F766E]"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#475569] hover:border-[#0F766E]"
                 >
                   Recording (Deferred T-H03)
                 </button>
                 <button
                   type="button"
                   onClick={loadBundle}
-                  className="rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
                 >
                   Refresh Roster
                 </button>
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-800 bg-[#0F172A] p-5 text-slate-200 space-y-4">
+            <div className="rounded-xl border border-slate-800 bg-[#0F172A] shadow-sm p-5 text-slate-200 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-xs uppercase tracking-wider text-slate-400">
@@ -557,7 +557,7 @@ export default function LiveRoomHostStudioPage() {
                     type="button"
                     disabled={busy}
                     onClick={handleConnectStudio}
-                    className="rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115E59]"
+                    className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115E59]"
                   >
                     {joinToken ? "Refresh Short-Lived Token" : "Mint Host Token & Connect"}
                   </button>
@@ -565,7 +565,7 @@ export default function LiveRoomHostStudioPage() {
               </div>
 
               {joinToken ? (
-                <div className="grid gap-3 rounded-md border border-slate-700 bg-slate-900/80 p-3 text-xs sm:grid-cols-3">
+                <div className="grid gap-3 rounded-lg border border-slate-700 bg-slate-900/80 p-3 text-xs sm:grid-cols-3">
                   <div className="min-w-0">
                     <p className="text-slate-400">Opaque Identity (Zero PII)</p>
                     <p className="truncate font-mono text-emerald-300" title={joinToken.participant_identity}>
@@ -586,7 +586,7 @@ export default function LiveRoomHostStudioPage() {
                   </div>
                 </div>
               ) : (
-                <div className="flex items-start gap-2 rounded-md border border-slate-700 bg-slate-900/60 p-3 text-xs text-slate-300">
+                <div className="flex items-start gap-2 rounded-lg border border-slate-700 bg-slate-900/60 p-3 text-xs text-slate-300">
                   <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" />
                   <span>
                     Pre-flight ready. Mint a backend-issued short-lived LiveKit host JWT before publishing audio, video, or screen share.
@@ -599,7 +599,7 @@ export default function LiveRoomHostStudioPage() {
                 <button
                   type="button"
                   onClick={() => setMicOn((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
                     micOn ? "bg-slate-800 text-white" : "bg-rose-950/70 text-rose-200"
                   }`}
                 >
@@ -609,7 +609,7 @@ export default function LiveRoomHostStudioPage() {
                 <button
                   type="button"
                   onClick={() => setCamOn((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
                     camOn ? "bg-slate-800 text-white" : "bg-slate-900 text-slate-400"
                   }`}
                 >
@@ -619,7 +619,7 @@ export default function LiveRoomHostStudioPage() {
                 <button
                   type="button"
                   onClick={() => setScreenSharing((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
                     screenSharing ? "bg-[#0F766E] text-white" : "bg-slate-900 text-slate-300"
                   }`}
                 >
@@ -631,13 +631,13 @@ export default function LiveRoomHostStudioPage() {
 
             {/* Host Room Policy Controls */}
             {room.status !== "ENDED" && room.status !== "CANCELLED" ? (
-              <div className="flex flex-wrap items-center gap-3 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs">
+              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs">
                 <span className="font-semibold text-[#0B1324]">Participant Policies:</span>
                 <button
                   type="button"
                   disabled={busy}
                   onClick={() => handleToggleControl("chat_enabled", !room.chat_enabled)}
-                  className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 font-medium text-[#0B1324] hover:border-[#0F766E]"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 font-medium text-[#0B1324] hover:border-[#0F766E]"
                 >
                   Chat: {room.chat_enabled ? "Enabled" : "Paused"}
                 </button>
@@ -645,7 +645,7 @@ export default function LiveRoomHostStudioPage() {
                   type="button"
                   disabled={busy}
                   onClick={() => handleToggleControl("student_mic_allowed", !room.student_mic_allowed)}
-                  className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 font-medium text-[#0B1324] hover:border-[#0F766E]"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 font-medium text-[#0B1324] hover:border-[#0F766E]"
                 >
                   Student Mic: {room.student_mic_allowed ? "Allowed" : "Muted by Default"}
                 </button>
@@ -653,7 +653,7 @@ export default function LiveRoomHostStudioPage() {
                   type="button"
                   disabled={busy}
                   onClick={() => handleToggleControl("student_camera_allowed", !room.student_camera_allowed)}
-                  className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 font-medium text-[#0B1324] hover:border-[#0F766E]"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 font-medium text-[#0B1324] hover:border-[#0F766E]"
                 >
                   Student Cam: {room.student_camera_allowed ? "Allowed" : "Off by Default"}
                 </button>
@@ -662,7 +662,7 @@ export default function LiveRoomHostStudioPage() {
           </section>
 
           {/* Participants Roster & Moderation */}
-          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-[#0F766E]" />
@@ -676,7 +676,7 @@ export default function LiveRoomHostStudioPage() {
             </div>
 
             {kickTarget ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs">
                 <span className="font-medium text-[#991B1B]">
                   Remove {kickTarget.display_name} from this live classroom and block re-entry?
                 </span>
@@ -694,7 +694,7 @@ export default function LiveRoomHostStudioPage() {
                   <button
                     type="button"
                     onClick={() => setKickTarget(null)}
-                    className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1"
+                    className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1"
                   >
                     Cancel
                   </button>
@@ -750,7 +750,7 @@ export default function LiveRoomHostStudioPage() {
                                     p.is_audio_muted_by_host ? "UNMUTE_AUDIO" : "MUTE_AUDIO",
                                   )
                                 }
-                                className="rounded border border-[#CBD5E1] px-2 py-1 text-[11px] font-medium text-[#0B1324] hover:border-[#0F766E]"
+                                className="rounded-lg border border-[#CBD5E1] px-2 py-1 text-[11px] font-medium text-[#0B1324] hover:border-[#0F766E]"
                               >
                                 {p.is_audio_muted_by_host ? "Allow Mic" : "Mute Mic"}
                               </button>
@@ -758,7 +758,7 @@ export default function LiveRoomHostStudioPage() {
                                 type="button"
                                 disabled={busy}
                                 onClick={() => setKickTarget(p)}
-                                className="inline-flex items-center gap-1 rounded border border-[#FECACA] bg-[#FEF2F2] px-2 py-1 text-[11px] font-medium text-[#991B1B]"
+                                className="inline-flex items-center gap-1 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-2 py-1 text-[11px] font-medium text-[#991B1B]"
                               >
                                 <UserX className="h-3 w-3" />
                                 Kick
@@ -778,7 +778,7 @@ export default function LiveRoomHostStudioPage() {
 
           {/* Honest Online Attendance Reconciliation */}
           {reconcile ? (
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-sm font-semibold text-[#0B1324]">
@@ -796,7 +796,7 @@ export default function LiveRoomHostStudioPage() {
                       type="button"
                       disabled={busy}
                       onClick={handleApplyAttendance}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#115E59]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#115E59]"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Apply to Draft Register
@@ -804,7 +804,7 @@ export default function LiveRoomHostStudioPage() {
                   ) : null}
                   <Link
                     href={`/institute/attendance?session=${room.class_session_id}`}
-                    className="rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+                    className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
                   >
                     Open Attendance Register →
                   </Link>
@@ -849,7 +849,7 @@ export default function LiveRoomHostStudioPage() {
         {/* Right Rail: Raise Hand Queue + Moderated Chat + Audit Log */}
         <div className="space-y-6">
           {/* Raise Hand Queue */}
-          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Hand className="h-4 w-4 text-[#0F766E]" />
@@ -863,7 +863,7 @@ export default function LiveRoomHostStudioPage() {
             ) : (
               <div className="space-y-2">
                 {activeHands.map((h) => (
-                  <div key={h.id} className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 space-y-2">
+                  <div key={h.id} className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 space-y-2">
                     <div className="flex items-center justify-between">
                       <p className="text-xs font-semibold text-[#0B1324]">{h.participant_display_name}</p>
                       <StatusBadge label={h.status} />
@@ -882,7 +882,7 @@ export default function LiveRoomHostStudioPage() {
                         type="button"
                         disabled={busy}
                         onClick={() => handleResolveHand(h.id, "DISMISS")}
-                        className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-[11px] font-medium text-[#334155]"
+                        className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-[11px] font-medium text-[#334155]"
                       >
                         Dismiss
                       </button>
@@ -894,7 +894,7 @@ export default function LiveRoomHostStudioPage() {
           </section>
 
           {/* Moderated Chat */}
-          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <MessageSquare className="h-4 w-4 text-[#0F766E]" />
@@ -903,7 +903,7 @@ export default function LiveRoomHostStudioPage() {
               <StatusBadge label={room.chat_enabled ? "OPEN" : "PAUSED"} variant={room.chat_enabled ? "success" : "warning"} />
             </div>
 
-            <div className="max-h-64 space-y-2 overflow-y-auto rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+            <div className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
               {chatMessages.length === 0 ? (
                 <p className="text-xs text-[#64748B]">No chat messages yet.</p>
               ) : (
@@ -939,12 +939,12 @@ export default function LiveRoomHostStudioPage() {
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                   placeholder="Post announcement or answer..."
-                  className="flex-1 rounded-md border border-[#CBD5E1] px-3 py-1.5 text-xs"
+                  className="flex-1 rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-xs"
                 />
                 <button
                   type="submit"
                   disabled={busy || !chatInput.trim()}
-                  className="rounded-md bg-[#0F766E] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#115E59]"
+                  className="rounded-lg bg-[#0F766E] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#115E59]"
                 >
                   Send
                 </button>
@@ -953,7 +953,7 @@ export default function LiveRoomHostStudioPage() {
           </section>
 
           {/* Moderation Audit Trail */}
-          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-2.5">
+          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2.5">
             <h2 className="text-sm font-semibold text-[#0B1324]">Immutable Moderation Log ({modEvents.length})</h2>
             {modEvents.length === 0 ? (
               <p className="text-xs text-[#64748B]">No moderation events recorded yet.</p>

@@ -402,7 +402,7 @@ export default function FeesAndFinancePage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
@@ -414,31 +414,31 @@ export default function FeesAndFinancePage() {
           {/* Reconciled Finance KPI Strip */}
           {overview ? (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+              <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
                 <p className="text-xs font-medium text-[#64748B]">Total Net Payable</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#0B1324]">
                   {overview.currency} {overview.total_payable_fees}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+              <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
                 <p className="text-xs font-medium text-[#64748B]">Recorded Collections</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#166534]">
                   {overview.currency} {overview.total_recorded_collections}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+              <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
                 <p className="text-xs font-medium text-[#64748B]">Outstanding Dues</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#92400E]">
                   {overview.currency} {overview.outstanding_dues}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+              <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
                 <p className="text-xs font-medium text-[#64748B]">Overdue ({overview.overdue_installment_count})</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#991B1B]">
                   {overview.currency} {overview.overdue_amount}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+              <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
                 <p className="text-xs font-medium text-[#64748B]">Approved Concessions</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#334155]">
                   {overview.currency} {overview.approved_concessions}
@@ -463,7 +463,7 @@ export default function FeesAndFinancePage() {
                 role="tab"
                 aria-selected={tab === key}
                 onClick={() => setTab(key)}
-                className={`rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
                   tab === key
                     ? "bg-[#0F172A] text-white"
                     : "border border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0F766E]"
@@ -478,7 +478,7 @@ export default function FeesAndFinancePage() {
             <div className="space-y-6">
               {overview && (overview.collections_by_branch.length > 0 || overview.collections_by_method.length > 0) ? (
                 <div className="grid gap-4 md:grid-cols-2">
-                  <section className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+                  <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
                     <h2 className="mb-2 text-xs font-semibold uppercase text-[#475569]">Collections by Branch</h2>
                     <div className="space-y-1.5 text-xs">
                       {overview.collections_by_branch.map((b) => (
@@ -491,7 +491,7 @@ export default function FeesAndFinancePage() {
                       ))}
                     </div>
                   </section>
-                  <section className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+                  <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
                     <h2 className="mb-2 text-xs font-semibold uppercase text-[#475569]">Collections by Offline Method</h2>
                     <div className="space-y-1.5 text-xs">
                       {overview.collections_by_method.map((m) => (
@@ -507,7 +507,7 @@ export default function FeesAndFinancePage() {
                 </div>
               ) : null}
 
-              <section className="rounded-lg border border-[#CBD5E1] bg-white overflow-hidden">
+              <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
                 <div className="border-b border-[#E2E8F0] px-4 py-3 flex items-center justify-between">
                   <h2 className="text-sm font-semibold text-[#0B1324]">Student Fee Agreements ({agreements.length})</h2>
                   {canManage ? (
@@ -573,7 +573,7 @@ export default function FeesAndFinancePage() {
                 )}
               </section>
 
-              <section className="rounded-lg border border-[#CBD5E1] bg-white overflow-hidden">
+              <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
                 <div className="border-b border-[#E2E8F0] px-4 py-3">
                   <h2 className="text-sm font-semibold text-[#0B1324]">Settled &amp; Reversed Payments ({payments.length})</h2>
                 </div>
@@ -613,7 +613,7 @@ export default function FeesAndFinancePage() {
                               {p.receipt_id ? (
                                 <Link
                                   href={`/institute/fees/receipts/${p.receipt_id}`}
-                                  className="rounded border border-[#CBD5E1] bg-white px-2 py-1 text-[11px] font-medium text-[#0F766E] hover:border-[#0F766E]"
+                                  className="rounded-lg border border-[#CBD5E1] bg-white px-2 py-1 text-[11px] font-medium text-[#0F766E] hover:border-[#0F766E]"
                                 >
                                   Receipt
                                 </Link>
@@ -622,7 +622,7 @@ export default function FeesAndFinancePage() {
                                 <button
                                   type="button"
                                   onClick={() => setReversePayId(p.id)}
-                                  className="rounded border border-[#FECACA] bg-white px-2 py-1 text-[11px] font-medium text-[#991B1B]"
+                                  className="rounded-lg border border-[#FECACA] bg-white px-2 py-1 text-[11px] font-medium text-[#991B1B]"
                                 >
                                   Reverse
                                 </button>
@@ -653,7 +653,7 @@ export default function FeesAndFinancePage() {
                     value={reverseReason}
                     onChange={(e) => setReverseReason(e.target.value)}
                     placeholder="Mandatory audit reason (e.g., Cheque dishonoured by clearing bank)"
-                    className="w-full rounded-md border border-[#FCA5A5] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[#FCA5A5] bg-white px-3 py-2 text-sm"
                   />
                   <div className="flex gap-2">
                     <button
@@ -666,7 +666,7 @@ export default function FeesAndFinancePage() {
                     <button
                       type="button"
                       onClick={() => setReversePayId("")}
-                      className="rounded border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs text-[#334155]"
+                      className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs text-[#334155]"
                     >
                       Cancel
                     </button>
@@ -683,7 +683,7 @@ export default function FeesAndFinancePage() {
                   <EmptyState title="No fee plans configured" description="Create a structured course fee plan on the right." />
                 ) : (
                   plans.map((pl) => (
-                    <section key={pl.id} className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+                    <section key={pl.id} className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
                       <div className="flex items-start justify-between">
                         <div>
                           <h2 className="text-base font-semibold text-[#0B1324]">
@@ -715,7 +715,7 @@ export default function FeesAndFinancePage() {
 
               {canManage ? (
                 <div className="space-y-4">
-                  <form onSubmit={handleCreatePlan} className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+                  <form onSubmit={handleCreatePlan} className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
                     <h2 className="text-sm font-semibold text-[#0B1324]">Create Fee Plan</h2>
                     <div className="grid grid-cols-2 gap-2">
                       <input
@@ -724,13 +724,13 @@ export default function FeesAndFinancePage() {
                         onChange={(e) => setPlanCode(e.target.value)}
                         placeholder="PLAN-NEET-26"
                         aria-label="Plan code"
-                        className="rounded-md border border-[#CBD5E1] px-2.5 py-2 text-xs"
+                        className="rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs"
                       />
                       <select
                         value={planCycle}
                         onChange={(e) => setPlanCycle(e.target.value)}
                         aria-label="Billing cycle"
-                        className="rounded-md border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs"
+                        className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs"
                       >
                         <option value="CUSTOM_INSTALLMENTS">Custom Installments</option>
                         <option value="MONTHLY">Monthly</option>
@@ -743,13 +743,13 @@ export default function FeesAndFinancePage() {
                       onChange={(e) => setPlanName(e.target.value)}
                       placeholder="NEET 2026 Annual Fee Plan"
                       aria-label="Plan name"
-                      className="w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                     />
                     <select
                       value={planCourseId}
                       onChange={(e) => setPlanCourseId(e.target.value)}
                       aria-label="Course"
-                      className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                     >
                       <option value="">All / General Course</option>
                       {courses.map((c) => (
@@ -763,7 +763,7 @@ export default function FeesAndFinancePage() {
                           required
                           value={admAmt}
                           onChange={(e) => setAdmAmt(e.target.value)}
-                          className="mt-0.5 w-full rounded-md border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-xs"
+                          className="mt-0.5 w-full rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-xs"
                         />
                       </div>
                       <div>
@@ -772,26 +772,26 @@ export default function FeesAndFinancePage() {
                           required
                           value={tuitionAmt}
                           onChange={(e) => setTuitionAmt(e.target.value)}
-                          className="mt-0.5 w-full rounded-md border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-xs"
+                          className="mt-0.5 w-full rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-xs"
                         />
                       </div>
                     </div>
                     <button
                       type="submit"
                       disabled={busy}
-                      className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+                      className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
                     >
                       Save Fee Plan
                     </button>
                   </form>
 
-                  <form onSubmit={handleCreateAgreement} className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+                  <form onSubmit={handleCreateAgreement} className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
                     <h2 className="text-sm font-semibold text-[#0B1324]">Assign Student Fee Agreement</h2>
                     <select
                       value={agrStudentId}
                       onChange={(e) => setAgrStudentId(e.target.value)}
                       aria-label="Student"
-                      className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                     >
                       {students.map((s) => (
                         <option key={s.id} value={s.id}>{s.full_name} ({s.admission_number})</option>
@@ -801,7 +801,7 @@ export default function FeesAndFinancePage() {
                       value={agrPlanId}
                       onChange={(e) => setAgrPlanId(e.target.value)}
                       aria-label="Fee plan"
-                      className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                     >
                       {plans.map((pl) => (
                         <option key={pl.id} value={pl.id}>{pl.name} ({pl.currency} {pl.total_amount})</option>
@@ -812,31 +812,31 @@ export default function FeesAndFinancePage() {
                         value={inst1Amt}
                         onChange={(e) => setInst1Amt(e.target.value)}
                         placeholder="Inst 1 Amt"
-                        className="rounded-md border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-xs"
+                        className="rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-xs"
                       />
                       <input
                         type="date"
                         value={inst1Date}
                         onChange={(e) => setInst1Date(e.target.value)}
-                        className="rounded-md border border-[#CBD5E1] px-2.5 py-1.5 text-xs"
+                        className="rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-xs"
                       />
                       <input
                         value={inst2Amt}
                         onChange={(e) => setInst2Amt(e.target.value)}
                         placeholder="Inst 2 Amt"
-                        className="rounded-md border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-xs"
+                        className="rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-xs"
                       />
                       <input
                         type="date"
                         value={inst2Date}
                         onChange={(e) => setInst2Date(e.target.value)}
-                        className="rounded-md border border-[#CBD5E1] px-2.5 py-1.5 text-xs"
+                        className="rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-xs"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={busy || !agrStudentId}
-                      className="w-full rounded-md border border-[#0F766E] bg-white px-4 py-2 text-sm font-medium text-[#0F766E]"
+                      className="w-full rounded-lg border border-[#0F766E] bg-white px-4 py-2 text-sm font-medium text-[#0F766E]"
                     >
                       Create Agreement
                     </button>
@@ -847,7 +847,7 @@ export default function FeesAndFinancePage() {
           ) : null}
 
           {tab === "payment" ? (
-            <div className="mx-auto max-w-2xl rounded-lg border border-[#CBD5E1] bg-white p-6 space-y-4">
+            <div className="mx-auto max-w-2xl rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
               <div>
                 <h2 className="text-base font-semibold text-[#0B1324]">Record Offline Manual Fee Payment</h2>
                 <p className="mt-0.5 text-xs text-[#64748B]">
@@ -862,7 +862,7 @@ export default function FeesAndFinancePage() {
                     id="pay-agr"
                     value={payAgreementId}
                     onChange={(e) => setPayAgreementId(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                   >
                     {agreements.map((a) => (
                       <option key={a.id} value={a.id}>
@@ -880,7 +880,7 @@ export default function FeesAndFinancePage() {
                       value={payAmount}
                       onChange={(e) => setPayAmount(e.target.value)}
                       placeholder="10000.00"
-                      className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
                     />
                   </div>
                   <div>
@@ -891,7 +891,7 @@ export default function FeesAndFinancePage() {
                       required
                       value={payDate}
                       onChange={(e) => setPayDate(e.target.value)}
-                      className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                     />
                   </div>
                 </div>
@@ -902,7 +902,7 @@ export default function FeesAndFinancePage() {
                       id="pay-method"
                       value={payMethod}
                       onChange={(e) => setPayMethod(e.target.value)}
-                      className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                     >
                       <option value="CASH">Cash</option>
                       <option value="MANUAL_UPI_REF">UPI Reference (Manually Recorded)</option>
@@ -918,7 +918,7 @@ export default function FeesAndFinancePage() {
                       value={payRef}
                       onChange={(e) => setPayRef(e.target.value)}
                       placeholder="UTR-99104218"
-                      className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
                     />
                   </div>
                 </div>
@@ -929,13 +929,13 @@ export default function FeesAndFinancePage() {
                     value={payNotes}
                     onChange={(e) => setPayNotes(e.target.value)}
                     placeholder="Part payment received at front desk"
-                    className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={busy || !payAgreementId || !canManage}
-                  className="w-full rounded-md bg-[#0F766E] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+                  className="w-full rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
                 >
                   {busy ? "Settling Payment & Generating Receipt..." : "Record Manual Payment & Issue Receipt"}
                 </button>
@@ -945,70 +945,72 @@ export default function FeesAndFinancePage() {
 
           {tab === "concessions" ? (
             <div className="grid gap-6 lg:grid-cols-3">
-              <div className="lg:col-span-2 rounded-lg border border-[#CBD5E1] bg-white overflow-hidden">
+              <div className="lg:col-span-2 rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
                 <div className="border-b border-[#E2E8F0] px-4 py-3">
                   <h2 className="text-sm font-semibold text-[#0B1324]">Fee Concession Queue ({concessions.length})</h2>
                 </div>
                 {concessions.length === 0 ? (
                   <p className="p-6 text-xs text-[#64748B]">No concession requests submitted yet.</p>
                 ) : (
-                  <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
-                    <thead className="bg-[#F8FAFC] uppercase text-[#475569]">
-                      <tr>
-                        <th className="px-4 py-2">Agreement</th>
-                        <th className="px-4 py-2">Concession</th>
-                        <th className="px-4 py-2">Reason</th>
-                        <th className="px-4 py-2">Status</th>
-                        <th className="px-4 py-2 text-right">Approval</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#E2E8F0]">
-                      {concessions.map((c) => (
-                        <tr key={c.id}>
-                          <td className="px-4 py-3 font-mono text-[#0B1324]">{c.agreement_number}</td>
-                          <td className="px-4 py-3 font-mono">
-                            INR {c.computed_amount} ({c.concession_type})
-                          </td>
-                          <td className="px-4 py-3 text-[#475569]">{c.reason}</td>
-                          <td className="px-4 py-3"><StatusBadge label={c.approval_status} /></td>
-                          <td className="px-4 py-3 text-right">
-                            {c.approval_status === "PENDING" && hasPermission("finance.concession.approve") ? (
-                              <div className="flex justify-end gap-1.5">
-                                <button
-                                  type="button"
-                                  disabled={busy}
-                                  onClick={() => handleReviewConcession(c.id, true)}
-                                  className="rounded bg-[#0F766E] px-2 py-1 text-[11px] font-medium text-white"
-                                >
-                                  Approve
-                                </button>
-                                <button
-                                  type="button"
-                                  disabled={busy}
-                                  onClick={() => handleReviewConcession(c.id, false)}
-                                  className="rounded border border-[#FECACA] px-2 py-1 text-[11px] font-medium text-[#991B1B]"
-                                >
-                                  Reject
-                                </button>
-                              </div>
-                            ) : (
-                              <span className="text-[#64748B]">Recorded</span>
-                            )}
-                          </td>
+                  <div className="overflow-x-auto ed-scrollbar">
+                    <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
+                      <thead className="bg-[#F8FAFC] uppercase text-[#475569]">
+                        <tr>
+                          <th className="px-4 py-2">Agreement</th>
+                          <th className="px-4 py-2">Concession</th>
+                          <th className="px-4 py-2">Reason</th>
+                          <th className="px-4 py-2">Status</th>
+                          <th className="px-4 py-2 text-right">Approval</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-[#E2E8F0]">
+                        {concessions.map((c) => (
+                          <tr key={c.id}>
+                            <td className="px-4 py-3 font-mono text-[#0B1324]">{c.agreement_number}</td>
+                            <td className="px-4 py-3 font-mono">
+                              INR {c.computed_amount} ({c.concession_type})
+                            </td>
+                            <td className="px-4 py-3 text-[#475569]">{c.reason}</td>
+                            <td className="px-4 py-3"><StatusBadge label={c.approval_status} /></td>
+                            <td className="px-4 py-3 text-right">
+                              {c.approval_status === "PENDING" && hasPermission("finance.concession.approve") ? (
+                                <div className="flex justify-end gap-1.5">
+                                  <button
+                                    type="button"
+                                    disabled={busy}
+                                    onClick={() => handleReviewConcession(c.id, true)}
+                                    className="rounded bg-[#0F766E] px-2 py-1 text-[11px] font-medium text-white"
+                                  >
+                                    Approve
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={busy}
+                                    onClick={() => handleReviewConcession(c.id, false)}
+                                    className="rounded-lg border border-[#FECACA] px-2 py-1 text-[11px] font-medium text-[#991B1B]"
+                                  >
+                                    Reject
+                                  </button>
+                                </div>
+                              ) : (
+                                <span className="text-[#64748B]">Recorded</span>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
               </div>
 
               {canManage ? (
-                <form onSubmit={handleRequestConcession} className="h-fit rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+                <form onSubmit={handleRequestConcession} className="h-fit rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
                   <h2 className="text-sm font-semibold text-[#0B1324]">Request Fee Concession</h2>
                   <select
                     value={concAgrId}
                     onChange={(e) => setConcAgrId(e.target.value)}
-                    className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                   >
                     {agreements.map((a) => (
                       <option key={a.id} value={a.id}>{a.student_name} ({a.agreement_number})</option>
@@ -1018,7 +1020,7 @@ export default function FeesAndFinancePage() {
                     <select
                       value={concType}
                       onChange={(e) => setConcType(e.target.value)}
-                      className="rounded-md border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs"
+                      className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs"
                     >
                       <option value="FIXED">Fixed INR</option>
                       <option value="PERCENTAGE">Percentage %</option>
@@ -1027,7 +1029,7 @@ export default function FeesAndFinancePage() {
                       required
                       value={concValue}
                       onChange={(e) => setConcValue(e.target.value)}
-                      className="rounded-md border border-[#CBD5E1] px-2.5 py-2 font-mono text-xs"
+                      className="rounded-lg border border-[#CBD5E1] px-2.5 py-2 font-mono text-xs"
                     />
                   </div>
                   <input
@@ -1035,12 +1037,12 @@ export default function FeesAndFinancePage() {
                     value={concReason}
                     onChange={(e) => setConcReason(e.target.value)}
                     placeholder="Merit scholarship / sibling discount"
-                    className="w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                   />
                   <button
                     type="submit"
                     disabled={busy || !concAgrId}
-                    className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white"
+                    className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white"
                   >
                     Submit for Approval
                   </button>

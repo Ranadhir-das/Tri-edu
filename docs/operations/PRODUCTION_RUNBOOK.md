@@ -1,7 +1,7 @@
 # Production Deployment, Monitoring, Incident Response & Recovery Runbook (Gate I)
 
 **Document Version:** 1.0 (Gate I Commercial Operations Runbook)  
-**Target Platform:** `edtech-platform` — Modular Django 5.2 LTS + Next.js 16 + Expo SDK 58 + PostgreSQL 18 + Valkey 8 + S3/ClamAV + LiveKit SFU  
+**Target Platform:** **Tri - Edu** (`edtech-platform`) — Modular Django 5.2 LTS + Next.js 16 + Expo SDK 58 + PostgreSQL 18 + Valkey 8 + S3/ClamAV + LiveKit SFU  
 **Scope:** Operational procedures for staging and production environments (no remote infrastructure has been provisioned without owner approval).
 
 ---

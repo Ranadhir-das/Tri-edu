@@ -68,90 +68,106 @@ export default function AcceptInvitationPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-[#F7F8FA] px-4 py-12">
-      <main id="main-content" className="mx-auto w-full max-w-md">
-        {loading ? (
-          <LoadingSkeleton rows={3} />
-        ) : done ? (
-          <div className="rounded-lg border border-[#BBF7D0] bg-white p-6">
-            <h1 className="text-lg font-semibold text-[#166534]">Invitation accepted</h1>
-            <p className="mt-2 text-sm text-[#475569]">
-              Your account and institute membership are now active. Sign in with your email and new password.
-            </p>
-            <button
-              type="button"
-              onClick={() => router.push("/login")}
-              className="mt-5 w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
-            >
-              Proceed to Sign In
-            </button>
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F4F6F9] text-[#0B1324]">
+      <header className="shrink-0 border-b border-[#E2E8F0] bg-white px-4 py-3.5 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F766E] text-xs font-bold text-white">
+              TE
+            </div>
+            <span className="text-sm font-semibold text-[#0B1324]">Tri - Edu</span>
           </div>
-        ) : !invite ? (
-          <div className="space-y-4">
-            <ErrorBanner message={error?.message || "This invitation link is invalid or expired."} />
-            <Link href="/login" className="text-sm font-medium text-[#0F766E] hover:underline">
-              Return to sign in
-            </Link>
-          </div>
-        ) : (
-          <div className="rounded-lg border border-[#CBD5E1] bg-white p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">Workspace Invitation</p>
-            <h1 className="mt-1 text-xl font-semibold text-[#0B1324]">
-              Join {invite.institute_name || "EdTech Platform"}
-            </h1>
-            <p className="mt-1 text-sm text-[#475569]">
-              Invited as <strong className="text-[#0B1324]">{invite.role_name || "Member"}</strong> ({invite.email}).
-            </p>
+          <Link href="/login" className="text-xs font-medium text-[#0F766E] hover:underline">
+            Sign In
+          </Link>
+        </div>
+      </header>
 
-            {error ? (
-              <div className="mt-4">
-                <ErrorBanner message={error.message} />
-              </div>
-            ) : null}
-
-            <form onSubmit={handleAccept} className="mt-5 space-y-4">
-              <div>
-                <label htmlFor="fullName" className="block text-sm font-medium text-[#0B1324]">
-                  Full Name
-                </label>
-                <input
-                  id="fullName"
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  className="mt-1 block w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="newPassword" className="block text-sm font-medium text-[#0B1324]">
-                  Create Password (minimum 10 characters)
-                </label>
-                <input
-                  id="newPassword"
-                  type="password"
-                  required
-                  minLength={10}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="mt-1 block w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
-                />
-                {error?.fieldErrors?.password ? (
-                  <p className="mt-1 text-xs text-[#991B1B]">{error.fieldErrors.password.join(" ")}</p>
-                ) : null}
-              </div>
-
+      <main id="main-content" className="ed-scrollbar flex flex-1 min-h-0 flex-col items-center justify-center overflow-y-auto px-4 py-8">
+        <div className="w-full max-w-md">
+          {loading ? (
+            <LoadingSkeleton rows={3} />
+          ) : done ? (
+            <div className="rounded-xl border border-[#BBF7D0] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:p-8">
+              <h1 className="text-lg font-semibold text-[#166534]">Invitation accepted</h1>
+              <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                Your account and institute membership are now active. Sign in with your email and new password.
+              </p>
               <button
-                type="submit"
-                disabled={busy}
-                className="w-full rounded-md bg-[#0F766E] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+                type="button"
+                onClick={() => router.push("/login")}
+                className="mt-5 w-full rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
               >
-                {busy ? "Activating membership..." : "Accept Invitation & Activate Account"}
+                Proceed to Sign In
               </button>
-            </form>
-          </div>
-        )}
+            </div>
+          ) : !invite ? (
+            <div className="space-y-4">
+              <ErrorBanner message={error?.message || "This invitation link is invalid or expired."} />
+              <Link href="/login" className="inline-block text-sm font-medium text-[#0F766E] hover:underline">
+                Return to sign in
+              </Link>
+            </div>
+          ) : (
+            <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">Workspace Invitation</p>
+              <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-[#0B1324]">
+                Join {invite.institute_name || "Tri - Edu"}
+              </h1>
+              <p className="mt-1 text-sm text-[#475569]">
+                Invited as <strong className="text-[#0B1324]">{invite.role_name || "Member"}</strong> ({invite.email}).
+              </p>
+
+              {error ? (
+                <div className="mt-4">
+                  <ErrorBanner message={error.message} />
+                </div>
+              ) : null}
+
+              <form onSubmit={handleAccept} className="mt-5 space-y-4">
+                <div>
+                  <label htmlFor="fullName" className="block text-xs font-semibold uppercase tracking-wider text-[#334155]">
+                    Full Name
+                  </label>
+                  <input
+                    id="fullName"
+                    type="text"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    className="mt-1.5 block w-full rounded-lg border border-[#CBD5E1] px-3.5 py-2.5 text-sm focus:border-[#0F766E]"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="newPassword" className="block text-xs font-semibold uppercase tracking-wider text-[#334155]">
+                    Create Password (minimum 10 characters)
+                  </label>
+                  <input
+                    id="newPassword"
+                    type="password"
+                    required
+                    minLength={10}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="mt-1.5 block w-full rounded-lg border border-[#CBD5E1] px-3.5 py-2.5 text-sm focus:border-[#0F766E]"
+                  />
+                  {error?.fieldErrors?.password ? (
+                    <p className="mt-1 text-xs text-[#991B1B]">{error.fieldErrors.password.join(" ")}</p>
+                  ) : null}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="w-full rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#115E59] disabled:opacity-60"
+                >
+                  {busy ? "Activating membership..." : "Accept Invitation & Activate Account"}
+                </button>
+              </form>
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );

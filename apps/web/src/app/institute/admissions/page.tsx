@@ -209,7 +209,7 @@ export default function AdmissionsEnquiriesPage() {
         action={
           <Link
             href="/institute/students"
-            className="rounded-md border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+            className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
           >
             View Student Directory
           </Link>
@@ -222,7 +222,7 @@ export default function AdmissionsEnquiriesPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
@@ -236,13 +236,13 @@ export default function AdmissionsEnquiriesPage() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search student, guardian, course, phone..."
               aria-label="Search enquiries"
-              className="w-full max-w-xs rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+              className="w-full max-w-xs rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
             />
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter enquiry status"
-              className="rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
             >
               <option value="">All Stages</option>
               <option value="NEW">New</option>
@@ -263,7 +263,7 @@ export default function AdmissionsEnquiriesPage() {
               description="Log a walk-in, phone, or referral enquiry on the right to start tracking conversions."
             />
           ) : (
-            <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
                   <thead className="bg-[#F1F5F9] uppercase text-[#475569]">
@@ -296,7 +296,7 @@ export default function AdmissionsEnquiriesPage() {
                             {enq.status === "CONVERTED" && enq.converted_student_id ? (
                               <Link
                                 href={`/institute/students/${enq.converted_student_id}`}
-                                className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:border-[#0F766E]"
+                                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:border-[#0F766E]"
                               >
                                 Student
                               </Link>
@@ -307,7 +307,7 @@ export default function AdmissionsEnquiriesPage() {
                                     type="button"
                                     disabled={busy}
                                     onClick={() => handleAdvanceStatus(enq, "INTERESTED")}
-                                    className="rounded border border-[#CBD5E1] bg-white px-2 py-1 text-xs font-medium text-[#334155]"
+                                    className="rounded-lg border border-[#CBD5E1] bg-white px-2 py-1 text-xs font-medium text-[#334155]"
                                   >
                                     Interested
                                   </button>
@@ -334,7 +334,7 @@ export default function AdmissionsEnquiriesPage() {
         </div>
 
         {hasPermission("admissions.manage") ? (
-          <form onSubmit={handleCreate} className="h-fit rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+          <form onSubmit={handleCreate} className="h-fit rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[#0B1324]">Log New Enquiry</h2>
             <div>
               <label htmlFor="enq-branch" className="block text-xs font-medium text-[#475569]">Branch *</label>
@@ -342,7 +342,7 @@ export default function AdmissionsEnquiriesPage() {
                 id="enq-branch"
                 value={branchId}
                 onChange={(e) => setBranchId(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
               >
                 {branches.map((b) => (
                   <option key={b.id} value={b.id}>{b.name} ({b.code})</option>
@@ -357,7 +357,7 @@ export default function AdmissionsEnquiriesPage() {
                 value={studentName}
                 onChange={(e) => setStudentName(e.target.value)}
                 placeholder="Ananya Sharma"
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -369,7 +369,7 @@ export default function AdmissionsEnquiriesPage() {
                   value={studentEmail}
                   onChange={(e) => setStudentEmail(e.target.value)}
                   placeholder="student@mail.org"
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -379,7 +379,7 @@ export default function AdmissionsEnquiriesPage() {
                   value={studentPhone}
                   onChange={(e) => setStudentPhone(e.target.value)}
                   placeholder="+91..."
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -390,7 +390,7 @@ export default function AdmissionsEnquiriesPage() {
                   id="enq-gname"
                   value={guardianName}
                   onChange={(e) => setGuardianName(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -400,7 +400,7 @@ export default function AdmissionsEnquiriesPage() {
                   type="email"
                   value={guardianEmail}
                   onChange={(e) => setGuardianEmail(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -412,7 +412,7 @@ export default function AdmissionsEnquiriesPage() {
                   value={courseName}
                   onChange={(e) => setCourseName(e.target.value)}
                   placeholder="JEE Main 2026"
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -421,7 +421,7 @@ export default function AdmissionsEnquiriesPage() {
                   id="enq-source"
                   value={source}
                   onChange={(e) => setSource(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                 >
                   <option value="WALK_IN">Walk-In</option>
                   <option value="PHONE">Phone</option>
@@ -438,7 +438,7 @@ export default function AdmissionsEnquiriesPage() {
                 type="date"
                 value={followUp}
                 onChange={(e) => setFollowUp(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -448,13 +448,13 @@ export default function AdmissionsEnquiriesPage() {
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
               />
             </div>
             <button
               type="submit"
               disabled={busy || !branchId}
-              className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
             >
               {busy ? "Saving..." : "Create Enquiry"}
             </button>

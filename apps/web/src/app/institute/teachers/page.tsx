@@ -219,7 +219,7 @@ export default function TeachersDirectoryPage() {
         action={
           <Link
             href="/institute/staff"
-            className="rounded-md border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+            className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
           >
             Invite New Teacher
           </Link>
@@ -232,7 +232,7 @@ export default function TeachersDirectoryPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
@@ -249,7 +249,7 @@ export default function TeachersDirectoryPage() {
           ) : (
             <div className="space-y-4">
               {teachers.map((t) => (
-                <section key={t.membership_id} className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+                <section key={t.membership_id} className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
@@ -270,13 +270,13 @@ export default function TeachersDirectoryPage() {
                         t.branches.map((b) => (
                           <span
                             key={b.id}
-                            className="rounded border border-[#CBD5E1] bg-[#F8FAFC] px-2 py-0.5 font-mono text-xs text-[#334155]"
+                            className="rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-2 py-0.5 font-mono text-xs text-[#334155]"
                           >
                             {b.code}
                           </span>
                         ))
                       ) : (
-                        <span className="rounded border border-[#CBD5E1] bg-[#F8FAFC] px-2 py-0.5 text-xs text-[#475569]">
+                        <span className="rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-2 py-0.5 text-xs text-[#475569]">
                           All Branches
                         </span>
                       )}
@@ -290,7 +290,7 @@ export default function TeachersDirectoryPage() {
                     {t.assignments.length === 0 ? (
                       <p className="text-xs text-[#64748B]">No active batch-subject assignments yet.</p>
                     ) : (
-                      <div className="overflow-x-auto rounded-md border border-[#E2E8F0]">
+                      <div className="overflow-x-auto rounded-lg border border-[#E2E8F0]">
                         <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
                           <thead className="bg-[#F8FAFC] text-[#475569]">
                             <tr>
@@ -341,7 +341,7 @@ export default function TeachersDirectoryPage() {
 
         {canManage ? (
           <div className="space-y-4">
-            <form onSubmit={handleAssign} className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <form onSubmit={handleAssign} className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#0B1324]">Assign Teacher to Batch</h2>
               <p className="text-xs text-[#64748B]">
                 Server validates branch authorization and prevents teachers from self-assigning.
@@ -352,7 +352,7 @@ export default function TeachersDirectoryPage() {
                   id="ta-teacher"
                   value={teacherId}
                   onChange={(e) => setTeacherId(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                 >
                   {teachers.map((t) => (
                     <option key={t.membership_id} value={t.membership_id}>
@@ -367,7 +367,7 @@ export default function TeachersDirectoryPage() {
                   id="ta-batch"
                   value={batchId}
                   onChange={(e) => setBatchId(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                 >
                   {batches.map((b) => (
                     <option key={b.id} value={b.id}>
@@ -382,7 +382,7 @@ export default function TeachersDirectoryPage() {
                   id="ta-subj"
                   value={subjectId}
                   onChange={(e) => setSubjectId(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                 >
                   {subjects.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -402,13 +402,13 @@ export default function TeachersDirectoryPage() {
               <button
                 type="submit"
                 disabled={busy || !teacherId || !batchId || !subjectId}
-                className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+                className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
               >
                 {busy ? "Assigning..." : "Create Assignment"}
               </button>
             </form>
 
-            <form onSubmit={handleSaveProfile} className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <form onSubmit={handleSaveProfile} className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#0B1324]">Update Faculty Profile</h2>
               <div>
                 <label htmlFor="pf-teacher" className="block text-xs font-medium text-[#475569]">Faculty Member *</label>
@@ -416,7 +416,7 @@ export default function TeachersDirectoryPage() {
                   id="pf-teacher"
                   value={profTeacherId}
                   onChange={(e) => setProfTeacherId(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                 >
                   {teachers.map((t) => (
                     <option key={t.membership_id} value={t.membership_id}>{t.full_name}</option>
@@ -430,7 +430,7 @@ export default function TeachersDirectoryPage() {
                   value={empCode}
                   onChange={(e) => setEmpCode(e.target.value)}
                   placeholder="FAC-014"
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -440,7 +440,7 @@ export default function TeachersDirectoryPage() {
                   value={qualification}
                   onChange={(e) => setQualification(e.target.value)}
                   placeholder="M.Sc. Physics, IIT Delhi"
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -450,13 +450,13 @@ export default function TeachersDirectoryPage() {
                   value={specialization}
                   onChange={(e) => setSpecialization(e.target.value)}
                   placeholder="Electromagnetism & Mechanics"
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
               <button
                 type="submit"
                 disabled={busy || !profTeacherId}
-                className="w-full rounded-md border border-[#0F766E] bg-white px-4 py-2 text-sm font-medium text-[#0F766E] hover:bg-[#F0FDFA] disabled:opacity-60"
+                className="w-full rounded-lg border border-[#0F766E] bg-white px-4 py-2 text-sm font-medium text-[#0F766E] hover:bg-[#F0FDFA] disabled:opacity-60"
               >
                 Save Faculty Profile
               </button>

@@ -276,7 +276,7 @@ export default function BatchesPage() {
         action={
           <Link
             href="/institute/timetable"
-            className="rounded-md border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+            className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
           >
             Open Timetable
           </Link>
@@ -289,7 +289,7 @@ export default function BatchesPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
@@ -301,7 +301,7 @@ export default function BatchesPage() {
           ) : batches.length === 0 ? (
             <EmptyState title="No batches configured" description="Create your first academic batch on the right." />
           ) : (
-            <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
                   <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
@@ -347,7 +347,7 @@ export default function BatchesPage() {
                             <button
                               type="button"
                               onClick={() => loadRoster(b.id)}
-                              className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:border-[#0F766E]"
+                              className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:border-[#0F766E]"
                             >
                               Inspect Roster
                             </button>
@@ -362,7 +362,7 @@ export default function BatchesPage() {
           )}
 
           {selectedRoster ? (
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
                 <div>
                   <h2 className="text-sm font-semibold text-[#0B1324]">
@@ -383,51 +383,53 @@ export default function BatchesPage() {
               {selectedRoster.enrollments.length === 0 ? (
                 <p className="text-xs text-[#64748B]">No students enrolled in this batch yet.</p>
               ) : (
-                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
-                  <thead className="bg-[#F8FAFC] text-[#475569]">
-                    <tr>
-                      <th className="px-3 py-2">Adm #</th>
-                      <th className="px-3 py-2">Student</th>
-                      <th className="px-3 py-2">Effective</th>
-                      <th className="px-3 py-2">Status</th>
-                      {canManage ? <th className="px-3 py-2 text-right">Transfer</th> : null}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]">
-                    {selectedRoster.enrollments.map((enr) => (
-                      <tr key={enr.id}>
-                        <td className="px-3 py-2 font-mono text-[#0B1324]">{enr.admission_number}</td>
-                        <td className="px-3 py-2 font-medium text-[#0B1324]">{enr.student_name}</td>
-                        <td className="px-3 py-2 font-mono text-[#475569]">
-                          {enr.effective_from}
-                          {enr.effective_to ? ` → ${enr.effective_to}` : ""}
-                        </td>
-                        <td className="px-3 py-2"><StatusBadge label={enr.status} /></td>
-                        {canManage ? (
-                          <td className="px-3 py-2 text-right">
-                            {enr.status === "ACTIVE" ? (
-                              <button
-                                type="button"
-                                onClick={() => setTransferEnrollmentId(enr.id)}
-                                className="text-xs font-medium text-[#0F766E] hover:underline"
-                              >
-                                Transfer Batch
-                              </button>
-                            ) : (
-                              <span className="text-[#94A3B8]">Historical</span>
-                            )}
-                          </td>
-                        ) : null}
+                <div className="overflow-x-auto ed-scrollbar">
+                  <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
+                    <thead className="bg-[#F8FAFC] text-[#475569]">
+                      <tr>
+                        <th className="px-3 py-2">Adm #</th>
+                        <th className="px-3 py-2">Student</th>
+                        <th className="px-3 py-2">Effective</th>
+                        <th className="px-3 py-2">Status</th>
+                        {canManage ? <th className="px-3 py-2 text-right">Transfer</th> : null}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-[#E2E8F0]">
+                      {selectedRoster.enrollments.map((enr) => (
+                        <tr key={enr.id}>
+                          <td className="px-3 py-2 font-mono text-[#0B1324]">{enr.admission_number}</td>
+                          <td className="px-3 py-2 font-medium text-[#0B1324]">{enr.student_name}</td>
+                          <td className="px-3 py-2 font-mono text-[#475569]">
+                            {enr.effective_from}
+                            {enr.effective_to ? ` → ${enr.effective_to}` : ""}
+                          </td>
+                          <td className="px-3 py-2"><StatusBadge label={enr.status} /></td>
+                          {canManage ? (
+                            <td className="px-3 py-2 text-right">
+                              {enr.status === "ACTIVE" ? (
+                                <button
+                                  type="button"
+                                  onClick={() => setTransferEnrollmentId(enr.id)}
+                                  className="text-xs font-medium text-[#0F766E] hover:underline"
+                                >
+                                  Transfer Batch
+                                </button>
+                              ) : (
+                                <span className="text-[#94A3B8]">Historical</span>
+                              )}
+                            </td>
+                          ) : null}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               )}
 
               {transferEnrollmentId ? (
                 <form
                   onSubmit={handleTransfer}
-                  className="rounded-md border border-[#FDE68A] bg-[#FFFBEB] p-4 space-y-2.5"
+                  className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4 space-y-2.5"
                 >
                   <p className="text-xs font-semibold text-[#92400E]">
                     Historical Batch Transfer — Fee Policy Notice
@@ -440,7 +442,7 @@ export default function BatchesPage() {
                     <select
                       value={transferTargetBatchId}
                       onChange={(e) => setTransferTargetBatchId(e.target.value)}
-                      className="rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs"
+                      className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs"
                     >
                       {batches
                         .filter((b) => b.id !== selectedRoster.batch.id)
@@ -455,7 +457,7 @@ export default function BatchesPage() {
                       value={transferReason}
                       onChange={(e) => setTransferReason(e.target.value)}
                       placeholder="Transfer reason (e.g., Shift to evening slot)"
-                      className="rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs"
+                      className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs"
                     />
                   </div>
                   <div className="flex gap-2">
@@ -469,7 +471,7 @@ export default function BatchesPage() {
                     <button
                       type="button"
                       onClick={() => setTransferEnrollmentId("")}
-                      className="rounded border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs text-[#334155]"
+                      className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs text-[#334155]"
                     >
                       Cancel
                     </button>
@@ -482,7 +484,7 @@ export default function BatchesPage() {
 
         {canManage ? (
           <div className="space-y-4">
-            <form onSubmit={handleEnroll} className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <form onSubmit={handleEnroll} className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#0B1324]">Enroll Student in Batch</h2>
               <div>
                 <label htmlFor="enr-stu" className="block text-xs font-medium text-[#475569]">Student *</label>
@@ -490,7 +492,7 @@ export default function BatchesPage() {
                   id="enr-stu"
                   value={enrStudentId}
                   onChange={(e) => setEnrStudentId(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                 >
                   {students.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -505,7 +507,7 @@ export default function BatchesPage() {
                   id="enr-batch"
                   value={enrBatchId}
                   onChange={(e) => setEnrBatchId(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                 >
                   {batches.map((b) => (
                     <option key={b.id} value={b.id}>
@@ -517,20 +519,20 @@ export default function BatchesPage() {
               <button
                 type="submit"
                 disabled={busy || !enrStudentId || !enrBatchId}
-                className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+                className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
               >
                 Enroll Student
               </button>
             </form>
 
-            <form onSubmit={handleCreateBatch} className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <form onSubmit={handleCreateBatch} className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#0B1324]">Create Batch</h2>
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={branchId}
                   onChange={(e) => setBranchId(e.target.value)}
                   aria-label="Branch"
-                  className="rounded-md border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs"
                 >
                   {branches.map((b) => (
                     <option key={b.id} value={b.id}>{b.code}</option>
@@ -540,7 +542,7 @@ export default function BatchesPage() {
                   value={yearId}
                   onChange={(e) => setYearId(e.target.value)}
                   aria-label="Academic year"
-                  className="rounded-md border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs"
                 >
                   {years.map((y) => (
                     <option key={y.id} value={y.id}>{y.code}</option>
@@ -551,7 +553,7 @@ export default function BatchesPage() {
                 value={courseId}
                 onChange={(e) => setCourseId(e.target.value)}
                 aria-label="Course"
-                className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
               >
                 {courses.map((c) => (
                   <option key={c.id} value={c.id}>{c.name} ({c.code})</option>
@@ -564,7 +566,7 @@ export default function BatchesPage() {
                   onChange={(e) => setCode(e.target.value)}
                   placeholder="JEE-B2"
                   aria-label="Batch code"
-                  className="rounded-md border border-[#CBD5E1] px-2.5 py-2 text-xs"
+                  className="rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs"
                 />
                 <input
                   required
@@ -572,7 +574,7 @@ export default function BatchesPage() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="JEE Evening Beta"
                   aria-label="Batch name"
-                  className="col-span-2 rounded-md border border-[#CBD5E1] px-2.5 py-2 text-xs"
+                  className="col-span-2 rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs"
                 />
               </div>
               <div className="grid grid-cols-3 gap-2">
@@ -583,7 +585,7 @@ export default function BatchesPage() {
                   value={capacity}
                   onChange={(e) => setCapacity(e.target.value)}
                   aria-label="Batch capacity"
-                  className="rounded-md border border-[#CBD5E1] px-2.5 py-2 text-xs"
+                  className="rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs"
                 />
                 <input
                   type="date"
@@ -591,7 +593,7 @@ export default function BatchesPage() {
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
                   aria-label="Batch start date"
-                  className="rounded-md border border-[#CBD5E1] px-2 py-2 text-xs"
+                  className="rounded-lg border border-[#CBD5E1] px-2 py-2 text-xs"
                 />
                 <input
                   type="date"
@@ -599,13 +601,13 @@ export default function BatchesPage() {
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
                   aria-label="Batch end date"
-                  className="rounded-md border border-[#CBD5E1] px-2 py-2 text-xs"
+                  className="rounded-lg border border-[#CBD5E1] px-2 py-2 text-xs"
                 />
               </div>
               <button
                 type="submit"
                 disabled={busy || !branchId || !yearId || !courseId}
-                className="w-full rounded-md border border-[#0F766E] bg-white px-4 py-2 text-sm font-medium text-[#0F766E] hover:bg-[#F0FDFA] disabled:opacity-60"
+                className="w-full rounded-lg border border-[#0F766E] bg-white px-4 py-2 text-sm font-medium text-[#0F766E] hover:bg-[#F0FDFA] disabled:opacity-60"
               >
                 Create Batch
               </button>

@@ -60,14 +60,14 @@ export default function InstituteSettingsPage() {
       />
       {error ? <ErrorBanner message={error} /> : null}
       {saved ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {saved}
         </div>
       ) : null}
       {loading ? (
         <LoadingSkeleton rows={4} />
       ) : (
-        <form onSubmit={handleSave} className="max-w-xl rounded-lg border border-[#CBD5E1] bg-white p-6 space-y-4">
+        <form onSubmit={handleSave} className="max-w-xl rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
           <div>
             <label htmlFor="set-name" className="block text-sm font-medium text-[#0B1324]">
               Institute Display Name
@@ -78,7 +78,7 @@ export default function InstituteSettingsPage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
             />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -91,7 +91,7 @@ export default function InstituteSettingsPage() {
                 type="text"
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -104,7 +104,7 @@ export default function InstituteSettingsPage() {
                 maxLength={3}
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value.toUpperCase())}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
               />
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function InstituteSettingsPage() {
           </label>
           <button
             type="submit"
-            className="rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+            className="rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
           >
             Save Changes
           </button>

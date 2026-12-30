@@ -122,7 +122,7 @@ export default function NewInstitutePage() {
             PostgreSQL tenant boundaries, initial branch, subscription quotas, and all 10 built-in roles are active.
           </p>
           {created.inviteToken ? (
-            <div className="rounded-md border border-[#CBD5E1] bg-[#F8FAFC] p-4">
+            <div className="rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
                 One-Time Owner Onboarding Link (copy &amp; deliver securely)
               </p>
@@ -137,13 +137,13 @@ export default function NewInstitutePage() {
           <div className="flex gap-3 pt-2">
             <Link
               href={`/platform/institutes/${created.instituteId}`}
-              className="rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+              className="rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
             >
               Open Institute Detail
             </Link>
             <Link
               href="/platform/institutes"
-              className="rounded-md border border-[#CBD5E1] bg-white px-4 py-2 text-sm font-medium text-[#0B1324]"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-4 py-2 text-sm font-medium text-[#0B1324]"
             >
               Back to Directory
             </Link>
@@ -153,7 +153,7 @@ export default function NewInstitutePage() {
         <form onSubmit={handleSubmit} className="max-w-3xl space-y-6">
           {error ? <ErrorBanner message={error.message} /> : null}
 
-          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4">
+          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
             <h2 className="text-sm font-semibold text-[#0B1324]">1. Institute Identity</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -177,7 +177,7 @@ export default function NewInstitutePage() {
                     }
                   }}
                   placeholder="Apex Science Academy"
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -191,7 +191,7 @@ export default function NewInstitutePage() {
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder="apex-science-academy"
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
                 />
                 {error?.fields?.slug ? (
                   <p className="mt-1 text-xs text-[#991B1B]">{error.fields.slug.join(" ")}</p>
@@ -206,7 +206,7 @@ export default function NewInstitutePage() {
                   type="text"
                   value={timezone}
                   onChange={(e) => setTimezone(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -219,13 +219,13 @@ export default function NewInstitutePage() {
                   maxLength={3}
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value.toUpperCase())}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
                 />
               </div>
             </div>
           </section>
 
-          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4">
+          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
             <h2 className="text-sm font-semibold text-[#0B1324]">2. Initial Branch &amp; Manual SaaS Plan Quotas</h2>
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
@@ -238,7 +238,7 @@ export default function NewInstitutePage() {
                   required
                   value={branchCode}
                   onChange={(e) => setBranchCode(e.target.value.toUpperCase())}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
                 />
               </div>
               <div>
@@ -251,7 +251,7 @@ export default function NewInstitutePage() {
                   required
                   value={branchName}
                   onChange={(e) => setBranchName(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -264,12 +264,12 @@ export default function NewInstitutePage() {
                   value={branchCity}
                   onChange={(e) => setBranchCity(e.target.value)}
                   placeholder="Bengaluru"
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="sm:col-span-4">
                 <label htmlFor="plan-select" className="block text-sm font-medium text-[#0B1324]">
                   SaaS Plan
@@ -286,7 +286,7 @@ export default function NewInstitutePage() {
                       setMaxStaff(String(p.default_max_staff));
                     }
                   }}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                 >
                   {plans.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -305,7 +305,7 @@ export default function NewInstitutePage() {
                   min={1}
                   value={maxBranches}
                   onChange={(e) => setMaxBranches(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 tabular-nums text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 tabular-nums text-sm"
                 />
               </div>
               <div>
@@ -318,7 +318,7 @@ export default function NewInstitutePage() {
                   min={10}
                   value={maxStudents}
                   onChange={(e) => setMaxStudents(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 tabular-nums text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 tabular-nums text-sm"
                 />
               </div>
               <div>
@@ -331,13 +331,13 @@ export default function NewInstitutePage() {
                   min={1}
                   value={maxStaff}
                   onChange={(e) => setMaxStaff(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 tabular-nums text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 tabular-nums text-sm"
                 />
               </div>
             </div>
           </section>
 
-          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4">
+          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
             <h2 className="text-sm font-semibold text-[#0B1324]">3. Invite Institute Owner (Optional)</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -350,7 +350,7 @@ export default function NewInstitutePage() {
                   value={ownerName}
                   onChange={(e) => setOwnerName(e.target.value)}
                   placeholder="Dr. Ananya Rao"
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -363,7 +363,7 @@ export default function NewInstitutePage() {
                   value={ownerEmail}
                   onChange={(e) => setOwnerEmail(e.target.value)}
                   placeholder="owner@academy.org"
-                  className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -372,14 +372,14 @@ export default function NewInstitutePage() {
           <div className="flex justify-end gap-3">
             <Link
               href="/platform/institutes"
-              className="rounded-md border border-[#CBD5E1] bg-white px-4 py-2 text-sm font-medium text-[#0B1324]"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-4 py-2 text-sm font-medium text-[#0B1324]"
             >
               Cancel
             </Link>
             <button
               type="submit"
               disabled={busy}
-              className="rounded-md bg-[#0F766E] px-5 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+              className="rounded-lg bg-[#0F766E] px-5 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
             >
               {busy ? "Provisioning..." : "Create Institute"}
             </button>

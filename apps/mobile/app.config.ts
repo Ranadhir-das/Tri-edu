@@ -1,18 +1,18 @@
 import type { ExpoConfig } from "expo/config";
 
 const config: ExpoConfig = {
-  name: "EdTech Platform",
-  slug: "edtech-platform",
-  scheme: "edtechplatform",
+  name: "Tri - Edu",
+  slug: "tri-edu",
+  scheme: "triedu",
   version: "0.1.0",
   orientation: "portrait",
   userInterfaceStyle: "light",
   ios: {
     supportsTablet: true,
-    bundleIdentifier: "com.edtechplatform.app.dev",
+    bundleIdentifier: "com.triedu.app.dev",
   },
   android: {
-    package: "com.edtechplatform.app.dev",
+    package: "com.triedu.app.dev",
     adaptiveIcon: {
       backgroundColor: "#0F172A",
     },

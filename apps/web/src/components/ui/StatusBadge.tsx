@@ -9,7 +9,7 @@ const STYLES: Record<Variant, string> = {
   warning: "bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]",
   danger: "bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]",
   info: "bg-[#EFF6FF] text-[#1E3A8A] border-[#BFDBFE]",
-  neutral: "bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]",
+  neutral: "bg-[#F8FAFC] text-[#334155] border-[#CBD5E1]",
 };
 
 export function inferStatusVariant(status: string): Variant {
@@ -99,7 +99,7 @@ export function StatusBadge({ label, variant }: { label: string; variant?: Varia
   const resolved = variant ?? inferStatusVariant(label);
   return (
     <span
-      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium tracking-wide ${STYLES[resolved]}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold tracking-wide ${STYLES[resolved]}`}
     >
       {label.replaceAll("_", " ")}
     </span>

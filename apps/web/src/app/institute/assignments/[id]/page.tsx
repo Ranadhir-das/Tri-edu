@@ -186,7 +186,7 @@ export default function AssignmentGradingDetailPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
@@ -197,7 +197,7 @@ export default function AssignmentGradingDetailPage() {
         <div className="grid gap-6 lg:grid-cols-3">
           {/* Left: Submitted & Missing Rosters */}
           <div className="space-y-4">
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-4 space-y-2">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-2">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
                 Submitted ({queue.submissions.length})
               </h2>
@@ -210,7 +210,7 @@ export default function AssignmentGradingDetailPage() {
                       key={s.id}
                       type="button"
                       onClick={() => selectSub(s)}
-                      className={`w-full rounded-md border p-3 text-left transition-colors ${
+                      className={`w-full rounded-lg border p-3 text-left transition-colors ${
                         selected?.id === s.id
                           ? "border-[#0F766E] bg-[#F0FDFA]"
                           : "border-[#E2E8F0] hover:bg-[#F8FAFC]"
@@ -231,7 +231,7 @@ export default function AssignmentGradingDetailPage() {
               )}
             </section>
 
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-4 space-y-2">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-2">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-[#92400E]">
                 Not Submitted ({queue.not_submitted_students.length})
               </h2>
@@ -258,7 +258,7 @@ export default function AssignmentGradingDetailPage() {
                 description="Choose any student on the left to inspect immutable version history, enter exact marks, and publish feedback."
               />
             ) : (
-              <div className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-5">
+              <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
                   <div>
                     <h3 className="text-base font-semibold text-[#0B1324]">{selected.student_name}</h3>
@@ -281,7 +281,7 @@ export default function AssignmentGradingDetailPage() {
                     Preserved Submission Versions ({selected.versions.length})
                   </p>
                   {selected.versions.map((v) => (
-                    <div key={v.id} className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+                    <div key={v.id} className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
                       <div className="mb-1.5 flex items-center justify-between text-xs">
                         <span className="font-mono font-semibold text-[#0F766E]">
                           Version {v.version_number} {v.is_late ? "(LATE)" : ""}
@@ -309,7 +309,7 @@ export default function AssignmentGradingDetailPage() {
                         max={queue.assignment.max_marks || undefined}
                         value={marks}
                         onChange={(e) => setMarks(e.target.value)}
-                        className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
                       />
                     </div>
                     <div className="flex items-end pb-2">
@@ -332,7 +332,7 @@ export default function AssignmentGradingDetailPage() {
                       rows={2}
                       value={studentFeedback}
                       onChange={(e) => setStudentFeedback(e.target.value)}
-                      className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
                     />
                   </div>
 
@@ -344,7 +344,7 @@ export default function AssignmentGradingDetailPage() {
                       rows={2}
                       value={privateNotes}
                       onChange={(e) => setPrivateNotes(e.target.value)}
-                      className="mt-1 w-full rounded-md border border-[#FDE68A] bg-[#FFFBEB] px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-3 py-2 text-sm"
                     />
                   </div>
 
@@ -352,7 +352,7 @@ export default function AssignmentGradingDetailPage() {
                     <button
                       type="submit"
                       disabled={busy}
-                      className="rounded-md bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+                      className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
                     >
                       Save Grade
                     </button>
@@ -360,7 +360,7 @@ export default function AssignmentGradingDetailPage() {
                       type="button"
                       disabled={busy}
                       onClick={handleReturn}
-                      className="rounded-md border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-medium text-[#0B1324] hover:border-[#92400E]"
+                      className="rounded-lg border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-medium text-[#0B1324] hover:border-[#92400E]"
                     >
                       Return for Correction
                     </button>

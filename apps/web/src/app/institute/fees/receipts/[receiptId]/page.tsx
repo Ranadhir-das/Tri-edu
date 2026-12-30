@@ -79,14 +79,14 @@ export default function PrintableReceiptPage() {
       <div className="mb-4 flex items-center justify-between print:hidden">
         <Link
           href="/institute/fees"
-          className="rounded-md border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324]"
+          className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324]"
         >
           ← Back to Fees &amp; Ledger
         </Link>
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-md bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+          className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
         >
           Print / Save PDF Receipt
         </button>
@@ -97,7 +97,7 @@ export default function PrintableReceiptPage() {
       ) : loading || !receipt ? (
         <LoadingSkeleton rows={5} />
       ) : (
-        <article className="mx-auto max-w-2xl rounded-lg border border-[#CBD5E1] bg-white p-8 shadow-xs print:border-0 print:shadow-none">
+        <article className="mx-auto max-w-2xl rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-8 shadow-xs print:border-0 print:shadow-none">
           <div className="flex items-start justify-between border-b-2 border-[#0F172A] pb-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
@@ -151,24 +151,26 @@ export default function PrintableReceiptPage() {
             <h2 className="mb-2 text-xs font-semibold uppercase text-[#475569]">
               Installment Allocation Breakdown
             </h2>
-            <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-              <thead className="bg-[#F8FAFC] text-xs uppercase text-[#475569]">
-                <tr>
-                  <th className="px-3 py-2">#</th>
-                  <th className="px-3 py-2">Description</th>
-                  <th className="px-3 py-2 text-right">Amount ({receipt.payment_snapshot.currency})</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E2E8F0]">
-                {receipt.allocations_snapshot.map((a) => (
-                  <tr key={`${a.installment_number}-${a.label}`}>
-                    <td className="px-3 py-2 font-mono text-xs">{a.installment_number}</td>
-                    <td className="px-3 py-2 text-[#0B1324]">{a.label}</td>
-                    <td className="px-3 py-2 text-right font-mono">{a.allocated_amount}</td>
+            <div className="overflow-x-auto ed-scrollbar">
+              <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
+                <thead className="bg-[#F8FAFC] text-xs uppercase text-[#475569]">
+                  <tr>
+                    <th className="px-3 py-2">#</th>
+                    <th className="px-3 py-2">Description</th>
+                    <th className="px-3 py-2 text-right">Amount ({receipt.payment_snapshot.currency})</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0]">
+                  {receipt.allocations_snapshot.map((a) => (
+                    <tr key={`${a.installment_number}-${a.label}`}>
+                      <td className="px-3 py-2 font-mono text-xs">{a.installment_number}</td>
+                      <td className="px-3 py-2 text-[#0B1324]">{a.label}</td>
+                      <td className="px-3 py-2 text-right font-mono">{a.allocated_amount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div className="mt-5 space-y-2 border-t border-[#CBD5E1] pt-4 text-sm">
@@ -186,7 +188,7 @@ export default function PrintableReceiptPage() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-center text-xs text-[#475569]">
+          <div className="mt-6 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-center text-xs text-[#475569]">
             <p className="font-semibold text-[#0B1324]">{receipt.receipt_disclaimer}</p>
             <p className="mt-0.5">
               Immutable system-generated record. Any subsequent reversal is posted separately without altering this receipt.

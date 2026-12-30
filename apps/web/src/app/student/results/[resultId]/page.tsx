@@ -86,7 +86,7 @@ export default function StudentResultDetailPage() {
         <LoadingSkeleton rows={5} />
       ) : (
         <div className="space-y-6">
-          <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4">
+          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs text-[#64748B]">
@@ -103,13 +103,13 @@ export default function StudentResultDetailPage() {
             </div>
 
             {result.approved_feedback ? (
-              <div className="rounded-md border border-[#BBF7D0] bg-[#F0FDF4] p-3 text-sm text-[#166534]">
+              <div className="rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-3 text-sm text-[#166534]">
                 <strong>Approved Feedback:</strong> {result.approved_feedback}
               </div>
             ) : null}
 
             {result.revisions.length > 0 ? (
-              <div className="rounded-md border border-[#FDE68A] bg-[#FFFBEB] p-3.5 space-y-1.5">
+              <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-3.5 space-y-1.5">
                 <p className="text-xs font-semibold text-[#92400E]">
                   Audited Result Revision History ({result.revisions.length})
                 </p>
@@ -124,7 +124,7 @@ export default function StudentResultDetailPage() {
           </section>
 
           {result.question_review.length > 0 ? (
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#0B1324]">Question-Level Score Breakdown</h2>
               <div className="divide-y divide-[#E2E8F0]">
                 {result.question_review.map((q, idx) => (

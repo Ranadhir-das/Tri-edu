@@ -193,7 +193,7 @@ def setup_mfa_for_user(*, user: User, ip_address: str | None = None) -> dict[str
         },
     )
     totp = pyotp.TOTP(secret)
-    provisioning_uri = totp.provisioning_uri(name=user.email, issuer_name="EdTech Platform")
+    provisioning_uri = totp.provisioning_uri(name=user.email, issuer_name="Tri - Edu")
     record_audit_event(
         scope=AuditEvent.Scope.PLATFORM,
         action="auth.mfa.setup_initiated",

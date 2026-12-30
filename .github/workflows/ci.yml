@@ -1,4 +1,4 @@
-name: CI — EdTech Platform Full Monorepo (Gates E–I)
+name: CI — Tri - Edu Full Monorepo (Gates E–I)
 
 on:
   pull_request:

@@ -181,13 +181,13 @@ export default function ResultsPublicationPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
 
       {/* Exam Publication Controls */}
-      <section className="mb-6 rounded-lg border border-[#CBD5E1] bg-white p-4 space-y-3">
+      <section className="mb-6 rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-[#0B1324]">Examination Publication Status</h2>
           {!canPublish ? (
@@ -198,7 +198,7 @@ export default function ResultsPublicationPage() {
         </div>
         <div className="flex flex-wrap gap-3">
           {exams.map((ex) => (
-            <div key={ex.id} className="flex items-center gap-3 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs">
+            <div key={ex.id} className="flex items-center gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs">
               <div>
                 <p className="font-medium text-[#0B1324]">{ex.title}</p>
                 <p className="text-[#64748B]">
@@ -234,7 +234,7 @@ export default function ResultsPublicationPage() {
                 min="0"
                 value={revisedMarks}
                 onChange={(e) => setRevisedMarks(e.target.value)}
-                className="mt-1 w-full rounded border border-[#CBD5E1] bg-white px-3 py-1.5 font-mono text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-mono text-sm"
               />
             </div>
             <div className="sm:col-span-2">
@@ -244,7 +244,7 @@ export default function ResultsPublicationPage() {
                 value={amendReason}
                 onChange={(e) => setAmendReason(e.target.value)}
                 placeholder="e.g. Re-evaluation granted +1.0 mark on Q4 proof"
-                className="mt-1 w-full rounded border border-[#CBD5E1] bg-white px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-sm"
               />
             </div>
           </div>
@@ -255,7 +255,7 @@ export default function ResultsPublicationPage() {
             <button
               type="button"
               onClick={() => setAmendingId(null)}
-              className="rounded border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs"
             >
               Cancel
             </button>
@@ -271,7 +271,7 @@ export default function ResultsPublicationPage() {
           description="Submitted attempts generate DRAFT results ready for review and controlled publication."
         />
       ) : (
-        <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+        <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
           <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
             <thead className="bg-[#F8FAFC] text-xs uppercase text-[#475569]">
               <tr>
@@ -322,7 +322,7 @@ export default function ResultsPublicationPage() {
                           setRevisedMarks(r.obtained_marks ?? "");
                           setAmendReason("");
                         }}
-                        className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1324] hover:border-[#92400E]"
+                        className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1324] hover:border-[#92400E]"
                       >
                         Amend
                       </button>

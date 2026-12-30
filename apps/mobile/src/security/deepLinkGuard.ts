@@ -29,7 +29,7 @@ export function evaluateDeepLink(
   rawPath: string,
   authState: { isAuthenticated: boolean; activeMode: MobileRoleMode | null },
 ): DeepLinkDecision {
-  const normalized = rawPath.trim().replace(/^edtechplatform:\/\//i, "/");
+  const normalized = rawPath.trim().replace(/^(?:triedu|edtechplatform):\/\//i, "/");
   if (!normalized.startsWith("/")) {
     return { allowed: false, targetGroup: null, reason: "Malformed deep-link path." };
   }

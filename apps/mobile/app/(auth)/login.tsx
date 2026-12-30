@@ -35,7 +35,7 @@ export default function MobileLoginScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.card}>
-        <Text style={styles.brand}>EdTech Platform</Text>
+        <Text style={styles.brand}>Tri - Edu</Text>
         <Text style={styles.heading}>Sign in to Mobile</Text>
         <Text style={styles.sub}>Teacher, Student, and Verified Guardian access.</Text>
 

@@ -121,7 +121,7 @@ export default function PlatformSupportGrantsPage() {
               description="All support grants are recorded in both Platform and Tenant immutable audit trails."
             />
           ) : (
-            <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
                 <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
                   <tr>
@@ -154,7 +154,7 @@ export default function PlatformSupportGrantsPage() {
                             <button
                               type="button"
                               onClick={() => handleRevoke(g.id)}
-                              className="rounded border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-1 text-xs font-medium text-[#991B1B]"
+                              className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-1 text-xs font-medium text-[#991B1B]"
                             >
                               Revoke
                             </button>
@@ -171,13 +171,13 @@ export default function PlatformSupportGrantsPage() {
           )}
         </div>
 
-        <form onSubmit={handleCreate} className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3 h-fit">
+        <form onSubmit={handleCreate} className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3 h-fit">
           <h2 className="text-sm font-semibold text-[#0B1324]">Issue Read-Only Support Grant</h2>
           <select
             value={instituteId}
             onChange={(e) => setInstituteId(e.target.value)}
             aria-label="Target institute"
-            className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
           >
             {institutes.map((i) => (
               <option key={i.id} value={i.id}>
@@ -191,7 +191,7 @@ export default function PlatformSupportGrantsPage() {
             placeholder="Ticket Reference (e.g. SUP-2026-041)"
             value={ticket}
             onChange={(e) => setTicket(e.target.value)}
-            className="w-full rounded-md border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+            className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
           />
           <textarea
             required
@@ -200,7 +200,7 @@ export default function PlatformSupportGrantsPage() {
             placeholder="Operational justification (min 10 chars)"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
-            className="w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
           />
           <div>
             <label htmlFor="grant-dur" className="block text-xs font-medium text-[#475569]">
@@ -213,12 +213,12 @@ export default function PlatformSupportGrantsPage() {
               max={240}
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
-              className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-1.5 text-sm tabular-nums"
+              className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm tabular-nums"
             />
           </div>
           <button
             type="submit"
-            className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+            className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
           >
             Approve Read-Only Grant
           </button>

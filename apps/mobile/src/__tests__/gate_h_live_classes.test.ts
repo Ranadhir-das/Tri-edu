@@ -71,14 +71,14 @@ describe("Gate H Mobile Live Classroom Client & Role Isolation", () => {
   });
 
   it("blocks Guardians from live classroom deep links and surfaces 403 server denials cleanly", async () => {
-    const dl = evaluateDeepLink("edtechplatform://(guardian)/live-classes/room-1", {
+    const dl = evaluateDeepLink("triedu://(guardian)/live-classes/room-1", {
       isAuthenticated: true,
       activeMode: "GUARDIAN",
     });
     expect(dl.allowed).toBe(false);
     expect(dl.reason).toMatch(/Guardians cannot access/i);
 
-    const studentDl = evaluateDeepLink("edtechplatform://(student)/classes", {
+    const studentDl = evaluateDeepLink("triedu://(student)/classes", {
       isAuthenticated: true,
       activeMode: "STUDENT",
     });

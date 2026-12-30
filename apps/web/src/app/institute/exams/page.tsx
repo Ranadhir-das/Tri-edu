@@ -220,7 +220,7 @@ export default function ExaminationsBuilderPage() {
           <button
             type="button"
             onClick={() => setShowBuilder((s) => !s)}
-            className="rounded-md bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+            className="rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
           >
             {showBuilder ? "Close Builder" : "+ Build Examination"}
           </button>
@@ -233,13 +233,13 @@ export default function ExaminationsBuilderPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
 
       {showBuilder ? (
-        <form onSubmit={handleCreateExam} className="mb-6 rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4">
+        <form onSubmit={handleCreateExam} className="mb-6 rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
           <h2 className="text-sm font-semibold text-[#0B1324]">Assemble New Examination Draft</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="sm:col-span-2">
@@ -249,7 +249,7 @@ export default function ExaminationsBuilderPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Physics Quiz — Laws of Motion"
-                className="mt-1 w-full rounded border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
               />
             </div>
             <div>
@@ -257,7 +257,7 @@ export default function ExaminationsBuilderPage() {
               <select
                 value={examType}
                 onChange={(e) => setExamType(e.target.value)}
-                className="mt-1 w-full rounded border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
               >
                 <option value="PRACTICE_QUIZ">Practice Quiz</option>
                 <option value="CLASS_TEST">Class Test</option>
@@ -273,7 +273,7 @@ export default function ExaminationsBuilderPage() {
                 required
                 value={batchId}
                 onChange={(e) => setBatchId(e.target.value)}
-                className="mt-1 w-full rounded border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
               >
                 {batches.map((b) => (
                   <option key={b.id} value={b.id}>{b.name}</option>
@@ -286,7 +286,7 @@ export default function ExaminationsBuilderPage() {
                 required
                 value={subjectId}
                 onChange={(e) => setSubjectId(e.target.value)}
-                className="mt-1 w-full rounded border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
               >
                 {subjects.map((s) => (
                   <option key={s.id} value={s.id}>{s.name}</option>
@@ -301,7 +301,7 @@ export default function ExaminationsBuilderPage() {
                   min={1}
                   value={duration}
                   onChange={(e) => setDuration(e.target.value)}
-                  className="mt-1 w-full rounded border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-sm"
                 />
               </div>
               <div>
@@ -309,7 +309,7 @@ export default function ExaminationsBuilderPage() {
                 <input
                   value={passingMarks}
                   onChange={(e) => setPassingMarks(e.target.value)}
-                  className="mt-1 w-full rounded border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 font-mono text-sm"
                 />
               </div>
             </div>
@@ -319,7 +319,7 @@ export default function ExaminationsBuilderPage() {
             <p className="mb-1.5 text-xs font-medium text-[#334155]">
               Select Question Versions ({selectedQvIds.length} selected)
             </p>
-            <div className="max-h-48 overflow-y-auto divide-y divide-[#E2E8F0] rounded border border-[#CBD5E1]">
+            <div className="max-h-48 overflow-y-auto divide-y divide-[#E2E8F0] rounded-lg border border-[#CBD5E1]">
               {questions.map((q) => {
                 const qvid = q.latest_version?.id;
                 if (!qvid) return null;
@@ -355,7 +355,7 @@ export default function ExaminationsBuilderPage() {
             <button
               type="submit"
               disabled={busy || selectedQvIds.length === 0}
-              className="rounded-md bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59] disabled:opacity-50"
+              className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59] disabled:opacity-50"
             >
               Create Exam Draft
             </button>
@@ -371,7 +371,7 @@ export default function ExaminationsBuilderPage() {
           description="Use Build Examination to assemble questions from your question bank."
         />
       ) : (
-        <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+        <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
           <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
             <thead className="bg-[#F8FAFC] text-xs uppercase text-[#475569]">
               <tr>
@@ -426,7 +426,7 @@ export default function ExaminationsBuilderPage() {
                       ) : null}
                       <Link
                         href={`/institute/exams/${ex.id}`}
-                        className="rounded border border-[#CBD5E1] px-2.5 py-1 text-xs font-medium text-[#0B1324]"
+                        className="rounded-lg border border-[#CBD5E1] px-2.5 py-1 text-xs font-medium text-[#0B1324]"
                       >
                         Details
                       </Link>

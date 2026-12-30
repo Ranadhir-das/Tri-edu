@@ -39,7 +39,7 @@ test.describe("Gate H LiveKit Interactive Classrooms Browser E2E Verification", 
     });
 
     // 02. Open Teacher Host Studio for active LIVE room, mint host token & verify recording gate
-    const liveCard = page.locator("div.rounded-lg", { hasText: /physics live doubt & rotational dynamics/i }).first();
+    const liveCard = page.locator("div.rounded-xl", { hasText: /physics live doubt & rotational dynamics/i }).first();
     await liveCard.getByRole("link", { name: /open host studio/i }).click();
     await page.waitForURL("**/institute/live-classes/**");
     const liveRoomUrl = page.url();
@@ -60,7 +60,7 @@ test.describe("Gate H LiveKit Interactive Classrooms Browser E2E Verification", 
     // 03. Open COMPLETED Hybrid Workshop -> Verify Honest Duration Attendance Reconciliation -> Apply to Draft
     await page.goto("/institute/live-classes");
     const endedCard = page
-      .locator("div.rounded-lg", { hasText: /physics hybrid problem workshop/i })
+      .locator("div.rounded-xl", { hasText: /physics hybrid problem workshop/i })
       .first();
     await endedCard.getByRole("link", { name: /review & reconcile/i }).click();
     await page.waitForURL("**/institute/live-classes/**");

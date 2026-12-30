@@ -201,7 +201,7 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "EdTech Platform API",
+    "TITLE": "Tri - Edu API",
     "DESCRIPTION": (
         "Commercial Multi-Tenant Coaching ERP + LMS + Assessments + LiveKit "
         "Interactive Classrooms API (Gate I Hardened)"

@@ -64,17 +64,21 @@ export default function AccountSecurityPage() {
 
   if (loading || !me) {
     return (
-      <div className="mx-auto max-w-3xl p-8">
+      <div className="mx-auto max-w-3xl p-6 sm:p-8">
         <LoadingSkeleton rows={4} />
       </div>
     );
   }
 
-  const surface = me.user.is_platform_superadmin && !me.active_membership
-    ? "platform"
-    : me.active_membership?.role_category === "TEACHER"
-      ? "teacher"
-      : "institute";
+  const roleCat = me.active_membership?.role_category;
+  const surface =
+    me.user.is_platform_superadmin && !me.active_membership
+      ? "platform"
+      : roleCat === "TEACHER" || roleCat === "TEACHING_ASSISTANT"
+        ? "teacher"
+        : roleCat === "STUDENT"
+          ? "student"
+          : "institute";
 
   const handleInitMfa = async () => {
     setError("");
@@ -125,26 +129,26 @@ export default function AccountSecurityPage() {
       />
 
       {error ? (
-        <div className="mb-4">
+        <div className="mb-5">
           <ErrorBanner message={error} />
         </div>
       ) : null}
       {statusMsg ? (
-        <div className="mb-4 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-sm text-[#166534]">
+        <div className="mb-5 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-sm text-[#166534]">
           {statusMsg}
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-lg border border-[#CBD5E1] bg-white p-5">
-          <div className="flex items-center justify-between">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-semibold text-[#0B1324]">Multi-Factor Authentication (TOTP)</h2>
             <StatusBadge
               label={me.user.mfa_enabled ? "ENABLED" : "NOT CONFIGURED"}
               variant={me.user.mfa_enabled ? "success" : "warning"}
             />
           </div>
-          <p className="mt-2 text-sm text-[#475569]">
+          <p className="mt-2 text-sm leading-relaxed text-[#475569]">
             Required for platform operators and institute administrators. Compatible with standard RFC 6238 TOTP apps.
           </p>
 
@@ -152,41 +156,41 @@ export default function AccountSecurityPage() {
             <button
               type="button"
               onClick={handleInitMfa}
-              className="mt-4 inline-flex items-center gap-2 rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#115E59]"
             >
               <ShieldCheck className="h-4 w-4" />
               {me.user.mfa_enabled ? "Reconfigure TOTP Device" : "Enable TOTP MFA"}
             </button>
           ) : (
-            <div className="mt-4 space-y-4 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+            <div className="mt-5 space-y-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
               <div>
-                <p className="text-xs font-medium text-[#475569]">Manual TOTP Secret</p>
-                <p className="mt-1 break-all rounded bg-white px-2.5 py-1.5 font-mono text-xs text-[#0B1324] border border-[#CBD5E1]">
+                <p className="text-xs font-semibold text-[#475569]">Manual TOTP Secret</p>
+                <p className="mt-1.5 break-all rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 font-mono text-xs text-[#0B1324]">
                   {mfaSetup.secret}
                 </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-[#475569]">Single-Use Recovery Codes (save securely)</p>
-                <div className="mt-1 grid grid-cols-2 gap-1.5 font-mono text-xs">
+                <p className="text-xs font-semibold text-[#475569]">Single-Use Recovery Codes (save securely)</p>
+                <div className="mt-1.5 grid grid-cols-2 gap-2 font-mono text-xs">
                   {mfaSetup.recovery_codes.map((c) => (
-                    <span key={c} className="rounded border border-[#CBD5E1] bg-white px-2 py-1 text-center">
+                    <span key={c} className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-center">
                       {c}
                     </span>
                   ))}
                 </div>
               </div>
-              <form onSubmit={handleConfirmMfa} className="flex gap-2">
+              <form onSubmit={handleConfirmMfa} className="flex flex-col gap-2 sm:flex-row">
                 <input
                   type="text"
                   required
                   value={totpCode}
                   onChange={(e) => setTotpCode(e.target.value)}
                   placeholder="Enter 6-digit code"
-                  className="flex-1 rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 font-mono text-sm"
+                  className="flex-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 font-mono text-sm focus:border-[#0F766E]"
                 />
                 <button
                   type="submit"
-                  className="rounded-md bg-[#0F766E] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#115E59]"
+                  className="rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#115E59]"
                 >
                   Confirm
                 </button>
@@ -195,26 +199,26 @@ export default function AccountSecurityPage() {
           )}
         </section>
 
-        <section className="rounded-lg border border-[#CBD5E1] bg-white p-5">
-          <div className="flex items-center justify-between">
+        <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-semibold text-[#0B1324]">Active Sessions</h2>
             <button
               type="button"
               onClick={handleLogoutAll}
-              className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3 py-1.5 text-xs font-medium text-[#991B1B] hover:bg-[#FEE2E2]"
+              className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-1.5 text-xs font-medium text-[#991B1B] transition-colors hover:bg-[#FEE2E2]"
             >
               Sign Out All Devices
             </button>
           </div>
           <div className="mt-4 divide-y divide-[#E2E8F0]">
             {sessions.map((s) => (
-              <div key={s.id} className="flex items-center justify-between py-3 text-sm">
-                <div>
-                  <div className="flex items-center gap-2">
+              <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium text-[#0B1324]">{s.device_name || s.client_type}</span>
                     {s.is_current ? <StatusBadge label="CURRENT" variant="success" /> : null}
                   </div>
-                  <p className="text-xs text-[#64748B] tabular-nums">
+                  <p className="mt-0.5 text-xs text-[#64748B] tabular-nums">
                     {s.client_type} &middot; IP {s.ip_address || "local"} &middot; Created{" "}
                     {new Date(s.created_at).toLocaleString()}
                   </p>
@@ -223,7 +227,7 @@ export default function AccountSecurityPage() {
                   <button
                     type="button"
                     onClick={() => handleRevokeSession(s.id)}
-                    className="inline-flex items-center gap-1 rounded border border-[#CBD5E1] px-2.5 py-1 text-xs text-[#334155] hover:bg-[#F1F5F9]"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-xs font-medium text-[#334155] transition-colors hover:bg-[#F8FAFC]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Revoke

@@ -318,7 +318,7 @@ function ClassroomAttendanceInner() {
         action={
           <Link
             href="/institute/attendance/staff"
-            className="rounded-md border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+            className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
           >
             Teacher Work Attendance
           </Link>
@@ -331,7 +331,7 @@ function ClassroomAttendanceInner() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
@@ -345,7 +345,7 @@ function ClassroomAttendanceInner() {
         />
       ) : (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#CBD5E1] bg-white p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
             <div className="flex flex-wrap items-center gap-3">
               <label htmlFor="att-sess" className="text-xs font-semibold uppercase text-[#475569]">
                 Class Session
@@ -358,7 +358,7 @@ function ClassroomAttendanceInner() {
                   setQrTokenInfo(null);
                   void loadRegister(e.target.value);
                 }}
-                className="rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
               >
                 {sessions.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -375,7 +375,7 @@ function ClassroomAttendanceInner() {
                     type="button"
                     disabled={busy}
                     onClick={handleRotateQr}
-                    className="rounded-md border border-[#0F766E] bg-white px-3 py-1.5 text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
+                    className="rounded-lg border border-[#0F766E] bg-white px-3 py-1.5 text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
                   >
                     Rotate 90s QR Token
                   </button>
@@ -383,7 +383,7 @@ function ClassroomAttendanceInner() {
                     type="button"
                     disabled={busy}
                     onClick={() => handleBulkMark("PRESENT")}
-                    className="rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#334155]"
+                    className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#334155]"
                   >
                     Mark All Present
                   </button>
@@ -391,7 +391,7 @@ function ClassroomAttendanceInner() {
                     type="button"
                     disabled={busy}
                     onClick={handleSaveDraft}
-                    className="rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0B1324]"
+                    className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0B1324]"
                   >
                     Save Draft
                   </button>
@@ -399,7 +399,7 @@ function ClassroomAttendanceInner() {
                     type="button"
                     disabled={busy}
                     onClick={handleFinalize}
-                    className="rounded-md bg-[#0F766E] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#115E59]"
+                    className="rounded-lg bg-[#0F766E] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#115E59]"
                   >
                     Finalize Register
                   </button>
@@ -424,7 +424,7 @@ function ClassroomAttendanceInner() {
               <button
                 type="button"
                 onClick={handleRotateQr}
-                className="rounded-md bg-[#1E3A8A] px-3 py-1.5 text-xs font-medium text-white"
+                className="rounded-lg bg-[#1E3A8A] px-3 py-1.5 text-xs font-medium text-white"
               >
                 Rotate Now
               </button>
@@ -433,24 +433,24 @@ function ClassroomAttendanceInner() {
 
           {registerData ? (
             <>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-                <div className="rounded-lg border border-[#CBD5E1] bg-white p-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
                   <p className="text-[11px] uppercase text-[#64748B]">Present</p>
                   <p className="font-mono text-xl font-semibold text-[#166534]">{registerData.summary.present}</p>
                 </div>
-                <div className="rounded-lg border border-[#CBD5E1] bg-white p-3">
+                <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
                   <p className="text-[11px] uppercase text-[#64748B]">Late</p>
                   <p className="font-mono text-xl font-semibold text-[#92400E]">{registerData.summary.late}</p>
                 </div>
-                <div className="rounded-lg border border-[#CBD5E1] bg-white p-3">
+                <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
                   <p className="text-[11px] uppercase text-[#64748B]">Absent</p>
                   <p className="font-mono text-xl font-semibold text-[#991B1B]">{registerData.summary.absent}</p>
                 </div>
-                <div className="rounded-lg border border-[#CBD5E1] bg-white p-3">
+                <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
                   <p className="text-[11px] uppercase text-[#64748B]">Unmarked</p>
                   <p className="font-mono text-xl font-semibold text-[#475569]">{registerData.summary.unmarked}</p>
                 </div>
-                <div className="rounded-lg border border-[#CBD5E1] bg-white p-3">
+                <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
                   <p className="text-[11px] uppercase text-[#64748B]">Attendance %</p>
                   <p className="font-mono text-xl font-semibold text-[#0B1324]">
                     {registerData.summary.attendance_percentage !== null &&
@@ -461,7 +461,7 @@ function ClassroomAttendanceInner() {
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+              <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
                 <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
                   <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
                     <tr>
@@ -489,7 +489,7 @@ function ClassroomAttendanceInner() {
                           <td className="px-4 py-3"><StatusBadge label={current} /></td>
                           <td className="px-4 py-3 text-right">
                             {!isFinalized ? (
-                              <div className="inline-flex rounded-md border border-[#CBD5E1] bg-[#F8FAFC] p-0.5">
+                              <div className="inline-flex rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-0.5">
                                 {STATUSES.map((st) => (
                                   <button
                                     key={st}
@@ -511,7 +511,7 @@ function ClassroomAttendanceInner() {
                               <button
                                 type="button"
                                 onClick={() => setCorrRecordId(rec.id)}
-                                className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E]"
+                                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E]"
                               >
                                 Request Correction
                               </button>
@@ -533,7 +533,7 @@ function ClassroomAttendanceInner() {
                 <select
                   value={corrStatus}
                   onChange={(e) => setCorrStatus(e.target.value)}
-                  className="rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                 >
                   {STATUSES.map((s) => (
                     <option key={s} value={s}>{s}</option>
@@ -544,7 +544,7 @@ function ClassroomAttendanceInner() {
                   value={corrReason}
                   onChange={(e) => setCorrReason(e.target.value)}
                   placeholder="Reason for correction..."
-                  className="sm:col-span-2 rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="sm:col-span-2 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
                 />
               </div>
               <div className="flex gap-2">
@@ -554,7 +554,7 @@ function ClassroomAttendanceInner() {
                 <button
                   type="button"
                   onClick={() => setCorrRecordId("")}
-                  className="rounded border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs text-[#334155]"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs text-[#334155]"
                 >
                   Cancel
                 </button>
@@ -563,53 +563,55 @@ function ClassroomAttendanceInner() {
           ) : null}
 
           {corrections.length > 0 ? (
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#0B1324]">Audited Attendance Corrections Queue</h2>
-              <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
-                <thead className="bg-[#F8FAFC] text-[#475569]">
-                  <tr>
-                    <th className="px-3 py-2">Student</th>
-                    <th className="px-3 py-2">Change</th>
-                    <th className="px-3 py-2">Reason</th>
-                    <th className="px-3 py-2">Status</th>
-                    <th className="px-3 py-2 text-right">Review</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E2E8F0]">
-                  {corrections.map((c) => (
-                    <tr key={c.id}>
-                      <td className="px-3 py-2 font-medium text-[#0B1324]">{c.student_name}</td>
-                      <td className="px-3 py-2 font-mono">{c.original_status} → {c.proposed_status}</td>
-                      <td className="px-3 py-2 text-[#475569]">{c.reason}</td>
-                      <td className="px-3 py-2"><StatusBadge label={c.review_status} /></td>
-                      <td className="px-3 py-2 text-right">
-                        {c.review_status === "PENDING" && hasPermission("attendance.correction.approve") ? (
-                          <div className="flex justify-end gap-1.5">
-                            <button
-                              type="button"
-                              disabled={busy}
-                              onClick={() => handleReviewCorrection(c.id, true)}
-                              className="rounded bg-[#0F766E] px-2 py-1 text-[11px] font-medium text-white"
-                            >
-                              Approve
-                            </button>
-                            <button
-                              type="button"
-                              disabled={busy}
-                              onClick={() => handleReviewCorrection(c.id, false)}
-                              className="rounded border border-[#FECACA] bg-white px-2 py-1 text-[11px] font-medium text-[#991B1B]"
-                            >
-                              Reject
-                            </button>
-                          </div>
-                        ) : (
-                          <span className="text-[#64748B]">{c.reviewed_by_email || "Pending"}</span>
-                        )}
-                      </td>
+              <div className="overflow-x-auto ed-scrollbar">
+                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
+                  <thead className="bg-[#F8FAFC] text-[#475569]">
+                    <tr>
+                      <th className="px-3 py-2">Student</th>
+                      <th className="px-3 py-2">Change</th>
+                      <th className="px-3 py-2">Reason</th>
+                      <th className="px-3 py-2">Status</th>
+                      <th className="px-3 py-2 text-right">Review</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0]">
+                    {corrections.map((c) => (
+                      <tr key={c.id}>
+                        <td className="px-3 py-2 font-medium text-[#0B1324]">{c.student_name}</td>
+                        <td className="px-3 py-2 font-mono">{c.original_status} → {c.proposed_status}</td>
+                        <td className="px-3 py-2 text-[#475569]">{c.reason}</td>
+                        <td className="px-3 py-2"><StatusBadge label={c.review_status} /></td>
+                        <td className="px-3 py-2 text-right">
+                          {c.review_status === "PENDING" && hasPermission("attendance.correction.approve") ? (
+                            <div className="flex justify-end gap-1.5">
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => handleReviewCorrection(c.id, true)}
+                                className="rounded bg-[#0F766E] px-2 py-1 text-[11px] font-medium text-white"
+                              >
+                                Approve
+                              </button>
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => handleReviewCorrection(c.id, false)}
+                                className="rounded-lg border border-[#FECACA] bg-white px-2 py-1 text-[11px] font-medium text-[#991B1B]"
+                              >
+                                Reject
+                              </button>
+                            </div>
+                          ) : (
+                            <span className="text-[#64748B]">{c.reviewed_by_email || "Pending"}</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </section>
           ) : null}
         </div>

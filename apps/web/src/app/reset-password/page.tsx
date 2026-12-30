@@ -50,90 +50,110 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-[#F7F8FA] px-4 py-12">
-      <main id="main-content" className="mx-auto w-full max-w-md rounded-lg border border-[#CBD5E1] bg-white p-6">
-        <h1 className="text-xl font-semibold text-[#0B1324]">Password Recovery</h1>
-        {error ? (
-          <div className="mt-4">
-            <ErrorBanner message={error} />
-          </div>
-        ) : null}
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F4F6F9] text-[#0B1324]">
+      <header className="shrink-0 border-b border-[#E2E8F0] bg-white px-4 py-3.5 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
+          <Link href="/login" className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F766E] text-xs font-bold text-white">
+              TE
+            </div>
+            <span className="text-sm font-semibold text-[#0B1324]">Tri - Edu</span>
+          </Link>
+          <Link href="/login" className="text-xs font-medium text-[#0F766E] hover:underline">
+            Back to Sign In
+          </Link>
+        </div>
+      </header>
 
-        {step === "request" ? (
-          <form onSubmit={handleRequest} className="mt-4 space-y-4">
-            <p className="text-sm text-[#475569]">Enter your account email to request a password reset token.</p>
-            <div>
-              <label htmlFor="reset-email" className="block text-sm font-medium text-[#0B1324]">
-                Email
-              </label>
-              <input
-                id="reset-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 block w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
-              />
+      <main id="main-content" className="ed-scrollbar flex flex-1 min-h-0 flex-col items-center justify-center overflow-y-auto px-4 py-8">
+        <div className="w-full max-w-md rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:p-8">
+          <h1 className="text-xl font-semibold tracking-tight text-[#0B1324]">Password Recovery</h1>
+          {error ? (
+            <div className="mt-4">
+              <ErrorBanner message={error} />
             </div>
-            <button
-              type="submit"
-              disabled={busy}
-              className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
-            >
-              {busy ? "Sending..." : "Request Reset"}
-            </button>
-          </form>
-        ) : step === "confirm" ? (
-          <form onSubmit={handleConfirm} className="mt-4 space-y-4">
-            <p className="rounded-md border border-[#BFDBFE] bg-[#EFF6FF] p-3 text-xs text-[#1E3A8A]">{message}</p>
-            <div>
-              <label htmlFor="reset-token" className="block text-sm font-medium text-[#0B1324]">
-                Reset Token
-              </label>
-              <input
-                id="reset-token"
-                type="text"
-                required
-                value={token}
-                onChange={(e) => setToken(e.target.value)}
-                className="mt-1 block w-full rounded-md border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
-              />
+          ) : null}
+
+          {step === "request" ? (
+            <form onSubmit={handleRequest} className="mt-4 space-y-4">
+              <p className="text-sm leading-relaxed text-[#475569]">
+                Enter your account email to request a password reset token.
+              </p>
+              <div>
+                <label htmlFor="reset-email" className="block text-xs font-semibold uppercase tracking-wider text-[#334155]">
+                  Email
+                </label>
+                <input
+                  id="reset-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="mt-1.5 block w-full rounded-lg border border-[#CBD5E1] px-3.5 py-2.5 text-sm focus:border-[#0F766E]"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={busy}
+                className="w-full rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
+              >
+                {busy ? "Sending..." : "Request Reset"}
+              </button>
+            </form>
+          ) : step === "confirm" ? (
+            <form onSubmit={handleConfirm} className="mt-4 space-y-4">
+              <p className="rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] p-3 text-xs leading-relaxed text-[#1E3A8A]">
+                {message}
+              </p>
+              <div>
+                <label htmlFor="reset-token" className="block text-xs font-semibold uppercase tracking-wider text-[#334155]">
+                  Reset Token
+                </label>
+                <input
+                  id="reset-token"
+                  type="text"
+                  required
+                  value={token}
+                  onChange={(e) => setToken(e.target.value)}
+                  className="mt-1.5 block w-full rounded-lg border border-[#CBD5E1] px-3.5 py-2.5 font-mono text-sm focus:border-[#0F766E]"
+                />
+              </div>
+              <div>
+                <label htmlFor="reset-new-password" className="block text-xs font-semibold uppercase tracking-wider text-[#334155]">
+                  New Password (min 10 characters)
+                </label>
+                <input
+                  id="reset-new-password"
+                  type="password"
+                  required
+                  minLength={10}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="mt-1.5 block w-full rounded-lg border border-[#CBD5E1] px-3.5 py-2.5 text-sm focus:border-[#0F766E]"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={busy}
+                className="w-full rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
+              >
+                {busy ? "Updating..." : "Set New Password"}
+              </button>
+            </form>
+          ) : (
+            <div className="mt-4 space-y-4">
+              <p className="rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] p-3.5 text-sm text-[#166534]">
+                Your password has been updated and all prior sessions were revoked.
+              </p>
+              <Link
+                href="/login"
+                className="inline-flex w-full justify-center rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#115E59]"
+              >
+                Return to Sign In
+              </Link>
             </div>
-            <div>
-              <label htmlFor="reset-new-password" className="block text-sm font-medium text-[#0B1324]">
-                New Password (min 10 characters)
-              </label>
-              <input
-                id="reset-new-password"
-                type="password"
-                required
-                minLength={10}
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                className="mt-1 block w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={busy}
-              className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
-            >
-              {busy ? "Updating..." : "Set New Password"}
-            </button>
-          </form>
-        ) : (
-          <div className="mt-4 space-y-4">
-            <p className="text-sm text-[#166534]">
-              Your password has been updated and all prior sessions were revoked.
-            </p>
-            <Link
-              href="/login"
-              className="inline-block rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
-            >
-              Return to Sign In
-            </Link>
-          </div>
-        )}
+          )}
+        </div>
       </main>
     </div>
   );

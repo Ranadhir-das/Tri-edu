@@ -85,14 +85,14 @@ export default function PlatformAuditPage() {
           }}
           placeholder="Filter by action (e.g. platform.institute, auth.login)..."
           aria-label="Filter audit action"
-          className="w-full max-w-md rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+          className="w-full max-w-md rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
         />
       </div>
       {error ? <ErrorBanner message={error} onRetry={load} /> : null}
       {loading ? (
         <LoadingSkeleton rows={6} />
       ) : (
-        <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+        <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
               <thead className="bg-[#F1F5F9] uppercase text-[#475569]">
@@ -132,7 +132,7 @@ export default function PlatformAuditPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 disabled:opacity-50"
+                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 disabled:opacity-50"
               >
                 Previous
               </button>
@@ -140,7 +140,7 @@ export default function PlatformAuditPage() {
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 disabled:opacity-50"
+                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 disabled:opacity-50"
               >
                 Next
               </button>

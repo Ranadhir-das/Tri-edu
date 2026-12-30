@@ -94,135 +94,160 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-[#F7F8FA] px-4 py-12">
-      <main id="main-content" className="mx-auto w-full max-w-md">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F172A] text-sm font-bold text-white">
-            EP
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F4F6F9] text-[#0B1324]">
+      {/* Fixed Brand Header */}
+      <header className="shrink-0 border-b border-[#E2E8F0] bg-white px-4 py-3.5 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0F766E] text-xs font-bold tracking-tight text-white">
+              TE
+            </div>
+            <div className="leading-tight">
+              <p className="text-sm font-semibold text-[#0B1324]">Tri - Edu</p>
+              <p className="text-[11px] text-[#64748B]">Multi-Tenant Coaching ERP &amp; LMS</p>
+            </div>
           </div>
-          <div>
-            <p className="text-base font-semibold text-[#0B1324]">EdTech Platform</p>
-            <p className="text-xs text-[#64748B]">Multi-Tenant Coaching ERP &amp; Classroom Operations</p>
-          </div>
+          <span className="hidden rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-medium text-[#475569] sm:inline-block">
+            Commercial Workspace Access
+          </span>
         </div>
+      </header>
 
-        <div className="rounded-lg border border-[#CBD5E1] bg-white p-6">
-          {!mfaStep ? (
-            <>
-              <div className="mb-5">
-                <h1 className="text-xl font-semibold text-[#0B1324]">Sign in to your workspace</h1>
-                <p className="mt-1 text-sm text-[#475569]">
-                  Platform administrators, institute staff, and faculty sign in with their verified email.
-                </p>
-              </div>
-
-              {error ? (
-                <div className="mb-4">
-                  <ErrorBanner message={error.message} requestId={error.requestId} />
-                </div>
-              ) : null}
-
-              <form onSubmit={handleLogin} className="space-y-4">
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-[#0B1324]">
-                    Work Email
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@institute.org"
-                    className="mt-1 block w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0B1324] placeholder:text-[#94A3B8] focus:border-[#0F766E]"
-                  />
+      {/* Scrollable Auth Body */}
+      <main
+        id="main-content"
+        className="ed-scrollbar flex flex-1 min-h-0 flex-col items-center justify-center overflow-y-auto px-4 py-8 sm:py-12"
+      >
+        <div className="w-full max-w-md">
+          <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:p-8">
+            {!mfaStep ? (
+              <>
+                <div className="mb-6">
+                  <h1 className="text-xl font-semibold tracking-tight text-[#0B1324]">Sign in to your workspace</h1>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                    Platform administrators, institute staff, faculty, and students sign in with their verified email.
+                  </p>
                 </div>
 
-                <div>
-                  <div className="flex items-center justify-between">
-                    <label htmlFor="password" className="block text-sm font-medium text-[#0B1324]">
-                      Password
-                    </label>
-                    <Link href="/reset-password" className="text-xs font-medium text-[#0F766E] hover:underline">
-                      Forgot password?
-                    </Link>
+                {error ? (
+                  <div className="mb-5">
+                    <ErrorBanner message={error.message} requestId={error.requestId} />
                   </div>
-                  <input
-                    id="password"
-                    name="password"
-                    type="password"
-                    required
-                    autoComplete="current-password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="mt-1 block w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0B1324] focus:border-[#0F766E]"
-                  />
+                ) : null}
+
+                <form onSubmit={handleLogin} className="space-y-4">
+                  <div>
+                    <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-[#334155]">
+                      Work Email
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="name@institute.org"
+                      className="mt-1.5 block w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0B1324] placeholder:text-[#94A3B8] transition-colors focus:border-[#0F766E]"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="password"
+                        className="block text-xs font-semibold uppercase tracking-wider text-[#334155]"
+                      >
+                        Password
+                      </label>
+                      <Link href="/reset-password" className="text-xs font-medium text-[#0F766E] hover:underline">
+                        Forgot password?
+                      </Link>
+                    </div>
+                    <input
+                      id="password"
+                      name="password"
+                      type="password"
+                      required
+                      autoComplete="current-password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="mt-1.5 block w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0B1324] transition-colors focus:border-[#0F766E]"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#115E59] disabled:opacity-60"
+                  >
+                    <Lock className="h-4 w-4" aria-hidden="true" />
+                    {busy ? "Signing in..." : "Sign in"}
+                  </button>
+                </form>
+              </>
+            ) : (
+              <>
+                <div className="mb-6">
+                  <div className="mb-3 inline-flex items-center gap-1.5 rounded-md border border-[#CCFBF1] bg-[#F0FDFA] px-2.5 py-1 text-xs font-semibold text-[#115E59]">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    Multi-Factor Verification Required
+                  </div>
+                  <h1 className="text-xl font-semibold tracking-tight text-[#0B1324]">Enter verification code</h1>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                    Enter the 6-digit code from your authenticator app or a single-use recovery code.
+                  </p>
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="flex w-full items-center justify-center gap-2 rounded-md bg-[#0F766E] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
-                >
-                  <Lock className="h-4 w-4" aria-hidden="true" />
-                  {busy ? "Signing in..." : "Sign in"}
-                </button>
-              </form>
-            </>
-          ) : (
-            <>
-              <div className="mb-5">
-                <div className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-[#F0FDFA] px-2.5 py-1 text-xs font-medium text-[#115E59]">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  Multi-Factor Verification Required
-                </div>
-                <h1 className="text-xl font-semibold text-[#0B1324]">Enter verification code</h1>
-                <p className="mt-1 text-sm text-[#475569]">
-                  Enter the 6-digit code from your authenticator app or a single-use recovery code.
-                </p>
-              </div>
+                {error ? (
+                  <div className="mb-5">
+                    <ErrorBanner message={error.message} requestId={error.requestId} />
+                  </div>
+                ) : null}
 
-              {error ? (
-                <div className="mb-4">
-                  <ErrorBanner message={error.message} requestId={error.requestId} />
-                </div>
-              ) : null}
+                <form onSubmit={handleMfaVerify} className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="mfa-code"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#334155]"
+                    >
+                      Authenticator or Recovery Code
+                    </label>
+                    <input
+                      id="mfa-code"
+                      name="code"
+                      type="text"
+                      required
+                      autoFocus
+                      value={mfaCode}
+                      onChange={(e) => setMfaCode(e.target.value)}
+                      placeholder="123456 or XXXX-XXXX"
+                      className="mt-1.5 block w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-sm text-[#0B1324] focus:border-[#0F766E]"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="w-full rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#115E59] disabled:opacity-60"
+                  >
+                    {busy ? "Verifying..." : "Verify & Continue"}
+                  </button>
+                </form>
+              </>
+            )}
 
-              <form onSubmit={handleMfaVerify} className="space-y-4">
-                <div>
-                  <label htmlFor="mfa-code" className="block text-sm font-medium text-[#0B1324]">
-                    Authenticator or Recovery Code
-                  </label>
-                  <input
-                    id="mfa-code"
-                    name="code"
-                    type="text"
-                    required
-                    autoFocus
-                    value={mfaCode}
-                    onChange={(e) => setMfaCode(e.target.value)}
-                    placeholder="123456 or XXXX-XXXX"
-                    className="mt-1 block w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 font-mono text-sm text-[#0B1324]"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="w-full rounded-md bg-[#0F766E] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
-                >
-                  {busy ? "Verifying..." : "Verify & Continue"}
-                </button>
-              </form>
-            </>
-          )}
-
-          <div className="mt-5 border-t border-[#E2E8F0] pt-4 text-xs text-[#64748B]">
-            Protected by server-enforced HttpOnly sessions, CSRF verification, and PostgreSQL tenant isolation.
+            <div className="mt-6 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs leading-relaxed text-[#64748B]">
+              Protected by server-enforced HttpOnly sessions, CSRF verification, and PostgreSQL tenant isolation.
+            </div>
           </div>
         </div>
       </main>
+
+      {/* Fixed Slim Auth Footer */}
+      <footer className="shrink-0 border-t border-[#E2E8F0] bg-white px-4 py-2.5 text-center text-[11px] text-[#64748B] sm:px-6">
+        Tri - Edu · Multi-Tenant Coaching ERP, LMS &amp; Live Classrooms
+      </footer>
     </div>
   );
 }

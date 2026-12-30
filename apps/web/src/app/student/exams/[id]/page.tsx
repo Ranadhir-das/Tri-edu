@@ -92,7 +92,7 @@ export default function StudentExamInstructionsPage() {
         <LoadingSkeleton rows={5} />
       ) : (
         <div className="mx-auto max-w-3xl space-y-5">
-          <section className="rounded-lg border border-[#CBD5E1] bg-white p-6 space-y-4">
+          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
               <div>
                 <p className="text-xs font-medium text-[#64748B]">
@@ -104,7 +104,7 @@ export default function StudentExamInstructionsPage() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3 text-xs">
-              <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+              <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
                 <p className="text-[#64748B]">Effective Duration</p>
                 <p className="mt-0.5 font-mono text-base font-semibold text-[#0B1324]">
                   {exam.duration_minutes + exam.accommodation_extra_minutes} min
@@ -115,14 +115,14 @@ export default function StudentExamInstructionsPage() {
                   </p>
                 ) : null}
               </div>
-              <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+              <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
                 <p className="text-[#64748B]">Questions &amp; Marks</p>
                 <p className="mt-0.5 font-mono text-base font-semibold text-[#0B1324]">
                   {exam.question_count} Qs · {exam.max_marks} marks
                 </p>
                 <p className="text-[11px] text-[#64748B]">Passing: {exam.passing_marks} marks</p>
               </div>
-              <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+              <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
                 <p className="text-[#64748B]">Negative Marking &amp; Attempts</p>
                 <p className="mt-0.5 font-mono text-sm font-semibold text-[#0B1324]">
                   {exam.negative_marking_enabled ? "Negative marking ON" : "No negative marking"}
@@ -164,7 +164,7 @@ export default function StudentExamInstructionsPage() {
                 type="button"
                 disabled={!confirmed || starting}
                 onClick={handleStart}
-                className="rounded-md bg-[#0F766E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-50"
+                className="rounded-lg bg-[#0F766E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-50"
               >
                 {starting
                   ? "Starting Server-Timed Attempt..."

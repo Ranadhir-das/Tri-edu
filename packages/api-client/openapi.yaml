@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: EdTech Platform API
+  title: Tri - Edu API
   version: 1.4.0
   description: Commercial Multi-Tenant Coaching ERP + LMS + Assessments + LiveKit
     Interactive Classrooms API (Gate I Hardened)

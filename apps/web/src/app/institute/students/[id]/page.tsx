@@ -121,7 +121,7 @@ export default function StudentProfileDetailPage() {
               {detail.finance_summary ? (
                 <Link
                   href={`/institute/fees/ledger/${detail.student.id}`}
-                  className="rounded-md bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+                  className="rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
                 >
                   Open Fee Ledger
                 </Link>
@@ -137,7 +137,7 @@ export default function StudentProfileDetailPage() {
       ) : detail ? (
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
               <h2 className="text-sm font-semibold text-[#0B1324]">Student Details</h2>
               <dl className="mt-3 grid gap-3 sm:grid-cols-2 text-sm">
                 <div>
@@ -159,7 +159,7 @@ export default function StudentProfileDetailPage() {
               </dl>
             </section>
 
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-semibold text-[#0B1324]">Linked Guardians</h2>
                 <Link href="/institute/guardians" className="text-xs font-medium text-[#0F766E] hover:underline">
@@ -185,7 +185,7 @@ export default function StudentProfileDetailPage() {
               )}
             </section>
 
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
               <h2 className="text-sm font-semibold text-[#0B1324]">Admission History</h2>
               <ul className="mt-3 space-y-2 text-xs">
                 {detail.history.map((h) => (
@@ -199,7 +199,7 @@ export default function StudentProfileDetailPage() {
           </div>
 
           <div className="space-y-4">
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
               <h2 className="text-sm font-semibold text-[#0B1324]">Attendance Summary</h2>
               {attSummary ? (
                 <div className="mt-3 space-y-1.5 text-sm">
@@ -216,7 +216,7 @@ export default function StudentProfileDetailPage() {
             </section>
 
             {detail.finance_summary ? (
-              <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-2">
+              <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2">
                 <h2 className="text-sm font-semibold text-[#0B1324]">Fee Summary ({detail.finance_summary.currency})</h2>
                 <dl className="space-y-1.5 text-sm">
                   <div className="flex justify-between">

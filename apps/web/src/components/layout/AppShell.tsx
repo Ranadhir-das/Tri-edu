@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -28,6 +28,8 @@ import {
   LogOut,
   Menu,
   NotebookPen,
+  PanelLeftClose,
+  PanelLeftOpen,
   Settings,
   ShieldCheck,
   UserCheck,
@@ -52,6 +54,20 @@ interface NavGroup {
   items: NavItem[];
 }
 
+function getInitials(name?: string | null, email?: string | null): string {
+  const cleanedName = (name || "")
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .trim();
+  const source = cleanedName || (email || "TE").split("@")[0].trim() || "TE";
+  const parts = source.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  }
+  return source.slice(0, 2).toUpperCase();
+}
+
 export function AppShell({
   surface,
   children,
@@ -63,6 +79,17 @@ export function AppShell({
   const router = useRouter();
   const { me, logout, hasPermission } = useAuth();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  // Close mobile drawer cleanly on Escape key
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileNavOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileNavOpen]);
 
   const navGroups: NavGroup[] = (() => {
     if (surface === "platform") {
@@ -225,6 +252,15 @@ export function AppShell({
     router.push("/login");
   };
 
+  const surfaceSubtitle =
+    surface === "platform"
+      ? "SaaS Operations"
+      : surface === "teacher"
+        ? "Faculty Panel"
+        : surface === "student"
+          ? "Student Portal"
+          : "Institute ERP";
+
   const contextHeading =
     surface === "platform"
       ? "Platform Console"
@@ -235,157 +271,273 @@ export function AppShell({
       ? "Super Admin"
       : me?.active_membership?.role_name || "Unselected";
 
-  const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#0F172A] text-slate-200">
-      <div className="flex h-14 items-center justify-between border-b border-slate-800 px-4">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#0F766E] text-xs font-bold text-white">
-            EP
+  const initials = getInitials(me?.user.full_name, me?.user.email);
+
+  const renderSidebar = (isMobileDrawer: boolean) => {
+    const compact = !isMobileDrawer && sidebarCollapsed;
+    return (
+      <div className="flex h-full flex-col bg-[#0C1425] text-slate-200 select-none">
+        {/* Fixed Sidebar Brand Header */}
+        <div
+          className={`flex h-16 shrink-0 items-center border-b border-slate-800/90 ${
+            compact ? "justify-center px-2" : "justify-between px-4"
+          }`}
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0F766E] text-xs font-bold tracking-tight text-white shadow-xs ring-1 ring-teal-400/25">
+              TE
+            </div>
+            {!compact ? (
+              <div className="min-w-0 leading-tight">
+                <p className="truncate text-sm font-semibold tracking-tight text-white">Tri - Edu</p>
+                <p className="truncate text-[11px] font-medium text-slate-400">{surfaceSubtitle}</p>
+              </div>
+            ) : null}
           </div>
-          <div className="leading-tight">
-            <p className="text-sm font-semibold text-white">EdTech Platform</p>
-            <p className="text-[11px] text-slate-400">
-              {surface === "platform"
-                ? "SaaS Operations"
-                : surface === "teacher"
-                  ? "Faculty Panel"
-                  : surface === "student"
-                    ? "Student Portal"
-                    : "Institute ERP"}
-            </p>
-          </div>
+
+          {isMobileDrawer ? (
+            <button
+              type="button"
+              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+              onClick={() => setMobileNavOpen(false)}
+              aria-label="Close navigation menu"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          ) : !compact ? (
+            <button
+              type="button"
+              onClick={() => setSidebarCollapsed(true)}
+              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+              aria-label="Collapse sidebar"
+              title="Collapse sidebar"
+            >
+              <PanelLeftClose className="h-4 w-4" />
+            </button>
+          ) : null}
         </div>
-        <button
-          type="button"
-          className="rounded p-1 text-slate-400 hover:text-white lg:hidden"
-          onClick={() => setMobileNavOpen(false)}
-          aria-label="Close navigation menu"
-        >
-          <X className="h-5 w-5" />
-        </button>
-      </div>
 
-      <nav className="flex-1 space-y-4 overflow-y-auto px-3 py-3" aria-label="Workspace navigation">
-        {navGroups.map((group) => (
-          <div key={group.title} className="space-y-0.5">
-            <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-              {group.title}
-            </p>
-            {group.items.map((item) => {
-              const Icon = item.icon;
-              const isActive =
-                item.href === "/platform" ||
-                item.href === "/institute" ||
-                item.href === "/teacher" ||
-                item.href === "/institute/attendance"
-                  ? pathname === item.href
-                  : pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href + item.label}
-                  href={item.href}
-                  onClick={() => setMobileNavOpen(false)}
-                  className={`flex items-center justify-between rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-[#1E293B] text-white ring-1 ring-[#0F766E]/60"
-                      : "text-slate-300 hover:bg-[#1E293B]/60 hover:text-white"
-                  }`}
-                >
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <Icon className="h-4 w-4 shrink-0 text-slate-400" />
-                    <span className="truncate">{item.label}</span>
-                  </span>
-                  {item.futureGate ? (
-                    <span className="shrink-0 whitespace-nowrap rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
-                      {item.futureGate}
-                    </span>
-                  ) : null}
-                </Link>
-              );
-            })}
+        {/* Fixed Active Context Chip (when expanded) */}
+        {!compact ? (
+          <div className="shrink-0 px-3 pt-3 pb-1">
+            <div className="rounded-xl border border-slate-800/90 bg-slate-900/75 px-3 py-2.5">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#14B8A6]" aria-hidden="true" />
+                <p className="truncate text-xs font-semibold text-slate-100">{contextHeading}</p>
+              </div>
+              <p className="mt-0.5 truncate pl-4 text-[11px] text-slate-400">{roleBadge}</p>
+            </div>
           </div>
-        ))}
-      </nav>
+        ) : (
+          <div className="flex shrink-0 justify-center border-b border-slate-800/60 py-2">
+            <button
+              type="button"
+              onClick={() => setSidebarCollapsed(false)}
+              className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+              aria-label="Expand sidebar"
+              title="Expand sidebar"
+            >
+              <PanelLeftOpen className="h-4 w-4" />
+            </button>
+          </div>
+        )}
 
-      <div className="border-t border-slate-800 p-3 space-y-1">
-        <Link
-          href="/select-membership"
-          className="flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-[#1E293B] hover:text-white"
+        {/* Independently Scrollable Sidebar Navigation */}
+        <nav
+          className="ed-scrollbar-dark flex-1 min-h-0 space-y-5 overflow-y-auto px-3 py-3"
+          aria-label="Workspace navigation"
         >
-          <ArrowLeftRight className="h-3.5 w-3.5" />
-          Switch Workspace / Role
-        </Link>
-        <Link
-          href="/account"
-          className="flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-[#1E293B] hover:text-white"
-        >
-          <UserCircle className="h-3.5 w-3.5" />
-          Account, MFA &amp; Sessions
-        </Link>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="flex w-full items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-950/50 hover:text-rose-200"
-        >
-          <LogOut className="h-3.5 w-3.5" />
-          Sign Out
-        </button>
+          {navGroups.map((group, groupIdx) => (
+            <div key={group.title} className="space-y-1">
+              {!compact ? (
+                <p className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+                  {group.title}
+                </p>
+              ) : groupIdx > 0 ? (
+                <div className="mx-2 mb-2 border-t border-slate-800/80" />
+              ) : null}
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const isActive =
+                  item.href === "/platform" ||
+                  item.href === "/institute" ||
+                  item.href === "/teacher" ||
+                  item.href === "/institute/attendance"
+                    ? pathname === item.href
+                    : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href + item.label}
+                    href={item.href}
+                    title={compact ? item.label : undefined}
+                    onClick={() => setMobileNavOpen(false)}
+                    className={`group flex items-center rounded-lg text-[13px] font-medium transition-all ${
+                      compact ? "justify-center px-2 py-2.5" : "justify-between px-2.5 py-2"
+                    } ${
+                      isActive
+                        ? "bg-[#16223A] text-white shadow-[inset_3px_0_0_#14B8A6] ring-1 ring-white/10"
+                        : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                    }`}
+                  >
+                    <span className={`flex min-w-0 items-center ${compact ? "" : "gap-2.5"}`}>
+                      <Icon
+                        className={`h-4 w-4 shrink-0 transition-colors ${
+                          isActive ? "text-[#2DD4BF]" : "text-slate-400 group-hover:text-slate-200"
+                        }`}
+                      />
+                      {!compact ? <span className="truncate">{item.label}</span> : null}
+                    </span>
+                    {!compact && item.futureGate ? (
+                      <span className="shrink-0 whitespace-nowrap rounded-md bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                        {item.futureGate}
+                      </span>
+                    ) : null}
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
+        </nav>
+
+        {/* Fixed Bottom Sidebar Utility Footer */}
+        <div className="shrink-0 space-y-1 border-t border-slate-800/90 bg-[#0A1120] p-3">
+          <Link
+            href="/select-membership"
+            title={compact ? "Switch Workspace / Role" : undefined}
+            onClick={() => setMobileNavOpen(false)}
+            className={`flex items-center rounded-lg text-xs font-medium text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white ${
+              compact ? "justify-center p-2" : "gap-2.5 px-2.5 py-2"
+            }`}
+          >
+            <ArrowLeftRight className="h-4 w-4 shrink-0 text-slate-400" />
+            {!compact ? <span className="truncate">Switch Workspace / Role</span> : null}
+          </Link>
+          <Link
+            href="/account"
+            title={compact ? "Account, MFA & Sessions" : undefined}
+            onClick={() => setMobileNavOpen(false)}
+            className={`flex items-center rounded-lg text-xs font-medium text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white ${
+              compact ? "justify-center p-2" : "gap-2.5 px-2.5 py-2"
+            }`}
+          >
+            <UserCircle className="h-4 w-4 shrink-0 text-slate-400" />
+            {!compact ? <span className="truncate">Account, MFA &amp; Sessions</span> : null}
+          </Link>
+          <button
+            type="button"
+            onClick={handleLogout}
+            aria-label="Sign Out"
+            title={compact ? "Sign Out" : undefined}
+            className={`flex w-full items-center rounded-lg text-xs font-medium text-rose-300 transition-colors hover:bg-rose-950/60 hover:text-rose-200 ${
+              compact ? "justify-center p-2" : "gap-2.5 px-2.5 py-2"
+            }`}
+          >
+            <LogOut className="h-4 w-4 shrink-0" />
+            {!compact ? <span className="truncate">Sign Out</span> : null}
+          </button>
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
-    <div className="flex min-h-screen bg-[#F7F8FA] text-[#0B1324] print:block print:bg-white">
-      <aside className="hidden w-64 shrink-0 border-r border-slate-800 lg:block print:hidden">
-        {sidebarContent}
+    <div className="flex h-dvh w-full overflow-hidden bg-[#F4F6F9] text-[#0B1324] print:block print:h-auto print:overflow-visible print:bg-white">
+      {/* Fixed Desktop Sidebar */}
+      <aside
+        className={`hidden h-full shrink-0 border-r border-slate-800/90 transition-[width] duration-200 lg:block print:hidden ${
+          sidebarCollapsed ? "w-[72px]" : "w-[264px]"
+        }`}
+      >
+        {renderSidebar(false)}
       </aside>
 
+      {/* Mobile / Tablet Slide-Over Drawer */}
       {mobileNavOpen ? (
-        <div className="fixed inset-0 z-40 flex lg:hidden print:hidden">
-          <div className="w-64 shrink-0">{sidebarContent}</div>
+        <div className="fixed inset-0 z-50 flex lg:hidden print:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <div className="h-full w-[280px] max-w-[85vw] shrink-0 shadow-2xl">{renderSidebar(true)}</div>
           <div
-            className="flex-1 bg-slate-900/50"
+            className="flex-1 bg-slate-950/55 backdrop-blur-[2px]"
             onClick={() => setMobileNavOpen(false)}
             aria-hidden="true"
           />
         </div>
       ) : null}
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#CBD5E1] bg-white px-4 lg:px-6 print:hidden">
-          <div className="flex items-center gap-3">
+      {/* Right Column: Fixed Header + Scrollable Main + Fixed Footer */}
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden print:block print:overflow-visible">
+        {/* Fixed Top Header Bar */}
+        <header className="z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#E2E8F0] bg-white/95 px-4 backdrop-blur-xs sm:px-6 print:hidden">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
-              className="rounded-md border border-[#CBD5E1] p-1.5 text-[#334155] lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#334155] transition-colors hover:bg-[#F8FAFC] lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-[#0B1324]">{contextHeading}</span>
-              <StatusBadge label={roleBadge} variant="info" />
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="truncate text-sm font-semibold tracking-tight text-[#0B1324] sm:text-[15px]">
+                {contextHeading}
+              </span>
+              <span className="shrink-0">
+                <StatusBadge label={roleBadge} variant="info" />
+              </span>
               {surface !== "platform" && me?.active_membership && !me.active_membership.all_branches_access ? (
-                <span className="rounded border border-[#CBD5E1] bg-[#F1F5F9] px-2 py-0.5 text-xs text-[#475569]">
+                <span className="hidden shrink-0 items-center rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#475569] md:inline-flex">
                   {me.active_membership.branch_ids.length} Branch Scoped
                 </span>
               ) : null}
             </div>
           </div>
 
-          <div className="flex items-center gap-3 text-right">
+          <div className="flex shrink-0 items-center gap-2">
             {me ? (
-              <div className="hidden sm:block">
-                <p className="text-xs font-medium text-[#0B1324]">{me.user.full_name}</p>
-                <p className="text-[11px] text-[#64748B]">{me.user.email}</p>
-              </div>
+              <Link
+                href="/account"
+                className="flex items-center gap-2.5 rounded-lg border border-transparent px-2 py-1.5 transition-colors hover:border-[#E2E8F0] hover:bg-[#F8FAFC]"
+              >
+                <div className="hidden max-w-[190px] text-right leading-tight sm:block">
+                  <p className="truncate text-xs font-semibold text-[#0B1324]">{me.user.full_name}</p>
+                  <p className="truncate text-[11px] text-[#64748B]">{me.user.email}</p>
+                </div>
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0F172A] text-xs font-semibold text-white">
+                  {initials}
+                </div>
+              </Link>
             ) : null}
           </div>
         </header>
 
-        <main id="main-content" className="flex-1 p-4 lg:p-6 print:p-0">
-          {children}
+        {/* Independently Scrollable Workspace Content */}
+        <main
+          id="main-content"
+          className="ed-scrollbar flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 py-5 sm:px-6 sm:py-6 lg:px-8 print:overflow-visible print:p-0"
+        >
+          <div className="mx-auto w-full max-w-[1440px] min-w-0">{children}</div>
         </main>
+
+        {/* Fixed Slim Operational Footer */}
+        <footer className="shrink-0 border-t border-[#E2E8F0] bg-white px-4 py-2 sm:px-6 lg:px-8 print:hidden">
+          <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-[#64748B]">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
+              <span className="truncate font-medium text-[#334155]">{contextHeading}</span>
+              <span className="hidden sm:inline text-[#CBD5E1]">|</span>
+              <span className="hidden sm:inline">Tenant-isolated session</span>
+            </div>
+            <div className="flex shrink-0 items-center gap-3">
+              <Link href="/select-membership" className="hover:text-[#0B1324] hover:underline">
+                Workspaces
+              </Link>
+              <Link href="/account" className="hover:text-[#0B1324] hover:underline">
+                Security
+              </Link>
+              <span className="hidden md:inline text-[#CBD5E1]">·</span>
+              <span className="hidden md:inline font-medium text-[#475569]">Tri - Edu</span>
+            </div>
+          </div>
+        </footer>
       </div>
     </div>
   );

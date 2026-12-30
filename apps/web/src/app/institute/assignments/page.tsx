@@ -177,7 +177,7 @@ export default function AssignmentsListPage() {
             <button
               type="button"
               onClick={() => setShowCreate((s) => !s)}
-              className="rounded-md bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+              className="rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
             >
               {showCreate ? "Close Form" : "+ New Assignment"}
             </button>
@@ -191,13 +191,13 @@ export default function AssignmentsListPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
+        <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-sm text-[#166534]">
           {notice}
         </div>
       ) : null}
 
       {showCreate ? (
-        <form onSubmit={handleCreate} className="mb-6 rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-4">
+        <form onSubmit={handleCreate} className="mb-6 rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
           <h2 className="text-sm font-semibold text-[#0B1324]">Create &amp; Publish Homework Assignment</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="sm:col-span-2">
@@ -207,7 +207,7 @@ export default function AssignmentsListPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. HW-03: Moment of Inertia Derivations"
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
               />
             </div>
             <div>
@@ -219,7 +219,7 @@ export default function AssignmentsListPage() {
                 min="1"
                 value={maxMarks}
                 onChange={(e) => setMaxMarks(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-1.5 font-mono text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 font-mono text-sm"
               />
             </div>
             <div>
@@ -228,7 +228,7 @@ export default function AssignmentsListPage() {
                 required
                 value={subjectId}
                 onChange={(e) => setSubjectId(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
               >
                 {subjects.map((s) => (
                   <option key={s.id} value={s.id}>{s.name}</option>
@@ -241,7 +241,7 @@ export default function AssignmentsListPage() {
                 required
                 value={batchId}
                 onChange={(e) => setBatchId(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
               >
                 {batches.map((b) => (
                   <option key={b.id} value={b.id}>{b.name}</option>
@@ -255,7 +255,7 @@ export default function AssignmentsListPage() {
                 type="datetime-local"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-sm"
               />
             </div>
             <div>
@@ -264,7 +264,7 @@ export default function AssignmentsListPage() {
                 value={chapter}
                 onChange={(e) => setChapter(e.target.value)}
                 placeholder="Chapter 7"
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
               />
             </div>
             <div>
@@ -272,7 +272,7 @@ export default function AssignmentsListPage() {
               <select
                 value={latePolicy}
                 onChange={(e) => setLatePolicy(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
               >
                 <option value="ALLOW_FLAGGED">Allow Late (Flagged)</option>
                 <option value="REJECT">Reject After Deadline</option>
@@ -285,14 +285,14 @@ export default function AssignmentsListPage() {
                 value={instructions}
                 onChange={(e) => setInstructions(e.target.value)}
                 placeholder="State grading rubric and submission format expectations..."
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
               />
             </div>
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="rounded-md bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+            className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
           >
             Publish Assignment
           </button>
@@ -307,7 +307,7 @@ export default function AssignmentsListPage() {
           description="Create an assignment for your batch to begin tracking submissions and grading."
         />
       ) : (
-        <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+        <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
           <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
             <thead className="bg-[#F8FAFC] text-xs uppercase text-[#475569]">
               <tr>
@@ -344,7 +344,7 @@ export default function AssignmentsListPage() {
                   <td className="px-4 py-3 text-right">
                     <Link
                       href={`/institute/assignments/${a.id}`}
-                      className="rounded-md bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E293B]"
+                      className="rounded-lg bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E293B]"
                     >
                       Grade Queue →
                     </Link>

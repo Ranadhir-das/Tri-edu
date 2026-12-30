@@ -209,13 +209,13 @@ export default function InstituteStaffPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search members by name, email, or role..."
             aria-label="Search members"
-            className="w-full max-w-sm rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+            className="w-full max-w-sm rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
           />
 
           {loading ? (
             <LoadingSkeleton rows={5} />
           ) : (
-            <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
                   <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
@@ -248,7 +248,7 @@ export default function InstituteStaffPage() {
                             <button
                               type="button"
                               onClick={() => setToggleTarget(m)}
-                              className="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#334155] hover:bg-[#F1F5F9]"
+                              className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#334155] hover:bg-[#F1F5F9]"
                             >
                               {m.status === "ACTIVE" ? "Deactivate" : "Reactivate"}
                             </button>
@@ -264,7 +264,7 @@ export default function InstituteStaffPage() {
         </div>
 
         {hasPermission("tenancy.membership.manage") ? (
-          <form onSubmit={handleInvite} className="h-fit rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+          <form onSubmit={handleInvite} className="h-fit rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[#0B1324]">Invite Staff / Teacher</h2>
             <div>
               <label htmlFor="inv-name" className="block text-xs font-medium text-[#475569]">
@@ -277,7 +277,7 @@ export default function InstituteStaffPage() {
                 value={invName}
                 onChange={(e) => setInvName(e.target.value)}
                 placeholder="Meera Iyer"
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -291,7 +291,7 @@ export default function InstituteStaffPage() {
                 value={invEmail}
                 onChange={(e) => setInvEmail(e.target.value)}
                 placeholder="teacher@academy.org"
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -302,7 +302,7 @@ export default function InstituteStaffPage() {
                 id="inv-role"
                 value={invRoleId}
                 onChange={(e) => setInvRoleId(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
               >
                 {roles.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -343,12 +343,12 @@ export default function InstituteStaffPage() {
             <button
               type="submit"
               disabled={busy || loading || !invRoleId}
-              className="w-full rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
             >
               {busy ? "Sending..." : "Send Invitation"}
             </button>
             {generatedToken ? (
-              <div className="rounded-md border border-[#BBF7D0] bg-[#F0FDF4] p-3 text-xs">
+              <div className="rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-3 text-xs">
                 <p className="font-medium text-[#166534]">Invitation created! Share onboarding path:</p>
                 <code
                   data-testid="staff-invite-link"

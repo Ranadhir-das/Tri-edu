@@ -81,7 +81,7 @@ export default function InstituteAuditPage() {
           me?.active_membership?.all_branches_access ? (
             <a
               href="/api/v1/institutes/current/exports/audit"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -93,7 +93,7 @@ export default function InstituteAuditPage() {
       {loading ? (
         <LoadingSkeleton rows={5} />
       ) : (
-        <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white">
+        <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
           <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
             <thead className="bg-[#F1F5F9] uppercase text-[#475569]">
               <tr>

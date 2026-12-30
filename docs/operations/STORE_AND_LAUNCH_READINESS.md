@@ -1,7 +1,7 @@
 # Mobile Store Compliance & Commercial Launch Go/No-Go Checklist (Gate I — T-I02)
 
 **Document Version:** 1.0 (Gate I Release & Store Readiness Pack)  
-**App Identifiers (Current Dev Config in `apps/mobile/app.config.ts`):** `com.edtechplatform.app.dev` (Android & iOS) — **MUST be replaced with final commercial brand bundle/package IDs before store submission.**
+**Commercial Brand & Dev App Identifiers (`apps/mobile/app.config.ts`):** **Tri - Edu** · `com.triedu.app.dev` (`triedu://`) — **Replace `.dev` suffix with final production bundle/package ID (`com.triedu.app`) before store submission.**
 
 ---
 
@@ -10,7 +10,7 @@
 - [x] **Minimal Permissions:** No continuous GPS, SMS read, contacts read, or background camera/mic surveillance declared in `apps/mobile/app.config.ts`.
 - [x] **Secure Credential Storage:** Uses `expo-secure-store` exclusively (zero tokens in `AsyncStorage`); account/institute/membership-partitioned offline cache wipes on logout and membership switch.
 - [x] **Deep-Link Role Guard:** Unauthorized and cross-role deep links (including Guardian access to `/exam`, `/attempt`, `/live-class`) are blocked client-side and server-side.
-- [ ] **Production Package ID & Branding:** Final commercial app name, adaptive icon, splash screen, and production package ID (`com.<brand>.app`).
+- [x] **Commercial App Name & Dev Identifiers Configured:** Branded as **Tri - Edu** (`slug: tri-edu`, `scheme: triedu`, `com.triedu.app.dev`). Replace `.dev` suffix and finalize production adaptive icon & splash artwork before store submission.
 - [ ] **Physical Device & Android 14/15/16 Build Verification (`T-G06`):** Build signed Expo Development & Production AAB via authorized EAS Build or local release keystore; execute Maestro E2E, offline cache revocation, screen-reader (TalkBack), and dynamic font scaling checks on mid-range Android hardware.
 - [ ] **Play Console Data Safety & Families/Minors Declaration:** Complete Google Play Data Safety form accurately (academic/account data encrypted in transit, deletion/anonymization request URL, no third-party ad SDKs) and upload counsel-approved Privacy Policy URL.
 - [ ] **Google Play App Signing Custody:** Generate upload key in organization-owned secure vault (never commit keystores to Git).

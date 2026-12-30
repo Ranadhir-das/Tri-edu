@@ -132,7 +132,7 @@ export default function StudentFeeLedgerPage() {
         action={
           <Link
             href={`/institute/students/${params.studentId}`}
-            className="rounded-md border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+            className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
           >
             Student Profile
           </Link>
@@ -146,19 +146,19 @@ export default function StudentFeeLedgerPage() {
       ) : (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
               <p className="text-xs text-[#64748B]">Total Net Payable</p>
               <p className="mt-1 font-mono text-xl font-semibold text-[#0B1324]">
                 {data.summary.currency} {data.summary.total_payable}
               </p>
             </div>
-            <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
               <p className="text-xs text-[#64748B]">Total Settled Payments</p>
               <p className="mt-1 font-mono text-xl font-semibold text-[#166534]">
                 {data.summary.currency} {data.summary.total_paid}
               </p>
             </div>
-            <div className="rounded-lg border border-[#CBD5E1] bg-white p-4">
+            <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
               <p className="text-xs text-[#64748B]">Reconciled Outstanding Balance</p>
               <p className="mt-1 font-mono text-xl font-semibold text-[#92400E]">
                 {data.summary.currency} {data.summary.outstanding_balance}
@@ -168,7 +168,7 @@ export default function StudentFeeLedgerPage() {
 
           {/* Agreements & Installment Schedule */}
           {data.agreements.map((agr) => (
-            <section key={agr.id} className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <section key={agr.id} className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-sm font-semibold text-[#0B1324]">
@@ -182,44 +182,46 @@ export default function StudentFeeLedgerPage() {
                 <StatusBadge label={agr.status} />
               </div>
 
-              <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
-                <thead className="bg-[#F8FAFC] uppercase text-[#475569]">
-                  <tr>
-                    <th className="px-3 py-2">#</th>
-                    <th className="px-3 py-2">Installment</th>
-                    <th className="px-3 py-2">Due Date</th>
-                    <th className="px-3 py-2 text-right">Due</th>
-                    <th className="px-3 py-2 text-right">Paid</th>
-                    <th className="px-3 py-2 text-right">Balance</th>
-                    <th className="px-3 py-2">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E2E8F0]">
-                  {agr.installments.map((inst) => (
-                    <tr key={inst.id}>
-                      <td className="px-3 py-2 font-mono">{inst.installment_number}</td>
-                      <td className="px-3 py-2 font-medium text-[#0B1324]">{inst.label}</td>
-                      <td className="px-3 py-2 font-mono text-[#475569]">{inst.due_date}</td>
-                      <td className="px-3 py-2 text-right font-mono">{inst.amount_due}</td>
-                      <td className="px-3 py-2 text-right font-mono text-[#166534]">{inst.amount_paid}</td>
-                      <td className="px-3 py-2 text-right font-mono font-semibold">{inst.balance}</td>
-                      <td className="px-3 py-2"><StatusBadge label={inst.status} /></td>
+              <div className="overflow-x-auto ed-scrollbar">
+                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
+                  <thead className="bg-[#F8FAFC] uppercase text-[#475569]">
+                    <tr>
+                      <th className="px-3 py-2">#</th>
+                      <th className="px-3 py-2">Installment</th>
+                      <th className="px-3 py-2">Due Date</th>
+                      <th className="px-3 py-2 text-right">Due</th>
+                      <th className="px-3 py-2 text-right">Paid</th>
+                      <th className="px-3 py-2 text-right">Balance</th>
+                      <th className="px-3 py-2">Status</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0]">
+                    {agr.installments.map((inst) => (
+                      <tr key={inst.id}>
+                        <td className="px-3 py-2 font-mono">{inst.installment_number}</td>
+                        <td className="px-3 py-2 font-medium text-[#0B1324]">{inst.label}</td>
+                        <td className="px-3 py-2 font-mono text-[#475569]">{inst.due_date}</td>
+                        <td className="px-3 py-2 text-right font-mono">{inst.amount_due}</td>
+                        <td className="px-3 py-2 text-right font-mono text-[#166534]">{inst.amount_paid}</td>
+                        <td className="px-3 py-2 text-right font-mono font-semibold">{inst.balance}</td>
+                        <td className="px-3 py-2"><StatusBadge label={inst.status} /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </section>
           ))}
 
           {/* Receipts */}
           {data.payments.length > 0 ? (
-            <section className="rounded-lg border border-[#CBD5E1] bg-white p-5 space-y-3">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#0B1324]">Manual Payments &amp; Receipts</h2>
               <div className="flex flex-wrap gap-3">
                 {data.payments.map((p) => (
                   <div
                     key={p.id}
-                    className="flex items-center justify-between gap-4 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs"
+                    className="flex items-center justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs"
                   >
                     <div>
                       <p className="font-mono font-semibold text-[#0B1324]">
@@ -234,7 +236,7 @@ export default function StudentFeeLedgerPage() {
                       {p.receipt_id ? (
                         <Link
                           href={`/institute/fees/receipts/${p.receipt_id}`}
-                          className="rounded border border-[#0F766E] bg-white px-2.5 py-1 font-medium text-[#0F766E]"
+                          className="rounded-lg border border-[#0F766E] bg-white px-2.5 py-1 font-medium text-[#0F766E]"
                         >
                           Print Receipt
                         </Link>
@@ -247,7 +249,7 @@ export default function StudentFeeLedgerPage() {
           ) : null}
 
           {/* Append-only Accounting Journal */}
-          <section className="rounded-lg border border-[#CBD5E1] bg-white overflow-hidden">
+          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
             <div className="border-b border-[#E2E8F0] px-4 py-3">
               <h2 className="text-sm font-semibold text-[#0B1324]">Immutable Append-Only Accounting Journal</h2>
             </div>

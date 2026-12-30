@@ -61,7 +61,7 @@ def enqueue_notification_event(
     """Idempotently enqueue a transactional outbox event inside the caller's DB transaction."""
     safe_title = sanitize_lock_screen_payload(push_safe_title, fallback="Institute Notification")
     safe_body = sanitize_lock_screen_payload(
-        push_safe_body, fallback="Open EdTech Platform to view your authorized update."
+        push_safe_body, fallback="Open Tri - Edu to view your authorized update."
     )
     with rls_tenant_context(institute_id):
         existing = NotificationOutboxEvent.objects.filter(
