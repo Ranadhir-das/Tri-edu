@@ -12,7 +12,7 @@ networks:
 volumes:
   tri_edu_pgdata:
   tri_edu_valkey:
-  tri_edu_minio:
+  tri_edu_s3data:
   tri_edu_clamav_db:
 
 services:
@@ -54,42 +54,24 @@ services:
       timeout: 5s
       retries: 10
 
-  minio:
-    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+  s3:
+    image: chrislusf/seaweedfs:latest
     restart: unless-stopped
     mem_limit: 384m
-    command: server /data --console-address ":9001"
+    command: ["server", "-s3", "-s3.port=8333", "-dir=/data", "-ip.bind=0.0.0.0"]
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER required}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD required}
+      AWS_ACCESS_KEY_ID: ${PRIVATE_S3_ACCESS_KEY_ID:?PRIVATE_S3_ACCESS_KEY_ID required}
+      AWS_SECRET_ACCESS_KEY: ${PRIVATE_S3_SECRET_ACCESS_KEY:?PRIVATE_S3_SECRET_ACCESS_KEY required}
+      S3_BUCKET: ${PRIVATE_S3_BUCKET:-tri-edu-private}
     volumes:
-      - tri_edu_minio:/data
+      - tri_edu_s3data:/data
     networks:
       - tri_edu_net
     healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
-      interval: 15s
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:9333/cluster/status || exit 1"]
+      interval: 10s
       timeout: 5s
-      retries: 8
-
-  minio-init:
-    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
-    restart: "no"
-    depends_on:
-      minio:
-        condition: service_healthy
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER required}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD required}
-      PRIVATE_S3_BUCKET: ${PRIVATE_S3_BUCKET:-tri-edu-private}
-    entrypoint: >
-      /bin/sh -c "
-      mc alias set local http://minio:9000 \"$$MINIO_ROOT_USER\" \"$$MINIO_ROOT_PASSWORD\" &&
-      mc mb --ignore-existing local/\"$$PRIVATE_S3_BUCKET\" &&
-      mc anonymous set none local/\"$$PRIVATE_S3_BUCKET\"
-      "
-    networks:
-      - tri_edu_net
+      retries: 12
 
   clamav:
     image: clamav/clamav:1.4_base
@@ -126,6 +108,54 @@ services:
     networks:
       - tri_edu_net
 
+  s3-init:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    profiles: ["ops"]
+    restart: "no"
+    env_file:
+      - ./.env.production
+    command:
+      - python
+      - -c
+      - |
+        import os, time, boto3
+        from botocore.config import Config
+        from botocore.exceptions import ClientError
+        client = boto3.client(
+            "s3",
+            endpoint_url=os.environ["PRIVATE_S3_ENDPOINT_URL"],
+            region_name=os.environ.get("PRIVATE_S3_REGION", "ap-south-1"),
+            aws_access_key_id=os.environ["PRIVATE_S3_ACCESS_KEY_ID"],
+            aws_secret_access_key=os.environ["PRIVATE_S3_SECRET_ACCESS_KEY"],
+            config=Config(s3={"addressing_style": "path"}),
+        )
+        bucket = os.environ["PRIVATE_S3_BUCKET"]
+        for attempt in range(15):
+            try:
+                client.head_bucket(Bucket=bucket)
+                print(f"Private S3 bucket ready: {bucket}")
+                break
+            except ClientError:
+                try:
+                    client.create_bucket(Bucket=bucket)
+                    print(f"Created private S3 bucket: {bucket}")
+                    break
+                except Exception as exc:
+                    if attempt == 14:
+                        raise
+                    time.sleep(2)
+            except Exception:
+                if attempt == 14:
+                    raise
+                time.sleep(2)
+    depends_on:
+      s3:
+        condition: service_healthy
+    networks:
+      - tri_edu_net
+
   backend:
     build:
       context: ../..
@@ -146,7 +176,7 @@ services:
         condition: service_healthy
       valkey:
         condition: service_healthy
-      minio:
+      s3:
         condition: service_healthy
       clamav:
         condition: service_started

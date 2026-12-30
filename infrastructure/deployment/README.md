@@ -11,7 +11,7 @@ This directory contains the complete, isolated production deployment stack for *
 | **Celery Worker (`celery-worker`)** | Internal only | Processes transactional notification outbox and async jobs |
 | **PostgreSQL 18 (`postgres`)** | Internal only (`tri_edu_net`) | Dedicated DB `tri_edu_prod` with dual-role `edtech_migrator` + `edtech_app` (`FORCE ROW LEVEL SECURITY`) |
 | **Valkey 8 (`valkey`)** | Internal only (`tri_edu_net`) | Password-protected distributed cache, DRF rate limiting, and Celery broker |
-| **MinIO S3 (`minio`)** | Internal only (`tri_edu_net`) | Private bucket `tri-edu-private` (`anonymous set none`) for study materials & homework attachments |
+| **SeaweedFS S3 (`s3`)** | Internal only (`tri_edu_net`) | Private S3-compatible bucket `tri-edu-private` for study materials & homework attachments |
 | **ClamAV (`clamav`)** | Internal only (`tri_edu_net`) | Real `clamd` TCP `:3310` malware scanner (fail-closed quarantine if unreachable) |
 
 ---
@@ -50,7 +50,7 @@ sudo bash /opt/tri-edu/infrastructure/deployment/deploy-vps.sh
 This script:
 1. Generates cryptographic secrets into `/opt/tri-edu/infrastructure/deployment/.env.production` (`chmod 600`, never committed to Git).
 2. Builds `backend/Dockerfile` and `apps/web/Dockerfile`.
-3. Boots PostgreSQL 18 (creating dual roles `edtech_migrator` + `edtech_app`), Valkey 8, MinIO (creating private bucket `tri-edu-private`), and ClamAV.
+3. Boots PostgreSQL 18 (creating dual roles `edtech_migrator` + `edtech_app`), Valkey 8, SeaweedFS S3 (creating private bucket `tri-edu-private`), and ClamAV.
 4. Runs `DJANGO_DB_ROLE=migrator python manage.py migrate --noinput`.
 5. Boots `backend` (`edtech_app`), `celery-worker`, and `web`, then checks `http://127.0.0.1:8120/health/ready` (`"rls_role_safe": true`).
 6. Installs `/etc/nginx/sites-available/tri-edu.teachermitra.com` and reloads Nginx.

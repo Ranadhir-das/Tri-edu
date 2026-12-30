@@ -145,6 +145,8 @@ class S3CompatibleStorageAdapter(PrivateStorageAdapter):
         kwargs: dict[str, object] = {"region_name": self.region}
         if self.endpoint_url:
             kwargs["endpoint_url"] = self.endpoint_url
+            botocore_config = importlib.import_module("botocore.config")
+            kwargs["config"] = botocore_config.Config(s3={"addressing_style": "path"})
         if self.access_key_id and self.secret_access_key:
             kwargs["aws_access_key_id"] = self.access_key_id
             kwargs["aws_secret_access_key"] = self.secret_access_key

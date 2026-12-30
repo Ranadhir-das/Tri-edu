@@ -61,12 +61,10 @@ VALKEY_URL=redis://:${VALKEY_PW}@valkey:6379/1
 
 PRIVATE_STORAGE_BACKEND=s3
 PRIVATE_S3_BUCKET=tri-edu-private
-PRIVATE_S3_ENDPOINT_URL=http://minio:9000
+PRIVATE_S3_ENDPOINT_URL=http://s3:8333
 PRIVATE_S3_REGION=ap-south-1
 PRIVATE_S3_SSE_MODE=none
-MINIO_ROOT_USER=trieduminioroot
-MINIO_ROOT_PASSWORD=${MINIO_PW}
-PRIVATE_S3_ACCESS_KEY_ID=trieduminioroot
+PRIVATE_S3_ACCESS_KEY_ID=triedus3root
 PRIVATE_S3_SECRET_ACCESS_KEY=${MINIO_PW}
 
 FILE_SCANNER_BACKEND=clamav
@@ -96,9 +94,9 @@ fi
 echo "[4/7] Building Tri - Edu Docker images (backend + web)..."
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" build
 
-echo "[5/7] Starting data & security services (PostgreSQL 18, Valkey 8, MinIO, ClamAV)..."
-docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d postgres valkey minio clamav
-docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up minio-init
+echo "[5/7] Starting data & security services (PostgreSQL 18, Valkey 8, SeaweedFS S3, ClamAV)..."
+docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d postgres valkey s3 clamav
+docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" --profile ops run --rm s3-init
 
 echo "[6/7] Running Django migrations under edtech_migrator role..."
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" --profile ops run --rm migrate
