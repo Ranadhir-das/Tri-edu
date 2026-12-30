@@ -12,6 +12,13 @@ const ROLE_ROUTE_PREFIXES: Record<MobileRoleMode, string[]> = {
   GUARDIAN: ["/(guardian)", "/guardian"],
 };
 
+export function buildRoutePathFromSegments(segments: readonly string[], fallbackPathname: string): string {
+  if (segments.length > 0) {
+    return `/${segments.join("/")}`;
+  }
+  return fallbackPathname || "/";
+}
+
 export function resolveMobileMode(roleCategory: string | null | undefined): MobileRoleMode | null {
   if (!roleCategory) return null;
   if (roleCategory === "TEACHER" || roleCategory === "TEACHING_ASSISTANT") return "TEACHER";
@@ -34,7 +41,7 @@ export function evaluateDeepLink(
     return { allowed: false, targetGroup: null, reason: "Malformed deep-link path." };
   }
 
-  if (normalized.startsWith("/(auth)") || normalized === "/login") {
+  if (normalized.startsWith("/(auth)") || normalized === "/login" || normalized === "/select-membership") {
     return { allowed: true, targetGroup: "AUTH" };
   }
 

@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { CredentialVault, KeyValueSecureStore } from "../security/secureStorage";
-import { evaluateDeepLink, MOBILE_TABS_BY_ROLE, resolveMobileMode } from "../security/deepLinkGuard";
+import {
+  buildRoutePathFromSegments,
+  evaluateDeepLink,
+  MOBILE_TABS_BY_ROLE,
+  resolveMobileMode,
+} from "../security/deepLinkGuard";
 import { MobileApiClient, MobileApiError } from "../api/client";
 
 function createMemorySecureStore(): KeyValueSecureStore & { map: Map<string, string> } {
@@ -62,6 +67,21 @@ describe("Mobile Deep-Link Authorization Guard", () => {
     expect(MOBILE_TABS_BY_ROLE.STUDENT).toEqual(["Today", "Classes", "Learn", "Results", "More"]);
     expect(MOBILE_TABS_BY_ROLE.GUARDIAN).toEqual(["Home", "Attendance", "Progress", "Fees", "More"]);
     expect(resolveMobileMode("INSTITUTE_OWNER")).toBeNull();
+  });
+
+  it("preserves Expo Router route groups from useSegments so Student/Teacher/Guardian tabs do not bounce back to select-membership", () => {
+    const studentPath = buildRoutePathFromSegments(["(student)", "today"], "/today");
+    expect(studentPath).toBe("/(student)/today");
+    expect(evaluateDeepLink(studentPath, { isAuthenticated: true, activeMode: "STUDENT" }).allowed).toBe(true);
+    expect(evaluateDeepLink(studentPath, { isAuthenticated: true, activeMode: "TEACHER" }).allowed).toBe(false);
+    expect(evaluateDeepLink(studentPath, { isAuthenticated: true, activeMode: "GUARDIAN" }).allowed).toBe(false);
+
+    const teacherPath = buildRoutePathFromSegments(["(teacher)", "today"], "/today");
+    expect(evaluateDeepLink(teacherPath, { isAuthenticated: true, activeMode: "TEACHER" }).allowed).toBe(true);
+    expect(evaluateDeepLink(teacherPath, { isAuthenticated: true, activeMode: "STUDENT" }).allowed).toBe(false);
+
+    const guardianPath = buildRoutePathFromSegments(["(guardian)", "home"], "/home");
+    expect(evaluateDeepLink(guardianPath, { isAuthenticated: true, activeMode: "GUARDIAN" }).allowed).toBe(true);
   });
 });
 

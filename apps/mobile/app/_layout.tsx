@@ -1,25 +1,32 @@
 import React, { useEffect } from "react";
-import { Stack, usePathname, useRouter } from "expo-router";
+import { Stack, usePathname, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { MobileAuthProvider, useMobileAuth } from "../src/auth/AuthContext";
-import { evaluateDeepLink } from "../src/security/deepLinkGuard";
+import { buildRoutePathFromSegments, evaluateDeepLink } from "../src/security/deepLinkGuard";
 
 function DeepLinkGuardLayer({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const segments = useSegments();
   const router = useRouter();
   const { me, mode, loading } = useMobileAuth();
 
   useEffect(() => {
     if (loading || !pathname || pathname === "/") return;
     if (pathname.startsWith("/login") || pathname.startsWith("/select-membership")) return;
-    const decision = evaluateDeepLink(pathname, {
+
+    // Expo Router strips route groups like `(student)` from `usePathname()` (returning `/today`),
+    // while `useSegments()` preserves the exact route group (`["(student)", "today"]`).
+    const routePath = buildRoutePathFromSegments(segments, pathname);
+    if (routePath.startsWith("/(auth)")) return;
+
+    const decision = evaluateDeepLink(routePath, {
       isAuthenticated: Boolean(me),
       activeMode: mode,
     });
     if (!decision.allowed) {
       router.replace(me ? "/(auth)/select-membership" : "/(auth)/login");
     }
-  }, [loading, pathname, me, mode, router]);
+  }, [loading, pathname, segments, me, mode, router]);
 
   return <>{children}</>;
 }
