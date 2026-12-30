@@ -121,6 +121,9 @@ class S3CompatibleStorageAdapter(PrivateStorageAdapter):
         self.bucket = getattr(settings, "PRIVATE_S3_BUCKET", "")
         self.endpoint_url = getattr(settings, "PRIVATE_S3_ENDPOINT_URL", "")
         self.region = getattr(settings, "PRIVATE_S3_REGION", "ap-south-1")
+        self.access_key_id = getattr(settings, "PRIVATE_S3_ACCESS_KEY_ID", "")
+        self.secret_access_key = getattr(settings, "PRIVATE_S3_SECRET_ACCESS_KEY", "")
+        self.sse_mode = getattr(settings, "PRIVATE_S3_SSE_MODE", "AES256")
         if not self.bucket:
             raise DomainError(
                 "S3 private storage bucket is not configured.",
@@ -142,17 +145,22 @@ class S3CompatibleStorageAdapter(PrivateStorageAdapter):
         kwargs: dict[str, object] = {"region_name": self.region}
         if self.endpoint_url:
             kwargs["endpoint_url"] = self.endpoint_url
+        if self.access_key_id and self.secret_access_key:
+            kwargs["aws_access_key_id"] = self.access_key_id
+            kwargs["aws_secret_access_key"] = self.secret_access_key
         return boto3.client("s3", **kwargs)
 
     def put_bytes(self, storage_key: str, data: bytes, content_type: str) -> None:
         client: Any = self._client()
-        client.put_object(
-            Bucket=self.bucket,
-            Key=storage_key,
-            Body=data,
-            ContentType=content_type,
-            ServerSideEncryption="AES256",
-        )
+        put_kwargs: dict[str, Any] = {
+            "Bucket": self.bucket,
+            "Key": storage_key,
+            "Body": data,
+            "ContentType": content_type,
+        }
+        if self.sse_mode and self.sse_mode.lower() != "none":
+            put_kwargs["ServerSideEncryption"] = self.sse_mode
+        client.put_object(**put_kwargs)
 
     def read_bytes(self, storage_key: str) -> bytes:
         client: Any = self._client()

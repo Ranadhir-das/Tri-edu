@@ -91,6 +91,7 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # PostgreSQL 18 Dual-Role Database Configuration
@@ -250,6 +251,9 @@ PRIVATE_MEDIA_ROOT = Path(
 PRIVATE_S3_BUCKET = os.environ.get("PRIVATE_S3_BUCKET", "")
 PRIVATE_S3_ENDPOINT_URL = os.environ.get("PRIVATE_S3_ENDPOINT_URL", "")
 PRIVATE_S3_REGION = os.environ.get("PRIVATE_S3_REGION", "ap-south-1")
+PRIVATE_S3_ACCESS_KEY_ID = os.environ.get("PRIVATE_S3_ACCESS_KEY_ID", "").strip()
+PRIVATE_S3_SECRET_ACCESS_KEY = os.environ.get("PRIVATE_S3_SECRET_ACCESS_KEY", "").strip()
+PRIVATE_S3_SSE_MODE = os.environ.get("PRIVATE_S3_SSE_MODE", "AES256").strip()
 
 # Real external AV scanner (ClamAV daemon) or fail-closed strict quarantine (NEVER fake auto-clean)
 FILE_SCANNER_BACKEND = os.environ.get("FILE_SCANNER_BACKEND", "strict_quarantine")
