@@ -27,15 +27,24 @@ class Command(BaseCommand):
             default=os.environ.get("DEV_SEED_PASSWORD", ""),
             help="Password for local synthetic demo accounts (or set DEV_SEED_PASSWORD env var).",
         )
+        parser.add_argument(
+            "--allow-staging-pilot",
+            action="store_true",
+            default=False,
+            help="Explicit operator opt-in to seed clearly labeled [DEMO] fixtures on a staging/pilot deployment.",
+        )
 
     def handle(self, *args, **options) -> None:
-        if getattr(settings, "DJANGO_ENV", "") not in {"development", "test"}:
+        allow_staging = bool(options.get("allow_staging_pilot", False))
+        is_dev_or_test = getattr(settings, "DJANGO_ENV", "") in {"development", "test"}
+        if not is_dev_or_test and not allow_staging:
             raise CommandError("Refusing to seed synthetic fixtures outside local development/test.")
 
         raw_password = str(options["password"]).strip()
-        if len(raw_password) < 10:
+        min_len = 10 if is_dev_or_test else 12
+        if len(raw_password) < min_len:
             raise CommandError(
-                "Provide a local dev password of at least 10 characters via --password or DEV_SEED_PASSWORD."
+                f"Provide a password of at least {min_len} characters via --password or DEV_SEED_PASSWORD."
             )
 
         ensure_permission_catalog()
@@ -1103,7 +1112,8 @@ class Command(BaseCommand):
                 min_attendance_duration_pct=60,
             )
             start_live_room(ctx=teacher_ctx, room_id=room1.id)
-            issue_live_join_token(ctx=teacher_ctx, room_id=room1.id, client_platform="web")
+            if getattr(settings, "LIVEKIT_ENABLED", False):
+                issue_live_join_token(ctx=teacher_ctx, room_id=room1.id, client_platform="web")
             record_participant_presence(ctx=teacher_ctx, room_id=room1.id, event_type="JOINED")
             post_chat_message(
                 ctx=teacher_ctx,
