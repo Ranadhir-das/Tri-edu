@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { MobileAcademicProgress, MobileApiError } from "../../src/api/client";
 import { useMobileAuth } from "../../src/auth/AuthContext";
 import {
@@ -24,7 +25,7 @@ export default function StudentResultsScreen() {
       const data = await client.getMyProgress();
       setProgress(data);
     } catch (err) {
-      setError(err instanceof MobileApiError ? err.message : "Could not load published results.");
+      setError(err instanceof MobileApiError ? err.message : "Could not load results.");
     } finally {
       setRefreshing(false);
     }
@@ -34,53 +35,57 @@ export default function StudentResultsScreen() {
     void load();
   }, [load]);
 
-  const hwPct =
-    progress && progress.homework_summary.total > 0
-      ? Math.round((progress.homework_summary.submitted / progress.homework_summary.total) * 100)
-      : 0;
-
   return (
     <MobileScreenShell
-      title="Results & Progress"
-      subtitle="Published marks, subject mastery, and verified teacher feedback."
+      title="Results"
+      subtitle="Published exam scores & feedback"
       roleLabel="Student"
       instituteName={me?.active_membership?.institute_name || "Tri - Edu"}
       onRefresh={load}
       refreshing={refreshing}
     >
-      {error ? <Text style={styles.err}>{error}</Text> : null}
+      {error ? (
+        <View style={styles.errBanner}>
+          <Ionicons name="alert-circle" size={15} color={theme.live} />
+          <Text style={styles.errText}>{error}</Text>
+        </View>
+      ) : null}
 
       {progress ? (
         <>
-          {/* Performance Summary Hero */}
-          <View style={styles.heroCard}>
-            <Text style={styles.heroKicker}>PUBLISHED ACADEMIC STANDING</Text>
-            <View style={styles.heroRow}>
-              <Text style={styles.heroMetric}>
+          {/* Clean Horizontal Summary Strip */}
+          <View style={styles.metricStrip}>
+            <View style={styles.metricCell}>
+              <Text style={[styles.metricValue, { color: theme.primary }]}>
                 {progress.average_percentage !== null ? `${progress.average_percentage}%` : "—"}
               </Text>
-              <View style={styles.heroMetaCol}>
-                <Text style={styles.heroSub}>
-                  {progress.assessment_count} published exam(s)
-                </Text>
-                <Text style={styles.heroSub}>
-                  Homework: {progress.homework_summary.submitted}/{progress.homework_summary.total} submitted ({hwPct}%)
-                </Text>
-              </View>
+              <Text style={styles.metricLabel}>Average</Text>
+            </View>
+            <View style={styles.metricDiv} />
+            <View style={styles.metricCell}>
+              <Text style={styles.metricValue}>{progress.assessment_count}</Text>
+              <Text style={styles.metricLabel}>Exams</Text>
+            </View>
+            <View style={styles.metricDiv} />
+            <View style={styles.metricCell}>
+              <Text style={styles.metricValue}>
+                {progress.homework_summary.submitted}/{progress.homework_summary.total}
+              </Text>
+              <Text style={styles.metricLabel}>Homework</Text>
             </View>
           </View>
 
-          {/* Subject-Wise Performance Bars */}
+          {/* Subject Breakdown Bars */}
           {progress.subject_performance.length > 0 ? (
             <View style={styles.card}>
-              <Text style={styles.sectionKicker}>SUBJECT PERFORMANCE</Text>
+              <Text style={styles.cardTitle}>Subject Performance</Text>
               {progress.subject_performance.map((sp) => {
                 const pct = Math.min(100, Math.max(0, Number(sp.average_percentage) || 0));
                 return (
-                  <View key={sp.subject_name} style={styles.barRow}>
+                  <View key={sp.subject_name} style={styles.barItem}>
                     <View style={styles.rowBetween}>
-                      <Text style={styles.subjectLabel}>{sp.subject_name}</Text>
-                      <Text style={styles.pctLabel}>{sp.average_percentage}%</Text>
+                      <Text style={styles.subjName}>{sp.subject_name}</Text>
+                      <Text style={styles.subjPct}>{sp.average_percentage}%</Text>
                     </View>
                     <View style={styles.track}>
                       <View
@@ -88,7 +93,7 @@ export default function StudentResultsScreen() {
                           styles.fill,
                           {
                             width: `${pct}%`,
-                            backgroundColor: pct >= 70 ? theme.pine : theme.terracotta,
+                            backgroundColor: pct >= 70 ? theme.primary : theme.warning,
                           },
                         ]}
                       />
@@ -99,50 +104,57 @@ export default function StudentResultsScreen() {
             </View>
           ) : null}
 
-          <MobileSectionHeader title="Published Examinations" count={progress.published_results.length} />
+          <MobileSectionHeader title="Published Results" count={progress.published_results.length} />
 
           {progress.published_results.length === 0 ? (
             <MobileEmptyCard
+              icon="stats-chart"
               gateLabel="Results"
               heading="No published results yet"
-              body="Unpublished draft marks remain hidden until officially reviewed and released by your institute."
+              body="Results appear here once reviewed and released by your institute."
             />
           ) : (
-            progress.published_results.map((r) => (
-              <View key={r.id} style={styles.card}>
-                <View style={styles.rowBetween}>
-                  <Text style={styles.sectionKicker}>{r.subject_name.toUpperCase()}</Text>
-                  <MobileStatusPill
-                    label={r.grade_label ? `${r.outcome} · ${r.grade_label}` : r.outcome}
-                    tone={r.outcome === "PASSED" || r.outcome === "PASS" ? "pine" : "terracotta"}
-                  />
-                </View>
-                <Text style={styles.title}>{r.exam_title}</Text>
-                <View style={styles.scoreRow}>
-                  <Text style={styles.scoreMain}>
-                    {r.obtained_marks ?? "—"} <Text style={styles.scoreMax}>/ {r.max_marks}</Text>
-                  </Text>
-                  <Text style={styles.scorePct}>{r.percentage !== null ? `${r.percentage}%` : "—"}</Text>
-                </View>
-                {r.approved_feedback ? (
-                  <View style={styles.feedbackBox}>
-                    <Text style={styles.feedbackText}>“{r.approved_feedback}”</Text>
+            <View style={styles.listGroup}>
+              {progress.published_results.map((r, idx) => (
+                <View key={r.id} style={[styles.resultRow, idx > 0 ? styles.rowDivider : null]}>
+                  <View style={styles.rowBetween}>
+                    <Text style={styles.subjTag}>{r.subject_name}</Text>
+                    <MobileStatusPill
+                      label={r.grade_label ? `${r.outcome} · ${r.grade_label}` : r.outcome}
+                      tone={r.outcome === "PASSED" || r.outcome === "PASS" ? "success" : "warning"}
+                    />
                   </View>
-                ) : null}
-                {r.revision_count > 0 ? (
-                  <Text style={styles.rev}>
-                    Amended ({r.revision_count} audited revision{r.revision_count > 1 ? "s" : ""})
-                  </Text>
-                ) : null}
-              </View>
-            ))
+                  <Text style={styles.examTitle}>{r.exam_title}</Text>
+                  <View style={styles.scoreRow}>
+                    <Text style={styles.scoreNum}>
+                      {r.obtained_marks ?? "—"} <Text style={styles.scoreMax}>/ {r.max_marks}</Text>
+                    </Text>
+                    <Text style={styles.scorePct}>
+                      {r.percentage !== null ? `${r.percentage}%` : "—"}
+                    </Text>
+                  </View>
+                  {r.approved_feedback ? (
+                    <View style={styles.feedbackRow}>
+                      <Ionicons name="chatbubble-ellipses" size={13} color={theme.primary} />
+                      <Text style={styles.feedbackText}>{r.approved_feedback}</Text>
+                    </View>
+                  ) : null}
+                  {r.revision_count > 0 ? (
+                    <Text style={styles.revText}>
+                      Revised ({r.revision_count})
+                    </Text>
+                  ) : null}
+                </View>
+              ))}
+            </View>
           )}
         </>
       ) : (
         <MobileEmptyCard
+          icon="stats-chart"
           gateLabel="Loading"
-          heading="Loading published academic progress"
-          body="Fetching your authorized marks and subject breakdown..."
+          heading="Loading results"
+          body="Fetching your published grades and academic progress..."
         />
       )}
     </MobileScreenShell>
@@ -150,63 +162,72 @@ export default function StudentResultsScreen() {
 }
 
 const styles = StyleSheet.create({
-  heroCard: {
-    backgroundColor: theme.pine,
-    borderRadius: 18,
-    padding: 18,
-    gap: 10,
-    elevation: 2,
+  errBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    backgroundColor: theme.liveSoft,
+    borderWidth: 1,
+    borderColor: theme.liveBorder,
+    borderRadius: 10,
+    padding: 10,
   },
-  heroKicker: { fontSize: 10, fontWeight: "700", color: "#B7DFC9", letterSpacing: 1.4 },
-  heroRow: { flexDirection: "row", alignItems: "center", gap: 16 },
-  heroMetric: { fontSize: 34, fontWeight: "800", color: "#FFFFFF" },
-  heroMetaCol: { flex: 1, gap: 3 },
-  heroSub: { fontSize: 12.5, color: "#D7ECE0", fontWeight: "500" },
+  errText: { flex: 1, color: theme.live, fontSize: 12 },
+
+  metricStrip: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 12,
+    paddingVertical: 14,
+  },
+  metricCell: { flex: 1, alignItems: "center", gap: 2 },
+  metricValue: { fontSize: 19, fontWeight: "800", color: theme.ink },
+  metricLabel: { fontSize: 11, fontWeight: "500", color: theme.inkMuted },
+  metricDiv: { width: 1, height: 28, backgroundColor: theme.border },
 
   card: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 15,
-    padding: 16,
+    borderRadius: 12,
+    padding: 14,
     gap: 10,
-    elevation: 1,
   },
-  sectionKicker: { fontSize: 10.5, fontWeight: "800", color: theme.pine, letterSpacing: 1 },
+  cardTitle: { fontSize: 13.5, fontWeight: "700", color: theme.ink },
+  barItem: { gap: 5 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  barRow: { gap: 5 },
-  subjectLabel: { fontSize: 13.5, fontWeight: "600", color: theme.ink },
-  pctLabel: { fontSize: 13, fontWeight: "800", color: theme.pine },
-  track: { height: 8, backgroundColor: theme.linen, borderRadius: 999, overflow: "hidden" },
-  fill: { height: "100%", borderRadius: 999 },
+  subjName: { fontSize: 13, fontWeight: "600", color: theme.ink },
+  subjPct: { fontSize: 12.5, fontWeight: "700", color: theme.primary },
+  track: { height: 6, backgroundColor: theme.surfaceMuted, borderRadius: 4, overflow: "hidden" },
+  fill: { height: "100%", borderRadius: 4 },
 
-  title: { fontSize: 15.5, fontWeight: "700", color: theme.ink },
-  scoreRow: {
-    flexDirection: "row",
-    alignItems: "baseline",
-    justifyContent: "space-between",
-    paddingTop: 2,
-  },
-  scoreMain: { fontSize: 20, fontWeight: "800", color: theme.ink },
-  scoreMax: { fontSize: 13.5, fontWeight: "600", color: theme.inkMuted },
-  scorePct: { fontSize: 16, fontWeight: "800", color: theme.pine },
-  feedbackBox: {
-    backgroundColor: theme.pineSoft,
-    borderLeftWidth: 3,
-    borderLeftColor: theme.pine,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    borderRadius: 8,
-  },
-  feedbackText: { fontSize: 12.5, color: theme.pineDeep, lineHeight: 18 },
-  rev: { fontSize: 11.5, color: theme.terracotta, fontWeight: "600" },
-  err: {
-    backgroundColor: theme.dangerSoft,
-    color: theme.danger,
+  listGroup: {
+    backgroundColor: theme.surface,
     borderWidth: 1,
-    borderColor: theme.dangerBorder,
-    padding: 11,
-    borderRadius: 10,
-    fontSize: 12.5,
+    borderColor: theme.border,
+    borderRadius: 12,
+    overflow: "hidden",
   },
+  rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
+  resultRow: { padding: 14, gap: 5 },
+  subjTag: { fontSize: 11.5, fontWeight: "700", color: theme.primary },
+  examTitle: { fontSize: 14.5, fontWeight: "700", color: theme.ink },
+  scoreRow: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", marginTop: 2 },
+  scoreNum: { fontSize: 18, fontWeight: "800", color: theme.ink },
+  scoreMax: { fontSize: 12.5, fontWeight: "500", color: theme.inkMuted },
+  scorePct: { fontSize: 14.5, fontWeight: "700", color: theme.primary },
+  feedbackRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 6,
+    backgroundColor: theme.bg,
+    borderRadius: 8,
+    padding: 9,
+    marginTop: 4,
+  },
+  feedbackText: { flex: 1, fontSize: 12, color: theme.inkSecondary, lineHeight: 17 },
+  revText: { fontSize: 11, color: theme.warning, fontWeight: "600" },
 });

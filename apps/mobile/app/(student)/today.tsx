@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { useMobileAuth } from "../../src/auth/AuthContext";
 import {
   MobileAttendanceHistory,
@@ -18,11 +19,14 @@ import {
   theme,
 } from "../../src/components/RoleScreenScaffold";
 
-function greetingPrefix(): string {
-  const hr = new Date().getHours();
-  if (hr < 12) return "Good morning";
-  if (hr < 17) return "Good afternoon";
-  return "Good evening";
+function formatTimeShort(iso: string): string {
+  const d = new Date(iso);
+  return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+function formatDateShort(iso: string): string {
+  const d = new Date(iso);
+  return d.toLocaleDateString([], { month: "short", day: "numeric" });
 }
 
 export default function StudentTodayScreen() {
@@ -70,137 +74,170 @@ export default function StudentTodayScreen() {
     try {
       await client.submitQrCheckIn(qrToken.trim());
       setQrToken("");
-      setQrFeedback("Check-in evidence recorded. Final attendance requires teacher verification.");
+      setQrFeedback("Check-in recorded. Waiting for teacher verification.");
       await load();
     } catch (err) {
-      setQrError(err instanceof Error ? err.message : "Check-in rejected.");
+      setQrError(err instanceof Error ? err.message : "Invalid or expired code.");
     }
   };
 
-  const firstName = (me?.user.full_name || "Student").split(" ")[0];
   const liveNow = liveRooms.filter((r) => r.status === "LIVE");
-  const nextScheduledLive = liveRooms.find((r) => r.status === "SCHEDULED");
   const attPct = att?.summary.attendance_percentage ?? null;
+  const unreadCount = inbox?.unread_count ?? 0;
 
   return (
     <MobileScreenShell
-      title={`${greetingPrefix()}, ${firstName}`}
-      subtitle="Your classes, live sessions, study materials, and attendance at a glance."
+      title={me?.user.full_name || "Home"}
+      subtitle={me?.active_membership?.institute_name || "Tri - Edu"}
       roleLabel="Student"
       instituteName={me?.active_membership?.institute_name || "Tri - Edu"}
       onRefresh={load}
       refreshing={refreshing}
+      headerRight={
+        <TouchableOpacity
+          onPress={() => router.push("/(student)/more")}
+          hitSlop={8}
+          style={styles.bellBtn}
+        >
+          <Ionicons name="notifications" size={19} color={theme.inkSecondary} />
+          {unreadCount > 0 ? <View style={styles.bellDot} /> : null}
+        </TouchableOpacity>
+      }
     >
-      {/* Hero Study Summary Banner */}
-      <View style={styles.heroCard}>
-        <View style={styles.heroTopRow}>
-          <View>
-            <Text style={styles.heroKicker}>STUDENT DESK</Text>
-            <Text style={styles.heroTitle}>{me?.user.full_name || "Student"}</Text>
-          </View>
-          {inbox && inbox.unread_count > 0 ? (
-            <TouchableOpacity
-              onPress={() => router.push("/(student)/more")}
-              style={styles.unreadPill}
-            >
-              <Text style={styles.unreadText}>{inbox.unread_count} new notice(s)</Text>
-            </TouchableOpacity>
-          ) : null}
-        </View>
-
-        <View style={styles.heroStats}>
-          <View style={styles.heroStatCell}>
-            <Text style={styles.heroStatValue}>{attPct !== null ? `${attPct}%` : "—"}</Text>
-            <Text style={styles.heroStatLabel}>Attendance</Text>
-          </View>
-          <View style={styles.heroStatDivider} />
-          <View style={styles.heroStatCell}>
-            <Text style={styles.heroStatValue}>{liveRooms.length}</Text>
-            <Text style={styles.heroStatLabel}>Live Classes</Text>
-          </View>
-          <View style={styles.heroStatDivider} />
-          <View style={styles.heroStatCell}>
-            <Text style={styles.heroStatValue}>{resources.length}</Text>
-            <Text style={styles.heroStatLabel}>Study Notes</Text>
-          </View>
-        </View>
-      </View>
-
-      {/* Active Live Classroom Spotlight */}
+      {/* Active Live Class Banner (Only when a class is actually live) */}
       {liveNow.length > 0 ? (
-        <View style={styles.liveSpotlight}>
-          <View style={styles.liveBadgeRow}>
-            <View style={styles.liveDot} />
-            <Text style={styles.liveBadgeText}>LIVE CLASSROOM IN PROGRESS</Text>
+        <View style={styles.liveCard}>
+          <View style={styles.liveStrip} />
+          <View style={styles.liveBody}>
+            <View style={styles.liveTagRow}>
+              <Ionicons name="radio" size={13} color={theme.live} />
+              <Text style={styles.liveTagText}>LIVE NOW</Text>
+              <Text style={styles.liveSubTag}>· {liveNow[0].subject_name}</Text>
+            </View>
+            <Text style={styles.liveTitle} numberOfLines={2}>
+              {liveNow[0].title}
+            </Text>
+            <Text style={styles.liveMeta} numberOfLines={1}>
+              {liveNow[0].host_teacher_name} · {liveNow[0].batch_name}
+            </Text>
+            <View style={styles.liveBtnWrap}>
+              <MobileActionButton
+                label="Join Classroom"
+                variant="live"
+                icon="videocam"
+                compact
+                onPress={() => router.push("/(student)/classes")}
+              />
+            </View>
           </View>
-          <Text style={styles.liveTitle}>{liveNow[0].title}</Text>
-          <Text style={styles.liveMeta}>
-            {liveNow[0].subject_name} · Host: {liveNow[0].host_teacher_name} · {liveNow[0].batch_name}
-          </Text>
-          <MobileActionButton
-            label="Join Live Classroom Now →"
-            variant="terracotta"
-            onPress={() => router.push("/(student)/classes")}
-          />
-        </View>
-      ) : nextScheduledLive ? (
-        <View style={styles.card}>
-          <View style={styles.rowBetween}>
-            <Text style={styles.kickerPine}>NEXT LIVE CLASS</Text>
-            <MobileStatusPill label="SCHEDULED" tone="pine" />
-          </View>
-          <Text style={styles.cardTitle}>{nextScheduledLive.title}</Text>
-          <Text style={styles.cardSub}>
-            {nextScheduledLive.subject_name} · {nextScheduledLive.host_teacher_name} ·{" "}
-            {new Date(nextScheduledLive.scheduled_start_at).toLocaleString()}
-          </Text>
-          <MobileActionButton
-            label="Open Live Classrooms"
-            variant="secondary"
-            compact
-            onPress={() => router.push("/(student)/classes")}
-          />
         </View>
       ) : null}
 
-      {/* Quick Study Navigation Tiles */}
-      <View style={styles.quickGrid}>
+      {/* Clean Horizontal KPI Strip */}
+      <View style={styles.metricStrip}>
+        <View style={styles.metricCell}>
+          <Text style={styles.metricValue}>{attPct !== null ? `${attPct}%` : "—"}</Text>
+          <Text style={styles.metricLabel}>Attendance</Text>
+        </View>
+        <View style={styles.metricDivider} />
+        <View style={styles.metricCell}>
+          <Text style={styles.metricValue}>{liveRooms.length}</Text>
+          <Text style={styles.metricLabel}>Live Rooms</Text>
+        </View>
+        <View style={styles.metricDivider} />
+        <View style={styles.metricCell}>
+          <Text style={styles.metricValue}>{resources.length}</Text>
+          <Text style={styles.metricLabel}>Study Notes</Text>
+        </View>
+      </View>
+
+      {/* Compact Quick Shortcuts (Solid Vector Icons) */}
+      <View style={styles.shortcutRow}>
         <TouchableOpacity
-          style={styles.quickTile}
-          activeOpacity={0.8}
+          style={styles.shortcutItem}
+          activeOpacity={0.75}
           onPress={() => router.push("/(student)/classes")}
         >
-          <Text style={styles.quickGlyph}>▶</Text>
-          <Text style={styles.quickLabel}>Live &amp; Courses</Text>
-          <Text style={styles.quickHint}>{liveRooms.length} classroom(s)</Text>
+          <View style={styles.shortcutIcon}>
+            <Ionicons name="videocam" size={18} color={theme.primary} />
+          </View>
+          <Text style={styles.shortcutLabel}>Live Classes</Text>
         </TouchableOpacity>
         <TouchableOpacity
-          style={styles.quickTile}
-          activeOpacity={0.8}
+          style={styles.shortcutItem}
+          activeOpacity={0.75}
           onPress={() => router.push("/(student)/learn")}
         >
-          <Text style={styles.quickGlyph}>◈</Text>
-          <Text style={styles.quickLabel}>Notes &amp; Exams</Text>
-          <Text style={styles.quickHint}>{resources.length} resource(s)</Text>
+          <View style={styles.shortcutIcon}>
+            <Ionicons name="book" size={18} color={theme.primary} />
+          </View>
+          <Text style={styles.shortcutLabel}>Study Notes</Text>
         </TouchableOpacity>
         <TouchableOpacity
-          style={styles.quickTile}
-          activeOpacity={0.8}
+          style={styles.shortcutItem}
+          activeOpacity={0.75}
           onPress={() => router.push("/(student)/results")}
         >
-          <Text style={styles.quickGlyph}>★</Text>
-          <Text style={styles.quickLabel}>My Results</Text>
-          <Text style={styles.quickHint}>Marks &amp; feedback</Text>
+          <View style={styles.shortcutIcon}>
+            <Ionicons name="stats-chart" size={18} color={theme.primary} />
+          </View>
+          <Text style={styles.shortcutLabel}>Results</Text>
         </TouchableOpacity>
       </View>
 
+      {/* Schedule Section (Flat Grouped Rows) */}
+      <MobileSectionHeader
+        title="Schedule"
+        count={sessions.length}
+        actionLabel="See all"
+        onAction={() => router.push("/(student)/classes")}
+      />
+
+      {sessions.length === 0 ? (
+        <MobileEmptyCard
+          icon="calendar"
+          gateLabel="Timetable"
+          heading="No classes scheduled"
+          body="Your upcoming physical, online, and hybrid classes appear here once published."
+        />
+      ) : (
+        <View style={styles.listGroup}>
+          {sessions.slice(0, 5).map((s, idx) => (
+            <View key={s.id} style={[styles.scheduleRow, idx > 0 ? styles.rowDivider : null]}>
+              <View style={styles.timeCol}>
+                <Text style={styles.timeMain}>{formatTimeShort(s.scheduled_start_at)}</Text>
+                <Text style={styles.timeDate}>{formatDateShort(s.scheduled_start_at)}</Text>
+              </View>
+              <View style={styles.scheduleInfo}>
+                <Text style={styles.rowTitle} numberOfLines={1}>
+                  {s.subject_name}
+                </Text>
+                <Text style={styles.rowSub} numberOfLines={1}>
+                  {s.teacher_name} · {s.classroom_name || s.teaching_mode}
+                </Text>
+              </View>
+              <MobileStatusPill
+                label={s.status}
+                tone={
+                  s.status === "STARTED"
+                    ? "live"
+                    : s.status === "COMPLETED"
+                      ? "success"
+                      : "neutral"
+                }
+              />
+            </View>
+          ))}
+        </View>
+      )}
+
       {/* Attendance Progress Bar */}
       {att ? (
-        <View style={styles.card}>
+        <View style={styles.compactCard}>
           <View style={styles.rowBetween}>
-            <Text style={styles.cardTitle}>Attendance Standing</Text>
-            <Text style={styles.attPctText}>
-              {attPct !== null ? `${attPct}%` : "No finalized classes"}
+            <Text style={styles.cardHeading}>Attendance Overview</Text>
+            <Text style={styles.attPct}>
+              {attPct !== null ? `${attPct}%` : "No classes finalized"}
             </Text>
           </View>
           <View style={styles.progressTrack}>
@@ -209,80 +246,42 @@ export default function StudentTodayScreen() {
                 styles.progressFill,
                 {
                   width: `${Math.min(100, Math.max(0, attPct ?? 0))}%`,
-                  backgroundColor: (attPct ?? 100) >= 75 ? theme.pine : theme.terracotta,
+                  backgroundColor: (attPct ?? 100) >= 75 ? theme.success : theme.warning,
                 },
               ]}
             />
           </View>
-          <View style={styles.attLegend}>
-            <Text style={styles.legendText}>Present: {att.summary.present}</Text>
-            <Text style={styles.legendText}>Late: {att.summary.late}</Text>
-            <Text style={styles.legendText}>Absent: {att.summary.absent}</Text>
-            <Text style={styles.legendText}>Excused: {att.summary.excused}</Text>
+          <View style={styles.attMetaRow}>
+            <Text style={styles.attMetaText}>Present {att.summary.present}</Text>
+            <Text style={styles.attMetaText}>Late {att.summary.late}</Text>
+            <Text style={styles.attMetaText}>Absent {att.summary.absent}</Text>
           </View>
         </View>
       ) : null}
 
-      {/* Upcoming Class Schedule */}
-      <MobileSectionHeader
-        title="Upcoming Timetable"
-        count={sessions.length}
-        actionLabel="All Classes"
-        onAction={() => router.push("/(student)/classes")}
-      />
-
-      {sessions.length === 0 ? (
-        <MobileEmptyCard
-          gateLabel="Timetable"
-          heading="No upcoming classes scheduled"
-          body="Enrolled physical, online, and hybrid classes appear here once your institute publishes a batch schedule."
-        />
-      ) : (
-        sessions.slice(0, 5).map((s) => (
-          <View key={s.id} style={styles.sessionCard}>
-            <View style={styles.sessionAccent} />
-            <View style={styles.sessionBody}>
-              <View style={styles.rowBetween}>
-                <Text style={styles.sessionSubject} numberOfLines={1}>
-                  {s.subject_name}
-                </Text>
-                <MobileStatusPill
-                  label={s.status}
-                  tone={s.status === "STARTED" ? "terracotta" : s.status === "COMPLETED" ? "pine" : "neutral"}
-                />
-              </View>
-              <Text style={styles.sessionMeta}>
-                {s.batch_name} · {s.teacher_name}
-              </Text>
-              <Text style={styles.sessionTime}>
-                {new Date(s.scheduled_start_at).toLocaleString()} · {s.classroom_name || s.teaching_mode}
-              </Text>
-            </View>
-          </View>
-        ))
-      )}
-
-      {/* Classroom QR Check-In */}
-      <View style={styles.card}>
-        <Text style={styles.kickerPine}>PHYSICAL CLASS CHECK-IN</Text>
-        <Text style={styles.cardTitle}>Rotating Classroom QR Token</Text>
-        <Text style={styles.cardSub}>
-          Enter the short-lived token displayed in class to log check-in evidence for teacher verification.
-        </Text>
-        <TextInput
-          value={qrToken}
-          onChangeText={setQrToken}
-          placeholder="Paste rotating QR token..."
-          placeholderTextColor={theme.inkMuted}
-          autoCapitalize="none"
-          style={styles.input}
-        />
-        <MobileActionButton
-          label="Submit Check-In Evidence"
-          compact
-          onPress={handleQrSubmit}
-          disabled={!qrToken.trim()}
-        />
+      {/* Compact Inline Classroom Check-In */}
+      <View style={styles.compactCard}>
+        <View style={styles.qrHeader}>
+          <Ionicons name="qr-code" size={16} color={theme.primary} />
+          <Text style={styles.cardHeading}>Class Check-In Code</Text>
+        </View>
+        <View style={styles.qrRow}>
+          <TextInput
+            value={qrToken}
+            onChangeText={setQrToken}
+            placeholder="Enter classroom code"
+            placeholderTextColor="#9CA3AF"
+            autoCapitalize="none"
+            style={styles.qrInput}
+          />
+          <TouchableOpacity
+            onPress={handleQrSubmit}
+            disabled={!qrToken.trim()}
+            style={[styles.qrSubmit, !qrToken.trim() ? { opacity: 0.45 } : null]}
+          >
+            <Text style={styles.qrSubmitText}>Submit</Text>
+          </TouchableOpacity>
+        </View>
         {qrFeedback ? <Text style={styles.okText}>{qrFeedback}</Text> : null}
         {qrError ? <Text style={styles.errText}>{qrError}</Text> : null}
       </View>
@@ -291,135 +290,143 @@ export default function StudentTodayScreen() {
 }
 
 const styles = StyleSheet.create({
-  heroCard: {
-    backgroundColor: theme.pine,
-    borderRadius: 18,
-    padding: 18,
-    gap: 16,
-    elevation: 2,
+  bellBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: theme.surfaceMuted,
+    alignItems: "center",
+    justifyContent: "center",
+    position: "relative",
   },
-  heroTopRow: {
+  bellDot: {
+    position: "absolute",
+    top: 7,
+    right: 7,
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: theme.live,
+  },
+
+  liveCard: {
     flexDirection: "row",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
-    gap: 10,
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.liveBorder,
+    borderRadius: 12,
+    overflow: "hidden",
   },
-  heroKicker: {
-    fontSize: 10,
-    fontWeight: "700",
-    color: "#B7DFC9",
-    letterSpacing: 1.4,
-  },
-  heroTitle: { fontSize: 19, fontWeight: "800", color: "#FFFFFF", marginTop: 2 },
-  unreadPill: {
-    backgroundColor: "rgba(255,255,255,0.16)",
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  unreadText: { color: "#FFFFFF", fontSize: 11, fontWeight: "700" },
-  heroStats: {
+  liveStrip: { width: 4, backgroundColor: theme.live },
+  liveBody: { flex: 1, padding: 13, gap: 4 },
+  liveTagRow: { flexDirection: "row", alignItems: "center", gap: 5 },
+  liveTagText: { fontSize: 10.5, fontWeight: "800", color: theme.live, letterSpacing: 0.6 },
+  liveSubTag: { fontSize: 11.5, fontWeight: "600", color: theme.inkSecondary },
+  liveTitle: { fontSize: 15, fontWeight: "700", color: theme.ink, marginTop: 1 },
+  liveMeta: { fontSize: 12.5, color: theme.inkSecondary },
+  liveBtnWrap: { marginTop: 8, alignSelf: "flex-start" },
+
+  metricStrip: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgba(0,0,0,0.16)",
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
     borderRadius: 12,
-    paddingVertical: 12,
+    paddingVertical: 13,
   },
-  heroStatCell: { flex: 1, alignItems: "center", gap: 2 },
-  heroStatValue: { color: "#FFFFFF", fontSize: 18, fontWeight: "800" },
-  heroStatLabel: { color: "#C8E4D5", fontSize: 11, fontWeight: "600" },
-  heroStatDivider: { width: 1, height: 28, backgroundColor: "rgba(255,255,255,0.18)" },
+  metricCell: { flex: 1, alignItems: "center", gap: 2 },
+  metricValue: { fontSize: 18, fontWeight: "800", color: theme.ink },
+  metricLabel: { fontSize: 11, fontWeight: "500", color: theme.inkMuted },
+  metricDivider: { width: 1, height: 26, backgroundColor: theme.border },
 
-  liveSpotlight: {
-    backgroundColor: theme.terracottaSoft,
-    borderWidth: 1.5,
-    borderColor: theme.terracottaBorder,
-    borderRadius: 16,
-    padding: 16,
-    gap: 8,
-  },
-  liveBadgeRow: { flexDirection: "row", alignItems: "center", gap: 7 },
-  liveDot: { width: 8, height: 8, borderRadius: 99, backgroundColor: theme.terracotta },
-  liveBadgeText: {
-    fontSize: 11,
-    fontWeight: "800",
-    color: theme.terracotta,
-    letterSpacing: 0.9,
-  },
-  liveTitle: { fontSize: 16.5, fontWeight: "800", color: theme.ink },
-  liveMeta: { fontSize: 13, color: theme.inkSecondary, marginBottom: 4 },
-
-  quickGrid: { flexDirection: "row", gap: 10 },
-  quickTile: {
+  shortcutRow: { flexDirection: "row", gap: 10 },
+  shortcutItem: {
     flex: 1,
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 14,
-    paddingVertical: 13,
-    paddingHorizontal: 10,
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 8,
     alignItems: "center",
-    gap: 4,
-    elevation: 1,
+    gap: 6,
   },
-  quickGlyph: { fontSize: 18, color: theme.pine },
-  quickLabel: { fontSize: 12.5, fontWeight: "700", color: theme.ink, textAlign: "center" },
-  quickHint: { fontSize: 10.5, color: theme.inkMuted, textAlign: "center" },
+  shortcutIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: theme.primarySoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  shortcutLabel: { fontSize: 11.5, fontWeight: "600", color: theme.ink },
 
-  card: {
+  listGroup: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 15,
-    padding: 16,
+    borderRadius: 12,
+    overflow: "hidden",
+  },
+  scheduleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 13,
+    paddingVertical: 12,
+    gap: 12,
+  },
+  rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
+  timeCol: { width: 58 },
+  timeMain: { fontSize: 12.5, fontWeight: "700", color: theme.ink },
+  timeDate: { fontSize: 11, color: theme.inkMuted, marginTop: 1 },
+  scheduleInfo: { flex: 1, gap: 2 },
+  rowTitle: { fontSize: 14, fontWeight: "600", color: theme.ink },
+  rowSub: { fontSize: 12, color: theme.inkSecondary },
+
+  compactCard: {
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 12,
+    padding: 14,
     gap: 9,
-    elevation: 1,
   },
-  rowBetween: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 8,
-  },
-  kickerPine: { fontSize: 10.5, fontWeight: "800", color: theme.pine, letterSpacing: 1.1 },
-  cardTitle: { fontSize: 15, fontWeight: "700", color: theme.ink },
-  cardSub: { fontSize: 13, color: theme.inkSecondary, lineHeight: 19 },
-  attPctText: { fontSize: 15, fontWeight: "800", color: theme.pine },
+  rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  cardHeading: { fontSize: 13.5, fontWeight: "700", color: theme.ink },
+  attPct: { fontSize: 13.5, fontWeight: "700", color: theme.primary },
   progressTrack: {
-    height: 9,
-    backgroundColor: theme.linen,
-    borderRadius: 999,
+    height: 6,
+    backgroundColor: theme.surfaceMuted,
+    borderRadius: 4,
     overflow: "hidden",
   },
-  progressFill: { height: "100%", borderRadius: 999 },
-  attLegend: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
-  legendText: { fontSize: 12, color: theme.inkSecondary, fontWeight: "500" },
+  progressFill: { height: "100%", borderRadius: 4 },
+  attMetaRow: { flexDirection: "row", gap: 14 },
+  attMetaText: { fontSize: 11.5, color: theme.inkSecondary, fontWeight: "500" },
 
-  sessionCard: {
-    flexDirection: "row",
-    backgroundColor: theme.surface,
+  qrHeader: { flexDirection: "row", alignItems: "center", gap: 7 },
+  qrRow: { flexDirection: "row", gap: 8 },
+  qrInput: {
+    flex: 1,
+    height: 40,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 14,
-    overflow: "hidden",
-    elevation: 1,
-  },
-  sessionAccent: { width: 5, backgroundColor: theme.pine },
-  sessionBody: { flex: 1, padding: 14, gap: 4 },
-  sessionSubject: { fontSize: 15, fontWeight: "700", color: theme.ink, flex: 1 },
-  sessionMeta: { fontSize: 12.5, color: theme.inkSecondary, fontWeight: "500" },
-  sessionTime: { fontSize: 12, color: theme.inkMuted },
-
-  input: {
-    borderWidth: 1,
-    borderColor: theme.borderStrong,
-    backgroundColor: theme.surfaceSubtle,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    backgroundColor: theme.bg,
+    borderRadius: 9,
+    paddingHorizontal: 11,
     fontSize: 13.5,
     color: theme.ink,
   },
-  okText: { fontSize: 12.5, color: theme.success, fontWeight: "600" },
-  errText: { fontSize: 12.5, color: theme.danger, fontWeight: "600" },
+  qrSubmit: {
+    height: 40,
+    paddingHorizontal: 16,
+    borderRadius: 9,
+    backgroundColor: theme.primary,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  qrSubmitText: { color: "#FFFFFF", fontSize: 13, fontWeight: "600" },
+  okText: { fontSize: 12, color: theme.success, fontWeight: "500" },
+  errText: { fontSize: 12, color: theme.live, fontWeight: "500" },
 });

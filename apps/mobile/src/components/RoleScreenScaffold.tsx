@@ -1,40 +1,40 @@
 import React from "react";
 import {
-  Platform,
   RefreshControl,
-  SafeAreaView,
   ScrollView,
-  StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
 
 export const theme = {
-  canvas: "#F6F5F0",
-  linen: "#EFECE4",
+  bg: "#F7F8FA",
   surface: "#FFFFFF",
-  surfaceSubtle: "#FAF9F5",
-  pine: "#1B4332",
-  pineDeep: "#143326",
-  pineSoft: "#EEF5F1",
-  pineBorder: "#C6DFD1",
-  terracotta: "#B85D19",
-  terracottaSoft: "#FEF5EC",
-  terracottaBorder: "#F3D3B5",
-  ink: "#171918",
-  inkSecondary: "#57534E",
-  inkMuted: "#78716C",
-  border: "#E6E2D8",
-  borderStrong: "#DDD8CC",
-  danger: "#991B1B",
-  dangerSoft: "#FEF2F2",
-  dangerBorder: "#FECACA",
-  success: "#166534",
-  successSoft: "#F0FDF4",
-  successBorder: "#BBF7D0",
+  surfaceMuted: "#F2F4F7",
+  primary: "#1D4ED8",
+  primaryDark: "#1E40AF",
+  primarySoft: "#EFF6FF",
+  primaryBorder: "#BFDBFE",
+  ink: "#111827",
+  inkSecondary: "#4B5563",
+  inkMuted: "#6B7280",
+  border: "#E5E7EB",
+  borderLight: "#F0F2F5",
+  live: "#DC2626",
+  liveSoft: "#FEF2F2",
+  liveBorder: "#FECACA",
+  success: "#059669",
+  successSoft: "#ECFDF5",
+  successBorder: "#A7F3D0",
+  warning: "#B45309",
+  warningSoft: "#FFFBEB",
+  warningBorder: "#FDE68A",
 };
+
+export type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
 export function MobileScreenShell({
   title,
@@ -55,29 +55,30 @@ export function MobileScreenShell({
   headerRight?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const insets = useSafeAreaInsets();
+
   return (
-    <SafeAreaView style={styles.safe}>
-      <View style={styles.topBar}>
-        <View style={styles.brandGroup}>
-          <View style={styles.crest}>
-            <Text style={styles.crestText}>TE</Text>
+    <View style={[styles.root, { paddingTop: insets.top }]}>
+      {/* Single, crisp 54px Native App Header */}
+      <View style={styles.header}>
+        <View style={styles.headerLeft}>
+          <View style={styles.logoMark}>
+            <Text style={styles.logoMarkText}>TE</Text>
           </View>
-          <View style={styles.brandMeta}>
-            <Text style={styles.brandKicker}>TRI - EDU</Text>
-            <Text style={styles.instituteText} numberOfLines={1}>
-              {instituteName}
+          <View style={styles.headerTextWrap}>
+            <Text style={styles.headerTitle} numberOfLines={1}>
+              {title}
+            </Text>
+            <Text style={styles.headerSub} numberOfLines={1}>
+              {subtitle || `${instituteName} · ${roleLabel}`}
             </Text>
           </View>
         </View>
-        <View style={styles.topRight}>
-          {headerRight}
-          <View style={styles.rolePill}>
-            <Text style={styles.rolePillText}>{roleLabel}</Text>
-          </View>
-        </View>
+        <View style={styles.headerRight}>{headerRight}</View>
       </View>
 
       <ScrollView
+        style={styles.scroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         refreshControl={
@@ -85,19 +86,15 @@ export function MobileScreenShell({
             <RefreshControl
               refreshing={refreshing}
               onRefresh={onRefresh}
-              tintColor={theme.pine}
-              colors={[theme.pine]}
+              tintColor={theme.primary}
+              colors={[theme.primary]}
             />
           ) : undefined
         }
       >
-        <View style={styles.headingBlock}>
-          <Text style={styles.title}>{title}</Text>
-          {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-        </View>
         {children}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -114,17 +111,14 @@ export function MobileSectionHeader({
 }) {
   return (
     <View style={styles.sectionHeader}>
-      <View style={styles.sectionTitleRow}>
+      <View style={styles.sectionLeft}>
         <Text style={styles.sectionTitle}>{title}</Text>
-        {typeof count === "number" ? (
-          <View style={styles.countChip}>
-            <Text style={styles.countChipText}>{count}</Text>
-          </View>
-        ) : null}
+        {typeof count === "number" ? <Text style={styles.sectionCount}>{count}</Text> : null}
       </View>
       {actionLabel && onAction ? (
-        <TouchableOpacity onPress={onAction} hitSlop={8}>
+        <TouchableOpacity onPress={onAction} hitSlop={8} style={styles.sectionActionBtn}>
           <Text style={styles.sectionAction}>{actionLabel}</Text>
+          <Ionicons name="chevron-forward" size={14} color={theme.primary} />
         </TouchableOpacity>
       ) : null}
     </View>
@@ -136,20 +130,19 @@ export function MobileStatusPill({
   tone = "neutral",
 }: {
   label: string;
-  tone?: "pine" | "terracotta" | "danger" | "neutral";
+  tone?: "primary" | "live" | "success" | "warning" | "neutral";
 }) {
-  const palette =
-    tone === "pine"
-      ? { bg: theme.pineSoft, border: theme.pineBorder, text: theme.pine }
-      : tone === "terracotta"
-        ? { bg: theme.terracottaSoft, border: theme.terracottaBorder, text: theme.terracotta }
-        : tone === "danger"
-          ? { bg: theme.dangerSoft, border: theme.dangerBorder, text: theme.danger }
-          : { bg: theme.linen, border: theme.border, text: theme.inkSecondary };
+  const map = {
+    primary: { bg: theme.primarySoft, text: theme.primary },
+    live: { bg: theme.liveSoft, text: theme.live },
+    success: { bg: theme.successSoft, text: theme.success },
+    warning: { bg: theme.warningSoft, text: theme.warning },
+    neutral: { bg: theme.surfaceMuted, text: theme.inkSecondary },
+  }[tone];
 
   return (
-    <View style={[styles.statusPill, { backgroundColor: palette.bg, borderColor: palette.border }]}>
-      <Text style={[styles.statusPillText, { color: palette.text }]}>{label}</Text>
+    <View style={[styles.pill, { backgroundColor: map.bg }]}>
+      <Text style={[styles.pillText, { color: map.text }]}>{label}</Text>
     </View>
   );
 }
@@ -158,18 +151,21 @@ export function MobileEmptyCard({
   heading,
   body,
   gateLabel,
+  icon = "folder-open",
 }: {
   heading: string;
   body: string;
   gateLabel: string;
+  icon?: IoniconName;
 }) {
   return (
-    <View style={styles.card}>
-      <View style={styles.gatePill}>
-        <Text style={styles.gateText}>{gateLabel}</Text>
+    <View style={styles.emptyWrap}>
+      <View style={styles.emptyIconBox}>
+        <Ionicons name={icon} size={20} color={theme.inkMuted} />
       </View>
-      <Text style={styles.cardTitle}>{heading}</Text>
-      <Text style={styles.cardBody}>{body}</Text>
+      <Text style={styles.emptyTitle}>{heading}</Text>
+      <Text style={styles.emptyBody}>{body}</Text>
+      <Text style={styles.emptyMeta}>{gateLabel}</Text>
     </View>
   );
 }
@@ -179,163 +175,156 @@ export function MobileActionButton({
   onPress,
   danger = false,
   variant,
+  icon,
   disabled = false,
   compact = false,
 }: {
   label: string;
   onPress: () => void;
   danger?: boolean;
-  variant?: "primary" | "secondary" | "terracotta" | "danger";
+  variant?: "primary" | "secondary" | "live" | "danger";
+  icon?: IoniconName;
   disabled?: boolean;
   compact?: boolean;
 }) {
   const resolved = variant ?? (danger ? "danger" : "primary");
-  const containerStyle =
+  const bgStyle =
     resolved === "danger"
-      ? styles.buttonDanger
-      : resolved === "terracotta"
-        ? styles.buttonTerracotta
+      ? styles.btnDanger
+      : resolved === "live"
+        ? styles.btnLive
         : resolved === "secondary"
-          ? styles.buttonSecondary
-          : styles.buttonPrimary;
-  const textStyle =
-    resolved === "secondary" ? styles.buttonSecondaryText : styles.buttonText;
+          ? styles.btnSecondary
+          : styles.btnPrimary;
+  const fgColor = resolved === "secondary" ? theme.ink : "#FFFFFF";
 
   return (
     <TouchableOpacity
       accessibilityRole="button"
-      activeOpacity={0.82}
+      activeOpacity={0.8}
       disabled={disabled}
       onPress={onPress}
       style={[
-        styles.button,
-        compact ? styles.buttonCompact : null,
-        containerStyle,
-        disabled ? styles.buttonDisabled : null,
+        styles.btn,
+        compact ? styles.btnCompact : null,
+        bgStyle,
+        disabled ? styles.btnDisabled : null,
       ]}
     >
-      <Text style={[textStyle, compact ? styles.buttonTextCompact : null]}>{label}</Text>
+      {icon ? <Ionicons name={icon} size={compact ? 14 : 16} color={fgColor} /> : null}
+      <Text style={[styles.btnText, compact ? styles.btnTextCompact : null, { color: fgColor }]}>
+        {label}
+      </Text>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-    backgroundColor: theme.canvas,
-    paddingTop: Platform.OS === "android" ? StatusBar.currentHeight || 0 : 0,
-  },
-  topBar: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    backgroundColor: theme.linen,
+  root: { flex: 1, backgroundColor: theme.bg },
+  header: {
+    height: 54,
+    backgroundColor: theme.surface,
     borderBottomWidth: 1,
     borderBottomColor: theme.border,
     paddingHorizontal: 16,
-    paddingVertical: 11,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
   },
-  brandGroup: { flexDirection: "row", alignItems: "center", gap: 10, flex: 1, marginRight: 8 },
-  crest: {
-    width: 34,
-    height: 34,
-    borderRadius: 9,
-    backgroundColor: theme.pine,
+  headerLeft: { flexDirection: "row", alignItems: "center", gap: 10, flex: 1 },
+  logoMark: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    backgroundColor: theme.primary,
     alignItems: "center",
     justifyContent: "center",
   },
-  crestText: { color: theme.canvas, fontSize: 13, fontWeight: "800", letterSpacing: 0.5 },
-  brandMeta: { flex: 1 },
-  brandKicker: {
-    fontSize: 9,
-    fontWeight: "700",
-    color: theme.pine,
-    letterSpacing: 1.4,
-  },
-  instituteText: { color: theme.ink, fontSize: 14, fontWeight: "700", marginTop: 1 },
-  topRight: { flexDirection: "row", alignItems: "center", gap: 8 },
-  rolePill: {
-    backgroundColor: theme.pineSoft,
-    borderWidth: 1,
-    borderColor: theme.pineBorder,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 999,
-  },
-  rolePillText: { color: theme.pine, fontSize: 11, fontWeight: "700" },
-  content: { padding: 16, paddingBottom: 32, gap: 14 },
-  headingBlock: { gap: 3, marginBottom: 2 },
-  title: { fontSize: 22, fontWeight: "700", color: theme.ink, letterSpacing: -0.3 },
-  subtitle: { fontSize: 13.5, color: theme.inkSecondary, lineHeight: 19 },
+  logoMarkText: { color: "#FFFFFF", fontSize: 12, fontWeight: "800", letterSpacing: 0.4 },
+  headerTextWrap: { flex: 1 },
+  headerTitle: { fontSize: 16, fontWeight: "700", color: theme.ink, letterSpacing: -0.2 },
+  headerSub: { fontSize: 11.5, color: theme.inkMuted, marginTop: 1 },
+  headerRight: { flexDirection: "row", alignItems: "center", gap: 8 },
+  scroll: { flex: 1 },
+  content: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 28, gap: 14 },
+
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginTop: 6,
+    marginTop: 4,
+    marginBottom: -4,
   },
-  sectionTitleRow: { flexDirection: "row", alignItems: "center", gap: 7 },
-  sectionTitle: { fontSize: 15, fontWeight: "700", color: theme.ink },
-  countChip: {
-    backgroundColor: theme.linen,
-    borderRadius: 999,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderWidth: 1,
-    borderColor: theme.border,
+  sectionLeft: { flexDirection: "row", alignItems: "center", gap: 6 },
+  sectionTitle: { fontSize: 14, fontWeight: "700", color: theme.ink, letterSpacing: -0.1 },
+  sectionCount: {
+    fontSize: 11.5,
+    fontWeight: "600",
+    color: theme.inkMuted,
+    backgroundColor: theme.surfaceMuted,
+    paddingHorizontal: 7,
+    paddingVertical: 1,
+    borderRadius: 6,
   },
-  countChipText: { fontSize: 11, fontWeight: "700", color: theme.inkSecondary },
-  sectionAction: { fontSize: 12.5, fontWeight: "700", color: theme.pine },
-  statusPill: {
+  sectionActionBtn: { flexDirection: "row", alignItems: "center", gap: 2 },
+  sectionAction: { fontSize: 12.5, fontWeight: "600", color: theme.primary },
+
+  pill: {
     alignSelf: "flex-start",
-    borderWidth: 1,
-    borderRadius: 999,
-    paddingHorizontal: 9,
-    paddingVertical: 3,
-  },
-  statusPillText: { fontSize: 10.5, fontWeight: "700", letterSpacing: 0.3 },
-  card: {
-    backgroundColor: theme.surface,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 14,
-    padding: 16,
-    gap: 8,
-    elevation: 1,
-  },
-  gatePill: {
-    alignSelf: "flex-start",
-    backgroundColor: theme.linen,
     borderRadius: 6,
     paddingHorizontal: 8,
     paddingVertical: 3,
   },
-  gateText: { fontSize: 10.5, fontWeight: "700", color: theme.inkSecondary, letterSpacing: 0.4 },
-  cardTitle: { fontSize: 15, fontWeight: "700", color: theme.ink },
-  cardBody: { fontSize: 13.5, color: theme.inkSecondary, lineHeight: 20 },
-  button: {
-    minHeight: 46,
-    borderRadius: 11,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 11,
-  },
-  buttonCompact: {
-    minHeight: 38,
-    paddingHorizontal: 13,
-    paddingVertical: 8,
-    borderRadius: 9,
-  },
-  buttonPrimary: { backgroundColor: theme.pine },
-  buttonTerracotta: { backgroundColor: theme.terracotta },
-  buttonSecondary: {
+  pillText: { fontSize: 10.5, fontWeight: "700", letterSpacing: 0.2 },
+
+  emptyWrap: {
     backgroundColor: theme.surface,
     borderWidth: 1,
-    borderColor: theme.borderStrong,
+    borderColor: theme.border,
+    borderRadius: 12,
+    paddingVertical: 24,
+    paddingHorizontal: 20,
+    alignItems: "center",
+    gap: 6,
   },
-  buttonDanger: { backgroundColor: theme.danger },
-  buttonDisabled: { opacity: 0.55 },
-  buttonText: { color: "#FFFFFF", fontSize: 14, fontWeight: "700" },
-  buttonSecondaryText: { color: theme.ink, fontSize: 13.5, fontWeight: "600" },
-  buttonTextCompact: { fontSize: 12.5 },
+  emptyIconBox: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: theme.surfaceMuted,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 2,
+  },
+  emptyTitle: { fontSize: 14.5, fontWeight: "700", color: theme.ink, textAlign: "center" },
+  emptyBody: { fontSize: 12.5, color: theme.inkSecondary, textAlign: "center", lineHeight: 18 },
+  emptyMeta: { fontSize: 11, color: theme.inkMuted, marginTop: 2 },
+
+  btn: {
+    height: 42,
+    borderRadius: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 7,
+    paddingHorizontal: 14,
+  },
+  btnCompact: {
+    height: 36,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    gap: 5,
+  },
+  btnPrimary: { backgroundColor: theme.primary },
+  btnLive: { backgroundColor: theme.live },
+  btnDanger: { backgroundColor: theme.live },
+  btnSecondary: {
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+  },
+  btnDisabled: { opacity: 0.5 },
+  btnText: { fontSize: 13.5, fontWeight: "600" },
+  btnTextCompact: { fontSize: 12.5 },
 });

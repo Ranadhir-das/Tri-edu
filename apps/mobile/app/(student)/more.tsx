@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { useMobileAuth } from "../../src/auth/AuthContext";
 import { MobileInboxPayload } from "../../src/api/client";
 import {
-  MobileActionButton,
   MobileScreenShell,
   MobileSectionHeader,
   MobileStatusPill,
@@ -54,12 +54,14 @@ export default function StudentMoreScreen() {
   const handleClearOffline = async () => {
     if (!accountId) return;
     await sharedResourceOfflineStore.wipeAllForAccount(accountId);
-    setNoticeMsg("Cleared all offline study downloads from this device.");
+    setNoticeMsg("Cleared offline downloads.");
     await load();
   };
 
   const initials = (me?.user.full_name || "ST")
+    .replace(/^\[DEMO\]\s*/i, "")
     .split(" ")
+    .filter(Boolean)
     .map((p) => p[0])
     .join("")
     .slice(0, 2)
@@ -67,99 +69,113 @@ export default function StudentMoreScreen() {
 
   return (
     <MobileScreenShell
-      title="Profile & Notices"
-      subtitle="Account details, institute notices, and device storage."
+      title="Profile"
+      subtitle="Account, notices & settings"
       roleLabel="Student"
       instituteName={me?.active_membership?.institute_name || "Tri - Edu"}
       onRefresh={load}
       refreshing={refreshing}
     >
-      {/* Identity Card */}
+      {/* Compact Account Identity Row */}
       <View style={styles.profileCard}>
         <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{initials}</Text>
+          <Text style={styles.avatarText}>{initials || "ST"}</Text>
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={styles.profileName}>{me?.user.full_name || "Student"}</Text>
-          <Text style={styles.profileEmail}>{me?.user.email}</Text>
-          <View style={{ marginTop: 4 }}>
-            <MobileStatusPill label={me?.active_membership?.role_name || "Student"} tone="pine" />
-          </View>
+          <Text style={styles.profileName} numberOfLines={1}>
+            {me?.user.full_name || "Student"}
+          </Text>
+          <Text style={styles.profileEmail} numberOfLines={1}>
+            {me?.user.email}
+          </Text>
         </View>
+        <MobileStatusPill label={me?.active_membership?.role_name || "Student"} tone="primary" />
       </View>
 
       {noticeMsg ? (
-        <View style={styles.okBox}>
+        <View style={styles.okBanner}>
+          <Ionicons name="checkmark-circle" size={15} color={theme.success} />
           <Text style={styles.okText}>{noticeMsg}</Text>
         </View>
       ) : null}
 
-      {/* Offline Storage Card */}
-      <View style={styles.card}>
-        <View style={styles.rowBetween}>
-          <Text style={styles.cardTitle}>Offline Study Storage</Text>
-          <Text style={styles.storageStat}>
-            {storage.fileCount} file(s) · {(storage.totalBytes / 1024).toFixed(1)} KB
-          </Text>
-        </View>
-        <Text style={styles.meta}>
-          Offline materials are strictly scoped to your account and wiped automatically on logout.
-        </Text>
-        {storage.fileCount > 0 ? (
-          <MobileActionButton
-            label="Clear Offline Downloads"
-            variant="secondary"
-            compact
-            onPress={handleClearOffline}
-          />
-        ) : null}
-      </View>
+      {/* Notices */}
+      <MobileSectionHeader title="Notices" count={inbox?.unread_count ?? 0} />
 
-      {/* Notices Inbox */}
-      <MobileSectionHeader title="Institute Notices" count={inbox?.unread_count ?? 0} />
-
-      {inbox && inbox.notifications.length > 0 ? (
-        <View style={styles.card}>
-          {inbox.notifications.slice(0, 8).map((n) => (
+      <View style={styles.listGroup}>
+        {inbox && inbox.notifications.length > 0 ? (
+          inbox.notifications.slice(0, 8).map((n, idx) => (
             <TouchableOpacity
               key={n.id}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               onPress={() => {
                 if (!n.is_read) void handleMarkRead(n.id);
               }}
-              style={styles.noticeRow}
+              style={[styles.noticeRow, idx > 0 ? styles.rowDivider : null]}
             >
-              <View style={styles.rowBetween}>
-                <Text style={[styles.noticeTitle, !n.is_read ? { fontWeight: "800" } : null]}>
+              <View style={[styles.unreadDot, { opacity: n.is_read ? 0 : 1 }]} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={[styles.noticeTitle, !n.is_read ? { fontWeight: "700" } : null]}>
                   {n.title}
                 </Text>
-                {!n.is_read ? <MobileStatusPill label="NEW" tone="terracotta" /> : null}
+                <Text style={styles.meta}>{n.body}</Text>
               </View>
-              <Text style={styles.meta}>{n.body}</Text>
             </TouchableOpacity>
-          ))}
-        </View>
-      ) : (
-        <View style={styles.card}>
-          <Text style={styles.meta}>No institute announcements in your inbox yet.</Text>
-        </View>
-      )}
+          ))
+        ) : (
+          <View style={styles.emptyNotice}>
+            <Text style={styles.meta}>No announcements yet.</Text>
+          </View>
+        )}
+      </View>
 
-      {/* Workspace & Session Controls */}
-      <View style={{ gap: 10, marginTop: 4 }}>
-        <MobileActionButton
-          label="Switch Institute / Role"
-          variant="secondary"
+      {/* Settings & Account Actions (Native Grouped Rows) */}
+      <MobileSectionHeader title="Account & Storage" />
+
+      <View style={styles.listGroup}>
+        <View style={styles.settingRow}>
+          <View style={styles.settingIcon}>
+            <Ionicons name="cloud-done" size={17} color={theme.primary} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.settingTitle}>Offline Downloads</Text>
+            <Text style={styles.meta}>
+              {storage.fileCount} file(s) · {(storage.totalBytes / 1024).toFixed(1)} KB
+            </Text>
+          </View>
+          {storage.fileCount > 0 ? (
+            <TouchableOpacity onPress={handleClearOffline} hitSlop={8}>
+              <Text style={styles.clearLink}>Clear</Text>
+            </TouchableOpacity>
+          ) : null}
+        </View>
+
+        <TouchableOpacity
+          activeOpacity={0.7}
           onPress={() => router.push("/(auth)/select-membership")}
-        />
-        <MobileActionButton
-          label="Sign Out Safely"
-          variant="danger"
+          style={[styles.settingRow, styles.rowDivider]}
+        >
+          <View style={styles.settingIcon}>
+            <Ionicons name="swap-horizontal" size={17} color={theme.primary} />
+          </View>
+          <Text style={[styles.settingTitle, { flex: 1 }]}>Switch Workspace</Text>
+          <Ionicons name="chevron-forward" size={16} color={theme.inkMuted} />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          activeOpacity={0.7}
           onPress={async () => {
             await signOut();
             router.replace("/(auth)/login");
           }}
-        />
+          style={[styles.settingRow, styles.rowDivider]}
+        >
+          <View style={[styles.settingIcon, { backgroundColor: theme.liveSoft }]}>
+            <Ionicons name="log-out" size={17} color={theme.live} />
+          </View>
+          <Text style={[styles.settingTitle, { flex: 1, color: theme.live }]}>Sign Out</Text>
+          <Ionicons name="chevron-forward" size={16} color={theme.inkMuted} />
+        </TouchableOpacity>
       </View>
     </MobileScreenShell>
   );
@@ -169,52 +185,77 @@ const styles = StyleSheet.create({
   profileCard: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
+    gap: 12,
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 16,
-    padding: 16,
-    elevation: 1,
+    borderRadius: 12,
+    padding: 14,
   },
   avatar: {
-    width: 54,
-    height: 54,
-    borderRadius: 16,
-    backgroundColor: theme.pine,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: theme.primary,
     alignItems: "center",
     justifyContent: "center",
   },
-  avatarText: { color: "#FFFFFF", fontSize: 18, fontWeight: "800" },
-  profileName: { fontSize: 17, fontWeight: "800", color: theme.ink },
-  profileEmail: { fontSize: 13, color: theme.inkSecondary },
+  avatarText: { color: "#FFFFFF", fontSize: 15, fontWeight: "800" },
+  profileName: { fontSize: 15, fontWeight: "700", color: theme.ink },
+  profileEmail: { fontSize: 12, color: theme.inkSecondary },
 
-  card: {
-    backgroundColor: theme.surface,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 15,
-    padding: 16,
-    gap: 9,
-    elevation: 1,
-  },
-  rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  cardTitle: { fontSize: 15, fontWeight: "700", color: theme.ink },
-  storageStat: { fontSize: 12.5, fontWeight: "700", color: theme.pine },
-  meta: { fontSize: 12.5, color: theme.inkSecondary, lineHeight: 18 },
-  noticeRow: {
-    paddingVertical: 9,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.linen,
-    gap: 4,
-  },
-  noticeTitle: { fontSize: 14, fontWeight: "600", color: theme.ink, flex: 1 },
-  okBox: {
+  okBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
     backgroundColor: theme.successSoft,
     borderWidth: 1,
     borderColor: theme.successBorder,
     borderRadius: 10,
-    padding: 11,
+    padding: 10,
   },
-  okText: { color: theme.success, fontSize: 12.5, fontWeight: "600" },
+  okText: { flex: 1, color: theme.success, fontSize: 12, fontWeight: "500" },
+
+  listGroup: {
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 12,
+    overflow: "hidden",
+  },
+  rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
+  noticeRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    padding: 13,
+    gap: 10,
+  },
+  unreadDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: theme.primary,
+    marginTop: 5,
+  },
+  noticeTitle: { fontSize: 13.5, fontWeight: "500", color: theme.ink },
+  emptyNotice: { padding: 14 },
+  meta: { fontSize: 12, color: theme.inkSecondary, lineHeight: 17 },
+
+  settingRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    gap: 11,
+  },
+  settingIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 9,
+    backgroundColor: theme.primarySoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  settingTitle: { fontSize: 14, fontWeight: "600", color: theme.ink },
+  clearLink: { fontSize: 12.5, fontWeight: "600", color: theme.live },
 });

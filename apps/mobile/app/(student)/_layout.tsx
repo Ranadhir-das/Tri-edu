@@ -1,81 +1,92 @@
 import React from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import { Tabs } from "expo-router";
-import { theme } from "../../src/components/RoleScreenScaffold";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { IoniconName, theme } from "../../src/components/RoleScreenScaffold";
 
-function TabGlyph({ glyph, focused }: { glyph: string; focused: boolean }) {
+function SolidNavIcon({ name, focused }: { name: IoniconName; focused: boolean }) {
   return (
-    <View
-      style={{
-        width: 34,
-        height: 26,
-        borderRadius: 13,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: focused ? theme.pineSoft : "transparent",
-      }}
-    >
-      <Text style={{ fontSize: 14, color: focused ? theme.pine : theme.inkMuted, fontWeight: "700" }}>
-        {glyph}
-      </Text>
+    <View style={{ alignItems: "center", justifyContent: "center", width: 44, height: 28 }}>
+      {focused ? (
+        <View
+          style={{
+            position: "absolute",
+            top: -8,
+            width: 24,
+            height: 2.5,
+            borderRadius: 2,
+            backgroundColor: theme.primary,
+          }}
+        />
+      ) : null}
+      <Ionicons
+        name={name}
+        size={21}
+        color={focused ? theme.primary : "#8C95A6"}
+      />
     </View>
   );
 }
 
 export default function StudentTabsLayout() {
+  const insets = useSafeAreaInsets();
+  const bottomPad = Math.max(insets.bottom, 6);
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.pine,
-        tabBarInactiveTintColor: theme.inkMuted,
+        tabBarActiveTintColor: theme.primary,
+        tabBarInactiveTintColor: "#6B7280",
         tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: "700",
-          marginBottom: 4,
+          fontSize: 10.5,
+          fontWeight: "600",
+          marginTop: 1,
         },
         tabBarStyle: {
           backgroundColor: theme.surface,
           borderTopColor: theme.border,
           borderTopWidth: 1,
-          height: 62,
-          paddingTop: 5,
+          height: 56 + bottomPad,
+          paddingTop: 7,
+          paddingBottom: bottomPad,
         },
       }}
     >
       <Tabs.Screen
         name="today"
         options={{
-          title: "Today",
-          tabBarIcon: ({ focused }) => <TabGlyph glyph="☀" focused={focused} />,
+          title: "Home",
+          tabBarIcon: ({ focused }) => <SolidNavIcon name="home" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="classes"
         options={{
-          title: "Live & Courses",
-          tabBarIcon: ({ focused }) => <TabGlyph glyph="▶" focused={focused} />,
+          title: "Classes",
+          tabBarIcon: ({ focused }) => <SolidNavIcon name="videocam" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="learn"
         options={{
           title: "Study",
-          tabBarIcon: ({ focused }) => <TabGlyph glyph="◈" focused={focused} />,
+          tabBarIcon: ({ focused }) => <SolidNavIcon name="book" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="results"
         options={{
           title: "Results",
-          tabBarIcon: ({ focused }) => <TabGlyph glyph="★" focused={focused} />,
+          tabBarIcon: ({ focused }) => <SolidNavIcon name="stats-chart" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="more"
         options={{
           title: "Profile",
-          tabBarIcon: ({ focused }) => <TabGlyph glyph="●" focused={focused} />,
+          tabBarIcon: ({ focused }) => <SolidNavIcon name="person" focused={focused} />,
         }}
       />
     </Tabs>

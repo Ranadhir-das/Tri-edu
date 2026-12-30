@@ -13,6 +13,7 @@
   "dependencies": {
     "@edtech/api-client": "workspace:*",
     "@edtech/design-tokens": "workspace:*",
+    "@expo/vector-icons": "15.0.2",
     "expo": "58.1.5",
     "expo-constants": "~58.0.0",
     "expo-linking": "~58.0.0",

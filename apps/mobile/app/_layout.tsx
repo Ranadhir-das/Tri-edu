@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Stack, usePathname, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import { MobileAuthProvider, useMobileAuth } from "../src/auth/AuthContext";
 import { buildRoutePathFromSegments, evaluateDeepLink } from "../src/security/deepLinkGuard";
 
@@ -14,8 +15,6 @@ function DeepLinkGuardLayer({ children }: { children: React.ReactNode }) {
     if (loading || !pathname || pathname === "/") return;
     if (pathname.startsWith("/login") || pathname.startsWith("/select-membership")) return;
 
-    // Expo Router strips route groups like `(student)` from `usePathname()` (returning `/today`),
-    // while `useSegments()` preserves the exact route group (`["(student)", "today"]`).
     const routePath = buildRoutePathFromSegments(segments, pathname);
     if (routePath.startsWith("/(auth)")) return;
 
@@ -33,11 +32,13 @@ function DeepLinkGuardLayer({ children }: { children: React.ReactNode }) {
 
 export default function RootLayout() {
   return (
-    <MobileAuthProvider>
-      <StatusBar style="dark" />
-      <DeepLinkGuardLayer>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#F6F5F0" } }} />
-      </DeepLinkGuardLayer>
-    </MobileAuthProvider>
+    <SafeAreaProvider>
+      <MobileAuthProvider>
+        <StatusBar style="dark" />
+        <DeepLinkGuardLayer>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#F7F8FA" } }} />
+        </DeepLinkGuardLayer>
+      </MobileAuthProvider>
+    </SafeAreaProvider>
   );
 }

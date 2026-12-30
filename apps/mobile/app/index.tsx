@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { useRouter } from "expo-router";
-import { colors } from "@edtech/design-tokens";
 import { useMobileAuth } from "../src/auth/AuthContext";
+import { theme } from "../src/components/RoleScreenScaffold";
 
 export default function MobileEntryIndex() {
   const router = useRouter();
@@ -26,8 +26,8 @@ export default function MobileEntryIndex() {
   }, [loading, me, mode, router]);
 
   return (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.canvas }}>
-      <ActivityIndicator color={colors.teal700} size="large" />
+    <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: theme.bg }}>
+      <ActivityIndicator color={theme.primary} size="large" />
     </View>
   );
 }

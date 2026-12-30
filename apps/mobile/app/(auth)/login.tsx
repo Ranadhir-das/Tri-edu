@@ -2,22 +2,23 @@ import React, { useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
-  SafeAreaView,
   ScrollView,
-  StatusBar,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { API_BASE, useMobileAuth } from "../../src/auth/AuthContext";
 import { MobileApiError } from "../../src/api/client";
 import { resolveMobileMode } from "../../src/security/deepLinkGuard";
 import { theme } from "../../src/components/RoleScreenScaffold";
 
 export default function MobileLoginScreen() {
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { signIn, sessionExpiredMessage, clearExpiredNotice } = useMobileAuth();
   const [email, setEmail] = useState("");
@@ -44,14 +45,14 @@ export default function MobileLoginScreen() {
       else if (mode === "GUARDIAN") router.replace("/(guardian)/home");
       else router.replace("/(auth)/select-membership");
     } catch (err) {
-      setError(err instanceof MobileApiError ? err.message : "Authentication failed. Check credentials.");
+      setError(err instanceof MobileApiError ? err.message : "Sign in failed. Verify your credentials.");
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -61,85 +62,69 @@ export default function MobileLoginScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          {/* Editorial Brand Hero */}
-          <View style={styles.heroBlock}>
-            <View style={styles.brandRow}>
-              <View style={styles.crest}>
-                <Text style={styles.crestText}>TE</Text>
-                <View style={styles.crestDot} />
-              </View>
-              <View>
-                <Text style={styles.brandName}>Tri - Edu</Text>
-                <Text style={styles.brandTag}>Student, Faculty &amp; Guardian Campus</Text>
-              </View>
+          {/* Compact, calm Brand Header */}
+          <View style={styles.brandBlock}>
+            <View style={styles.logoMark}>
+              <Text style={styles.logoText}>TE</Text>
             </View>
-
-            <Text style={styles.heroHeadline}>
-              Live classrooms, study notes, exams, and progress in one calm place.
-            </Text>
-
-            <View style={styles.highlightRow}>
-              <View style={styles.highlightChip}>
-                <Text style={styles.highlightChipText}>Live WebRTC Classes</Text>
-              </View>
-              <View style={styles.highlightChip}>
-                <Text style={styles.highlightChipText}>Offline Study PDFs</Text>
-              </View>
-              <View style={styles.highlightChip}>
-                <Text style={styles.highlightChipText}>Timed Exams</Text>
-              </View>
-            </View>
+            <Text style={styles.appTitle}>Tri - Edu</Text>
+            <Text style={styles.appSub}>Sign in with your institute account</Text>
           </View>
 
-          {/* Sign-In Surface */}
-          <View style={styles.card}>
-            <View style={styles.cardHeader}>
-              <Text style={styles.cardTitle}>Sign in to your account</Text>
-              <Text style={styles.cardSub}>Use your coaching institute email and password.</Text>
+          {sessionExpiredMessage ? (
+            <View style={styles.warnBox}>
+              <Ionicons name="alert-circle" size={16} color={theme.warning} />
+              <Text style={styles.warnText}>{sessionExpiredMessage}</Text>
+            </View>
+          ) : null}
+
+          {error ? (
+            <View style={styles.errorBox}>
+              <Ionicons name="close-circle" size={16} color={theme.live} />
+              <Text style={styles.errorText}>{error}</Text>
+            </View>
+          ) : null}
+
+          {/* Clean Borderless Form Section */}
+          <View style={styles.form}>
+            <View style={styles.field}>
+              <Text style={styles.label}>Email</Text>
+              <View style={styles.inputRow}>
+                <Ionicons name="mail" size={16} color={theme.inkMuted} />
+                <TextInput
+                  style={styles.input}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  keyboardType="email-address"
+                  value={email}
+                  onChangeText={setEmail}
+                  placeholder="student@institute.org"
+                  placeholderTextColor="#9CA3AF"
+                />
+              </View>
             </View>
 
-            {sessionExpiredMessage ? (
-              <View style={styles.warnBox}>
-                <Text style={styles.warnText}>{sessionExpiredMessage}</Text>
-              </View>
-            ) : null}
-
-            {error ? (
-              <View style={styles.errorBox}>
-                <Text style={styles.errorText}>{error}</Text>
-              </View>
-            ) : null}
-
-            <View style={styles.fieldGroup}>
-              <Text style={styles.label}>Email address</Text>
-              <TextInput
-                style={styles.input}
-                autoCapitalize="none"
-                autoCorrect={false}
-                keyboardType="email-address"
-                value={email}
-                onChangeText={setEmail}
-                placeholder="student@institute.org"
-                placeholderTextColor={theme.inkMuted}
-              />
-            </View>
-
-            <View style={styles.fieldGroup}>
-              <View style={styles.labelRow}>
-                <Text style={styles.label}>Password</Text>
+            <View style={styles.field}>
+              <Text style={styles.label}>Password</Text>
+              <View style={styles.inputRow}>
+                <Ionicons name="lock-closed" size={16} color={theme.inkMuted} />
+                <TextInput
+                  style={styles.input}
+                  secureTextEntry={!showPassword}
+                  value={password}
+                  onChangeText={setPassword}
+                  placeholder="Enter password"
+                  placeholderTextColor="#9CA3AF"
+                  onSubmitEditing={handleSignIn}
+                />
                 <TouchableOpacity onPress={() => setShowPassword((v) => !v)} hitSlop={8}>
-                  <Text style={styles.toggleText}>{showPassword ? "Hide" : "Show"}</Text>
+                  <Ionicons
+                    name={showPassword ? "eye-off" : "eye"}
+                    size={18}
+                    color={theme.inkMuted}
+                  />
                 </TouchableOpacity>
               </View>
-              <TextInput
-                style={styles.input}
-                secureTextEntry={!showPassword}
-                value={password}
-                onChangeText={setPassword}
-                placeholder="Enter your password"
-                placeholderTextColor={theme.inkMuted}
-                onSubmitEditing={handleSignIn}
-              />
             </View>
 
             <TouchableOpacity
@@ -149,142 +134,97 @@ export default function MobileLoginScreen() {
               onPress={handleSignIn}
               style={[styles.signInBtn, busy ? { opacity: 0.65 } : null]}
             >
-              <Text style={styles.signInBtnText}>{busy ? "Signing in..." : "Sign In"}</Text>
+              <Text style={styles.signInText}>{busy ? "Signing in..." : "Sign in"}</Text>
+              {!busy ? <Ionicons name="arrow-forward" size={16} color="#FFFFFF" /> : null}
             </TouchableOpacity>
           </View>
 
-          {/* Footer Connection & Security Stamp */}
           <View style={styles.footer}>
-            <View style={styles.serverPill}>
-              <View style={styles.onlineDot} />
+            <View style={styles.serverRow}>
+              <Ionicons name="shield-checkmark" size={13} color={theme.success} />
               <Text style={styles.serverText}>{hostDisplay}</Text>
             </View>
-            <Text style={styles.securityNote}>
-              Credentials are stored strictly in hardware-backed device storage.
-            </Text>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-    backgroundColor: theme.canvas,
-    paddingTop: Platform.OS === "android" ? StatusBar.currentHeight || 0 : 0,
-  },
+  root: { flex: 1, backgroundColor: theme.surface },
   scroll: {
     flexGrow: 1,
     justifyContent: "center",
-    paddingHorizontal: 20,
-    paddingVertical: 28,
+    paddingHorizontal: 24,
+    paddingVertical: 32,
     gap: 20,
   },
-  heroBlock: { gap: 14 },
-  brandRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  crest: {
-    width: 48,
-    height: 48,
-    borderRadius: 13,
-    backgroundColor: theme.pine,
-    alignItems: "center",
-    justifyContent: "center",
-    position: "relative",
-  },
-  crestText: { color: theme.canvas, fontSize: 18, fontWeight: "800", letterSpacing: 0.6 },
-  crestDot: {
-    position: "absolute",
-    top: 7,
-    right: 7,
-    width: 7,
-    height: 7,
-    borderRadius: 99,
-    backgroundColor: theme.terracotta,
-  },
-  brandName: { fontSize: 22, fontWeight: "800", color: theme.ink, letterSpacing: -0.3 },
-  brandTag: { fontSize: 12.5, color: theme.inkSecondary, marginTop: 1 },
-  heroHeadline: {
-    fontSize: 17,
-    lineHeight: 24,
-    color: theme.ink,
-    fontWeight: "500",
-  },
-  highlightRow: { flexDirection: "row", flexWrap: "wrap", gap: 7 },
-  highlightChip: {
-    backgroundColor: theme.linen,
-    borderWidth: 1,
-    borderColor: theme.border,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 999,
-  },
-  highlightChipText: { fontSize: 11.5, fontWeight: "600", color: theme.pine },
-  card: {
-    backgroundColor: theme.surface,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 18,
-    padding: 20,
-    gap: 14,
-    elevation: 2,
-  },
-  cardHeader: { gap: 3 },
-  cardTitle: { fontSize: 18, fontWeight: "700", color: theme.ink },
-  cardSub: { fontSize: 13, color: theme.inkSecondary },
-  fieldGroup: { gap: 6 },
-  labelRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  label: { fontSize: 12.5, fontWeight: "600", color: theme.ink },
-  toggleText: { fontSize: 12, fontWeight: "700", color: theme.pine },
-  input: {
-    minHeight: 48,
-    borderWidth: 1,
-    borderColor: theme.borderStrong,
+  brandBlock: { alignItems: "flex-start", gap: 6, marginBottom: 4 },
+  logoMark: {
+    width: 44,
+    height: 44,
     borderRadius: 11,
-    paddingHorizontal: 14,
-    fontSize: 15,
-    color: theme.ink,
-    backgroundColor: theme.surfaceSubtle,
-  },
-  signInBtn: {
-    minHeight: 50,
-    backgroundColor: theme.pine,
-    borderRadius: 12,
+    backgroundColor: theme.primary,
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 4,
+    marginBottom: 6,
   },
-  signInBtnText: { color: "#FFFFFF", fontSize: 15.5, fontWeight: "700", letterSpacing: 0.2 },
-  errorBox: {
-    backgroundColor: theme.dangerSoft,
+  logoText: { color: "#FFFFFF", fontSize: 16, fontWeight: "800", letterSpacing: 0.5 },
+  appTitle: { fontSize: 24, fontWeight: "800", color: theme.ink, letterSpacing: -0.4 },
+  appSub: { fontSize: 14, color: theme.inkSecondary },
+
+  form: { gap: 14 },
+  field: { gap: 6 },
+  label: { fontSize: 12.5, fontWeight: "600", color: theme.ink },
+  inputRow: {
+    height: 46,
     borderWidth: 1,
-    borderColor: theme.dangerBorder,
-    padding: 12,
+    borderColor: theme.border,
     borderRadius: 10,
-  },
-  errorText: { color: theme.danger, fontSize: 13, lineHeight: 18 },
-  warnBox: {
-    backgroundColor: theme.terracottaSoft,
-    borderWidth: 1,
-    borderColor: theme.terracottaBorder,
-    padding: 12,
-    borderRadius: 10,
-  },
-  warnText: { color: theme.terracotta, fontSize: 13, lineHeight: 18 },
-  footer: { alignItems: "center", gap: 6, marginTop: 4 },
-  serverPill: {
+    paddingHorizontal: 12,
+    backgroundColor: theme.bg,
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
-    backgroundColor: theme.linen,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 999,
-    paddingHorizontal: 11,
-    paddingVertical: 4,
+    gap: 10,
   },
-  onlineDot: { width: 7, height: 7, borderRadius: 99, backgroundColor: theme.pine },
-  serverText: { fontSize: 11.5, fontWeight: "600", color: theme.inkSecondary },
-  securityNote: { fontSize: 11, color: theme.inkMuted, textAlign: "center" },
+  input: { flex: 1, fontSize: 14.5, color: theme.ink },
+  signInBtn: {
+    height: 46,
+    backgroundColor: theme.primary,
+    borderRadius: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    marginTop: 6,
+  },
+  signInText: { color: "#FFFFFF", fontSize: 14.5, fontWeight: "700" },
+
+  errorBox: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    backgroundColor: theme.liveSoft,
+    borderWidth: 1,
+    borderColor: theme.liveBorder,
+    padding: 11,
+    borderRadius: 10,
+  },
+  errorText: { flex: 1, color: theme.live, fontSize: 12.5, lineHeight: 17 },
+  warnBox: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    backgroundColor: theme.warningSoft,
+    borderWidth: 1,
+    borderColor: theme.warningBorder,
+    padding: 11,
+    borderRadius: 10,
+  },
+  warnText: { flex: 1, color: theme.warning, fontSize: 12.5, lineHeight: 17 },
+
+  footer: { alignItems: "center", marginTop: 16 },
+  serverRow: { flexDirection: "row", alignItems: "center", gap: 5 },
+  serverText: { fontSize: 11.5, color: theme.inkMuted, fontWeight: "500" },
 });

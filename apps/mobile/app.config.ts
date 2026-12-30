@@ -4,7 +4,7 @@ const config: ExpoConfig = {
   name: "Tri - Edu",
   slug: "tri-edu",
   scheme: "triedu",
-  version: "1.0.1",
+  version: "1.0.2",
   orientation: "portrait",
   userInterfaceStyle: "light",
   icon: "./assets/icon.png",
@@ -14,10 +14,10 @@ const config: ExpoConfig = {
   },
   android: {
     package: "com.triedu.student",
-    versionCode: 2,
+    versionCode: 3,
     adaptiveIcon: {
       foregroundImage: "./assets/adaptive-icon.png",
-      backgroundColor: "#1B4332",
+      backgroundColor: "#1D4ED8",
     },
     permissions: [
       "INTERNET",

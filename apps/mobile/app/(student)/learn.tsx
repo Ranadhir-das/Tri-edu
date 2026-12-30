@@ -2,16 +2,15 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Linking,
   Modal,
-  Platform,
-  SafeAreaView,
   ScrollView,
-  StatusBar,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
 import {
   MobileApiError,
   MobileAssignmentRow,
@@ -53,6 +52,7 @@ function fmtTimer(sec: number): string {
 }
 
 export default function StudentLearnScreen() {
+  const insets = useSafeAreaInsets();
   const { me, client } = useMobileAuth();
   const [tab, setTab] = useState<LearnTab>("MATERIALS");
   const [resources, setResources] = useState<MobileResourceRow[]>([]);
@@ -70,12 +70,12 @@ export default function StudentLearnScreen() {
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
-  // In-App Timed Exam Runner state
+  // Timed Exam Modal state
   const [activeAttempt, setActiveAttempt] = useState<MobileAttemptPayload | null>(null);
   const [examAnswers, setExamAnswers] = useState<Record<string, LocalAns>>({});
   const [qIndex, setQIndex] = useState(0);
   const [remainingSec, setRemainingSec] = useState(0);
-  const [saveBadge, setSaveBadge] = useState<"Saved" | "Saving..." | "Retry">("Saved");
+  const [saveBadge, setSaveBadge] = useState<"Saved" | "Saving" | "Retry">("Saved");
   const [examReceipt, setExamReceipt] = useState<{ receipt_reference: string; status: string } | null>(null);
   const [examSubmitting, setExamSubmitting] = useState(false);
   const versionRef = useRef(1);
@@ -115,7 +115,7 @@ export default function StudentLearnScreen() {
       await sharedResourceOfflineStore.reconcileWithManifest(accountId, instituteId, membershipId, manList);
       await refreshCacheView();
     } catch (err) {
-      setError(err instanceof MobileApiError ? err.message : "Offline mode — showing locally saved study materials.");
+      setError(err instanceof MobileApiError ? err.message : "Offline mode — showing saved materials.");
       await refreshCacheView();
     } finally {
       setRefreshing(false);
@@ -161,11 +161,11 @@ export default function StudentLearnScreen() {
     if (!client || !res.current_file_summary) return;
     const item = manifest.find((m) => m.resource_id === res.id);
     if (!item) {
-      setError("This material is not currently entitled for offline caching.");
+      setError("Offline download is not enabled for this item.");
       return;
     }
     setError(null);
-    setStatusMsg(`Downloading '${res.title}'...`);
+    setStatusMsg(`Saving "${res.title}"...`);
     try {
       await sharedResourceOfflineStore.downloadAndCacheResource({
         client,
@@ -174,17 +174,17 @@ export default function StudentLearnScreen() {
         membershipId,
         item,
       });
-      setStatusMsg(`Saved '${res.title}' offline with verified SHA-256 integrity.`);
+      setStatusMsg(`Saved "${res.title}" for offline reading.`);
       await refreshCacheView();
     } catch (err) {
       setStatusMsg(null);
-      setError(err instanceof Error ? err.message : "Offline download failed.");
+      setError(err instanceof Error ? err.message : "Download failed.");
     }
   };
 
   const handleRemoveOffline = async (resourceId: string) => {
     await sharedResourceOfflineStore.removeCachedResource(accountId, instituteId, membershipId, resourceId);
-    setStatusMsg("Removed downloaded file from device storage.");
+    setStatusMsg("Removed offline copy.");
     await refreshCacheView();
   };
 
@@ -193,7 +193,7 @@ export default function StudentLearnScreen() {
     try {
       await Linking.openURL(target);
     } catch {
-      setError("Could not open material link on this device.");
+      setError("Could not open material link.");
     }
   };
 
@@ -203,7 +203,7 @@ export default function StudentLearnScreen() {
     setError(null);
     try {
       await client.submitAssignment(assignmentId, { answer_text: hwDraft.trim(), idempotency_key: idem });
-      setStatusMsg("Homework submitted with server receipt.");
+      setStatusMsg("Homework submitted.");
       setActiveHwId(null);
       setHwDraft("");
       await loadAll();
@@ -217,7 +217,7 @@ export default function StudentLearnScreen() {
           answerText: hwDraft.trim(),
           idempotencyKey: idem,
         });
-        setStatusMsg("Offline — homework queued safely with idempotency key for automatic sync.");
+        setStatusMsg("Saved offline — will sync once you reconnect.");
         setActiveHwId(null);
         setHwDraft("");
         await refreshCacheView();
@@ -230,11 +230,10 @@ export default function StudentLearnScreen() {
   const handleFlushHomework = async () => {
     if (!client) return;
     const res = await sharedResourceOfflineStore.flushHomeworkQueue(client, accountId, instituteId, membershipId);
-    setStatusMsg(`Synced ${res.syncedCount} queued submission(s) · ${res.remainingCount} remaining.`);
+    setStatusMsg(`Synced ${res.syncedCount} submission(s).`);
     await refreshCacheView();
   };
 
-  // ---- In-App Timed Exam Runner handlers ----
   const handleStartExam = async (exam: MobileStudentExamRow) => {
     if (!client) return;
     setError(null);
@@ -256,7 +255,7 @@ export default function StudentLearnScreen() {
       setSaveBadge("Saved");
       setActiveAttempt(detail);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not start examination.");
+      setError(err instanceof Error ? err.message : "Could not open exam.");
     }
   };
 
@@ -272,7 +271,7 @@ export default function StudentLearnScreen() {
     };
     const next: LocalAns = { ...prev, ...patch, client_seq: seqRef.current };
     setExamAnswers((all) => ({ ...all, [versionItemId]: next }));
-    setSaveBadge("Saving...");
+    setSaveBadge("Saving");
     try {
       const res = await client.autosaveAttempt(activeAttempt.id, {
         expected_attempt_version: versionRef.current,
@@ -283,7 +282,10 @@ export default function StudentLearnScreen() {
       setRemainingSec(res.remaining_seconds);
       setSaveBadge("Saved");
       if (res.expired_finalized) {
-        setExamReceipt({ receipt_reference: `SUB-${activeAttempt.id.slice(0, 8).toUpperCase()}`, status: "EXPIRED_FINALIZED" });
+        setExamReceipt({
+          receipt_reference: `SUB-${activeAttempt.id.slice(0, 8).toUpperCase()}`,
+          status: "SUBMITTED",
+        });
       }
     } catch {
       setSaveBadge("Retry");
@@ -298,7 +300,7 @@ export default function StudentLearnScreen() {
       setExamReceipt({ receipt_reference: res.receipt_reference, status: res.status });
       await loadAll();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Exam submission failed.");
+      setError(err instanceof Error ? err.message : "Submission failed.");
     } finally {
       setExamSubmitting(false);
     }
@@ -317,15 +319,15 @@ export default function StudentLearnScreen() {
 
   return (
     <MobileScreenShell
-      title="Study Desk"
-      subtitle="Download verified notes offline, submit homework, and take timed exams."
+      title="Study"
+      subtitle="Notes, homework, and timed exams"
       roleLabel="Student"
       instituteName={me?.active_membership?.institute_name || "Tri - Edu"}
       onRefresh={loadAll}
       refreshing={refreshing}
     >
-      {/* Segmented Navigation */}
-      <View style={styles.segmentBar}>
+      {/* Clean Tab Selector */}
+      <View style={styles.tabStrip}>
         {(
           [
             { key: "MATERIALS", label: `Notes (${resources.length})` },
@@ -338,9 +340,9 @@ export default function StudentLearnScreen() {
             <TouchableOpacity
               key={item.key}
               onPress={() => setTab(item.key)}
-              style={[styles.segmentBtn, active ? styles.segmentBtnActive : null]}
+              style={[styles.tabBtn, active ? styles.tabBtnActive : null]}
             >
-              <Text style={[styles.segmentText, active ? styles.segmentTextActive : null]}>
+              <Text style={[styles.tabLabel, active ? styles.tabLabelActive : null]}>
                 {item.label}
               </Text>
             </TouchableOpacity>
@@ -348,29 +350,38 @@ export default function StudentLearnScreen() {
         })}
       </View>
 
-      {error ? <Text style={styles.errBox}>{error}</Text> : null}
-      {statusMsg ? <Text style={styles.okBox}>{statusMsg}</Text> : null}
+      {error ? (
+        <View style={styles.errBanner}>
+          <Ionicons name="alert-circle" size={15} color={theme.live} />
+          <Text style={styles.errText}>{error}</Text>
+        </View>
+      ) : null}
+      {statusMsg ? (
+        <View style={styles.okBanner}>
+          <Ionicons name="checkmark-circle" size={15} color={theme.success} />
+          <Text style={styles.okText}>{statusMsg}</Text>
+        </View>
+      ) : null}
 
-      {/* TAB 1: STUDY MATERIALS */}
+      {/* TAB 1: NOTES & STUDY MATERIALS */}
       {tab === "MATERIALS" ? (
         <>
-          <View style={styles.cacheCard}>
-            <View style={styles.rowBetween}>
-              <Text style={styles.cacheTitle}>Protected Offline Study Vault</Text>
-              <MobileStatusPill label={`${storage.fileCount} saved`} tone="pine" />
-            </View>
-            <Text style={styles.meta}>
-              {(storage.totalBytes / 1024).toFixed(1)} KB verified via SHA-256 · Automatically wiped on logout
-            </Text>
+          <View style={styles.searchBar}>
+            <Ionicons name="search" size={16} color={theme.inkMuted} />
+            <TextInput
+              value={search}
+              onChangeText={setSearch}
+              placeholder="Search notes or chapters..."
+              placeholderTextColor="#9CA3AF"
+              style={styles.searchInput}
+            />
+            {storage.fileCount > 0 ? (
+              <View style={styles.savedChip}>
+                <Ionicons name="cloud-done" size={12} color={theme.success} />
+                <Text style={styles.savedChipText}>{storage.fileCount}</Text>
+              </View>
+            ) : null}
           </View>
-
-          <TextInput
-            value={search}
-            onChangeText={setSearch}
-            placeholder="Search notes, chapters, or subjects..."
-            placeholderTextColor={theme.inkMuted}
-            style={styles.searchInput}
-          />
 
           {subjects.length > 1 ? (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
@@ -383,7 +394,7 @@ export default function StudentLearnScreen() {
                     style={[styles.filterChip, active ? styles.filterChipActive : null]}
                   >
                     <Text style={[styles.filterChipText, active ? styles.filterChipTextActive : null]}>
-                      {sub === "ALL" ? "All Subjects" : sub}
+                      {sub === "ALL" ? "All" : sub}
                     </Text>
                   </TouchableOpacity>
                 );
@@ -393,72 +404,66 @@ export default function StudentLearnScreen() {
 
           {filteredResources.length === 0 ? (
             <MobileEmptyCard
-              gateLabel="Study Materials"
-              heading="No matching materials"
-              body="Published subject notes, worksheets, and study PDFs for your enrolled batches appear here."
+              icon="document-text"
+              gateLabel="Study Notes"
+              heading="No notes found"
+              body="Published PDFs, worksheets, and study guides appear here."
             />
           ) : (
-            filteredResources.map((r) => {
-              const localRec = cached.find((c) => c.resourceId === r.id);
-              const sizeKb = r.current_file_summary
-                ? `${(r.current_file_summary.file_size_bytes / 1024).toFixed(1)} KB`
-                : null;
-              return (
-                <View key={r.id} style={styles.card}>
-                  <View style={styles.rowBetween}>
-                    <Text style={styles.subjectKicker}>{r.subject_name.toUpperCase()}</Text>
-                    <MobileStatusPill
-                      label={localRec ? (localRec.isExpired ? "EXPIRED" : "OFFLINE READY") : r.resource_type}
-                      tone={localRec && !localRec.isExpired ? "pine" : "neutral"}
-                    />
-                  </View>
-                  <Text style={styles.itemTitle}>{r.title}</Text>
-                  <Text style={styles.meta}>
-                    {r.chapter ? `Chapter: ${r.chapter}` : "Course Study Material"}
-                    {sizeKb ? ` · ${sizeKb}` : ""}
-                  </Text>
-                  {r.description ? <Text style={styles.desc}>{r.description}</Text> : null}
-                  <View style={styles.actionRow}>
-                    {localRec ? (
-                      <>
-                        <MobileActionButton
-                          label="Open Material"
-                          compact
-                          onPress={() => handleOpenResource(r)}
-                        />
-                        <MobileActionButton
-                          label="Remove"
-                          variant="secondary"
-                          compact
-                          onPress={() => handleRemoveOffline(r.id)}
-                        />
-                      </>
-                    ) : r.allow_offline_download && r.current_file_summary?.is_downloadable ? (
-                      <>
-                        <MobileActionButton
-                          label="Download Offline"
-                          compact
-                          onPress={() => handleDownloadOffline(r)}
-                        />
+            <View style={styles.listGroup}>
+              {filteredResources.map((r, idx) => {
+                const localRec = cached.find((c) => c.resourceId === r.id);
+                const sizeKb = r.current_file_summary
+                  ? `${(r.current_file_summary.file_size_bytes / 1024).toFixed(0)} KB`
+                  : null;
+                return (
+                  <View key={r.id} style={[styles.itemRow, idx > 0 ? styles.rowDivider : null]}>
+                    <View style={styles.itemIcon}>
+                      <Ionicons name="document-text" size={18} color={theme.primary} />
+                    </View>
+                    <View style={styles.itemBody}>
+                      <View style={styles.rowBetween}>
+                        <Text style={styles.subjectLabel}>{r.subject_name}</Text>
+                        {localRec && !localRec.isExpired ? (
+                          <MobileStatusPill label="Saved" tone="success" />
+                        ) : null}
+                      </View>
+                      <Text style={styles.itemTitle}>{r.title}</Text>
+                      <Text style={styles.meta}>
+                        {r.chapter || r.resource_type}
+                        {sizeKb ? ` · ${sizeKb}` : ""}
+                      </Text>
+
+                      <View style={styles.actionRow}>
                         <MobileActionButton
                           label="Open"
                           variant="secondary"
+                          icon="open"
                           compact
                           onPress={() => handleOpenResource(r)}
                         />
-                      </>
-                    ) : (
-                      <MobileActionButton
-                        label="Open Resource ↗"
-                        variant="secondary"
-                        compact
-                        onPress={() => handleOpenResource(r)}
-                      />
-                    )}
+                        {localRec ? (
+                          <MobileActionButton
+                            label="Remove"
+                            variant="secondary"
+                            icon="trash"
+                            compact
+                            onPress={() => handleRemoveOffline(r.id)}
+                          />
+                        ) : r.allow_offline_download && r.current_file_summary?.is_downloadable ? (
+                          <MobileActionButton
+                            label="Save Offline"
+                            icon="download"
+                            compact
+                            onPress={() => handleDownloadOffline(r)}
+                          />
+                        ) : null}
+                      </View>
+                    </View>
                   </View>
-                </View>
-              );
-            })
+                );
+              })}
+            </View>
           )}
         </>
       ) : null}
@@ -467,13 +472,13 @@ export default function StudentLearnScreen() {
       {tab === "HOMEWORK" ? (
         <>
           {pendingHw.length > 0 ? (
-            <View style={styles.queueCard}>
-              <Text style={styles.queueTitle}>
-                {pendingHw.length} Homework Submission(s) Waiting to Sync
+            <View style={styles.syncCard}>
+              <Text style={styles.syncText}>
+                {pendingHw.length} offline submission(s) pending sync
               </Text>
               <MobileActionButton
-                label="Sync Queued Homework Now"
-                variant="terracotta"
+                label="Sync Now"
+                icon="cloud-upload"
                 compact
                 onPress={handleFlushHomework}
               />
@@ -482,35 +487,38 @@ export default function StudentLearnScreen() {
 
           {assignments.length === 0 ? (
             <MobileEmptyCard
+              icon="create"
               gateLabel="Homework"
-              heading="All caught up on homework"
-              body="Published assignments from your teachers will appear here with due dates and submission status."
+              heading="No pending homework"
+              body="Assignments from your teachers appear here with due dates."
             />
           ) : (
             assignments.map((a) => (
               <View key={a.id} style={styles.card}>
                 <View style={styles.rowBetween}>
-                  <Text style={styles.subjectKicker}>{a.subject_name.toUpperCase()}</Text>
-                  <MobileStatusPill label={a.status} tone={a.status === "PUBLISHED" ? "pine" : "neutral"} />
+                  <Text style={styles.subjectLabel}>{a.subject_name}</Text>
+                  <MobileStatusPill label={a.status} tone={a.status === "PUBLISHED" ? "primary" : "neutral"} />
                 </View>
                 <Text style={styles.itemTitle}>{a.title}</Text>
                 <Text style={styles.meta}>
                   Due {new Date(a.due_at).toLocaleDateString()} ·{" "}
                   {a.max_marks ? `${a.max_marks} marks` : "Practice"}
                 </Text>
+
                 {activeHwId === a.id ? (
-                  <View style={{ gap: 10, marginTop: 4 }}>
+                  <View style={{ gap: 8, marginTop: 4 }}>
                     <TextInput
                       multiline
                       value={hwDraft}
                       onChangeText={setHwDraft}
-                      placeholder="Write your clear step-by-step homework answer..."
-                      placeholderTextColor={theme.inkMuted}
-                      style={[styles.searchInput, { minHeight: 92, textAlignVertical: "top" }]}
+                      placeholder="Write your answer..."
+                      placeholderTextColor="#9CA3AF"
+                      style={styles.textArea}
                     />
                     <View style={styles.actionRow}>
                       <MobileActionButton
-                        label="Submit Homework"
+                        label="Submit"
+                        icon="send"
                         compact
                         onPress={() => handleSubmitHw(a.id)}
                       />
@@ -523,15 +531,18 @@ export default function StudentLearnScreen() {
                     </View>
                   </View>
                 ) : (
-                  <MobileActionButton
-                    label="Write / Submit Answer"
-                    variant="secondary"
-                    compact
-                    onPress={() => {
-                      setActiveHwId(a.id);
-                      setHwDraft("");
-                    }}
-                  />
+                  <View style={{ marginTop: 4, alignSelf: "flex-start" }}>
+                    <MobileActionButton
+                      label="Write Answer"
+                      variant="secondary"
+                      icon="create"
+                      compact
+                      onPress={() => {
+                        setActiveHwId(a.id);
+                        setHwDraft("");
+                      }}
+                    />
+                  </View>
                 )}
               </View>
             ))
@@ -543,9 +554,10 @@ export default function StudentLearnScreen() {
       {tab === "EXAMS" ? (
         exams.length === 0 ? (
           <MobileEmptyCard
-            gateLabel="Examinations"
-            heading="No examinations scheduled"
-            body="Published class tests, chapter quizzes, and formal timed assessments appear here."
+            icon="clipboard"
+            gateLabel="Exams"
+            heading="No exams scheduled"
+            body="Quizzes, chapter tests, and timed examinations appear here."
           />
         ) : (
           exams.map((ex) => {
@@ -555,26 +567,42 @@ export default function StudentLearnScreen() {
             return (
               <View key={ex.id} style={styles.card}>
                 <View style={styles.rowBetween}>
-                  <Text style={styles.subjectKicker}>{ex.subject_name.toUpperCase()}</Text>
+                  <Text style={styles.subjectLabel}>{ex.subject_name}</Text>
                   <MobileStatusPill
                     label={ex.derived_window_state}
-                    tone={ex.derived_window_state === "OPEN" ? "terracotta" : "neutral"}
+                    tone={ex.derived_window_state === "OPEN" ? "success" : "neutral"}
                   />
                 </View>
                 <Text style={styles.itemTitle}>{ex.title}</Text>
-                <Text style={styles.meta}>
-                  {ex.duration_minutes} min
-                  {ex.accommodation_extra_minutes > 0 ? ` (+${ex.accommodation_extra_minutes}m)` : ""} ·{" "}
-                  {ex.question_count} questions · Max {ex.max_marks} marks
-                </Text>
+                <View style={styles.examMetaRow}>
+                  <View style={styles.metaChip}>
+                    <Ionicons name="time" size={13} color={theme.inkMuted} />
+                    <Text style={styles.meta}>
+                      {ex.duration_minutes}m
+                      {ex.accommodation_extra_minutes > 0 ? ` +${ex.accommodation_extra_minutes}m` : ""}
+                    </Text>
+                  </View>
+                  <View style={styles.metaChip}>
+                    <Ionicons name="list" size={13} color={theme.inkMuted} />
+                    <Text style={styles.meta}>{ex.question_count} Qs</Text>
+                  </View>
+                  <View style={styles.metaChip}>
+                    <Ionicons name="ribbon" size={13} color={theme.inkMuted} />
+                    <Text style={styles.meta}>{ex.max_marks} marks</Text>
+                  </View>
+                </View>
                 <Text style={styles.caption}>
-                  Attempts used: {ex.student_attempts_used}/{ex.max_attempts} · Server-clock verified
+                  Attempts: {ex.student_attempts_used}/{ex.max_attempts}
                 </Text>
                 {canStart ? (
-                  <MobileActionButton
-                    label={ex.active_attempt_id ? "Resume Timed Exam →" : "Start Timed Exam →"}
-                    onPress={() => handleStartExam(ex)}
-                  />
+                  <View style={{ marginTop: 4, alignSelf: "flex-start" }}>
+                    <MobileActionButton
+                      label={ex.active_attempt_id ? "Resume Exam" : "Start Exam"}
+                      icon="play"
+                      compact
+                      onPress={() => handleStartExam(ex)}
+                    />
+                  </View>
                 ) : null}
               </View>
             );
@@ -582,7 +610,7 @@ export default function StudentLearnScreen() {
         )
       ) : null}
 
-      {/* IN-APP TIMED EXAM RUNNER MODAL */}
+      {/* FULL-SCREEN DISTRACTION-FREE EXAM RUNNER */}
       <Modal
         visible={Boolean(activeAttempt)}
         animationType="slide"
@@ -590,26 +618,29 @@ export default function StudentLearnScreen() {
           if (examReceipt) setActiveAttempt(null);
         }}
       >
-        <SafeAreaView style={styles.modalSafe}>
+        <View style={[styles.modalRoot, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
           {activeAttempt ? (
             examReceipt ? (
               <View style={styles.receiptWrap}>
-                <View style={styles.card}>
-                  <MobileStatusPill label={examReceipt.status} tone="pine" />
-                  <Text style={styles.examModalTitle}>Submission Locked</Text>
+                <View style={styles.receiptCard}>
+                  <View style={styles.receiptIcon}>
+                    <Ionicons name="checkmark-circle" size={32} color={theme.success} />
+                  </View>
+                  <Text style={styles.receiptTitle}>Exam Submitted</Text>
                   <Text style={styles.itemTitle}>{activeAttempt.exam_title}</Text>
-                  <Text style={styles.receiptRef}>Receipt: {examReceipt.receipt_reference}</Text>
-                  <Text style={styles.desc}>
-                    Your answers have been safely recorded on the server. Marks and feedback will appear in Results
-                    once officially published.
+                  <Text style={styles.receiptCode}>Receipt: {examReceipt.receipt_reference}</Text>
+                  <Text style={styles.receiptNote}>
+                    Your responses are saved. Marks will appear in Results once published.
                   </Text>
-                  <MobileActionButton
-                    label="Done — Back to Study Desk"
-                    onPress={() => {
-                      setActiveAttempt(null);
-                      setExamReceipt(null);
-                    }}
-                  />
+                  <View style={{ width: "100%", marginTop: 8 }}>
+                    <MobileActionButton
+                      label="Back to Study"
+                      onPress={() => {
+                        setActiveAttempt(null);
+                        setExamReceipt(null);
+                      }}
+                    />
+                  </View>
                 </View>
               </View>
             ) : currentQuestion && currentAns ? (
@@ -619,16 +650,17 @@ export default function StudentLearnScreen() {
                     <Text style={styles.examHeaderTitle} numberOfLines={1}>
                       {activeAttempt.exam_title}
                     </Text>
-                    <Text style={styles.examHeaderSub}>
-                      Q{qIndex + 1}/{activeAttempt.questions.length} · Autosave: {saveBadge}
+                    <Text style={styles.meta}>
+                      Question {qIndex + 1} of {activeAttempt.questions.length} · {saveBadge}
                     </Text>
                   </View>
                   <View
                     style={[
                       styles.timerPill,
-                      remainingSec < 300 ? { backgroundColor: theme.danger } : null,
+                      remainingSec < 300 ? { backgroundColor: theme.live } : null,
                     ]}
                   >
+                    <Ionicons name="time" size={14} color="#FFFFFF" />
                     <Text style={styles.timerText}>{fmtTimer(remainingSec)}</Text>
                   </View>
                 </View>
@@ -637,7 +669,7 @@ export default function StudentLearnScreen() {
                   horizontal
                   showsHorizontalScrollIndicator={false}
                   style={styles.qNavStrip}
-                  contentContainerStyle={{ gap: 7, paddingHorizontal: 16, alignItems: "center" }}
+                  contentContainerStyle={{ gap: 6, paddingHorizontal: 16, alignItems: "center" }}
                 >
                   {activeAttempt.questions.map((q, idx) => {
                     const a = examAnswers[q.version_item_id];
@@ -661,7 +693,11 @@ export default function StudentLearnScreen() {
                         <Text
                           style={[
                             styles.qPillText,
-                            idx === qIndex ? { color: "#FFFFFF" } : answered ? { color: theme.pine } : null,
+                            idx === qIndex
+                              ? { color: "#FFFFFF" }
+                              : answered
+                                ? { color: theme.primary }
+                                : null,
                           ]}
                         >
                           {idx + 1}
@@ -673,14 +709,14 @@ export default function StudentLearnScreen() {
 
                 <ScrollView contentContainerStyle={styles.examBody}>
                   <View style={styles.rowBetween}>
-                    <MobileStatusPill label={currentQuestion.question_type} tone="pine" />
+                    <MobileStatusPill label={currentQuestion.question_type.replace(/_/g, " ")} tone="primary" />
                     <Text style={styles.meta}>+{currentQuestion.marks} marks</Text>
                   </View>
                   <Text style={styles.promptText}>{currentQuestion.prompt_text}</Text>
 
                   {currentQuestion.question_type === "SINGLE_CHOICE" ||
                   currentQuestion.question_type === "TRUE_FALSE" ? (
-                    <View style={{ gap: 10 }}>
+                    <View style={{ gap: 8 }}>
                       {currentQuestion.options.map((opt) => {
                         const sel = currentAns.selected_option_ids.includes(opt.id);
                         return (
@@ -693,7 +729,11 @@ export default function StudentLearnScreen() {
                             }
                             style={[styles.optionBtn, sel ? styles.optionBtnSelected : null]}
                           >
-                            <View style={[styles.radioDot, sel ? styles.radioDotSelected : null]} />
+                            <Ionicons
+                              name={sel ? "radio-button-on" : "radio-button-off"}
+                              size={19}
+                              color={sel ? theme.primary : theme.inkMuted}
+                            />
                             <Text style={styles.optionText}>{opt.text}</Text>
                           </TouchableOpacity>
                         );
@@ -702,7 +742,7 @@ export default function StudentLearnScreen() {
                   ) : null}
 
                   {currentQuestion.question_type === "MULTI_SELECT" ? (
-                    <View style={{ gap: 10 }}>
+                    <View style={{ gap: 8 }}>
                       {currentQuestion.options.map((opt) => {
                         const sel = currentAns.selected_option_ids.includes(opt.id);
                         return (
@@ -718,9 +758,11 @@ export default function StudentLearnScreen() {
                             }}
                             style={[styles.optionBtn, sel ? styles.optionBtnSelected : null]}
                           >
-                            <Text style={{ fontWeight: "800", color: sel ? theme.pine : theme.inkMuted }}>
-                              {sel ? "☑" : "☐"}
-                            </Text>
+                            <Ionicons
+                              name={sel ? "checkbox" : "square-outline"}
+                              size={19}
+                              color={sel ? theme.primary : theme.inkMuted}
+                            />
                             <Text style={styles.optionText}>{opt.text}</Text>
                           </TouchableOpacity>
                         );
@@ -737,9 +779,9 @@ export default function StudentLearnScreen() {
                           numeric_answer_text: txt,
                         })
                       }
-                      placeholder="Enter numerical answer..."
-                      placeholderTextColor={theme.inkMuted}
-                      style={styles.searchInput}
+                      placeholder="Enter numeric value..."
+                      placeholderTextColor="#9CA3AF"
+                      style={styles.numInput}
                     />
                   ) : null}
 
@@ -752,31 +794,34 @@ export default function StudentLearnScreen() {
                           descriptive_answer_text: txt,
                         })
                       }
-                      placeholder="Write your clear response..."
-                      placeholderTextColor={theme.inkMuted}
-                      style={[styles.searchInput, { minHeight: 130, textAlignVertical: "top" }]}
+                      placeholder="Write your response..."
+                      placeholderTextColor="#9CA3AF"
+                      style={[styles.textArea, { minHeight: 130 }]}
                     />
                   ) : null}
                 </ScrollView>
 
                 <View style={styles.examFooter}>
                   <MobileActionButton
-                    label="← Prev"
+                    label="Prev"
                     variant="secondary"
+                    icon="chevron-back"
                     compact
                     disabled={qIndex === 0}
                     onPress={() => setQIndex((i) => Math.max(0, i - 1))}
                   />
                   {qIndex < activeAttempt.questions.length - 1 ? (
                     <MobileActionButton
-                      label="Next →"
+                      label="Next"
+                      icon="chevron-forward"
                       compact
                       onPress={() => setQIndex((i) => Math.min(activeAttempt.questions.length - 1, i + 1))}
                     />
                   ) : null}
                   <MobileActionButton
-                    label={examSubmitting ? "Submitting..." : "Submit Exam"}
-                    variant="terracotta"
+                    label={examSubmitting ? "Submitting..." : "Submit"}
+                    variant="live"
+                    icon="checkmark-done"
                     compact
                     disabled={examSubmitting}
                     onPress={handleFinalSubmitExam}
@@ -785,113 +830,181 @@ export default function StudentLearnScreen() {
               </>
             ) : null
           ) : null}
-        </SafeAreaView>
+        </View>
       </Modal>
     </MobileScreenShell>
   );
 }
 
 const styles = StyleSheet.create({
-  segmentBar: {
+  tabStrip: {
     flexDirection: "row",
-    backgroundColor: theme.linen,
-    borderRadius: 12,
-    padding: 4,
-    borderWidth: 1,
-    borderColor: theme.border,
-    gap: 4,
-  },
-  segmentBtn: { flex: 1, paddingVertical: 9, borderRadius: 9, alignItems: "center" },
-  segmentBtnActive: { backgroundColor: theme.pine },
-  segmentText: { fontSize: 12, fontWeight: "700", color: theme.inkSecondary },
-  segmentTextActive: { color: "#FFFFFF" },
-
-  cacheCard: {
-    backgroundColor: theme.pineSoft,
-    borderWidth: 1,
-    borderColor: theme.pineBorder,
-    borderRadius: 14,
-    padding: 14,
-    gap: 5,
-  },
-  cacheTitle: { fontSize: 13.5, fontWeight: "700", color: theme.pine },
-  queueCard: {
-    backgroundColor: theme.terracottaSoft,
-    borderWidth: 1,
-    borderColor: theme.terracottaBorder,
-    borderRadius: 14,
-    padding: 14,
-    gap: 8,
-  },
-  queueTitle: { fontSize: 13, fontWeight: "700", color: theme.terracotta },
-
-  searchInput: {
     backgroundColor: theme.surface,
     borderWidth: 1,
-    borderColor: theme.borderStrong,
-    borderRadius: 11,
-    paddingHorizontal: 13,
-    paddingVertical: 11,
-    fontSize: 14,
-    color: theme.ink,
+    borderColor: theme.border,
+    borderRadius: 10,
+    padding: 3,
+    gap: 3,
   },
-  chipRow: { gap: 8, paddingVertical: 2 },
+  tabBtn: { flex: 1, height: 34, borderRadius: 7, alignItems: "center", justifyContent: "center" },
+  tabBtnActive: { backgroundColor: theme.primarySoft },
+  tabLabel: { fontSize: 12, fontWeight: "600", color: theme.inkSecondary },
+  tabLabelActive: { color: theme.primary, fontWeight: "700" },
+
+  okBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    backgroundColor: theme.successSoft,
+    borderWidth: 1,
+    borderColor: theme.successBorder,
+    borderRadius: 10,
+    padding: 10,
+  },
+  okText: { flex: 1, color: theme.success, fontSize: 12, fontWeight: "500" },
+  errBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    backgroundColor: theme.liveSoft,
+    borderWidth: 1,
+    borderColor: theme.liveBorder,
+    borderRadius: 10,
+    padding: 10,
+  },
+  errText: { flex: 1, color: theme.live, fontSize: 12, fontWeight: "500" },
+
+  searchBar: {
+    height: 42,
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  searchInput: { flex: 1, fontSize: 13.5, color: theme.ink },
+  savedChip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    backgroundColor: theme.successSoft,
+    borderRadius: 6,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+  },
+  savedChipText: { fontSize: 11, fontWeight: "700", color: theme.success },
+
+  chipRow: { gap: 7, paddingVertical: 1 },
   filterChip: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 999,
-    paddingHorizontal: 13,
-    paddingVertical: 7,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
   },
-  filterChipActive: { backgroundColor: theme.pine, borderColor: theme.pine },
-  filterChipText: { fontSize: 12, fontWeight: "700", color: theme.inkSecondary },
+  filterChipActive: { backgroundColor: theme.primary, borderColor: theme.primary },
+  filterChipText: { fontSize: 12, fontWeight: "600", color: theme.inkSecondary },
   filterChipTextActive: { color: "#FFFFFF" },
+
+  listGroup: {
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 12,
+    overflow: "hidden",
+  },
+  rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
+  itemRow: { flexDirection: "row", padding: 13, gap: 11, alignItems: "flex-start" },
+  itemIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 9,
+    backgroundColor: theme.primarySoft,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 2,
+  },
+  itemBody: { flex: 1, gap: 3 },
 
   card: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 15,
-    padding: 16,
+    borderRadius: 12,
+    padding: 14,
+    gap: 6,
+  },
+  syncCard: {
+    backgroundColor: theme.warningSoft,
+    borderWidth: 1,
+    borderColor: theme.warningBorder,
+    borderRadius: 12,
+    padding: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     gap: 8,
-    elevation: 1,
   },
+  syncText: { flex: 1, fontSize: 12.5, fontWeight: "600", color: theme.warning },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  subjectKicker: { fontSize: 10.5, fontWeight: "800", color: theme.pine, letterSpacing: 1 },
-  itemTitle: { fontSize: 15.5, fontWeight: "700", color: theme.ink },
-  meta: { fontSize: 12.5, color: theme.inkSecondary },
-  desc: { fontSize: 13, color: theme.inkSecondary, lineHeight: 19 },
+  subjectLabel: { fontSize: 11.5, fontWeight: "700", color: theme.primary },
+  itemTitle: { fontSize: 14.5, fontWeight: "700", color: theme.ink },
+  meta: { fontSize: 12, color: theme.inkSecondary },
   caption: { fontSize: 11.5, color: theme.inkMuted },
-  actionRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 4 },
-  errBox: {
-    backgroundColor: theme.dangerSoft,
-    color: theme.danger,
+  actionRow: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginTop: 6 },
+  examMetaRow: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginTop: 2 },
+  metaChip: { flexDirection: "row", alignItems: "center", gap: 4 },
+  textArea: {
+    backgroundColor: theme.bg,
     borderWidth: 1,
-    borderColor: theme.dangerBorder,
+    borderColor: theme.border,
+    borderRadius: 9,
     padding: 11,
-    borderRadius: 10,
-    fontSize: 12.5,
+    minHeight: 88,
+    fontSize: 13.5,
+    color: theme.ink,
+    textAlignVertical: "top",
   },
-  okBox: {
-    backgroundColor: theme.successSoft,
-    color: theme.success,
+  numInput: {
+    height: 44,
+    backgroundColor: theme.surface,
     borderWidth: 1,
-    borderColor: theme.successBorder,
-    padding: 11,
-    borderRadius: 10,
-    fontSize: 12.5,
+    borderColor: theme.border,
+    borderRadius: 9,
+    paddingHorizontal: 12,
+    fontSize: 15,
+    color: theme.ink,
   },
 
-  modalSafe: {
-    flex: 1,
-    backgroundColor: theme.canvas,
-    paddingTop: Platform.OS === "android" ? StatusBar.currentHeight || 0 : 0,
-  },
+  modalRoot: { flex: 1, backgroundColor: theme.bg },
   receiptWrap: { flex: 1, justifyContent: "center", padding: 20 },
-  examModalTitle: { fontSize: 20, fontWeight: "800", color: theme.pine },
-  receiptRef: { fontSize: 15, fontWeight: "800", color: theme.ink },
+  receiptCard: {
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 14,
+    padding: 22,
+    alignItems: "center",
+    gap: 8,
+  },
+  receiptIcon: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: theme.successSoft,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 4,
+  },
+  receiptTitle: { fontSize: 18, fontWeight: "800", color: theme.ink },
+  receiptCode: { fontSize: 13.5, fontWeight: "700", color: theme.primary },
+  receiptNote: { fontSize: 12.5, color: theme.inkSecondary, textAlign: "center", lineHeight: 18 },
   examHeader: {
+    height: 56,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -899,59 +1012,52 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: theme.border,
     paddingHorizontal: 16,
-    paddingVertical: 12,
     gap: 10,
   },
-  examHeaderTitle: { fontSize: 15, fontWeight: "700", color: theme.ink },
-  examHeaderSub: { fontSize: 12, color: theme.inkSecondary, marginTop: 2 },
+  examHeaderTitle: { fontSize: 14.5, fontWeight: "700", color: theme.ink },
   timerPill: {
-    backgroundColor: theme.pine,
-    borderRadius: 9,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    backgroundColor: theme.primary,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
   },
-  timerText: { color: "#FFFFFF", fontSize: 14, fontWeight: "800" },
+  timerText: { color: "#FFFFFF", fontSize: 13, fontWeight: "700" },
   qNavStrip: {
-    maxHeight: 54,
-    backgroundColor: theme.linen,
+    maxHeight: 48,
+    backgroundColor: theme.surface,
     borderBottomWidth: 1,
     borderBottomColor: theme.border,
   },
   qPill: {
-    width: 34,
-    height: 34,
-    borderRadius: 9,
+    width: 32,
+    height: 32,
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: theme.borderStrong,
-    backgroundColor: theme.surface,
+    borderColor: theme.border,
+    backgroundColor: theme.bg,
     alignItems: "center",
     justifyContent: "center",
   },
-  qPillActive: { backgroundColor: theme.pine, borderColor: theme.pine },
-  qPillAnswered: { backgroundColor: theme.pineSoft, borderColor: theme.pineBorder },
-  qPillText: { fontSize: 12.5, fontWeight: "700", color: theme.ink },
-  examBody: { padding: 18, gap: 16 },
-  promptText: { fontSize: 16, lineHeight: 24, color: theme.ink, fontWeight: "500" },
+  qPillActive: { backgroundColor: theme.primary, borderColor: theme.primary },
+  qPillAnswered: { backgroundColor: theme.primarySoft, borderColor: theme.primaryBorder },
+  qPillText: { fontSize: 12, fontWeight: "700", color: theme.ink },
+  examBody: { padding: 16, gap: 14 },
+  promptText: { fontSize: 15.5, lineHeight: 23, color: theme.ink, fontWeight: "500" },
   optionBtn: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: 10,
     backgroundColor: theme.surface,
     borderWidth: 1,
-    borderColor: theme.borderStrong,
-    borderRadius: 12,
-    padding: 14,
+    borderColor: theme.border,
+    borderRadius: 10,
+    padding: 13,
   },
-  optionBtnSelected: { borderColor: theme.pine, backgroundColor: theme.pineSoft },
-  radioDot: {
-    width: 18,
-    height: 18,
-    borderRadius: 99,
-    borderWidth: 2,
-    borderColor: theme.inkMuted,
-  },
-  radioDotSelected: { borderColor: theme.pine, backgroundColor: theme.pine },
-  optionText: { flex: 1, fontSize: 14.5, color: theme.ink, lineHeight: 20 },
+  optionBtnSelected: { borderColor: theme.primary, backgroundColor: theme.primarySoft },
+  optionText: { flex: 1, fontSize: 14, color: theme.ink, lineHeight: 20 },
   examFooter: {
     flexDirection: "row",
     alignItems: "center",
@@ -960,7 +1066,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: theme.border,
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingVertical: 10,
     gap: 8,
   },
 });
