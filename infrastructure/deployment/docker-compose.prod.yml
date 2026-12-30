@@ -29,7 +29,7 @@ services:
       DATABASE_APP_USER: ${DATABASE_APP_USER:-edtech_app}
       DATABASE_APP_PASSWORD: ${DATABASE_APP_PASSWORD:?DATABASE_APP_PASSWORD required}
     volumes:
-      - tri_edu_pgdata:/var/lib/postgresql/data
+      - tri_edu_pgdata:/var/lib/postgresql
       - ./postgres/init-prod-roles.sh:/docker-entrypoint-initdb.d/01-init-prod-roles.sh:ro
     networks:
       - tri_edu_net
