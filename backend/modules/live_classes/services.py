@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
+from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 from rest_framework import status
@@ -355,6 +356,13 @@ def start_live_room(*, ctx: RequestContext, room_id: UUID) -> LiveRoom:
             raise DomainError(
                 f"Cannot start live classroom from status '{room.status}'.",
                 code="invalid_state_transition",
+            )
+
+        if not getattr(settings, "LIVEKIT_ENABLED", True):
+            raise DomainError(
+                "LiveKit SFU media transport is not enabled on this deployment yet.",
+                code="livekit_disabled",
+                status_code=503,
             )
 
         now = timezone.now()

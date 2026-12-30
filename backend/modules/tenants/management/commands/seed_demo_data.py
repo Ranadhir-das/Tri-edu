@@ -1127,15 +1127,18 @@ class Command(BaseCommand):
                 student_camera_allowed=False,
                 min_attendance_duration_pct=60,
             )
-            start_live_room(ctx=teacher_ctx, room_id=room1.id)
             if getattr(settings, "LIVEKIT_ENABLED", False):
+                start_live_room(ctx=teacher_ctx, room_id=room1.id)
                 issue_live_join_token(ctx=teacher_ctx, room_id=room1.id, client_platform="web")
-            record_participant_presence(ctx=teacher_ctx, room_id=room1.id, event_type="JOINED")
-            post_chat_message(
-                ctx=teacher_ctx,
-                room_id=room1.id,
-                body="Welcome to Rotational Dynamics Live Doubt Session. Raise your hand or post questions in chat.",
-            )
+                record_participant_presence(ctx=teacher_ctx, room_id=room1.id, event_type="JOINED")
+                post_chat_message(
+                    ctx=teacher_ctx,
+                    room_id=room1.id,
+                    body=(
+                        "Welcome to Rotational Dynamics Live Doubt Session. "
+                        "Raise your hand or post questions in chat."
+                    ),
+                )
 
         # 2. Completed HYBRID Live Classroom with realistic multi-interval reconnect telemetry for reconciliation
         with rls_tenant_context(inst.id):
