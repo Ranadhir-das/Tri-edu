@@ -331,7 +331,7 @@ export default function ResourceLibraryPage() {
             <button
               type="button"
               onClick={() => setShowCreate((s) => !s)}
-              className="rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+              className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#143326]"
             >
               {showCreate ? "Close Authoring Panel" : "+ Upload & Create Resource"}
             </button>
@@ -352,7 +352,7 @@ export default function ResourceLibraryPage() {
 
       {/* Storage Usage Bar */}
       {storage ? (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] px-4 py-3 text-xs">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] px-4 py-3 text-xs">
           <div className="flex flex-wrap items-center gap-4">
             <span>
               <strong>Backend:</strong> <code className="font-mono">{storage.storage_backend}</code>
@@ -379,10 +379,10 @@ export default function ResourceLibraryPage() {
 
       {/* Upload & Create Resource Panel */}
       {showCreate ? (
-        <div className="mb-6 grid gap-5 rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 lg:grid-cols-2">
+        <div className="mb-6 grid gap-5 rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 lg:grid-cols-2">
           <form onSubmit={handleUpload} className="space-y-3 border-b pb-4 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-5">
-            <h2 className="text-sm font-semibold text-[#0B1324]">1. Private File Upload (Signature + Quarantine)</h2>
-            <p className="text-xs text-[#64748B]">
+            <h2 className="text-sm font-semibold text-[#171918]">1. Private File Upload (Signature + Quarantine)</h2>
+            <p className="text-xs text-[#78716C]">
               Allowed formats: PDF, PNG, JPEG, WEBP, TXT, DOCX, PPTX, XLSX. Executables, scripts, and malformed archives
               are rejected immediately.
             </p>
@@ -390,40 +390,40 @@ export default function ResourceLibraryPage() {
               type="file"
               accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.docx,.pptx,.xlsx"
               onChange={(e) => setUploadFile(e.target.files?.[0] || null)}
-              className="block w-full rounded-lg border border-[#CBD5E1] p-2 text-xs"
+              className="block w-full rounded-lg border border-[#DDD8CC] p-2 text-xs"
             />
             <button
               type="submit"
               disabled={uploading || !uploadFile}
-              className="rounded-lg bg-[#0F172A] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1E293B] disabled:opacity-50"
+              className="rounded-lg bg-[#171918] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#262926] disabled:opacity-50"
             >
               {uploading ? "Uploading & Validating..." : "Upload to Private Storage"}
             </button>
             {lastUploadedFileId ? (
-              <p className="font-mono text-[11px] text-[#0F766E]">Last uploaded asset ID: {lastUploadedFileId}</p>
+              <p className="font-mono text-[11px] text-[#1B4332]">Last uploaded asset ID: {lastUploadedFileId}</p>
             ) : null}
           </form>
 
           <form onSubmit={handleCreateResource} className="space-y-3">
-            <h2 className="text-sm font-semibold text-[#0B1324]">2. Create Scoped Learning Resource</h2>
+            <h2 className="text-sm font-semibold text-[#171918]">2. Create Scoped Learning Resource</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium text-[#334155]">Resource Title</label>
+                <label className="block text-xs font-medium text-[#3F3D39]">Resource Title</label>
                 <input
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Electrostatics Formula Sheet"
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-1.5 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#334155]">Subject</label>
+                <label className="block text-xs font-medium text-[#3F3D39]">Subject</label>
                 <select
                   required
                   value={subjectId}
                   onChange={(e) => setSubjectId(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1.5 text-sm"
                 >
                   {subjects.map((s) => (
                     <option key={s.id} value={s.id}>{s.name} ({s.code})</option>
@@ -431,12 +431,12 @@ export default function ResourceLibraryPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#334155]">Target Batch</label>
+                <label className="block text-xs font-medium text-[#3F3D39]">Target Batch</label>
                 <select
                   required
                   value={batchId}
                   onChange={(e) => setBatchId(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1.5 text-sm"
                 >
                   {batches.map((b) => (
                     <option key={b.id} value={b.id}>{b.name} ({b.code})</option>
@@ -444,20 +444,20 @@ export default function ResourceLibraryPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#334155]">Chapter / Topic</label>
+                <label className="block text-xs font-medium text-[#3F3D39]">Chapter / Topic</label>
                 <input
                   value={chapter}
                   onChange={(e) => setChapter(e.target.value)}
                   placeholder="Chapter 7: Rotational Motion"
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-1.5 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#334155]">Resource Type</label>
+                <label className="block text-xs font-medium text-[#3F3D39]">Resource Type</label>
                 <select
                   value={resourceType}
                   onChange={(e) => setResourceType(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1.5 text-sm"
                 >
                   <option value="NOTE">Study Notes</option>
                   <option value="PDF">PDF Document</option>
@@ -467,11 +467,11 @@ export default function ResourceLibraryPage() {
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium text-[#334155]">Attach Validated File Asset</label>
+                <label className="block text-xs font-medium text-[#3F3D39]">Attach Validated File Asset</label>
                 <select
                   value={fileAssetId}
                   onChange={(e) => setFileAssetId(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1.5 text-sm"
                 >
                   <option value="">-- Optional / External Link Only --</option>
                   {files.map((f) => (
@@ -483,18 +483,18 @@ export default function ResourceLibraryPage() {
               </div>
               {resourceType === "EXTERNAL_LINK" ? (
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-[#334155]">HTTPS URL</label>
+                  <label className="block text-xs font-medium text-[#3F3D39]">HTTPS URL</label>
                   <input
                     type="url"
                     value={externalUrl}
                     onChange={(e) => setExternalUrl(e.target.value)}
                     placeholder="https://ncert.nic.in/..."
-                    className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-1.5 text-sm"
                   />
                 </div>
               ) : null}
               <div className="sm:col-span-2">
-                <label className="inline-flex items-center gap-2 text-xs text-[#334155]">
+                <label className="inline-flex items-center gap-2 text-xs text-[#3F3D39]">
                   <input
                     type="checkbox"
                     checked={allowOffline}
@@ -507,7 +507,7 @@ export default function ResourceLibraryPage() {
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+              className="rounded-lg bg-[#1B4332] px-4 py-2 text-xs font-medium text-white hover:bg-[#143326]"
             >
               Create Resource Draft
             </button>
@@ -523,7 +523,7 @@ export default function ResourceLibraryPage() {
               <h2 className="text-sm font-semibold text-[#92400E]">
                 Quarantined Uploads Awaiting Security Clearance ({quarantinedFiles.length})
               </h2>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#78716C]">
                 Files remain strictly blocked from student download until external ClamAV scan or audited Owner/Admin review.
               </p>
             </div>
@@ -532,17 +532,17 @@ export default function ResourceLibraryPage() {
                 value={reviewReason}
                 onChange={(e) => setReviewReason(e.target.value)}
                 aria-label="Quarantine review audit reason"
-                className="w-full sm:w-72 rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-xs"
+                className="w-full sm:w-72 rounded-lg border border-[#DDD8CC] px-3 py-1.5 text-xs"
                 placeholder="Audit reason for approval/rejection"
               />
             ) : null}
           </div>
-          <div className="divide-y divide-[#E2E8F0]">
+          <div className="divide-y divide-[#E6E2D8]">
             {quarantinedFiles.map((f) => (
               <div key={f.id} className="flex flex-wrap items-center justify-between gap-3 py-2.5">
                 <div>
-                  <p className="text-sm font-medium text-[#0B1324]">{f.original_filename}</p>
-                  <p className="font-mono text-[11px] text-[#64748B]">
+                  <p className="text-sm font-medium text-[#171918]">{f.original_filename}</p>
+                  <p className="font-mono text-[11px] text-[#78716C]">
                     {f.detected_content_type} · {f.file_size_bytes} B · SHA256 {f.sha256_checksum.slice(0, 14)}…
                   </p>
                   <p className="text-xs text-[#92400E]">{f.scan_detail}</p>
@@ -555,7 +555,7 @@ export default function ResourceLibraryPage() {
                         type="button"
                         disabled={busy}
                         onClick={() => handleQuarantineReview(f.id, true)}
-                        className="rounded-lg bg-[#0F766E] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#115E59]"
+                        className="rounded-lg bg-[#1B4332] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#143326]"
                       >
                         Approve CLEAN
                       </button>
@@ -569,7 +569,7 @@ export default function ResourceLibraryPage() {
                       </button>
                     </>
                   ) : (
-                    <span className="text-[11px] text-[#64748B]">Owner/Admin review required</span>
+                    <span className="text-[11px] text-[#78716C]">Owner/Admin review required</span>
                   )}
                 </div>
               </div>
@@ -584,9 +584,9 @@ export default function ResourceLibraryPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search resources by title, subject, or chapter..."
-          className="w-full max-w-md rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+          className="w-full max-w-md rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
         />
-        <span className="text-xs text-[#64748B]">
+        <span className="text-xs text-[#78716C]">
           {cleanFiles.length} CLEAN private file(s) ready · {filtered.length} resource(s) shown
         </span>
       </div>
@@ -600,9 +600,9 @@ export default function ResourceLibraryPage() {
         />
       ) : (
         <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
-            <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-              <thead className="bg-[#F8FAFC] text-xs uppercase text-[#475569]">
+          <div className="lg:col-span-2 overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-sm">
+              <thead className="bg-[#FAF9F5] text-xs uppercase text-[#57534E]">
                 <tr>
                   <th className="px-4 py-2.5">Resource</th>
                   <th className="px-4 py-2.5">Subject / Audience</th>
@@ -611,27 +611,27 @@ export default function ResourceLibraryPage() {
                   <th className="px-4 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0]">
+              <tbody className="divide-y divide-[#E6E2D8]">
                 {filtered.map((r) => (
                   <tr
                     key={r.id}
-                    className={selectedResource?.id === r.id ? "bg-[#F0FDFA]" : "hover:bg-[#F8FAFC]"}
+                    className={selectedResource?.id === r.id ? "bg-[#EEF5F1]" : "hover:bg-[#FAF9F5]"}
                   >
                     <td className="px-4 py-3">
                       <button
                         type="button"
                         onClick={() => setSelectedResource(r)}
-                        className="text-left font-medium text-[#0B1324] hover:text-[#0F766E]"
+                        className="text-left font-medium text-[#171918] hover:text-[#1B4332]"
                       >
                         {r.title}
                       </button>
-                      <p className="text-xs text-[#64748B]">
+                      <p className="text-xs text-[#78716C]">
                         {r.chapter || r.resource_type} · v{r.current_version_number}
                       </p>
                     </td>
                     <td className="px-4 py-3 text-xs">
-                      <p className="font-medium text-[#0B1324]">{r.subject_name}</p>
-                      <p className="text-[#64748B]">
+                      <p className="font-medium text-[#171918]">{r.subject_name}</p>
+                      <p className="text-[#78716C]">
                         {r.audiences.map((a) => a.batch_name || a.course_name || a.scope_type).join(", ")}
                       </p>
                     </td>
@@ -647,7 +647,7 @@ export default function ResourceLibraryPage() {
                           />
                         </div>
                       ) : (
-                        <span className="text-[#64748B]">External / Text</span>
+                        <span className="text-[#78716C]">External / Text</span>
                       )}
                     </td>
                     <td className="px-4 py-3">
@@ -658,7 +658,7 @@ export default function ResourceLibraryPage() {
                         {r.current_file_summary?.is_downloadable ? (
                           <a
                             href={`/api/v1/institutes/current/content/files/${r.current_file_summary.id}/download`}
-                            className="rounded-lg border border-[#CBD5E1] px-2 py-1 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+                            className="rounded-lg border border-[#DDD8CC] px-2 py-1 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
                           >
                             Download
                           </a>
@@ -668,7 +668,7 @@ export default function ResourceLibraryPage() {
                             type="button"
                             disabled={busy}
                             onClick={() => handleTransition(r.id, "publish")}
-                            className="rounded bg-[#0F766E] px-2 py-1 text-xs font-medium text-white"
+                            className="rounded bg-[#1B4332] px-2 py-1 text-xs font-medium text-white"
                           >
                             Publish
                           </button>
@@ -678,7 +678,7 @@ export default function ResourceLibraryPage() {
                             type="button"
                             disabled={busy}
                             onClick={() => handleTransition(r.id, "archive")}
-                            className="rounded-lg border border-[#CBD5E1] px-2 py-1 text-xs text-[#64748B]"
+                            className="rounded-lg border border-[#DDD8CC] px-2 py-1 text-xs text-[#78716C]"
                           >
                             Archive
                           </button>
@@ -692,7 +692,7 @@ export default function ResourceLibraryPage() {
           </div>
 
           {/* Resource Detail & Version History Panel */}
-          <aside className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <aside className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
             {selectedResource || filtered[0] ? (
               (() => {
                 const cur = selectedResource || filtered[0];
@@ -700,44 +700,44 @@ export default function ResourceLibraryPage() {
                   <>
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0F766E]">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1B4332]">
                           Resource Detail &amp; Versions
                         </p>
-                        <h3 className="mt-0.5 text-sm font-semibold text-[#0B1324]">{cur.title}</h3>
+                        <h3 className="mt-0.5 text-sm font-semibold text-[#171918]">{cur.title}</h3>
                       </div>
                       <StatusBadge label={cur.status} />
                     </div>
-                    <p className="text-xs text-[#475569]">{cur.description || "No additional notes."}</p>
-                    <dl className="space-y-1.5 border-y border-[#E2E8F0] py-3 text-xs">
+                    <p className="text-xs text-[#57534E]">{cur.description || "No additional notes."}</p>
+                    <dl className="space-y-1.5 border-y border-[#E6E2D8] py-3 text-xs">
                       <div className="flex justify-between">
-                        <dt className="text-[#64748B]">Subject</dt>
-                        <dd className="font-medium text-[#0B1324]">{cur.subject_name}</dd>
+                        <dt className="text-[#78716C]">Subject</dt>
+                        <dd className="font-medium text-[#171918]">{cur.subject_name}</dd>
                       </div>
                       <div className="flex justify-between">
-                        <dt className="text-[#64748B]">Offline Eligible</dt>
+                        <dt className="text-[#78716C]">Offline Eligible</dt>
                         <dd className="font-mono">{cur.allow_offline_download ? `Yes (${cur.offline_ttl_days}d TTL)` : "No"}</dd>
                       </div>
                       {cur.current_file_summary ? (
                         <div className="flex justify-between">
-                          <dt className="text-[#64748B]">SHA-256</dt>
+                          <dt className="text-[#78716C]">SHA-256</dt>
                           <dd className="font-mono text-[11px]">{cur.current_file_summary.sha256_checksum.slice(0, 16)}…</dd>
                         </div>
                       ) : null}
                     </dl>
                     <div>
-                      <p className="mb-2 text-xs font-semibold text-[#0B1324]">
+                      <p className="mb-2 text-xs font-semibold text-[#171918]">
                         Immutable Version History ({(cur.versions || []).length})
                       </p>
                       <div className="space-y-2">
                         {(cur.versions || []).map((v) => (
-                          <div key={v.id} className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 text-xs">
+                          <div key={v.id} className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-2.5 text-xs">
                             <div className="flex justify-between font-medium">
-                              <span className="font-mono text-[#0F766E]">v{v.version_number}</span>
-                              <span className="text-[#64748B]">{new Date(v.created_at).toLocaleDateString()}</span>
+                              <span className="font-mono text-[#1B4332]">v{v.version_number}</span>
+                              <span className="text-[#78716C]">{new Date(v.created_at).toLocaleDateString()}</span>
                             </div>
-                            <p className="mt-0.5 text-[#334155]">{v.change_notes || "Initial version"}</p>
+                            <p className="mt-0.5 text-[#3F3D39]">{v.change_notes || "Initial version"}</p>
                             {v.file_filename ? (
-                              <p className="mt-0.5 font-mono text-[11px] text-[#64748B]">{v.file_filename}</p>
+                              <p className="mt-0.5 font-mono text-[11px] text-[#78716C]">{v.file_filename}</p>
                             ) : null}
                           </div>
                         ))}

@@ -177,7 +177,7 @@ export default function AssignmentsListPage() {
             <button
               type="button"
               onClick={() => setShowCreate((s) => !s)}
-              className="rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+              className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#143326]"
             >
               {showCreate ? "Close Form" : "+ New Assignment"}
             </button>
@@ -197,21 +197,21 @@ export default function AssignmentsListPage() {
       ) : null}
 
       {showCreate ? (
-        <form onSubmit={handleCreate} className="mb-6 rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
-          <h2 className="text-sm font-semibold text-[#0B1324]">Create &amp; Publish Homework Assignment</h2>
+        <form onSubmit={handleCreate} className="mb-6 rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <h2 className="text-sm font-semibold text-[#171918]">Create &amp; Publish Homework Assignment</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-medium text-[#334155]">Assignment Title</label>
+              <label className="block text-xs font-medium text-[#3F3D39]">Assignment Title</label>
               <input
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. HW-03: Moment of Inertia Derivations"
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-1.5 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#334155]">Maximum Marks</label>
+              <label className="block text-xs font-medium text-[#3F3D39]">Maximum Marks</label>
               <input
                 required
                 type="number"
@@ -219,16 +219,16 @@ export default function AssignmentsListPage() {
                 min="1"
                 value={maxMarks}
                 onChange={(e) => setMaxMarks(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 font-mono text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-1.5 font-mono text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#334155]">Subject</label>
+              <label className="block text-xs font-medium text-[#3F3D39]">Subject</label>
               <select
                 required
                 value={subjectId}
                 onChange={(e) => setSubjectId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1.5 text-sm"
               >
                 {subjects.map((s) => (
                   <option key={s.id} value={s.id}>{s.name}</option>
@@ -236,12 +236,12 @@ export default function AssignmentsListPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#334155]">Target Batch</label>
+              <label className="block text-xs font-medium text-[#3F3D39]">Target Batch</label>
               <select
                 required
                 value={batchId}
                 onChange={(e) => setBatchId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1.5 text-sm"
               >
                 {batches.map((b) => (
                   <option key={b.id} value={b.id}>{b.name}</option>
@@ -249,50 +249,50 @@ export default function AssignmentsListPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#334155]">Due Date &amp; Time</label>
+              <label className="block text-xs font-medium text-[#3F3D39]">Due Date &amp; Time</label>
               <input
                 required
                 type="datetime-local"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#334155]">Chapter</label>
+              <label className="block text-xs font-medium text-[#3F3D39]">Chapter</label>
               <input
                 value={chapter}
                 onChange={(e) => setChapter(e.target.value)}
                 placeholder="Chapter 7"
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-1.5 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#334155]">Late Submission Policy</label>
+              <label className="block text-xs font-medium text-[#3F3D39]">Late Submission Policy</label>
               <select
                 value={latePolicy}
                 onChange={(e) => setLatePolicy(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1.5 text-sm"
               >
                 <option value="ALLOW_FLAGGED">Allow Late (Flagged)</option>
                 <option value="REJECT">Reject After Deadline</option>
               </select>
             </div>
             <div className="sm:col-span-3">
-              <label className="block text-xs font-medium text-[#334155]">Instructions</label>
+              <label className="block text-xs font-medium text-[#3F3D39]">Instructions</label>
               <textarea
                 rows={2}
                 value={instructions}
                 onChange={(e) => setInstructions(e.target.value)}
                 placeholder="State grading rubric and submission format expectations..."
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-1.5 text-sm"
               />
             </div>
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+            className="rounded-lg bg-[#1B4332] px-4 py-2 text-xs font-medium text-white hover:bg-[#143326]"
           >
             Publish Assignment
           </button>
@@ -307,9 +307,9 @@ export default function AssignmentsListPage() {
           description="Create an assignment for your batch to begin tracking submissions and grading."
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
-          <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-            <thead className="bg-[#F8FAFC] text-xs uppercase text-[#475569]">
+        <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+          <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-sm">
+            <thead className="bg-[#FAF9F5] text-xs uppercase text-[#57534E]">
               <tr>
                 <th className="px-4 py-2.5">Assignment</th>
                 <th className="px-4 py-2.5">Batch &amp; Subject</th>
@@ -320,18 +320,18 @@ export default function AssignmentsListPage() {
                 <th className="px-4 py-2.5 text-right">Review</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="divide-y divide-[#E6E2D8]">
               {assignments.map((a) => (
-                <tr key={a.id} className="hover:bg-[#F8FAFC]">
+                <tr key={a.id} className="hover:bg-[#FAF9F5]">
                   <td className="px-4 py-3">
-                    <p className="font-medium text-[#0B1324]">{a.title}</p>
-                    <p className="text-xs text-[#64748B]">{a.chapter || a.late_policy}</p>
+                    <p className="font-medium text-[#171918]">{a.title}</p>
+                    <p className="text-xs text-[#78716C]">{a.chapter || a.late_policy}</p>
                   </td>
                   <td className="px-4 py-3 text-xs">
-                    <p className="font-medium text-[#0B1324]">{a.batch_name}</p>
-                    <p className="text-[#64748B]">{a.subject_name}</p>
+                    <p className="font-medium text-[#171918]">{a.batch_name}</p>
+                    <p className="text-[#78716C]">{a.subject_name}</p>
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-[#475569]">
+                  <td className="px-4 py-3 font-mono text-xs text-[#57534E]">
                     {new Date(a.due_at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                   </td>
                   <td className="px-4 py-3 text-right font-mono text-xs">{a.max_marks || "Unscored"}</td>
@@ -344,7 +344,7 @@ export default function AssignmentsListPage() {
                   <td className="px-4 py-3 text-right">
                     <Link
                       href={`/institute/assignments/${a.id}`}
-                      className="rounded-lg bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E293B]"
+                      className="rounded-lg bg-[#171918] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#262926]"
                     >
                       Grade Queue →
                     </Link>

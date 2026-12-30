@@ -120,7 +120,7 @@ export default function PlatformInstitutesPage() {
         action={
           <Link
             href="/platform/institutes/new"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white hover:bg-[#143326]"
           >
             <Plus className="h-4 w-4" />
             Onboard Institute
@@ -130,7 +130,7 @@ export default function PlatformInstitutesPage() {
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <div className="relative w-full flex-1 sm:min-w-[220px]">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64748B]" />
+          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#78716C]" />
           <input
             type="search"
             value={search}
@@ -140,7 +140,7 @@ export default function PlatformInstitutesPage() {
             }}
             placeholder="Search by institute name or slug..."
             aria-label="Search institutes"
-            className="w-full rounded-lg border border-[#CBD5E1] bg-white py-2 pl-9 pr-3 text-sm"
+            className="w-full rounded-lg border border-[#DDD8CC] bg-white py-2 pl-9 pr-3 text-sm"
           />
         </div>
         <select
@@ -150,7 +150,7 @@ export default function PlatformInstitutesPage() {
             setPage(1);
             setStatusFilter(e.target.value);
           }}
-          className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0B1324]"
+          className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm text-[#171918]"
         >
           <option value="">All Statuses</option>
           <option value="ACTIVE">Active</option>
@@ -170,17 +170,17 @@ export default function PlatformInstitutesPage() {
           action={
             <Link
               href="/platform/institutes/new"
-              className="rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+              className="rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white hover:bg-[#143326]"
             >
               Onboard First Institute
             </Link>
           }
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+        <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-              <thead className="bg-[#F1F5F9] text-xs font-medium uppercase tracking-wider text-[#475569]">
+            <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-sm">
+              <thead className="bg-[#EFECE4] text-xs font-medium uppercase tracking-wider text-[#57534E]">
                 <tr>
                   <th className="px-4 py-3">Institute</th>
                   <th className="px-4 py-3">Plan &amp; Quotas</th>
@@ -190,25 +190,25 @@ export default function PlatformInstitutesPage() {
                   <th className="px-4 py-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0]">
+              <tbody className="divide-y divide-[#E6E2D8]">
                 {rows.map((inst) => (
-                  <tr key={inst.id} className="hover:bg-[#F8FAFC]">
+                  <tr key={inst.id} className="hover:bg-[#FAF9F5]">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-[#0B1324]">{inst.name}</p>
-                      <p className="font-mono text-xs text-[#64748B]">
+                      <p className="font-medium text-[#171918]">{inst.name}</p>
+                      <p className="font-mono text-xs text-[#78716C]">
                         {inst.slug} &middot; {inst.timezone} &middot; {inst.currency}
                       </p>
                     </td>
                     <td className="px-4 py-3">
                       {inst.subscription ? (
                         <div>
-                          <p className="font-medium text-[#0B1324]">{inst.subscription.plan_name}</p>
-                          <p className="text-xs text-[#64748B] tabular-nums">
+                          <p className="font-medium text-[#171918]">{inst.subscription.plan_name}</p>
+                          <p className="text-xs text-[#78716C] tabular-nums">
                             Max {inst.subscription.max_students} students / {inst.subscription.max_staff} staff
                           </p>
                         </div>
                       ) : (
-                        <span className="text-xs text-[#64748B]">No plan</span>
+                        <span className="text-xs text-[#78716C]">No plan</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-right font-mono tabular-nums">
@@ -221,7 +221,7 @@ export default function PlatformInstitutesPage() {
                     <td className="px-4 py-3 text-right">
                       <Link
                         href={`/platform/institutes/${inst.id}`}
-                        className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0B1324] hover:border-[#0F766E] hover:text-[#0F766E]"
+                        className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#171918] hover:border-[#1B4332] hover:text-[#1B4332]"
                       >
                         Manage
                       </Link>
@@ -231,7 +231,7 @@ export default function PlatformInstitutesPage() {
               </tbody>
             </table>
           </div>
-          <div className="flex items-center justify-between border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#475569]">
+          <div className="flex items-center justify-between border-t border-[#E6E2D8] bg-[#FAF9F5] px-4 py-2.5 text-xs text-[#57534E]">
             <span className="tabular-nums">
               Total: {totalCount} institute(s) &middot; Page {page} of {totalPages}
             </span>
@@ -240,7 +240,7 @@ export default function PlatformInstitutesPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 disabled:opacity-50"
+                className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 disabled:opacity-50"
               >
                 Previous
               </button>
@@ -248,7 +248,7 @@ export default function PlatformInstitutesPage() {
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 disabled:opacity-50"
+                className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 disabled:opacity-50"
               >
                 Next
               </button>

@@ -318,7 +318,7 @@ function ClassroomAttendanceInner() {
         action={
           <Link
             href="/institute/attendance/staff"
-            className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+            className="rounded-lg border border-[#DDD8CC] bg-white px-3.5 py-2 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
           >
             Teacher Work Attendance
           </Link>
@@ -345,9 +345,9 @@ function ClassroomAttendanceInner() {
         />
       ) : (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
             <div className="flex flex-wrap items-center gap-3">
-              <label htmlFor="att-sess" className="text-xs font-semibold uppercase text-[#475569]">
+              <label htmlFor="att-sess" className="text-xs font-semibold uppercase text-[#57534E]">
                 Class Session
               </label>
               <select
@@ -358,7 +358,7 @@ function ClassroomAttendanceInner() {
                   setQrTokenInfo(null);
                   void loadRegister(e.target.value);
                 }}
-                className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
               >
                 {sessions.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -375,7 +375,7 @@ function ClassroomAttendanceInner() {
                     type="button"
                     disabled={busy}
                     onClick={handleRotateQr}
-                    className="rounded-lg border border-[#0F766E] bg-white px-3 py-1.5 text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
+                    className="rounded-lg border border-[#1B4332] bg-white px-3 py-1.5 text-xs font-medium text-[#1B4332] hover:bg-[#EEF5F1]"
                   >
                     Rotate 90s QR Token
                   </button>
@@ -383,7 +383,7 @@ function ClassroomAttendanceInner() {
                     type="button"
                     disabled={busy}
                     onClick={() => handleBulkMark("PRESENT")}
-                    className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#334155]"
+                    className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#3F3D39]"
                   >
                     Mark All Present
                   </button>
@@ -391,7 +391,7 @@ function ClassroomAttendanceInner() {
                     type="button"
                     disabled={busy}
                     onClick={handleSaveDraft}
-                    className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0B1324]"
+                    className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#171918]"
                   >
                     Save Draft
                   </button>
@@ -399,7 +399,7 @@ function ClassroomAttendanceInner() {
                     type="button"
                     disabled={busy}
                     onClick={handleFinalize}
-                    className="rounded-lg bg-[#0F766E] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#115E59]"
+                    className="rounded-lg bg-[#1B4332] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#143326]"
                   >
                     Finalize Register
                   </button>
@@ -414,7 +414,7 @@ function ClassroomAttendanceInner() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-[#1E3A8A]">
                   Active Rotating Session Check-In Token (Zero PII Embedded)
                 </p>
-                <p className="mt-1 font-mono text-sm font-semibold text-[#0B1324] break-all">
+                <p className="mt-1 font-mono text-sm font-semibold text-[#171918] break-all">
                   {qrTokenInfo.token}
                 </p>
                 <p className="mt-0.5 text-xs text-[#1E40AF]">
@@ -434,25 +434,25 @@ function ClassroomAttendanceInner() {
           {registerData ? (
             <>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
-                  <p className="text-[11px] uppercase text-[#64748B]">Present</p>
+                <div className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
+                  <p className="text-[11px] uppercase text-[#78716C]">Present</p>
                   <p className="font-mono text-xl font-semibold text-[#166534]">{registerData.summary.present}</p>
                 </div>
-                <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
-                  <p className="text-[11px] uppercase text-[#64748B]">Late</p>
+                <div className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
+                  <p className="text-[11px] uppercase text-[#78716C]">Late</p>
                   <p className="font-mono text-xl font-semibold text-[#92400E]">{registerData.summary.late}</p>
                 </div>
-                <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
-                  <p className="text-[11px] uppercase text-[#64748B]">Absent</p>
+                <div className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
+                  <p className="text-[11px] uppercase text-[#78716C]">Absent</p>
                   <p className="font-mono text-xl font-semibold text-[#991B1B]">{registerData.summary.absent}</p>
                 </div>
-                <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
-                  <p className="text-[11px] uppercase text-[#64748B]">Unmarked</p>
-                  <p className="font-mono text-xl font-semibold text-[#475569]">{registerData.summary.unmarked}</p>
+                <div className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
+                  <p className="text-[11px] uppercase text-[#78716C]">Unmarked</p>
+                  <p className="font-mono text-xl font-semibold text-[#57534E]">{registerData.summary.unmarked}</p>
                 </div>
-                <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
-                  <p className="text-[11px] uppercase text-[#64748B]">Attendance %</p>
-                  <p className="font-mono text-xl font-semibold text-[#0B1324]">
+                <div className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
+                  <p className="text-[11px] uppercase text-[#78716C]">Attendance %</p>
+                  <p className="font-mono text-xl font-semibold text-[#171918]">
                     {registerData.summary.attendance_percentage !== null &&
                     registerData.summary.attendance_percentage !== undefined
                       ? `${registerData.summary.attendance_percentage}%`
@@ -461,9 +461,9 @@ function ClassroomAttendanceInner() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
-                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-                  <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
+              <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+                <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-sm">
+                  <thead className="bg-[#EFECE4] text-xs uppercase text-[#57534E]">
                     <tr>
                       <th className="px-4 py-3">Admission #</th>
                       <th className="px-4 py-3">Student</th>
@@ -472,24 +472,24 @@ function ClassroomAttendanceInner() {
                       <th className="px-4 py-3 text-right">Marking / Correction</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]">
+                  <tbody className="divide-y divide-[#E6E2D8]">
                     {registerData.records.map((rec) => {
                       const current = draftMarks[rec.enrollment] || rec.status;
                       return (
                         <tr key={rec.id}>
-                          <td className="px-4 py-3 font-mono text-xs text-[#475569]">{rec.admission_number}</td>
-                          <td className="px-4 py-3 font-medium text-[#0B1324]">{rec.student_name}</td>
+                          <td className="px-4 py-3 font-mono text-xs text-[#57534E]">{rec.admission_number}</td>
+                          <td className="px-4 py-3 font-medium text-[#171918]">{rec.student_name}</td>
                           <td className="px-4 py-3 text-xs">
                             {rec.qr_checked_in ? (
                               <StatusBadge label="QR EVIDENCE" variant="info" />
                             ) : (
-                              <span className="text-[#94A3B8]">None</span>
+                              <span className="text-[#A8A29E]">None</span>
                             )}
                           </td>
                           <td className="px-4 py-3"><StatusBadge label={current} /></td>
                           <td className="px-4 py-3 text-right">
                             {!isFinalized ? (
-                              <div className="inline-flex rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-0.5">
+                              <div className="inline-flex rounded-lg border border-[#DDD8CC] bg-[#FAF9F5] p-0.5">
                                 {STATUSES.map((st) => (
                                   <button
                                     key={st}
@@ -499,8 +499,8 @@ function ClassroomAttendanceInner() {
                                     }
                                     className={`rounded px-2 py-1 text-[11px] font-medium transition-colors ${
                                       current === st
-                                        ? "bg-[#0F766E] text-white"
-                                        : "text-[#475569] hover:text-[#0B1324]"
+                                        ? "bg-[#1B4332] text-white"
+                                        : "text-[#57534E] hover:text-[#171918]"
                                     }`}
                                   >
                                     {st.slice(0, 1) + st.slice(1).toLowerCase()}
@@ -511,7 +511,7 @@ function ClassroomAttendanceInner() {
                               <button
                                 type="button"
                                 onClick={() => setCorrRecordId(rec.id)}
-                                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E]"
+                                className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 text-xs font-medium text-[#1B4332]"
                               >
                                 Request Correction
                               </button>
@@ -533,7 +533,7 @@ function ClassroomAttendanceInner() {
                 <select
                   value={corrStatus}
                   onChange={(e) => setCorrStatus(e.target.value)}
-                  className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
                 >
                   {STATUSES.map((s) => (
                     <option key={s} value={s}>{s}</option>
@@ -544,17 +544,17 @@ function ClassroomAttendanceInner() {
                   value={corrReason}
                   onChange={(e) => setCorrReason(e.target.value)}
                   placeholder="Reason for correction..."
-                  className="sm:col-span-2 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="sm:col-span-2 rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
                 />
               </div>
               <div className="flex gap-2">
-                <button type="submit" disabled={busy} className="rounded bg-[#0F766E] px-3 py-1.5 text-xs font-medium text-white">
+                <button type="submit" disabled={busy} className="rounded bg-[#1B4332] px-3 py-1.5 text-xs font-medium text-white">
                   Submit Request
                 </button>
                 <button
                   type="button"
                   onClick={() => setCorrRecordId("")}
-                  className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs text-[#334155]"
+                  className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs text-[#3F3D39]"
                 >
                   Cancel
                 </button>
@@ -563,11 +563,11 @@ function ClassroomAttendanceInner() {
           ) : null}
 
           {corrections.length > 0 ? (
-            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-              <h2 className="text-sm font-semibold text-[#0B1324]">Audited Attendance Corrections Queue</h2>
+            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+              <h2 className="text-sm font-semibold text-[#171918]">Audited Attendance Corrections Queue</h2>
               <div className="overflow-x-auto ed-scrollbar">
-                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
-                  <thead className="bg-[#F8FAFC] text-[#475569]">
+                <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
+                  <thead className="bg-[#FAF9F5] text-[#57534E]">
                     <tr>
                       <th className="px-3 py-2">Student</th>
                       <th className="px-3 py-2">Change</th>
@@ -576,12 +576,12 @@ function ClassroomAttendanceInner() {
                       <th className="px-3 py-2 text-right">Review</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]">
+                  <tbody className="divide-y divide-[#E6E2D8]">
                     {corrections.map((c) => (
                       <tr key={c.id}>
-                        <td className="px-3 py-2 font-medium text-[#0B1324]">{c.student_name}</td>
+                        <td className="px-3 py-2 font-medium text-[#171918]">{c.student_name}</td>
                         <td className="px-3 py-2 font-mono">{c.original_status} → {c.proposed_status}</td>
-                        <td className="px-3 py-2 text-[#475569]">{c.reason}</td>
+                        <td className="px-3 py-2 text-[#57534E]">{c.reason}</td>
                         <td className="px-3 py-2"><StatusBadge label={c.review_status} /></td>
                         <td className="px-3 py-2 text-right">
                           {c.review_status === "PENDING" && hasPermission("attendance.correction.approve") ? (
@@ -590,7 +590,7 @@ function ClassroomAttendanceInner() {
                                 type="button"
                                 disabled={busy}
                                 onClick={() => handleReviewCorrection(c.id, true)}
-                                className="rounded bg-[#0F766E] px-2 py-1 text-[11px] font-medium text-white"
+                                className="rounded bg-[#1B4332] px-2 py-1 text-[11px] font-medium text-white"
                               >
                                 Approve
                               </button>
@@ -604,7 +604,7 @@ function ClassroomAttendanceInner() {
                               </button>
                             </div>
                           ) : (
-                            <span className="text-[#64748B]">{c.reviewed_by_email || "Pending"}</span>
+                            <span className="text-[#78716C]">{c.reviewed_by_email || "Pending"}</span>
                           )}
                         </td>
                       </tr>

@@ -27,9 +27,9 @@ function DeepLinkGuardLayer({ children }: { children: React.ReactNode }) {
 export default function RootLayout() {
   return (
     <MobileAuthProvider>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <DeepLinkGuardLayer>
-        <Stack screenOptions={{ headerShown: false }} />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#F6F5F0" } }} />
       </DeepLinkGuardLayer>
     </MobileAuthProvider>
   );

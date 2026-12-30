@@ -92,53 +92,53 @@ export default function StudentExamInstructionsPage() {
         <LoadingSkeleton rows={5} />
       ) : (
         <div className="mx-auto max-w-3xl space-y-5">
-          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E2D8] pb-3">
               <div>
-                <p className="text-xs font-medium text-[#64748B]">
+                <p className="text-xs font-medium text-[#78716C]">
                   {exam.course_name} · {exam.subject_name}
                 </p>
-                <h2 className="text-lg font-semibold text-[#0B1324]">{exam.title}</h2>
+                <h2 className="text-lg font-semibold text-[#171918]">{exam.title}</h2>
               </div>
               <StatusBadge label={exam.derived_window_state} />
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3 text-xs">
-              <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
-                <p className="text-[#64748B]">Effective Duration</p>
-                <p className="mt-0.5 font-mono text-base font-semibold text-[#0B1324]">
+              <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
+                <p className="text-[#78716C]">Effective Duration</p>
+                <p className="mt-0.5 font-mono text-base font-semibold text-[#171918]">
                   {exam.duration_minutes + exam.accommodation_extra_minutes} min
                 </p>
                 {exam.accommodation_extra_minutes > 0 ? (
-                  <p className="text-[11px] font-medium text-[#0F766E]">
+                  <p className="text-[11px] font-medium text-[#1B4332]">
                     Includes +{exam.accommodation_extra_minutes}m approved accommodation
                   </p>
                 ) : null}
               </div>
-              <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
-                <p className="text-[#64748B]">Questions &amp; Marks</p>
-                <p className="mt-0.5 font-mono text-base font-semibold text-[#0B1324]">
+              <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
+                <p className="text-[#78716C]">Questions &amp; Marks</p>
+                <p className="mt-0.5 font-mono text-base font-semibold text-[#171918]">
                   {exam.question_count} Qs · {exam.max_marks} marks
                 </p>
-                <p className="text-[11px] text-[#64748B]">Passing: {exam.passing_marks} marks</p>
+                <p className="text-[11px] text-[#78716C]">Passing: {exam.passing_marks} marks</p>
               </div>
-              <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
-                <p className="text-[#64748B]">Negative Marking &amp; Attempts</p>
-                <p className="mt-0.5 font-mono text-sm font-semibold text-[#0B1324]">
+              <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
+                <p className="text-[#78716C]">Negative Marking &amp; Attempts</p>
+                <p className="mt-0.5 font-mono text-sm font-semibold text-[#171918]">
                   {exam.negative_marking_enabled ? "Negative marking ON" : "No negative marking"}
                 </p>
-                <p className="text-[11px] text-[#64748B]">
+                <p className="text-[11px] text-[#78716C]">
                   Used {exam.student_attempts_used} of {exam.max_attempts} attempt(s)
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2 text-sm text-[#334155]">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
+            <div className="space-y-2 text-sm text-[#3F3D39]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
                 Examination Rules &amp; Integrity Disclosure
               </h3>
               <p>{exam.instructions || "Answer every question carefully within the allotted time."}</p>
-              <ul className="list-disc space-y-1 pl-5 text-xs text-[#475569]">
+              <ul className="list-disc space-y-1 pl-5 text-xs text-[#57534E]">
                 <li>The server clock is the sole authority for start time and submission deadlines.</li>
                 <li>Your answers autosave incrementally and survive temporary connection drops before the deadline.</li>
                 <li>
@@ -149,8 +149,8 @@ export default function StudentExamInstructionsPage() {
               </ul>
             </div>
 
-            <div className="border-t border-[#E2E8F0] pt-4 space-y-3">
-              <label className="flex items-start gap-2.5 text-xs font-medium text-[#0B1324]">
+            <div className="border-t border-[#E6E2D8] pt-4 space-y-3">
+              <label className="flex items-start gap-2.5 text-xs font-medium text-[#171918]">
                 <input
                   type="checkbox"
                   checked={confirmed}
@@ -164,7 +164,7 @@ export default function StudentExamInstructionsPage() {
                 type="button"
                 disabled={!confirmed || starting}
                 onClick={handleStart}
-                className="rounded-lg bg-[#0F766E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-50"
+                className="rounded-lg bg-[#1B4332] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#143326] disabled:opacity-50"
               >
                 {starting
                   ? "Starting Server-Timed Attempt..."

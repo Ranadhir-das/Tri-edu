@@ -209,7 +209,7 @@ export default function AdmissionsEnquiriesPage() {
         action={
           <Link
             href="/institute/students"
-            className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+            className="rounded-lg border border-[#DDD8CC] bg-white px-3.5 py-2 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
           >
             View Student Directory
           </Link>
@@ -236,13 +236,13 @@ export default function AdmissionsEnquiriesPage() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search student, guardian, course, phone..."
               aria-label="Search enquiries"
-              className="w-full max-w-xs rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+              className="w-full max-w-xs rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
             />
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter enquiry status"
-              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+              className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
             >
               <option value="">All Stages</option>
               <option value="NEW">New</option>
@@ -263,10 +263,10 @@ export default function AdmissionsEnquiriesPage() {
               description="Log a walk-in, phone, or referral enquiry on the right to start tracking conversions."
             />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
-                  <thead className="bg-[#F1F5F9] uppercase text-[#475569]">
+                <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
+                  <thead className="bg-[#EFECE4] uppercase text-[#57534E]">
                     <tr>
                       <th className="px-3 py-2.5">Prospect &amp; Course</th>
                       <th className="px-2.5 py-2.5">Branch</th>
@@ -274,18 +274,18 @@ export default function AdmissionsEnquiriesPage() {
                       <th className="px-3 py-2.5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]">
+                  <tbody className="divide-y divide-[#E6E2D8]">
                     {rows.map((enq) => (
                       <tr key={enq.id}>
                         <td className="px-3 py-2.5">
-                          <p className="text-sm font-medium text-[#0B1324]">{enq.student_name}</p>
-                          <p className="text-xs text-[#64748B]">
+                          <p className="text-sm font-medium text-[#171918]">{enq.student_name}</p>
+                          <p className="text-xs text-[#78716C]">
                             {enq.interested_course_name || "General"}
                             {enq.next_follow_up_date ? ` · FU: ${enq.next_follow_up_date}` : ""}
                           </p>
                         </td>
-                        <td className="px-2.5 py-2.5 whitespace-nowrap text-xs text-[#475569]">
-                          <p className="font-mono font-medium text-[#0B1324]">{enq.interested_branch_code}</p>
+                        <td className="px-2.5 py-2.5 whitespace-nowrap text-xs text-[#57534E]">
+                          <p className="font-mono font-medium text-[#171918]">{enq.interested_branch_code}</p>
                           <p className="text-[11px]">{enq.source.replaceAll("_", " ")}</p>
                         </td>
                         <td className="px-2.5 py-2.5 whitespace-nowrap">
@@ -296,7 +296,7 @@ export default function AdmissionsEnquiriesPage() {
                             {enq.status === "CONVERTED" && enq.converted_student_id ? (
                               <Link
                                 href={`/institute/students/${enq.converted_student_id}`}
-                                className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E] hover:border-[#0F766E]"
+                                className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 text-xs font-medium text-[#1B4332] hover:border-[#1B4332]"
                               >
                                 Student
                               </Link>
@@ -307,7 +307,7 @@ export default function AdmissionsEnquiriesPage() {
                                     type="button"
                                     disabled={busy}
                                     onClick={() => handleAdvanceStatus(enq, "INTERESTED")}
-                                    className="rounded-lg border border-[#CBD5E1] bg-white px-2 py-1 text-xs font-medium text-[#334155]"
+                                    className="rounded-lg border border-[#DDD8CC] bg-white px-2 py-1 text-xs font-medium text-[#3F3D39]"
                                   >
                                     Interested
                                   </button>
@@ -316,7 +316,7 @@ export default function AdmissionsEnquiriesPage() {
                                   type="button"
                                   disabled={busy}
                                   onClick={() => handleConvert(enq)}
-                                  className="rounded bg-[#0F766E] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#115E59]"
+                                  className="rounded bg-[#1B4332] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#143326]"
                                 >
                                   Convert
                                 </button>
@@ -334,15 +334,15 @@ export default function AdmissionsEnquiriesPage() {
         </div>
 
         {hasPermission("admissions.manage") ? (
-          <form onSubmit={handleCreate} className="h-fit rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-[#0B1324]">Log New Enquiry</h2>
+          <form onSubmit={handleCreate} className="h-fit rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#171918]">Log New Enquiry</h2>
             <div>
-              <label htmlFor="enq-branch" className="block text-xs font-medium text-[#475569]">Branch *</label>
+              <label htmlFor="enq-branch" className="block text-xs font-medium text-[#57534E]">Branch *</label>
               <select
                 id="enq-branch"
                 value={branchId}
                 onChange={(e) => setBranchId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
               >
                 {branches.map((b) => (
                   <option key={b.id} value={b.id}>{b.name} ({b.code})</option>
@@ -350,78 +350,78 @@ export default function AdmissionsEnquiriesPage() {
               </select>
             </div>
             <div>
-              <label htmlFor="enq-name" className="block text-xs font-medium text-[#475569]">Student Name *</label>
+              <label htmlFor="enq-name" className="block text-xs font-medium text-[#57534E]">Student Name *</label>
               <input
                 id="enq-name"
                 required
                 value={studentName}
                 onChange={(e) => setStudentName(e.target.value)}
                 placeholder="Ananya Sharma"
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label htmlFor="enq-email" className="block text-xs font-medium text-[#475569]">Student Email</label>
+                <label htmlFor="enq-email" className="block text-xs font-medium text-[#57534E]">Student Email</label>
                 <input
                   id="enq-email"
                   type="email"
                   value={studentEmail}
                   onChange={(e) => setStudentEmail(e.target.value)}
                   placeholder="student@mail.org"
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label htmlFor="enq-phone" className="block text-xs font-medium text-[#475569]">Phone</label>
+                <label htmlFor="enq-phone" className="block text-xs font-medium text-[#57534E]">Phone</label>
                 <input
                   id="enq-phone"
                   value={studentPhone}
                   onChange={(e) => setStudentPhone(e.target.value)}
                   placeholder="+91..."
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
                 />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label htmlFor="enq-gname" className="block text-xs font-medium text-[#475569]">Guardian Name</label>
+                <label htmlFor="enq-gname" className="block text-xs font-medium text-[#57534E]">Guardian Name</label>
                 <input
                   id="enq-gname"
                   value={guardianName}
                   onChange={(e) => setGuardianName(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label htmlFor="enq-gemail" className="block text-xs font-medium text-[#475569]">Guardian Email</label>
+                <label htmlFor="enq-gemail" className="block text-xs font-medium text-[#57534E]">Guardian Email</label>
                 <input
                   id="enq-gemail"
                   type="email"
                   value={guardianEmail}
                   onChange={(e) => setGuardianEmail(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
                 />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label htmlFor="enq-course" className="block text-xs font-medium text-[#475569]">Interested Course</label>
+                <label htmlFor="enq-course" className="block text-xs font-medium text-[#57534E]">Interested Course</label>
                 <input
                   id="enq-course"
                   value={courseName}
                   onChange={(e) => setCourseName(e.target.value)}
                   placeholder="JEE Main 2026"
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label htmlFor="enq-source" className="block text-xs font-medium text-[#475569]">Source</label>
+                <label htmlFor="enq-source" className="block text-xs font-medium text-[#57534E]">Source</label>
                 <select
                   id="enq-source"
                   value={source}
                   onChange={(e) => setSource(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
                 >
                   <option value="WALK_IN">Walk-In</option>
                   <option value="PHONE">Phone</option>
@@ -432,29 +432,29 @@ export default function AdmissionsEnquiriesPage() {
               </div>
             </div>
             <div>
-              <label htmlFor="enq-fu" className="block text-xs font-medium text-[#475569]">Next Follow-Up Date</label>
+              <label htmlFor="enq-fu" className="block text-xs font-medium text-[#57534E]">Next Follow-Up Date</label>
               <input
                 id="enq-fu"
                 type="date"
                 value={followUp}
                 onChange={(e) => setFollowUp(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="enq-notes" className="block text-xs font-medium text-[#475569]">Notes</label>
+              <label htmlFor="enq-notes" className="block text-xs font-medium text-[#57534E]">Notes</label>
               <textarea
                 id="enq-notes"
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
               />
             </div>
             <button
               type="submit"
               disabled={busy || !branchId}
-              className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white hover:bg-[#143326] disabled:opacity-60"
             >
               {busy ? "Saving..." : "Create Enquiry"}
             </button>

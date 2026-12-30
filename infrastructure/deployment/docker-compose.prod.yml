@@ -88,6 +88,20 @@ services:
       start_period: 120s
       retries: 10
 
+  livekit:
+    image: livekit/livekit-server:latest
+    restart: unless-stopped
+    mem_limit: 512m
+    command: ["--config", "/etc/livekit.yaml"]
+    volumes:
+      - ./livekit/livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "127.0.0.1:7880:7880/tcp"
+      - "7881:7881/tcp"
+      - "50000-50100:50000-50100/udp"
+    networks:
+      - tri_edu_net
+
   migrate:
     build:
       context: ../..

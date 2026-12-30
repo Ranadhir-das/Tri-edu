@@ -248,6 +248,61 @@ export interface MobileLiveJoinGrant {
   expires_at: string;
 }
 
+export interface MobileLiveChatMessage {
+  id: string;
+  sender_name: string;
+  sender_role: string;
+  body: string;
+  is_deleted: boolean;
+  created_at: string;
+}
+
+export interface MobileLiveRoomDetail {
+  room: MobileLiveRoom;
+  chat_messages: MobileLiveChatMessage[];
+  active_hands: Array<{
+    id: string;
+    student_name: string;
+    note: string;
+    status: string;
+    raised_at: string;
+  }>;
+}
+
+export interface MobileAttemptQuestion {
+  index: number;
+  version_item_id: string;
+  question_type: string;
+  prompt_text: string;
+  marks: string;
+  negative_marks: string;
+  multi_select_rule: string | null;
+  options: Array<{ id: string; text: string }>;
+  saved_answer: {
+    selected_option_ids: string[];
+    numeric_answer_text: string;
+    descriptive_answer_text: string;
+    marked_for_review: boolean;
+    client_seq: number;
+  };
+}
+
+export interface MobileAttemptPayload {
+  id: string;
+  exam_id: string;
+  exam_title: string;
+  instructions: string;
+  attempt_number: number;
+  status: string;
+  attempt_version: number;
+  effective_duration_minutes: number;
+  accommodation_extra_minutes: number;
+  remaining_seconds: number;
+  submitted_at: string | null;
+  max_marks: string;
+  questions: MobileAttemptQuestion[];
+}
+
 export class MobileApiError extends Error {
   constructor(
     message: string,
@@ -621,10 +676,17 @@ export class MobileApiClient {
     return res.data;
   }
 
-  async startOrResumeAttempt(examId: string): Promise<Record<string, unknown>> {
-    const res = await this.request<{ data: Record<string, unknown> }>(
+  async startOrResumeAttempt(examId: string): Promise<MobileAttemptPayload> {
+    const res = await this.request<{ data: MobileAttemptPayload }>(
       `/institutes/current/assessments/exams/${examId}/start`,
       { method: "POST" },
+    );
+    return res.data;
+  }
+
+  async getAttemptDetail(attemptId: string): Promise<MobileAttemptPayload> {
+    const res = await this.request<{ data: MobileAttemptPayload }>(
+      `/institutes/current/assessments/attempts/${attemptId}`,
     );
     return res.data;
   }
@@ -682,6 +744,21 @@ export class MobileApiClient {
   async getLiveRooms(): Promise<{ livekit_mode: string; rooms: MobileLiveRoom[] }> {
     const res = await this.request<{ data: { livekit_mode: string; rooms: MobileLiveRoom[] } }>(
       "/institutes/current/live-classes/rooms",
+    );
+    return res.data;
+  }
+
+  async getLiveRoomDetail(roomId: string): Promise<MobileLiveRoomDetail> {
+    const res = await this.request<{ data: MobileLiveRoomDetail }>(
+      `/institutes/current/live-classes/rooms/${roomId}`,
+    );
+    return res.data;
+  }
+
+  async sendLiveChatMessage(roomId: string, body: string): Promise<MobileLiveChatMessage> {
+    const res = await this.request<{ data: MobileLiveChatMessage }>(
+      `/institutes/current/live-classes/rooms/${roomId}/chat`,
+      { method: "POST", body: { body } },
     );
     return res.data;
   }

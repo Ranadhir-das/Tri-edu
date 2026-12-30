@@ -35,6 +35,8 @@ if [ ! -f "$ENV_FILE" ]; then
   PG_APP_PW="$(openssl rand -hex 24)"
   VALKEY_PW="$(openssl rand -hex 24)"
   MINIO_PW="$(openssl rand -hex 24)"
+  LK_API_KEY="lk_triedu_$(openssl rand -hex 8)"
+  LK_API_SECRET="$(openssl rand -hex 24)"
   cat > "$ENV_FILE" <<EOF
 DJANGO_ENV=production
 DJANGO_SETTINGS_MODULE=config.settings.production
@@ -72,12 +74,13 @@ CLAMAV_HOST=clamav
 CLAMAV_PORT=3310
 FILE_UPLOAD_MAX_BYTES=26214400
 
-LIVEKIT_ENABLED=false
+LIVEKIT_ENABLED=true
 LIVEKIT_MODE=livekit_server
-LIVEKIT_URL=https://live.${DOMAIN}
-LIVEKIT_PUBLIC_WS_URL=wss://live.${DOMAIN}
-LIVEKIT_API_KEY=disabled_until_livekit_sfu_provisioned
-LIVEKIT_API_SECRET=disabled_until_livekit_sfu_provisioned_min_32_chars
+LIVEKIT_URL=http://livekit:7880
+LIVEKIT_PUBLIC_WS_URL=wss://${DOMAIN}/livekit
+LIVEKIT_API_KEY=${LK_API_KEY}
+LIVEKIT_API_SECRET=${LK_API_SECRET}
+VPS_PUBLIC_IP=31.97.235.2
 EOF
   chmod 600 "$ENV_FILE"
   echo "  -> Generated fresh 600-permission .env.production with cryptographic secrets."
@@ -94,8 +97,32 @@ fi
 echo "[4/7] Building Tri - Edu Docker images (backend + web)..."
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" build
 
-echo "[5/7] Starting data & security services (PostgreSQL 18, Valkey 8, SeaweedFS S3, ClamAV)..."
-docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d postgres valkey s3 clamav
+echo "[5/7] Generating LiveKit SFU config & starting data/media services..."
+mkdir -p "$DEPLOY_DIR/livekit" "$APP_DIR/downloads"
+set -a; source "$ENV_FILE"; set +a
+cat > "$DEPLOY_DIR/livekit/livekit.yaml" <<LKEOF
+port: 7880
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50100
+  use_external_ip: false
+  node_ip: ${VPS_PUBLIC_IP:-31.97.235.2}
+keys:
+  ${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}
+webhook:
+  api_key: ${LIVEKIT_API_KEY}
+  urls:
+    - https://${DOMAIN}/api/v1/webhooks/livekit
+logging:
+  level: info
+LKEOF
+chmod 600 "$DEPLOY_DIR/livekit/livekit.yaml"
+if command -v ufw >/dev/null 2>&1; then
+  ufw allow 7881/tcp >/dev/null 2>&1 || true
+  ufw allow 50000:50100/udp >/dev/null 2>&1 || true
+fi
+docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d postgres valkey s3 clamav livekit
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" --profile ops run --rm s3-init
 
 echo "[6/7] Running Django migrations under edtech_migrator role..."

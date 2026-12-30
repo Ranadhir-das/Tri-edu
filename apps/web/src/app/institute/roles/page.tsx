@@ -127,21 +127,21 @@ export default function InstituteRolesPage() {
           {loading ? (
             <LoadingSkeleton rows={6} />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
-              <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-                <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
+            <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+              <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-sm">
+                <thead className="bg-[#EFECE4] text-xs uppercase text-[#57534E]">
                   <tr>
                     <th className="px-4 py-3">Role</th>
                     <th className="px-4 py-3">Type</th>
                     <th className="px-4 py-3 text-right">Permissions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0]">
+                <tbody className="divide-y divide-[#E6E2D8]">
                   {roles.map((r) => (
                     <tr key={r.id}>
                       <td className="px-4 py-3">
-                        <p className="font-medium text-[#0B1324]">{r.name}</p>
-                        <p className="font-mono text-xs text-[#64748B]">{r.code}</p>
+                        <p className="font-medium text-[#171918]">{r.name}</p>
+                        <p className="font-mono text-xs text-[#78716C]">{r.code}</p>
                       </td>
                       <td className="px-4 py-3">
                         <StatusBadge
@@ -161,9 +161,9 @@ export default function InstituteRolesPage() {
         </div>
 
         {hasPermission("tenancy.role.manage") ? (
-          <form onSubmit={handleCreateRole} className="h-fit rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-[#0B1324]">Create Custom Least-Privilege Role</h2>
-            <p className="text-xs text-[#64748B]">
+          <form onSubmit={handleCreateRole} className="h-fit rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#171918]">Create Custom Least-Privilege Role</h2>
+            <p className="text-xs text-[#78716C]">
               Only delegatable institute permissions that you currently possess are selectable.
             </p>
             <input
@@ -172,7 +172,7 @@ export default function InstituteRolesPage() {
               placeholder="Role code (e.g. DESK_COORDINATOR)"
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+              className="w-full rounded-lg border border-[#DDD8CC] px-3 py-2 font-mono text-sm"
             />
             <input
               type="text"
@@ -180,11 +180,11 @@ export default function InstituteRolesPage() {
               placeholder="Role name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
             />
-            <div className="max-h-60 space-y-1.5 overflow-y-auto rounded-lg border border-[#E2E8F0] p-2.5">
+            <div className="max-h-60 space-y-1.5 overflow-y-auto rounded-lg border border-[#E6E2D8] p-2.5">
               {perms.map((p) => (
-                <label key={p.codename} className="flex items-start gap-2 text-xs text-[#334155]">
+                <label key={p.codename} className="flex items-start gap-2 text-xs text-[#3F3D39]">
                   <input
                     type="checkbox"
                     checked={selectedPerms.includes(p.codename)}
@@ -196,15 +196,15 @@ export default function InstituteRolesPage() {
                     className="mt-0.5"
                   />
                   <span>
-                    <span className="font-mono font-medium text-[#0B1324]">{p.codename}</span>
-                    <span className="block text-[11px] text-[#64748B]">{p.description}</span>
+                    <span className="font-mono font-medium text-[#171918]">{p.codename}</span>
+                    <span className="block text-[11px] text-[#78716C]">{p.description}</span>
                   </span>
                 </label>
               ))}
             </div>
             <button
               type="submit"
-              className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+              className="w-full rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white hover:bg-[#143326]"
             >
               Create Custom Role
             </button>

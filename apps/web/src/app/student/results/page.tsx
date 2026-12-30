@@ -73,30 +73,30 @@ export default function StudentResultsAndProgressPage() {
       ) : (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
-              <p className="text-xs text-[#64748B]">Published Mean Score</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-[#0F766E]">
+            <div className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+              <p className="text-xs text-[#78716C]">Published Mean Score</p>
+              <p className="mt-1 font-mono text-2xl font-semibold text-[#1B4332]">
                 {progress.average_percentage !== null ? `${progress.average_percentage}%` : "—"}
               </p>
-              <p className="mt-0.5 text-xs text-[#64748B]">
+              <p className="mt-0.5 text-xs text-[#78716C]">
                 Across {progress.assessment_count} scored published exam(s)
               </p>
             </div>
-            <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
-              <p className="text-xs text-[#64748B]">Homework Completion</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-[#0B1324]">
+            <div className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+              <p className="text-xs text-[#78716C]">Homework Completion</p>
+              <p className="mt-1 font-mono text-2xl font-semibold text-[#171918]">
                 {progress.homework_summary.submitted} / {progress.homework_summary.total}
               </p>
-              <p className="mt-0.5 text-xs text-[#64748B]">
+              <p className="mt-0.5 text-xs text-[#78716C]">
                 {progress.homework_summary.graded} graded with published feedback
               </p>
             </div>
-            <div className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
-              <p className="text-xs text-[#64748B]">Subjects Evaluated</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-[#0B1324]">
+            <div className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+              <p className="text-xs text-[#78716C]">Subjects Evaluated</p>
+              <p className="mt-1 font-mono text-2xl font-semibold text-[#171918]">
                 {progress.subject_performance.length}
               </p>
-              <p className="mt-0.5 text-xs text-[#64748B]">
+              <p className="mt-0.5 text-xs text-[#78716C]">
                 {progress.subject_performance.map((s) => `${s.subject_name}: ${s.average_percentage}%`).join(" · ") || "None yet"}
               </p>
             </div>
@@ -108,9 +108,9 @@ export default function StudentResultsAndProgressPage() {
               description="Draft grading remains hidden until an authorized institute reviewer publishes results."
             />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
-              <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-                <thead className="bg-[#F8FAFC] text-xs uppercase text-[#475569]">
+            <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+              <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-sm">
+                <thead className="bg-[#FAF9F5] text-xs uppercase text-[#57534E]">
                   <tr>
                     <th className="px-4 py-2.5">Examination</th>
                     <th className="px-4 py-2.5">Subject</th>
@@ -119,21 +119,21 @@ export default function StudentResultsAndProgressPage() {
                     <th className="px-4 py-2.5 text-right">Detail</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0]">
+                <tbody className="divide-y divide-[#E6E2D8]">
                   {progress.published_results.map((r) => (
                     <tr key={r.id}>
                       <td className="px-4 py-3">
-                        <p className="font-medium text-[#0B1324]">{r.exam_title}</p>
+                        <p className="font-medium text-[#171918]">{r.exam_title}</p>
                         {r.revision_count > 0 ? (
                           <span className="text-[11px] font-medium text-[#92400E]">
                             Amended ({r.revision_count} audited revision)
                           </span>
                         ) : null}
                       </td>
-                      <td className="px-4 py-3 text-xs text-[#475569]">{r.subject_name}</td>
+                      <td className="px-4 py-3 text-xs text-[#57534E]">{r.subject_name}</td>
                       <td className="px-4 py-3 text-right font-mono text-xs">
                         {r.obtained_marks !== null ? `${r.obtained_marks}/${r.max_marks} (${r.percentage}%)` : "—"}{" "}
-                        <strong className="text-[#0F766E]">{r.grade_label}</strong>
+                        <strong className="text-[#1B4332]">{r.grade_label}</strong>
                       </td>
                       <td className="px-4 py-3">
                         <StatusBadge label={r.outcome} />
@@ -141,7 +141,7 @@ export default function StudentResultsAndProgressPage() {
                       <td className="px-4 py-3 text-right">
                         <Link
                           href={`/student/results/${r.id}`}
-                          className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+                          className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
                         >
                           View Breakdown →
                         </Link>

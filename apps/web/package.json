@@ -14,6 +14,7 @@
   "dependencies": {
     "@edtech/api-client": "workspace:*",
     "@edtech/design-tokens": "workspace:*",
+    "livekit-client": "^2.26.3",
     "lucide-react": "1.96.0",
     "next": "16.5.3",
     "react": "19.3.1",

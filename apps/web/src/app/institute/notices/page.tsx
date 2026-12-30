@@ -257,7 +257,7 @@ export default function NoticesAndNotificationsPage() {
               type="button"
               disabled={busy}
               onClick={handleProcessOutbox}
-              className="rounded-lg border border-[#0F766E] bg-white px-3.5 py-2 text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
+              className="rounded-lg border border-[#1B4332] bg-white px-3.5 py-2 text-xs font-medium text-[#1B4332] hover:bg-[#EEF5F1]"
             >
               Process Pending Outbox
             </button>
@@ -282,9 +282,9 @@ export default function NoticesAndNotificationsPage() {
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
             {/* Personal Notification Inbox */}
-            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-[#0B1324]">
+                <h2 className="text-sm font-semibold text-[#171918]">
                   Your Notification Inbox ({unreadCount} unread)
                 </h2>
               </div>
@@ -294,18 +294,18 @@ export default function NoticesAndNotificationsPage() {
                   description="Admissions, schedule updates, absence alerts, and published notices targeted to your role appear here."
                 />
               ) : (
-                <div className="divide-y divide-[#E2E8F0]">
+                <div className="divide-y divide-[#E6E2D8]">
                   {inbox.map((n) => (
                     <div key={n.id} className="flex items-start justify-between gap-3 py-3">
                       <div>
                         <div className="flex items-center gap-2">
-                          <p className={`text-sm ${n.is_read ? "text-[#334155]" : "font-semibold text-[#0B1324]"}`}>
+                          <p className={`text-sm ${n.is_read ? "text-[#3F3D39]" : "font-semibold text-[#171918]"}`}>
                             {n.title}
                           </p>
                           <StatusBadge label={n.category} variant="neutral" />
                         </div>
-                        <p className="mt-1 text-xs text-[#475569]">{n.body}</p>
-                        <p className="mt-1 font-mono text-[10px] text-[#64748B]">
+                        <p className="mt-1 text-xs text-[#57534E]">{n.body}</p>
+                        <p className="mt-1 font-mono text-[10px] text-[#78716C]">
                           Push-safe preview: &quot;{n.push_safe_preview}&quot;
                         </p>
                       </div>
@@ -313,12 +313,12 @@ export default function NoticesAndNotificationsPage() {
                         <button
                           type="button"
                           onClick={() => handleMarkRead(n.id)}
-                          className="shrink-0 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F766E]"
+                          className="shrink-0 rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 text-xs font-medium text-[#1B4332]"
                         >
                           Mark Read
                         </button>
                       ) : (
-                        <span className="text-[11px] text-[#94A3B8]">Read</span>
+                        <span className="text-[11px] text-[#A8A29E]">Read</span>
                       )}
                     </div>
                   ))}
@@ -329,13 +329,13 @@ export default function NoticesAndNotificationsPage() {
             {/* Published & Draft Notices */}
             {canManage ? (
               <>
-                <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
-                  <div className="border-b border-[#E2E8F0] px-4 py-3">
-                    <h2 className="text-sm font-semibold text-[#0B1324]">Institute Notices ({notices.length})</h2>
+                <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+                  <div className="border-b border-[#E6E2D8] px-4 py-3">
+                    <h2 className="text-sm font-semibold text-[#171918]">Institute Notices ({notices.length})</h2>
                   </div>
                   <div className="overflow-x-auto ed-scrollbar">
-                    <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
-                      <thead className="bg-[#F1F5F9] uppercase text-[#475569]">
+                    <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
+                      <thead className="bg-[#EFECE4] uppercase text-[#57534E]">
                         <tr>
                           <th className="px-4 py-2.5">Notice</th>
                           <th className="px-4 py-2.5">Audience</th>
@@ -343,14 +343,14 @@ export default function NoticesAndNotificationsPage() {
                           <th className="px-4 py-2.5 text-right">Action</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E2E8F0]">
+                      <tbody className="divide-y divide-[#E6E2D8]">
                         {notices.map((n) => (
                           <tr key={n.id}>
                             <td className="px-4 py-3">
-                              <p className="font-medium text-[#0B1324]">{n.title}</p>
-                              <p className="text-[#64748B] line-clamp-1">{n.body}</p>
+                              <p className="font-medium text-[#171918]">{n.title}</p>
+                              <p className="text-[#78716C] line-clamp-1">{n.body}</p>
                             </td>
-                            <td className="px-4 py-3 text-[#334155]">
+                            <td className="px-4 py-3 text-[#3F3D39]">
                               {n.audience_type.replaceAll("_", " ")}
                               {n.target_branch_code ? ` (${n.target_branch_code})` : ""}
                               {n.target_batch_name ? ` (${n.target_batch_name})` : ""}
@@ -362,7 +362,7 @@ export default function NoticesAndNotificationsPage() {
                                   type="button"
                                   disabled={busy}
                                   onClick={() => handleNoticeAction(n.id, "publish")}
-                                  className="rounded bg-[#0F766E] px-2.5 py-1 text-[11px] font-medium text-white"
+                                  className="rounded bg-[#1B4332] px-2.5 py-1 text-[11px] font-medium text-white"
                                 >
                                   Publish
                                 </button>
@@ -371,7 +371,7 @@ export default function NoticesAndNotificationsPage() {
                                   type="button"
                                   disabled={busy}
                                   onClick={() => handleNoticeAction(n.id, "archive")}
-                                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-[11px] text-[#475569]"
+                                  className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 text-[11px] text-[#57534E]"
                                 >
                                   Archive
                                 </button>
@@ -384,28 +384,28 @@ export default function NoticesAndNotificationsPage() {
                   </div>
                 </section>
 
-                <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-                  <h2 className="text-sm font-semibold text-[#0B1324]">
+                <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+                  <h2 className="text-sm font-semibold text-[#171918]">
                     Transactional Outbox Delivery Audit ({outbox.length})
                   </h2>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-[#78716C]">
                     Database-backed outbox verified locally. Distributed Valkey/Celery worker dispatch activates when broker
                     infrastructure is enabled.
                   </p>
                   <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
-                      <thead className="bg-[#F8FAFC] text-[#475569]">
+                    <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
+                      <thead className="bg-[#FAF9F5] text-[#57534E]">
                         <tr>
                           <th className="px-3 py-2">Event Type</th>
                           <th className="px-3 py-2">Push-Safe Redacted Body</th>
                           <th className="px-3 py-2">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E2E8F0]">
+                      <tbody className="divide-y divide-[#E6E2D8]">
                         {outbox.slice(0, 10).map((o) => (
                           <tr key={o.id}>
-                            <td className="px-3 py-2 font-mono text-[#0B1324]">{o.event_type}</td>
-                            <td className="px-3 py-2 text-[#475569]">{o.push_safe_body}</td>
+                            <td className="px-3 py-2 font-mono text-[#171918]">{o.event_type}</td>
+                            <td className="px-3 py-2 text-[#57534E]">{o.push_safe_body}</td>
                             <td className="px-3 py-2"><StatusBadge label={o.status} /></td>
                           </tr>
                         ))}
@@ -418,17 +418,17 @@ export default function NoticesAndNotificationsPage() {
           </div>
 
           {canManage ? (
-            <form onSubmit={handleCreateNotice} className="h-fit rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-              <h2 className="text-sm font-semibold text-[#0B1324]">Compose Scoped Notice</h2>
+            <form onSubmit={handleCreateNotice} className="h-fit rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+              <h2 className="text-sm font-semibold text-[#171918]">Compose Scoped Notice</h2>
               <div>
-                <label htmlFor="nt-title" className="block text-xs font-medium text-[#475569]">Title *</label>
+                <label htmlFor="nt-title" className="block text-xs font-medium text-[#57534E]">Title *</label>
                 <input
                   id="nt-title"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Mock Test Orientation Schedule"
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -436,7 +436,7 @@ export default function NoticesAndNotificationsPage() {
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   aria-label="Notice category"
-                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs"
+                  className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-2 text-xs"
                 >
                   <option value="GENERAL">General</option>
                   <option value="ACADEMIC">Academic</option>
@@ -447,7 +447,7 @@ export default function NoticesAndNotificationsPage() {
                   value={audience}
                   onChange={(e) => setAudience(e.target.value)}
                   aria-label="Target audience"
-                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs"
+                  className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-2 text-xs"
                 >
                   <option value="INSTITUTE_ALL">All Institute Members</option>
                   <option value="BRANCH">Specific Branch</option>
@@ -462,7 +462,7 @@ export default function NoticesAndNotificationsPage() {
                 <select
                   value={branchId}
                   onChange={(e) => setBranchId(e.target.value)}
-                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
                 >
                   {branches.map((b) => (
                     <option key={b.id} value={b.id}>{b.name} ({b.code})</option>
@@ -473,7 +473,7 @@ export default function NoticesAndNotificationsPage() {
                 <select
                   value={batchId}
                   onChange={(e) => setBatchId(e.target.value)}
-                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
                 >
                   {batches.map((b) => (
                     <option key={b.id} value={b.id}>{b.name} ({b.code})</option>
@@ -481,7 +481,7 @@ export default function NoticesAndNotificationsPage() {
                 </select>
               ) : null}
               <div>
-                <label htmlFor="nt-body" className="block text-xs font-medium text-[#475569]">Message Body *</label>
+                <label htmlFor="nt-body" className="block text-xs font-medium text-[#57534E]">Message Body *</label>
                 <textarea
                   id="nt-body"
                   required
@@ -489,10 +489,10 @@ export default function NoticesAndNotificationsPage() {
                   value={body}
                   onChange={(e) => setBody(e.target.value)}
                   placeholder="Write announcement details..."
-                  className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
                 />
               </div>
-              <label className="flex items-center gap-2 text-xs text-[#334155]">
+              <label className="flex items-center gap-2 text-xs text-[#3F3D39]">
                 <input
                   type="checkbox"
                   checked={publishNow}
@@ -503,7 +503,7 @@ export default function NoticesAndNotificationsPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+                className="w-full rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white hover:bg-[#143326]"
               >
                 {busy ? "Submitting..." : publishNow ? "Publish Notice" : "Save Draft"}
               </button>

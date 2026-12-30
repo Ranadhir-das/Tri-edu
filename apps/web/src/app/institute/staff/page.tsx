@@ -209,16 +209,16 @@ export default function InstituteStaffPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search members by name, email, or role..."
             aria-label="Search members"
-            className="w-full max-w-sm rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+            className="w-full max-w-sm rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
           />
 
           {loading ? (
             <LoadingSkeleton rows={5} />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-                  <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
+                <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-sm">
+                  <thead className="bg-[#EFECE4] text-xs uppercase text-[#57534E]">
                     <tr>
                       <th className="px-4 py-3">Member</th>
                       <th className="px-4 py-3">Role</th>
@@ -227,15 +227,15 @@ export default function InstituteStaffPage() {
                       <th className="px-4 py-3 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]">
+                  <tbody className="divide-y divide-[#E6E2D8]">
                     {members.map((m) => (
                       <tr key={m.id}>
                         <td className="px-4 py-3">
-                          <p className="font-medium text-[#0B1324]">{m.full_name}</p>
-                          <p className="text-xs text-[#64748B]">{m.email}</p>
+                          <p className="font-medium text-[#171918]">{m.full_name}</p>
+                          <p className="text-xs text-[#78716C]">{m.email}</p>
                         </td>
-                        <td className="px-4 py-3 text-xs font-medium text-[#334155]">{m.role_name}</td>
-                        <td className="px-4 py-3 text-xs text-[#475569]">
+                        <td className="px-4 py-3 text-xs font-medium text-[#3F3D39]">{m.role_name}</td>
+                        <td className="px-4 py-3 text-xs text-[#57534E]">
                           {m.all_branches_access
                             ? "All branches"
                             : m.branches.map((b) => b.code).join(", ") || "None"}
@@ -248,7 +248,7 @@ export default function InstituteStaffPage() {
                             <button
                               type="button"
                               onClick={() => setToggleTarget(m)}
-                              className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#334155] hover:bg-[#F1F5F9]"
+                              className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 text-xs font-medium text-[#3F3D39] hover:bg-[#EFECE4]"
                             >
                               {m.status === "ACTIVE" ? "Deactivate" : "Reactivate"}
                             </button>
@@ -264,10 +264,10 @@ export default function InstituteStaffPage() {
         </div>
 
         {hasPermission("tenancy.membership.manage") ? (
-          <form onSubmit={handleInvite} className="h-fit rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-[#0B1324]">Invite Staff / Teacher</h2>
+          <form onSubmit={handleInvite} className="h-fit rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#171918]">Invite Staff / Teacher</h2>
             <div>
-              <label htmlFor="inv-name" className="block text-xs font-medium text-[#475569]">
+              <label htmlFor="inv-name" className="block text-xs font-medium text-[#57534E]">
                 Full Name *
               </label>
               <input
@@ -277,11 +277,11 @@ export default function InstituteStaffPage() {
                 value={invName}
                 onChange={(e) => setInvName(e.target.value)}
                 placeholder="Meera Iyer"
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="inv-email" className="block text-xs font-medium text-[#475569]">
+              <label htmlFor="inv-email" className="block text-xs font-medium text-[#57534E]">
                 Email *
               </label>
               <input
@@ -291,18 +291,18 @@ export default function InstituteStaffPage() {
                 value={invEmail}
                 onChange={(e) => setInvEmail(e.target.value)}
                 placeholder="teacher@academy.org"
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="inv-role" className="block text-xs font-medium text-[#475569]">
+              <label htmlFor="inv-role" className="block text-xs font-medium text-[#57534E]">
                 Assigned Role *
               </label>
               <select
                 id="inv-role"
                 value={invRoleId}
                 onChange={(e) => setInvRoleId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
               >
                 {roles.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -312,7 +312,7 @@ export default function InstituteStaffPage() {
               </select>
             </div>
             {me?.active_membership?.all_branches_access ? (
-              <label className="flex items-center gap-2 text-xs text-[#334155]">
+              <label className="flex items-center gap-2 text-xs text-[#3F3D39]">
                 <input
                   type="checkbox"
                   checked={allBranches}
@@ -323,9 +323,9 @@ export default function InstituteStaffPage() {
             ) : null}
             {!allBranches ? (
               <div className="space-y-1.5">
-                <p className="text-xs font-medium text-[#475569]">Branch Scope</p>
+                <p className="text-xs font-medium text-[#57534E]">Branch Scope</p>
                 {branches.map((b) => (
-                  <label key={b.id} className="flex items-center gap-2 text-xs text-[#334155]">
+                  <label key={b.id} className="flex items-center gap-2 text-xs text-[#3F3D39]">
                     <input
                       type="checkbox"
                       checked={selectedBranchIds.includes(b.id)}
@@ -343,7 +343,7 @@ export default function InstituteStaffPage() {
             <button
               type="submit"
               disabled={busy || loading || !invRoleId}
-              className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white hover:bg-[#143326] disabled:opacity-60"
             >
               {busy ? "Sending..." : "Send Invitation"}
             </button>
@@ -352,7 +352,7 @@ export default function InstituteStaffPage() {
                 <p className="font-medium text-[#166534]">Invitation created! Share onboarding path:</p>
                 <code
                   data-testid="staff-invite-link"
-                  className="mt-1 block break-all rounded bg-white p-1.5 font-mono text-[#0B1324] border border-[#BBF7D0]"
+                  className="mt-1 block break-all rounded bg-white p-1.5 font-mono text-[#171918] border border-[#BBF7D0]"
                 >
                   /invite/{generatedToken}
                 </code>

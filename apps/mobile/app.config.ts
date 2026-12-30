@@ -4,18 +4,28 @@ const config: ExpoConfig = {
   name: "Tri - Edu",
   slug: "tri-edu",
   scheme: "triedu",
-  version: "0.1.0",
+  version: "1.0.0",
   orientation: "portrait",
   userInterfaceStyle: "light",
+  icon: "./assets/icon.png",
   ios: {
     supportsTablet: true,
-    bundleIdentifier: "com.triedu.app.dev",
+    bundleIdentifier: "com.triedu.student",
   },
   android: {
-    package: "com.triedu.app.dev",
+    package: "com.triedu.student",
+    versionCode: 1,
     adaptiveIcon: {
-      backgroundColor: "#0F172A",
+      foregroundImage: "./assets/adaptive-icon.png",
+      backgroundColor: "#1B4332",
     },
+    permissions: [
+      "INTERNET",
+      "ACCESS_NETWORK_STATE",
+      "CAMERA",
+      "RECORD_AUDIO",
+      "MODIFY_AUDIO_SETTINGS",
+    ],
   },
   plugins: ["expo-router", "expo-secure-store"],
   experiments: {

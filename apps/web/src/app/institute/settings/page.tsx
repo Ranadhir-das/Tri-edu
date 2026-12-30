@@ -67,9 +67,9 @@ export default function InstituteSettingsPage() {
       {loading ? (
         <LoadingSkeleton rows={4} />
       ) : (
-        <form onSubmit={handleSave} className="max-w-xl rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
+        <form onSubmit={handleSave} className="max-w-xl rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
           <div>
-            <label htmlFor="set-name" className="block text-sm font-medium text-[#0B1324]">
+            <label htmlFor="set-name" className="block text-sm font-medium text-[#171918]">
               Institute Display Name
             </label>
             <input
@@ -78,12 +78,12 @@ export default function InstituteSettingsPage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
             />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="set-tz" className="block text-sm font-medium text-[#0B1324]">
+              <label htmlFor="set-tz" className="block text-sm font-medium text-[#171918]">
                 Timezone
               </label>
               <input
@@ -91,11 +91,11 @@ export default function InstituteSettingsPage() {
                 type="text"
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="set-curr" className="block text-sm font-medium text-[#0B1324]">
+              <label htmlFor="set-curr" className="block text-sm font-medium text-[#171918]">
                 Currency
               </label>
               <input
@@ -104,17 +104,17 @@ export default function InstituteSettingsPage() {
                 maxLength={3}
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value.toUpperCase())}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 font-mono text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 font-mono text-sm"
               />
             </div>
           </div>
-          <label className="flex items-center gap-2 text-sm text-[#334155]">
+          <label className="flex items-center gap-2 text-sm text-[#3F3D39]">
             <input type="checkbox" checked={requireMfa} onChange={(e) => setRequireMfa(e.target.checked)} />
             Require MFA for privileged administrative staff
           </label>
           <button
             type="submit"
-            className="rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+            className="rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white hover:bg-[#143326]"
           >
             Save Changes
           </button>

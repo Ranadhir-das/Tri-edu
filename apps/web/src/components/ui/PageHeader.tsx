@@ -21,24 +21,26 @@ export function PageHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-6 flex flex-col gap-3 border-b border-[#E6E2D8] pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <nav aria-label="Breadcrumb" className="mb-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[#64748B]">
+        <nav aria-label="Breadcrumb" className="mb-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[#78716C]">
           {breadcrumbs.map((crumb, idx) => (
             <React.Fragment key={`${crumb.label}-${idx}`}>
-              {idx > 0 ? <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" aria-hidden="true" /> : null}
+              {idx > 0 ? <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#A8A29E]" aria-hidden="true" /> : null}
               {crumb.href ? (
-                <Link href={crumb.href} className="hover:text-[#0B1324] hover:underline">
+                <Link href={crumb.href} className="hover:text-[#171918] hover:underline">
                   {crumb.label}
                 </Link>
               ) : (
-                <span className="font-medium text-[#334155]">{crumb.label}</span>
+                <span className="font-medium text-[#44403C]">{crumb.label}</span>
               )}
             </React.Fragment>
           ))}
         </nav>
-        <h1 className="text-xl font-semibold leading-tight tracking-tight text-[#0B1324] sm:text-2xl">{title}</h1>
-        {description ? <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#475569]">{description}</p> : null}
+        <h1 className="font-editorial text-2xl font-semibold leading-tight tracking-[-0.015em] text-[#171918] sm:text-[28px]">
+          {title}
+        </h1>
+        {description ? <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#57534E]">{description}</p> : null}
       </div>
       {action ? <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div> : null}
     </div>

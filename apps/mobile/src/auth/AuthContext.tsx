@@ -5,7 +5,9 @@ import { createNativeVault } from "../security/secureStorage";
 import { MobileRoleMode, resolveMobileMode } from "../security/deepLinkGuard";
 import { sharedResourceOfflineStore } from "../offline/resourceOfflineStore";
 
-const API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL || "http://10.0.2.2:8000/api/v1";
+export const API_BASE =
+  process.env.EXPO_PUBLIC_API_BASE_URL || "https://tri-edu.teachermitra.com/api/v1";
+export const WEB_APP_ORIGIN = API_BASE.replace(/\/api\/v1\/?$/, "");
 
 interface MobileAuthContextValue {
   me: MobileMePayload | null;

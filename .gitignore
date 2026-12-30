@@ -25,6 +25,8 @@ desktop.ini
 *.p12
 *.jks
 *.keystore
+infrastructure/deployment/livekit/livekit.yaml
+downloads/*.apk
 
 # Python / Django
 __pycache__/

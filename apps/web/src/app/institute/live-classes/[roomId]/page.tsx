@@ -24,6 +24,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ErrorBanner, LoadingSkeleton, PermissionDeniedView } from "@/components/ui/StateViews";
+import { LiveKitVideoStage } from "@/components/live/LiveKitVideoStage";
 
 interface LiveRoomDetail {
   id: string;
@@ -108,6 +109,7 @@ interface JoinTokenBundle {
   livekit_room_name: string;
   ws_url: string;
   livekit_mode: string;
+  token: string;
   token_jti: string;
   participant_identity: string;
   participant_role: string;
@@ -462,7 +464,7 @@ export default function LiveRoomHostStudioPage() {
                 type="button"
                 disabled={busy}
                 onClick={handleStart}
-                className="rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+                className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#143326]"
               >
                 Start Live Class
               </button>
@@ -482,7 +484,7 @@ export default function LiveRoomHostStudioPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmEnd(false)}
-                    className="rounded-lg border border-[#CBD5E1] bg-white px-2 py-1 text-xs"
+                    className="rounded-lg border border-[#DDD8CC] bg-white px-2 py-1 text-xs"
                   >
                     Cancel
                   </button>
@@ -516,38 +518,38 @@ export default function LiveRoomHostStudioPage() {
         {/* Main Stage + Moderation + Attendance Reconciliation */}
         <div className="space-y-6 xl:col-span-2">
           {/* Studio Stage & Pre-Flight Controls */}
-          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Radio className={`h-4 w-4 ${room.status === "LIVE" ? "text-[#166534]" : "text-[#64748B]"}`} />
-                <h2 className="text-sm font-semibold text-[#0B1324]">Host Classroom Stage &amp; Media Controls</h2>
+                <Radio className={`h-4 w-4 ${room.status === "LIVE" ? "text-[#166534]" : "text-[#78716C]"}`} />
+                <h2 className="text-sm font-semibold text-[#171918]">Host Classroom Stage &amp; Media Controls</h2>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={handleCheckRecordingGate}
-                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#475569] hover:border-[#0F766E]"
+                  className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 text-xs font-medium text-[#57534E] hover:border-[#1B4332]"
                 >
                   Recording (Deferred T-H03)
                 </button>
                 <button
                   type="button"
                   onClick={loadBundle}
-                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+                  className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
                 >
                   Refresh Roster
                 </button>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#0F172A] shadow-sm p-5 text-slate-200 space-y-4">
+            <div className="rounded-xl border border-slate-800 bg-[#171918] shadow-sm p-5 text-slate-200 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-slate-400">
+                  <p className="text-xs uppercase tracking-wider text-[#78716C]">
                     {bundle.livekit_mode === "LIVEKIT_SERVER" ? "LiveKit SFU Stage" : "LiveKit Contract Simulation Stage"}
                   </p>
                   <p className="mt-1 text-base font-semibold text-white">{room.title}</p>
-                  <p className="font-mono text-xs text-slate-400">
+                  <p className="font-mono text-xs text-[#78716C]">
                     Room ID: {room.livekit_room_name} · Connected:{" "}
                     {participants.filter((p) => p.is_connected).length} / {room.max_participants}
                   </p>
@@ -557,7 +559,7 @@ export default function LiveRoomHostStudioPage() {
                     type="button"
                     disabled={busy}
                     onClick={handleConnectStudio}
-                    className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115E59]"
+                    className="rounded-lg bg-[#1B4332] px-4 py-2 text-xs font-semibold text-white hover:bg-[#143326]"
                   >
                     {joinToken ? "Refresh Short-Lived Token" : "Mint Host Token & Connect"}
                   </button>
@@ -567,19 +569,19 @@ export default function LiveRoomHostStudioPage() {
               {joinToken ? (
                 <div className="grid gap-3 rounded-lg border border-slate-700 bg-slate-900/80 p-3 text-xs sm:grid-cols-3">
                   <div className="min-w-0">
-                    <p className="text-slate-400">Opaque Identity (Zero PII)</p>
+                    <p className="text-[#78716C]">Opaque Identity (Zero PII)</p>
                     <p className="truncate font-mono text-emerald-300" title={joinToken.participant_identity}>
                       {joinToken.participant_identity}
                     </p>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-slate-400">Token Expires (≤ 5 min)</p>
+                    <p className="text-[#78716C]">Token Expires (≤ 5 min)</p>
                     <p className="font-mono text-slate-200">
                       {new Date(joinToken.expires_at).toLocaleTimeString()}
                     </p>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-slate-400">Signaling Endpoint</p>
+                    <p className="text-[#78716C]">Signaling Endpoint</p>
                     <p className="truncate font-mono text-slate-300" title={joinToken.ws_url}>
                       {joinToken.ws_url}
                     </p>
@@ -610,7 +612,7 @@ export default function LiveRoomHostStudioPage() {
                   type="button"
                   onClick={() => setCamOn((v) => !v)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
-                    camOn ? "bg-slate-800 text-white" : "bg-slate-900 text-slate-400"
+                    camOn ? "bg-slate-800 text-white" : "bg-slate-900 text-[#78716C]"
                   }`}
                 >
                   {camOn ? <Camera className="h-3.5 w-3.5" /> : <CameraOff className="h-3.5 w-3.5" />}
@@ -620,7 +622,7 @@ export default function LiveRoomHostStudioPage() {
                   type="button"
                   onClick={() => setScreenSharing((v) => !v)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${
-                    screenSharing ? "bg-[#0F766E] text-white" : "bg-slate-900 text-slate-300"
+                    screenSharing ? "bg-[#1B4332] text-white" : "bg-slate-900 text-slate-300"
                   }`}
                 >
                   <MonitorUp className="h-3.5 w-3.5" />
@@ -629,15 +631,26 @@ export default function LiveRoomHostStudioPage() {
               </div>
             </div>
 
+            {/* Real LiveKit WebRTC Video/Audio/Screen-Share Stage */}
+            <LiveKitVideoStage
+              wsUrl={joinToken?.ws_url || ""}
+              token={joinToken?.token || null}
+              livekitMode={bundle.livekit_mode}
+              isHost={true}
+              roomTitle={room.title}
+              canPublishAudio={true}
+              canPublishVideo={true}
+            />
+
             {/* Host Room Policy Controls */}
             {room.status !== "ENDED" && room.status !== "CANCELLED" ? (
-              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs">
-                <span className="font-semibold text-[#0B1324]">Participant Policies:</span>
+              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3 text-xs">
+                <span className="font-semibold text-[#171918]">Participant Policies:</span>
                 <button
                   type="button"
                   disabled={busy}
                   onClick={() => handleToggleControl("chat_enabled", !room.chat_enabled)}
-                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 font-medium text-[#0B1324] hover:border-[#0F766E]"
+                  className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 font-medium text-[#171918] hover:border-[#1B4332]"
                 >
                   Chat: {room.chat_enabled ? "Enabled" : "Paused"}
                 </button>
@@ -645,7 +658,7 @@ export default function LiveRoomHostStudioPage() {
                   type="button"
                   disabled={busy}
                   onClick={() => handleToggleControl("student_mic_allowed", !room.student_mic_allowed)}
-                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 font-medium text-[#0B1324] hover:border-[#0F766E]"
+                  className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 font-medium text-[#171918] hover:border-[#1B4332]"
                 >
                   Student Mic: {room.student_mic_allowed ? "Allowed" : "Muted by Default"}
                 </button>
@@ -653,7 +666,7 @@ export default function LiveRoomHostStudioPage() {
                   type="button"
                   disabled={busy}
                   onClick={() => handleToggleControl("student_camera_allowed", !room.student_camera_allowed)}
-                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 font-medium text-[#0B1324] hover:border-[#0F766E]"
+                  className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 font-medium text-[#171918] hover:border-[#1B4332]"
                 >
                   Student Cam: {room.student_camera_allowed ? "Allowed" : "Off by Default"}
                 </button>
@@ -662,15 +675,15 @@ export default function LiveRoomHostStudioPage() {
           </section>
 
           {/* Participants Roster & Moderation */}
-          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Users className="h-4 w-4 text-[#0F766E]" />
-                <h2 className="text-sm font-semibold text-[#0B1324]">
+                <Users className="h-4 w-4 text-[#1B4332]" />
+                <h2 className="text-sm font-semibold text-[#171918]">
                   Participants &amp; Moderation ({participants.length})
                 </h2>
               </div>
-              <span className="font-mono text-xs text-[#64748B]">
+              <span className="font-mono text-xs text-[#78716C]">
                 {participants.filter((p) => p.is_connected).length} online now
               </span>
             </div>
@@ -694,7 +707,7 @@ export default function LiveRoomHostStudioPage() {
                   <button
                     type="button"
                     onClick={() => setKickTarget(null)}
-                    className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1"
+                    className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1"
                   >
                     Cancel
                   </button>
@@ -703,11 +716,11 @@ export default function LiveRoomHostStudioPage() {
             ) : null}
 
             {participants.length === 0 ? (
-              <p className="text-xs text-[#64748B]">No participants have joined this classroom yet.</p>
+              <p className="text-xs text-[#78716C]">No participants have joined this classroom yet.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[#E2E8F0] text-[#64748B]">
+                  <thead className="border-b border-[#E6E2D8] text-[#78716C]">
                     <tr>
                       <th className="py-2 pr-3 font-medium">Participant</th>
                       <th className="py-2 pr-3 font-medium">Role</th>
@@ -716,12 +729,12 @@ export default function LiveRoomHostStudioPage() {
                       <th className="py-2 text-right font-medium">Host Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]">
+                  <tbody className="divide-y divide-[#E6E2D8]">
                     {participants.map((p) => (
                       <tr key={p.id}>
                         <td className="py-2.5 pr-3">
-                          <p className="font-medium text-[#0B1324]">{p.display_name}</p>
-                          <p className="font-mono text-[10px] text-[#64748B]">{p.participant_identity}</p>
+                          <p className="font-medium text-[#171918]">{p.display_name}</p>
+                          <p className="font-mono text-[10px] text-[#78716C]">{p.participant_identity}</p>
                         </td>
                         <td className="py-2.5 pr-3">
                           <StatusBadge label={p.participant_role} />
@@ -735,7 +748,7 @@ export default function LiveRoomHostStudioPage() {
                             <StatusBadge label="LEFT" variant="neutral" />
                           )}
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-[#334155]">
+                        <td className="py-2.5 pr-3 font-mono text-[#3F3D39]">
                           {formatDuration(p.total_duration_seconds)} · {p.reconnect_count} reconnect(s)
                         </td>
                         <td className="py-2.5 text-right">
@@ -750,7 +763,7 @@ export default function LiveRoomHostStudioPage() {
                                     p.is_audio_muted_by_host ? "UNMUTE_AUDIO" : "MUTE_AUDIO",
                                   )
                                 }
-                                className="rounded-lg border border-[#CBD5E1] px-2 py-1 text-[11px] font-medium text-[#0B1324] hover:border-[#0F766E]"
+                                className="rounded-lg border border-[#DDD8CC] px-2 py-1 text-[11px] font-medium text-[#171918] hover:border-[#1B4332]"
                               >
                                 {p.is_audio_muted_by_host ? "Allow Mic" : "Mute Mic"}
                               </button>
@@ -765,7 +778,7 @@ export default function LiveRoomHostStudioPage() {
                               </button>
                             </div>
                           ) : (
-                            <span className="text-[#94A3B8]">—</span>
+                            <span className="text-[#A8A29E]">—</span>
                           )}
                         </td>
                       </tr>
@@ -778,13 +791,13 @@ export default function LiveRoomHostStudioPage() {
 
           {/* Honest Online Attendance Reconciliation */}
           {reconcile ? (
-            <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-semibold text-[#0B1324]">
+                  <h2 className="text-sm font-semibold text-[#171918]">
                     Online Attendance Reconciliation (Duration-Verified)
                   </h2>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-[#78716C]">
                     Class duration: {formatDuration(reconcile.room_duration_seconds)} · Threshold: ≥{" "}
                     {reconcile.min_attendance_duration_pct}% non-overlapping presence for PRESENT. Brief room entry is never auto-marked PRESENT.
                   </p>
@@ -796,7 +809,7 @@ export default function LiveRoomHostStudioPage() {
                       type="button"
                       disabled={busy}
                       onClick={handleApplyAttendance}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#115E59]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1B4332] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#143326]"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Apply to Draft Register
@@ -804,7 +817,7 @@ export default function LiveRoomHostStudioPage() {
                   ) : null}
                   <Link
                     href={`/institute/attendance?session=${room.class_session_id}`}
-                    className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0B1324] hover:border-[#0F766E]"
+                    className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
                   >
                     Open Attendance Register →
                   </Link>
@@ -813,7 +826,7 @@ export default function LiveRoomHostStudioPage() {
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[#E2E8F0] text-[#64748B]">
+                  <thead className="border-b border-[#E6E2D8] text-[#78716C]">
                     <tr>
                       <th className="py-2 pr-3 font-medium">Student</th>
                       <th className="py-2 pr-3 font-medium">Presence</th>
@@ -822,21 +835,21 @@ export default function LiveRoomHostStudioPage() {
                       <th className="py-2 font-medium">Evidence Rationale</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]">
+                  <tbody className="divide-y divide-[#E6E2D8]">
                     {reconcile.recommendations.map((rec) => (
                       <tr key={rec.enrollment_id}>
                         <td className="py-2.5 pr-3">
-                          <p className="font-medium text-[#0B1324]">{rec.student_name}</p>
-                          <p className="font-mono text-[10px] text-[#64748B]">{rec.admission_number}</p>
+                          <p className="font-medium text-[#171918]">{rec.student_name}</p>
+                          <p className="font-mono text-[10px] text-[#78716C]">{rec.admission_number}</p>
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-[#0B1324]">
+                        <td className="py-2.5 pr-3 font-mono text-[#171918]">
                           {formatDuration(rec.attended_seconds)} ({rec.presence_pct}%)
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-[#475569]">{rec.reconnect_count}</td>
+                        <td className="py-2.5 pr-3 font-mono text-[#57534E]">{rec.reconnect_count}</td>
                         <td className="py-2.5 pr-3">
                           <StatusBadge label={rec.recommended_status} />
                         </td>
-                        <td className="py-2.5 text-[#475569]">{rec.rationale}</td>
+                        <td className="py-2.5 text-[#57534E]">{rec.rationale}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -849,32 +862,32 @@ export default function LiveRoomHostStudioPage() {
         {/* Right Rail: Raise Hand Queue + Moderated Chat + Audit Log */}
         <div className="space-y-6">
           {/* Raise Hand Queue */}
-          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Hand className="h-4 w-4 text-[#0F766E]" />
-                <h2 className="text-sm font-semibold text-[#0B1324]">
+                <Hand className="h-4 w-4 text-[#1B4332]" />
+                <h2 className="text-sm font-semibold text-[#171918]">
                   Raise-Hand Queue ({activeHands.length})
                 </h2>
               </div>
             </div>
             {activeHands.length === 0 ? (
-              <p className="text-xs text-[#64748B]">No active raised hands.</p>
+              <p className="text-xs text-[#78716C]">No active raised hands.</p>
             ) : (
               <div className="space-y-2">
                 {activeHands.map((h) => (
-                  <div key={h.id} className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 space-y-2">
+                  <div key={h.id} className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3 space-y-2">
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-semibold text-[#0B1324]">{h.participant_display_name}</p>
+                      <p className="text-xs font-semibold text-[#171918]">{h.participant_display_name}</p>
                       <StatusBadge label={h.status} />
                     </div>
-                    {h.note ? <p className="text-xs text-[#475569]">{h.note}</p> : null}
+                    {h.note ? <p className="text-xs text-[#57534E]">{h.note}</p> : null}
                     <div className="flex gap-2">
                       <button
                         type="button"
                         disabled={busy}
                         onClick={() => handleResolveHand(h.id, "CALL_ON")}
-                        className="rounded bg-[#0F766E] px-2.5 py-1 text-[11px] font-medium text-white"
+                        className="rounded bg-[#1B4332] px-2.5 py-1 text-[11px] font-medium text-white"
                       >
                         Call On
                       </button>
@@ -882,7 +895,7 @@ export default function LiveRoomHostStudioPage() {
                         type="button"
                         disabled={busy}
                         onClick={() => handleResolveHand(h.id, "DISMISS")}
-                        className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1 text-[11px] font-medium text-[#334155]"
+                        className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1 text-[11px] font-medium text-[#3F3D39]"
                       >
                         Dismiss
                       </button>
@@ -894,38 +907,38 @@ export default function LiveRoomHostStudioPage() {
           </section>
 
           {/* Moderated Chat */}
-          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <MessageSquare className="h-4 w-4 text-[#0F766E]" />
-                <h2 className="text-sm font-semibold text-[#0B1324]">Moderated Chat</h2>
+                <MessageSquare className="h-4 w-4 text-[#1B4332]" />
+                <h2 className="text-sm font-semibold text-[#171918]">Moderated Chat</h2>
               </div>
               <StatusBadge label={room.chat_enabled ? "OPEN" : "PAUSED"} variant={room.chat_enabled ? "success" : "warning"} />
             </div>
 
-            <div className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+            <div className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
               {chatMessages.length === 0 ? (
-                <p className="text-xs text-[#64748B]">No chat messages yet.</p>
+                <p className="text-xs text-[#78716C]">No chat messages yet.</p>
               ) : (
                 chatMessages.map((m) => (
-                  <div key={m.id} className="rounded bg-white p-2.5 shadow-xs border border-[#E2E8F0]">
+                  <div key={m.id} className="rounded bg-white p-2.5 shadow-xs border border-[#E6E2D8]">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold text-[#0B1324]">
+                      <span className="text-[11px] font-semibold text-[#171918]">
                         {m.sender_display_name}{" "}
-                        <span className="font-normal text-[#64748B]">({m.sender_role})</span>
+                        <span className="font-normal text-[#78716C]">({m.sender_role})</span>
                       </span>
                       {!m.is_deleted && room.status === "LIVE" ? (
                         <button
                           type="button"
                           onClick={() => handleDeleteChat(m.id)}
                           aria-label="Remove message"
-                          className="text-[#94A3B8] hover:text-[#991B1B]"
+                          className="text-[#A8A29E] hover:text-[#991B1B]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
                       ) : null}
                     </div>
-                    <p className={`mt-1 text-xs ${m.is_deleted ? "italic text-[#94A3B8]" : "text-[#334155]"}`}>
+                    <p className={`mt-1 text-xs ${m.is_deleted ? "italic text-[#A8A29E]" : "text-[#3F3D39]"}`}>
                       {m.body}
                     </p>
                   </div>
@@ -939,12 +952,12 @@ export default function LiveRoomHostStudioPage() {
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                   placeholder="Post announcement or answer..."
-                  className="flex-1 rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-xs"
+                  className="flex-1 rounded-lg border border-[#DDD8CC] px-3 py-1.5 text-xs"
                 />
                 <button
                   type="submit"
                   disabled={busy || !chatInput.trim()}
-                  className="rounded-lg bg-[#0F766E] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#115E59]"
+                  className="rounded-lg bg-[#1B4332] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#143326]"
                 >
                   Send
                 </button>
@@ -953,21 +966,21 @@ export default function LiveRoomHostStudioPage() {
           </section>
 
           {/* Moderation Audit Trail */}
-          <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2.5">
-            <h2 className="text-sm font-semibold text-[#0B1324]">Immutable Moderation Log ({modEvents.length})</h2>
+          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2.5">
+            <h2 className="text-sm font-semibold text-[#171918]">Immutable Moderation Log ({modEvents.length})</h2>
             {modEvents.length === 0 ? (
-              <p className="text-xs text-[#64748B]">No moderation events recorded yet.</p>
+              <p className="text-xs text-[#78716C]">No moderation events recorded yet.</p>
             ) : (
               <div className="max-h-48 space-y-2 overflow-y-auto text-xs">
                 {modEvents.slice(0, 12).map((ev) => (
-                  <div key={ev.id} className="border-b border-[#E2E8F0] pb-2">
+                  <div key={ev.id} className="border-b border-[#E6E2D8] pb-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-medium text-[#0B1324]">{ev.action_type.replaceAll("_", " ")}</span>
-                      <span className="font-mono text-[10px] text-[#64748B]">
+                      <span className="font-medium text-[#171918]">{ev.action_type.replaceAll("_", " ")}</span>
+                      <span className="font-mono text-[10px] text-[#78716C]">
                         {new Date(ev.created_at).toLocaleTimeString()}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#64748B]">
+                    <p className="text-[11px] text-[#78716C]">
                       {ev.actor_name}
                       {ev.reason ? ` — ${ev.reason}` : ""}
                     </p>

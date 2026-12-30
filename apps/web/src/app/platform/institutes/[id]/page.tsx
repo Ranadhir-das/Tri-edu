@@ -187,7 +187,7 @@ export default function PlatformInstituteDetailPage() {
               type="button"
               onClick={() => setConfirmOpen(true)}
               className={`rounded-lg px-3.5 py-2 text-xs font-medium text-white ${
-                isActive ? "bg-[#991B1B] hover:bg-[#7F1D1D]" : "bg-[#0F766E] hover:bg-[#115E59]"
+                isActive ? "bg-[#991B1B] hover:bg-[#7F1D1D]" : "bg-[#1B4332] hover:bg-[#143326]"
               }`}
             >
               {isActive ? "Suspend Institute" : "Activate Institute"}
@@ -208,14 +208,14 @@ export default function PlatformInstituteDetailPage() {
       ) : null}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
-          <h2 className="text-sm font-semibold text-[#0B1324]">Manual Subscription &amp; Quotas</h2>
-          <p className="mt-1 text-xs text-[#64748B]">
+        <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+          <h2 className="text-sm font-semibold text-[#171918]">Manual Subscription &amp; Quotas</h2>
+          <p className="mt-1 text-xs text-[#78716C]">
             Plan: {detail.subscription?.plan_name || "Unassigned"}
           </p>
           <form onSubmit={handleUpdateQuotas} className="mt-4 grid gap-3 sm:grid-cols-3">
             <div>
-              <label htmlFor="q-br" className="block text-xs font-medium text-[#475569]">
+              <label htmlFor="q-br" className="block text-xs font-medium text-[#57534E]">
                 Max Branches
               </label>
               <input
@@ -224,11 +224,11 @@ export default function PlatformInstituteDetailPage() {
                 min={1}
                 value={maxBranches}
                 onChange={(e) => setMaxBranches(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-sm tabular-nums"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-sm tabular-nums"
               />
             </div>
             <div>
-              <label htmlFor="q-st" className="block text-xs font-medium text-[#475569]">
+              <label htmlFor="q-st" className="block text-xs font-medium text-[#57534E]">
                 Max Students
               </label>
               <input
@@ -237,11 +237,11 @@ export default function PlatformInstituteDetailPage() {
                 min={10}
                 value={maxStudents}
                 onChange={(e) => setMaxStudents(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-sm tabular-nums"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-sm tabular-nums"
               />
             </div>
             <div>
-              <label htmlFor="q-sf" className="block text-xs font-medium text-[#475569]">
+              <label htmlFor="q-sf" className="block text-xs font-medium text-[#57534E]">
                 Max Staff
               </label>
               <input
@@ -250,13 +250,13 @@ export default function PlatformInstituteDetailPage() {
                 min={1}
                 value={maxStaff}
                 onChange={(e) => setMaxStaff(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-sm tabular-nums"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-sm tabular-nums"
               />
             </div>
             <div className="sm:col-span-3">
               <button
                 type="submit"
-                className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59]"
+                className="rounded-lg bg-[#1B4332] px-4 py-2 text-xs font-medium text-white hover:bg-[#143326]"
               >
                 Save Quota Limits
               </button>
@@ -264,8 +264,8 @@ export default function PlatformInstituteDetailPage() {
           </form>
         </section>
 
-        <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
-          <h2 className="text-sm font-semibold text-[#0B1324]">Invite Institute Owner</h2>
+        <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+          <h2 className="text-sm font-semibold text-[#171918]">Invite Institute Owner</h2>
           <form onSubmit={handleInviteOwner} className="mt-3 space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <input
@@ -274,7 +274,7 @@ export default function PlatformInstituteDetailPage() {
                 placeholder="Owner full name"
                 value={ownerName}
                 onChange={(e) => setOwnerName(e.target.value)}
-                className="rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                className="rounded-lg border border-[#DDD8CC] px-3 py-1.5 text-sm"
               />
               <input
                 type="email"
@@ -282,31 +282,31 @@ export default function PlatformInstituteDetailPage() {
                 placeholder="owner@institute.org"
                 value={ownerEmail}
                 onChange={(e) => setOwnerEmail(e.target.value)}
-                className="rounded-lg border border-[#CBD5E1] px-3 py-1.5 text-sm"
+                className="rounded-lg border border-[#DDD8CC] px-3 py-1.5 text-sm"
               />
             </div>
             <button
               type="submit"
-              className="rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-medium text-white hover:bg-[#1E293B]"
+              className="rounded-lg bg-[#171918] px-4 py-2 text-xs font-medium text-white hover:bg-[#262926]"
             >
               Generate Owner Invitation
             </button>
           </form>
           {inviteToken ? (
-            <div className="mt-3 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-3 text-xs">
-              <p className="font-medium text-[#0B1324]">One-time invite path:</p>
-              <code className="mt-1 block break-all font-mono text-[#0F766E]">/invite/{inviteToken}</code>
+            <div className="mt-3 rounded-lg border border-[#DDD8CC] bg-[#FAF9F5] p-3 text-xs">
+              <p className="font-medium text-[#171918]">One-time invite path:</p>
+              <code className="mt-1 block break-all font-mono text-[#1B4332]">/invite/{inviteToken}</code>
             </div>
           ) : null}
         </section>
 
-        <section className="rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 lg:col-span-2">
-          <h2 className="mb-3 text-sm font-semibold text-[#0B1324]">
+        <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 lg:col-span-2">
+          <h2 className="mb-3 text-sm font-semibold text-[#171918]">
             Branch Summary ({detail.branches.length})
           </h2>
           <div className="overflow-x-auto ed-scrollbar">
-            <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-              <thead className="bg-[#F1F5F9] text-xs uppercase text-[#475569]">
+            <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-sm">
+              <thead className="bg-[#EFECE4] text-xs uppercase text-[#57534E]">
                 <tr>
                   <th className="px-3 py-2">Code</th>
                   <th className="px-3 py-2">Branch Name</th>
@@ -314,12 +314,12 @@ export default function PlatformInstituteDetailPage() {
                   <th className="px-3 py-2">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0]">
+              <tbody className="divide-y divide-[#E6E2D8]">
                 {detail.branches.map((b) => (
                   <tr key={b.id}>
                     <td className="px-3 py-2 font-mono text-xs">{b.code}</td>
-                    <td className="px-3 py-2 font-medium text-[#0B1324]">{b.name}</td>
-                    <td className="px-3 py-2 text-[#475569]">{b.city || "—"}</td>
+                    <td className="px-3 py-2 font-medium text-[#171918]">{b.name}</td>
+                    <td className="px-3 py-2 text-[#57534E]">{b.city || "—"}</td>
                     <td className="px-3 py-2">
                       <StatusBadge label={b.status} />
                     </td>
@@ -345,7 +345,7 @@ export default function PlatformInstituteDetailPage() {
         onCancel={() => setConfirmOpen(false)}
         onConfirm={handleToggleStatus}
       >
-        <label htmlFor="status-reason" className="block text-xs font-medium text-[#475569]">
+        <label htmlFor="status-reason" className="block text-xs font-medium text-[#57534E]">
           Audit Reason
         </label>
         <input
@@ -354,7 +354,7 @@ export default function PlatformInstituteDetailPage() {
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           placeholder="Document operational reason..."
-          className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+          className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
         />
       </ConfirmDialog>
     </AppShell>

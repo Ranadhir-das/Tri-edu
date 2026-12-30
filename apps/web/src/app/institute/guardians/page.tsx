@@ -187,10 +187,10 @@ export default function GuardiansVerificationPage() {
           ) : rows.length === 0 ? (
             <EmptyState title="No guardian links yet" description="Link a guardian to an enrolled student to begin verification." />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
-                  <thead className="bg-[#F1F5F9] uppercase text-[#475569]">
+                <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
+                  <thead className="bg-[#EFECE4] uppercase text-[#57534E]">
                     <tr>
                       <th className="px-3 py-2.5">Guardian</th>
                       <th className="px-2.5 py-2.5">Student &amp; Relation</th>
@@ -198,16 +198,16 @@ export default function GuardiansVerificationPage() {
                       <th className="px-3 py-2.5 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]">
+                  <tbody className="divide-y divide-[#E6E2D8]">
                     {rows.map((r) => (
                       <tr key={r.id}>
                         <td className="px-3 py-2.5">
-                          <p className="text-sm font-medium text-[#0B1324]">{r.guardian_name}</p>
-                          <p className="text-[11px] text-[#64748B]">{r.guardian_email}</p>
+                          <p className="text-sm font-medium text-[#171918]">{r.guardian_name}</p>
+                          <p className="text-[11px] text-[#78716C]">{r.guardian_email}</p>
                         </td>
                         <td className="px-2.5 py-2.5">
-                          <p className="font-medium text-[#0B1324]">{r.student_name}</p>
-                          <p className="font-mono text-[11px] text-[#64748B]">
+                          <p className="font-medium text-[#171918]">{r.student_name}</p>
+                          <p className="font-mono text-[11px] text-[#78716C]">
                             {r.admission_number} · {r.relationship_type.replaceAll("_", " ")}
                           </p>
                         </td>
@@ -220,7 +220,7 @@ export default function GuardiansVerificationPage() {
                                   type="button"
                                   disabled={busy}
                                   onClick={() => handleVerify(r.id)}
-                                  className="rounded bg-[#0F766E] px-2.5 py-1 text-xs font-medium text-white"
+                                  className="rounded bg-[#1B4332] px-2.5 py-1 text-xs font-medium text-white"
                                 >
                                   Verify
                                 </button>
@@ -248,15 +248,15 @@ export default function GuardiansVerificationPage() {
         </div>
 
         {hasPermission("admissions.manage") ? (
-          <form onSubmit={handleLink} className="h-fit rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-[#0B1324]">Link &amp; Invite Guardian</h2>
+          <form onSubmit={handleLink} className="h-fit rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#171918]">Link &amp; Invite Guardian</h2>
             <div>
-              <label htmlFor="g-stu" className="block text-xs font-medium text-[#475569]">Student *</label>
+              <label htmlFor="g-stu" className="block text-xs font-medium text-[#57534E]">Student *</label>
               <select
                 id="g-stu"
                 value={studentId}
                 onChange={(e) => setStudentId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
               >
                 {students.map((s) => (
                   <option key={s.id} value={s.id}>{s.full_name} ({s.admission_number})</option>
@@ -264,33 +264,33 @@ export default function GuardiansVerificationPage() {
               </select>
             </div>
             <div>
-              <label htmlFor="g-name" className="block text-xs font-medium text-[#475569]">Guardian Name *</label>
+              <label htmlFor="g-name" className="block text-xs font-medium text-[#57534E]">Guardian Name *</label>
               <input
                 id="g-name"
                 required
                 value={gName}
                 onChange={(e) => setGName(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="g-email" className="block text-xs font-medium text-[#475569]">Guardian Email *</label>
+              <label htmlFor="g-email" className="block text-xs font-medium text-[#57534E]">Guardian Email *</label>
               <input
                 id="g-email"
                 type="email"
                 required
                 value={gEmail}
                 onChange={(e) => setGEmail(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="g-rel" className="block text-xs font-medium text-[#475569]">Relationship *</label>
+              <label htmlFor="g-rel" className="block text-xs font-medium text-[#57534E]">Relationship *</label>
               <select
                 id="g-rel"
                 value={relType}
                 onChange={(e) => setRelType(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
               >
                 <option value="MOTHER">Mother</option>
                 <option value="FATHER">Father</option>
@@ -301,7 +301,7 @@ export default function GuardiansVerificationPage() {
             <button
               type="submit"
               disabled={busy || !studentId}
-              className="w-full rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white hover:bg-[#143326] disabled:opacity-60"
             >
               Create Pending Link
             </button>

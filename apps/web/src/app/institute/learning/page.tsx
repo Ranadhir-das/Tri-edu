@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, FileCheck2, FolderLock, HardDrive, NotebookPen, ShieldAlert } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { apiRequest, ApiClientError } from "@/lib/api";
 import { AppShell } from "@/components/layout/AppShell";
@@ -121,20 +121,20 @@ export default function InstituteLearningDashboardPage() {
   return (
     <AppShell surface={surface}>
       <PageHeader
-        breadcrumbs={[{ label: "Institute", href: "/institute" }, { label: "Learning & Assessments Overview" }]}
-        title="Learning Operations & Assessment Oversight"
-        description="Real PostgreSQL metrics for private study materials, fail-closed file quarantine, homework completion, conventional examinations, and controlled result publication."
+        breadcrumbs={[{ label: "Institute", href: "/institute" }, { label: "Learning & Assessments" }]}
+        title="Learning Operations & Assessments"
+        description="Study material library, homework submissions, examinations, and controlled result publication."
         action={
           <div className="flex flex-wrap gap-2">
             <Link
               href="/institute/resources"
-              className="rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#115E59]"
+              className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#143326]"
             >
               Upload Study Material
             </Link>
             <Link
               href="/institute/exams"
-              className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0B1324] transition-colors hover:border-[#0F766E]"
+              className="rounded-lg border border-[#DDD8CC] bg-white px-3.5 py-2 text-xs font-medium text-[#171918] transition-colors hover:border-[#1B4332]"
             >
               Manage Examinations
             </Link>
@@ -152,116 +152,70 @@ export default function InstituteLearningDashboardPage() {
         <LoadingSkeleton rows={6} />
       ) : (
         <div className="space-y-6">
-          {/* Operational Summary Strip */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-              <div className="flex items-start justify-between gap-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Published Resources</p>
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#CCFBF1] bg-[#F0FDFA] text-[#0F766E]">
-                  <FolderLock className="h-4 w-4" aria-hidden="true" />
-                </div>
-              </div>
-              <div className="mt-3">
-                <p className="font-mono text-2xl font-semibold text-[#0B1324]">
-                  {publishedResources}{" "}
-                  <span className="text-xs font-normal text-[#64748B]">/ {resources.length} total</span>
-                </p>
-                <Link
-                  href="/institute/resources"
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] hover:underline"
-                >
-                  Open Resource Library
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+          {/* Horizontal Learning Metrics Ledger */}
+          <section className="grid grid-cols-1 divide-y divide-[#E6E2D8] overflow-hidden rounded-xl border border-[#E6E2D8] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            <div className="border-b border-[#E6E2D8] p-5 sm:border-r lg:border-b-0 lg:border-r-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Published Notes</p>
+              <p className="mt-2 font-mono text-2xl font-semibold text-[#171918]">
+                {publishedResources}
+                <span className="ml-1.5 text-sm font-normal text-[#78716C]">/ {resources.length}</span>
+              </p>
+              <Link href="/institute/resources" className="mt-1.5 inline-block text-xs font-semibold text-[#1B4332] hover:underline">
+                Resource Library →
+              </Link>
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-              <div className="flex items-start justify-between gap-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Active Homework</p>
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] text-[#1E3A8A]">
-                  <NotebookPen className="h-4 w-4" aria-hidden="true" />
-                </div>
-              </div>
-              <div className="mt-3">
-                <p className="font-mono text-2xl font-semibold text-[#0B1324]">{assignments.length}</p>
-                <Link
-                  href="/institute/assignments"
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] hover:underline"
-                >
-                  Review Submissions
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+            <div className="border-b border-[#E6E2D8] p-5 lg:border-b-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Homework</p>
+              <p className="mt-2 font-mono text-2xl font-semibold text-[#171918]">{assignments.length}</p>
+              <Link href="/institute/assignments" className="mt-1.5 inline-block text-xs font-semibold text-[#1B4332] hover:underline">
+                Submission Queue →
+              </Link>
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-              <div className="flex items-start justify-between gap-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Examinations</p>
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]">
-                  <FileCheck2 className="h-4 w-4" aria-hidden="true" />
-                </div>
-              </div>
-              <div className="mt-3">
-                <p className="font-mono text-2xl font-semibold text-[#0B1324]">
-                  {openExams} Open
-                  <span className="ml-2 text-xs font-semibold text-[#92400E]">· {pendingManualGrading} pending</span>
-                </p>
-                <Link
-                  href="/institute/exams"
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] hover:underline"
-                >
-                  Open Assessment Console
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+            <div className="border-b border-[#E6E2D8] p-5 sm:border-r sm:border-b-0 lg:border-r-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Examinations</p>
+              <p className="mt-2 font-mono text-2xl font-semibold text-[#171918]">
+                {openExams} Open
+                <span className="ml-2 font-sans text-xs font-semibold text-[#9A4D10]">
+                  · {pendingManualGrading} to grade
+                </span>
+              </p>
+              <Link href="/institute/exams" className="mt-1.5 inline-block text-xs font-semibold text-[#1B4332] hover:underline">
+                Assessment Console →
+              </Link>
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-              <div className="flex items-start justify-between gap-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Private Storage</p>
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#334155]">
-                  <HardDrive className="h-4 w-4" aria-hidden="true" />
-                </div>
-              </div>
-              <div className="mt-3">
-                {storage ? (
-                  <>
-                    <p className="font-mono text-xl font-semibold text-[#0B1324]">
-                      {formatBytes(storage.used_bytes)}{" "}
-                      <span className="text-xs font-normal text-[#64748B]">({storage.file_count} files)</span>
-                    </p>
-                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
-                      <div
-                        className="h-1.5 rounded-full bg-[#0F766E]"
-                        style={{ width: `${Math.min(100, storage.used_pct)}%` }}
-                      />
-                    </div>
-                    <p className="mt-1.5 text-xs text-[#92400E]">
-                      Quarantined awaiting review:{" "}
-                      <span className="font-mono font-semibold">{storage.quarantined_count}</span>
-                    </p>
-                  </>
-                ) : (
-                  <p className="text-xs text-[#64748B]">Scoped to administration roles</p>
-                )}
-              </div>
+            <div className="p-5">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Private Storage</p>
+              {storage ? (
+                <>
+                  <p className="mt-2 font-mono text-xl font-semibold text-[#171918]">
+                    {formatBytes(storage.used_bytes)}
+                    <span className="ml-1.5 text-xs font-normal text-[#78716C]">({storage.file_count} files)</span>
+                  </p>
+                  <p className="mt-1.5 text-xs text-[#78716C]">
+                    Quarantined: <span className="font-mono font-semibold text-[#9A4D10]">{storage.quarantined_count}</span>
+                  </p>
+                </>
+              ) : (
+                <p className="mt-2 text-xs text-[#78716C]">Scoped to administration roles</p>
+              )}
             </div>
-          </div>
+          </section>
 
           {storage && storage.quarantined_count > 0 && hasPermission("lms.file.approve_quarantine") ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3.5 text-xs text-[#92400E]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F3D6B5] bg-[#FDF6ED] px-4 py-3.5 text-xs text-[#9A4D10]">
               <div className="flex min-w-0 items-start gap-2.5">
                 <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="leading-relaxed">
-                  <strong>Fail-Closed Quarantine Active:</strong> {storage.quarantined_count} uploaded file(s) are held in
-                  quarantine (scanner: <code className="font-mono">{storage.scanner_backend}</code>) and remain
-                  undownloadable until audited review or external ClamAV clearance.
+                  <strong>Quarantine Review Pending:</strong> {storage.quarantined_count} file(s) are held in quarantine
+                  (scanner: <code className="font-mono">{storage.scanner_backend}</code>) until audited clearance.
                 </span>
               </div>
               <Link
                 href="/institute/resources#quarantine"
-                className="shrink-0 rounded-lg bg-[#92400E] px-3.5 py-1.5 font-medium text-white transition-colors hover:bg-[#78350F]"
+                className="shrink-0 rounded-lg bg-[#9A4D10] px-3.5 py-1.5 font-medium text-white hover:bg-[#7C3D0C]"
               >
                 Review Quarantined Files
               </Link>
@@ -269,33 +223,32 @@ export default function InstituteLearningDashboardPage() {
           ) : null}
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Recent Assignments */}
-            <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-[#0B1324]">Recent Homework Assignments</h2>
-                <Link href="/institute/assignments" className="text-xs font-medium text-[#0F766E] hover:underline">
+            <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
+              <div className="flex items-center justify-between border-b border-[#E6E2D8] px-5 py-4">
+                <h2 className="text-sm font-semibold text-[#171918]">Recent Homework Assignments</h2>
+                <Link href="/institute/assignments" className="text-xs font-semibold text-[#1B4332] hover:underline">
                   View all
                 </Link>
               </div>
               {assignments.length === 0 ? (
-                <p className="text-xs text-[#64748B]">No homework assignments created yet.</p>
+                <p className="px-5 py-6 text-xs text-[#78716C]">No homework assignments created yet.</p>
               ) : (
-                <div className="divide-y divide-[#E2E8F0]">
+                <div className="divide-y divide-[#ECE8DF]">
                   {assignments.slice(0, 5).map((a) => (
-                    <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                    <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 hover:bg-[#FAF9F5]">
                       <div className="min-w-0 flex-1">
                         <Link
                           href={`/institute/assignments/${a.id}`}
-                          className="block truncate text-sm font-medium text-[#0B1324] hover:text-[#0F766E]"
+                          className="block truncate text-sm font-medium text-[#171918] hover:text-[#1B4332]"
                         >
                           {a.title}
                         </Link>
-                        <p className="mt-0.5 truncate text-xs text-[#64748B]">
+                        <p className="mt-0.5 truncate text-xs text-[#78716C]">
                           {a.subject_name} · {a.batch_name} · Due {new Date(a.due_at).toLocaleDateString()}
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <span className="font-mono text-xs text-[#475569]">{a.submission_count} sub</span>
+                        <span className="font-mono text-xs text-[#57534E]">{a.submission_count} sub</span>
                         <StatusBadge label={a.status} />
                       </div>
                     </div>
@@ -304,28 +257,27 @@ export default function InstituteLearningDashboardPage() {
               )}
             </section>
 
-            {/* Recent Examinations */}
-            <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-[#0B1324]">Examinations &amp; Grading Pipeline</h2>
-                <Link href="/institute/results" className="text-xs font-medium text-[#0F766E] hover:underline">
-                  Result Publication →
+            <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
+              <div className="flex items-center justify-between border-b border-[#E6E2D8] px-5 py-4">
+                <h2 className="text-sm font-semibold text-[#171918]">Examinations &amp; Grading Pipeline</h2>
+                <Link href="/institute/results" className="text-xs font-semibold text-[#1B4332] hover:underline">
+                  Results →
                 </Link>
               </div>
               {exams.length === 0 ? (
-                <p className="text-xs text-[#64748B]">No examinations configured yet.</p>
+                <p className="px-5 py-6 text-xs text-[#78716C]">No examinations configured yet.</p>
               ) : (
-                <div className="divide-y divide-[#E2E8F0]">
+                <div className="divide-y divide-[#ECE8DF]">
                   {exams.slice(0, 5).map((ex) => (
-                    <div key={ex.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                    <div key={ex.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 hover:bg-[#FAF9F5]">
                       <div className="min-w-0 flex-1">
                         <Link
                           href={`/institute/exams/${ex.id}`}
-                          className="block truncate text-sm font-medium text-[#0B1324] hover:text-[#0F766E]"
+                          className="block truncate text-sm font-medium text-[#171918] hover:text-[#1B4332]"
                         >
                           {ex.title}
                         </Link>
-                        <p className="mt-0.5 truncate text-xs text-[#64748B]">
+                        <p className="mt-0.5 truncate text-xs text-[#78716C]">
                           {ex.subject_name} · {ex.attempt_count} attempt(s)
                         </p>
                       </div>
@@ -333,7 +285,7 @@ export default function InstituteLearningDashboardPage() {
                         <StatusBadge label={ex.derived_window_state} />
                         <Link
                           href={`/institute/exams/${ex.id}/grading`}
-                          className="rounded-lg border border-[#CBD5E1] px-2.5 py-1 text-[11px] font-medium text-[#0B1324] transition-colors hover:border-[#0F766E]"
+                          className="rounded-lg border border-[#DDD8CC] px-2.5 py-1 text-[11px] font-medium text-[#171918] hover:border-[#1B4332]"
                         >
                           Grade ({ex.pending_manual_grading_count})
                         </Link>

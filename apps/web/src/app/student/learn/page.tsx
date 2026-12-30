@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Award, BookOpen, FileCheck2, NotebookPen, Search, Video } from "lucide-react";
+import { Award, Download, Radio, Search, Smartphone, Video } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { apiRequest, ApiClientError } from "@/lib/api";
 import { AppShell } from "@/components/layout/AppShell";
@@ -51,15 +51,24 @@ interface StudentExam {
   accommodation_extra_minutes: number;
 }
 
+interface StudentLiveRoomBrief {
+  id: string;
+  title: string;
+  subject_name: string;
+  host_teacher_name: string;
+  status: string;
+  scheduled_start_at: string;
+}
+
 export default function StudentLearnPortalPage() {
   const router = useRouter();
   const { me, loading: authLoading } = useAuth();
   const [resources, setResources] = useState<StudentResource[]>([]);
   const [assignments, setAssignments] = useState<StudentAssignment[]>([]);
   const [exams, setExams] = useState<StudentExam[]>([]);
+  const [liveRooms, setLiveRooms] = useState<StudentLiveRoomBrief[]>([]);
   const [search, setSearch] = useState("");
 
-  // Inline homework submission drawer
   const [activeHwId, setActiveHwId] = useState<string | null>(null);
   const [answerText, setAnswerText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -70,14 +79,18 @@ export default function StudentLearnPortalPage() {
 
   const load = useCallback(async () => {
     try {
-      const [resR, hwR, exR] = await Promise.all([
+      const [resR, hwR, exR, liveR] = await Promise.all([
         apiRequest<{ data: StudentResource[] }>("/api/v1/institutes/current/content/resources"),
         apiRequest<{ data: StudentAssignment[] }>("/api/v1/institutes/current/assignments"),
         apiRequest<{ data: StudentExam[] }>("/api/v1/institutes/current/assessments/exams"),
+        apiRequest<{ data: { rooms: StudentLiveRoomBrief[] } }>("/api/v1/institutes/current/live-classes/rooms").catch(
+          () => ({ data: { rooms: [] as StudentLiveRoomBrief[] } }),
+        ),
       ]);
       setResources(resR.data);
       setAssignments(hwR.data);
       setExams(exR.data);
+      setLiveRooms(liveR.data.rooms);
       setError("");
     } catch (err) {
       setError(err instanceof ApiClientError ? err.message : "Could not load student learning portal.");
@@ -95,15 +108,19 @@ export default function StudentLearnPortalPage() {
     let active = true;
     void (async () => {
       try {
-        const [resR, hwR, exR] = await Promise.all([
+        const [resR, hwR, exR, liveR] = await Promise.all([
           apiRequest<{ data: StudentResource[] }>("/api/v1/institutes/current/content/resources"),
           apiRequest<{ data: StudentAssignment[] }>("/api/v1/institutes/current/assignments"),
           apiRequest<{ data: StudentExam[] }>("/api/v1/institutes/current/assessments/exams"),
+          apiRequest<{ data: { rooms: StudentLiveRoomBrief[] } }>(
+            "/api/v1/institutes/current/live-classes/rooms",
+          ).catch(() => ({ data: { rooms: [] as StudentLiveRoomBrief[] } })),
         ]);
         if (!active) return;
         setResources(resR.data);
         setAssignments(hwR.data);
         setExams(exR.data);
+        setLiveRooms(liveR.data.rooms);
       } catch (err) {
         if (active) setError(err instanceof ApiClientError ? err.message : "Could not load student learning portal.");
       } finally {
@@ -147,27 +164,29 @@ export default function StudentLearnPortalPage() {
       r.subject_name.toLowerCase().includes(search.toLowerCase()),
   );
 
+  const activeLiveRoom = liveRooms.find((r) => r.status === "LIVE");
+
   return (
     <AppShell surface="student">
       <PageHeader
-        breadcrumbs={[{ label: me?.active_membership?.institute_name || "Institute" }, { label: "Learn & Assessments" }]}
+        breadcrumbs={[{ label: me?.active_membership?.institute_name || "Institute" }, { label: "Study Desk" }]}
         title={`Welcome, ${me?.user.full_name || "Student"}`}
-        description="Access verified study materials for your enrolled batches, submit homework with version receipts, and take scheduled timed examinations."
+        description="Live classes, verified study notes, homework submissions, and scheduled tests."
         action={
           <div className="flex flex-wrap gap-2">
             <Link
               href="/student/live-classes"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#0F766E] bg-white px-3.5 py-2 text-xs font-medium text-[#0F766E] transition-colors hover:bg-[#F0FDFA]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1B4332] bg-white px-3.5 py-2 text-xs font-semibold text-[#1B4332] transition-colors hover:bg-[#EEF5F1]"
             >
               <Video className="h-3.5 w-3.5" />
               Live Classrooms
             </Link>
             <Link
               href="/student/results"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#115E59]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#143326]"
             >
               <Award className="h-3.5 w-3.5" />
-              View Published Results &amp; Progress
+              Published Results
             </Link>
           </div>
         }
@@ -179,7 +198,7 @@ export default function StudentLearnPortalPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-5 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-sm text-[#166534]">
+        <div className="mb-5 rounded-xl border border-[#C5DDD0] bg-[#EEF5F1] px-4 py-3 text-sm text-[#1B4332]">
           {notice}
         </div>
       ) : null}
@@ -188,100 +207,121 @@ export default function StudentLearnPortalPage() {
         <LoadingSkeleton rows={6} />
       ) : (
         <div className="space-y-6">
-          {/* Student Overview Counters */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Examinations</p>
-                <p className="mt-1.5 text-2xl font-semibold tabular-nums text-[#0B1324]">{exams.length}</p>
+          {/* Active Live Classroom Callout (if class is LIVE right now) */}
+          {activeLiveRoom ? (
+            <section className="flex flex-col gap-4 rounded-xl border border-[#1B4332] bg-[#1B4332] p-5 text-[#FAF8F3] sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <div className="inline-flex items-center gap-2 rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-[#FAF8F3]">
+                  <Radio className="h-3.5 w-3.5 text-emerald-300" />
+                  LIVE CLASS IN SESSION
+                </div>
+                <h2 className="mt-2 font-editorial text-xl font-semibold text-white">{activeLiveRoom.title}</h2>
+                <p className="mt-0.5 text-xs text-[#D8E6DD]">
+                  {activeLiveRoom.subject_name} · Teacher: {activeLiveRoom.host_teacher_name}
+                </p>
               </div>
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#CCFBF1] bg-[#F0FDFA] text-[#0F766E]">
-                <FileCheck2 className="h-5 w-5" aria-hidden="true" />
-              </div>
-            </div>
+              <Link
+                href={`/student/live-classes/${activeLiveRoom.id}`}
+                className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#FAF8F3] px-4 py-2.5 text-xs font-semibold text-[#1B4332] transition-colors hover:bg-white"
+              >
+                Enter Live Classroom →
+              </Link>
+            </section>
+          ) : null}
 
-            <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Study Materials</p>
-                <p className="mt-1.5 text-2xl font-semibold tabular-nums text-[#0B1324]">{resources.length}</p>
+          {/* Horizontal Student Study Strip + Android APK Banner */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            <section className="grid grid-cols-3 divide-x divide-[#E6E2D8] overflow-hidden rounded-xl border border-[#E6E2D8] bg-white lg:col-span-7">
+              <div className="p-4 sm:p-5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Examinations</p>
+                <p className="mt-1.5 font-mono text-2xl font-semibold text-[#171918]">{exams.length}</p>
               </div>
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] text-[#1E3A8A]">
-                <BookOpen className="h-5 w-5" aria-hidden="true" />
+              <div className="p-4 sm:p-5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Study Notes</p>
+                <p className="mt-1.5 font-mono text-2xl font-semibold text-[#171918]">{resources.length}</p>
               </div>
-            </div>
+              <div className="p-4 sm:p-5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Homework</p>
+                <p className="mt-1.5 font-mono text-2xl font-semibold text-[#171918]">{assignments.length}</p>
+              </div>
+            </section>
 
-            <div className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">Homework</p>
-                <p className="mt-1.5 text-2xl font-semibold tabular-nums text-[#0B1324]">{assignments.length}</p>
+            <section className="flex items-center justify-between gap-4 rounded-xl border border-[#E6E2D8] bg-[#FAF9F5] p-4 sm:px-5 lg:col-span-5">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1B4332] text-[#FAF8F3]">
+                  <Smartphone className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[#171918]">Tri - Edu Student Android App</p>
+                  <p className="text-xs text-[#57534E]">Live classes, offline notes &amp; timed tests on phone</p>
+                </div>
               </div>
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#334155]">
-                <NotebookPen className="h-5 w-5" aria-hidden="true" />
-              </div>
-            </div>
+              <a
+                href="/downloads/tri-edu-student.apk"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#143326]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                APK
+              </a>
+            </section>
           </div>
 
-          {/* Scheduled & Active Examinations */}
-          <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[#0B1324]">
-                Examinations &amp; Chapter Tests ({exams.length})
-              </h2>
-              <span className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#64748B]">
-                Server clock authoritative
-              </span>
+          {/* Examinations & Chapter Tests */}
+          <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E2D8] px-5 py-4">
+              <h2 className="text-sm font-semibold text-[#171918]">Examinations &amp; Chapter Tests ({exams.length})</h2>
+              <span className="text-xs text-[#78716C]">Timed · Auto-saved continuously</span>
             </div>
             {exams.length === 0 ? (
-              <EmptyState
-                title="No published examinations right now"
-                description="Scheduled quizzes and tests for your enrolled batches will appear here."
-              />
+              <div className="p-5">
+                <EmptyState
+                  title="No published examinations right now"
+                  description="Scheduled quizzes and tests for your enrolled batches will appear here."
+                />
+              </div>
             ) : (
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 divide-y divide-[#ECE8DF] md:grid-cols-2 md:divide-y-0 md:divide-x">
                 {exams.map((ex) => {
                   const canTake =
                     (ex.derived_window_state === "OPEN" && ex.student_attempts_used < ex.max_attempts) ||
                     Boolean(ex.active_attempt_id);
                   return (
-                    <div
-                      key={ex.id}
-                      className="flex flex-col justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]/80 p-4"
-                    >
+                    <div key={ex.id} className="flex flex-col justify-between gap-4 p-5">
                       <div className="space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <p className="text-sm font-semibold text-[#0B1324]">{ex.title}</p>
-                            <p className="mt-0.5 text-xs text-[#64748B]">
+                            <p className="text-sm font-semibold text-[#171918]">{ex.title}</p>
+                            <p className="mt-0.5 text-xs text-[#78716C]">
                               {ex.subject_name} · {ex.question_count} questions · {ex.max_marks} marks
                             </p>
                           </div>
                           <StatusBadge label={ex.derived_window_state} />
                         </div>
-                        <p className="font-mono text-xs text-[#475569]">
+                        <p className="font-mono text-xs text-[#57534E]">
                           Duration: {ex.duration_minutes}m
-                          {ex.accommodation_extra_minutes > 0 ? ` (+${ex.accommodation_extra_minutes}m approved)` : ""}
+                          {ex.accommodation_extra_minutes > 0 ? ` (+${ex.accommodation_extra_minutes}m)` : ""}
                           {" · "}Attempts: {ex.student_attempts_used}/{ex.max_attempts}
                         </p>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 border-t border-[#E2E8F0] pt-3">
+                      <div className="flex flex-wrap items-center gap-2">
                         {ex.active_attempt_id ? (
                           <Link
                             href={`/student/exams/attempts/${ex.active_attempt_id}`}
-                            className="rounded-lg bg-[#0F766E] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#115E59]"
+                            className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] hover:bg-[#143326]"
                           >
                             Resume Active Attempt →
                           </Link>
                         ) : canTake ? (
                           <Link
                             href={`/student/exams/${ex.id}`}
-                            className="rounded-lg bg-[#0F766E] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#115E59]"
+                            className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] hover:bg-[#143326]"
                           >
                             Read Instructions &amp; Start
                           </Link>
                         ) : (
                           <Link
                             href="/student/results"
-                            className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-medium text-[#0B1324] transition-colors hover:border-[#0F766E]"
+                            className="rounded-lg border border-[#DDD8CC] bg-white px-3.5 py-2 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
                           >
                             Check Published Results
                           </Link>
@@ -295,43 +335,43 @@ export default function StudentLearnPortalPage() {
           </section>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Private Learning Resources */}
-            <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-              <div className="mb-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                <h2 className="text-sm font-semibold text-[#0B1324]">
-                  Authorized Study Materials ({filteredResources.length})
+            {/* Study Materials */}
+            <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
+              <div className="flex flex-col gap-2.5 border-b border-[#E6E2D8] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <h2 className="text-sm font-semibold text-[#171918]">
+                  Study Materials ({filteredResources.length})
                 </h2>
                 <div className="relative w-full sm:w-52">
-                  <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#94A3B8]" />
+                  <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#A8A29E]" />
                   <input
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Filter notes..."
-                    className="w-full rounded-lg border border-[#CBD5E1] bg-white py-1.5 pr-3 pl-8 text-xs focus:border-[#0F766E]"
+                    className="w-full rounded-lg border border-[#DDD8CC] bg-[#FAF9F5] py-1.5 pr-3 pl-8 text-xs focus:border-[#1B4332] focus:bg-white"
                   />
                 </div>
               </div>
               {filteredResources.length === 0 ? (
-                <p className="text-xs text-[#64748B]">No published study materials available for your batch yet.</p>
+                <p className="px-5 py-6 text-xs text-[#78716C]">No published study materials for your batch yet.</p>
               ) : (
-                <div className="divide-y divide-[#E2E8F0]">
+                <div className="divide-y divide-[#ECE8DF]">
                   {filteredResources.map((r) => (
-                    <div key={r.id} className="flex flex-wrap items-start justify-between gap-3 py-3">
+                    <div key={r.id} className="flex flex-wrap items-start justify-between gap-3 px-5 py-3.5 hover:bg-[#FAF9F5]">
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-[#0B1324]">{r.title}</p>
-                        <p className="mt-0.5 text-xs text-[#64748B]">
+                        <p className="text-sm font-medium text-[#171918]">{r.title}</p>
+                        <p className="mt-0.5 text-xs text-[#78716C]">
                           {r.subject_name} {r.chapter ? `· ${r.chapter}` : ""}
                         </p>
                         {r.allow_offline_download ? (
-                          <span className="mt-1.5 inline-block rounded-md border border-[#CCFBF1] bg-[#F0FDFA] px-2 py-0.5 text-[10px] font-medium text-[#0F766E]">
-                            Mobile Offline Eligible
+                          <span className="mt-1.5 inline-block rounded-md border border-[#C5DDD0] bg-[#EEF5F1] px-2 py-0.5 text-[10px] font-medium text-[#1B4332]">
+                            Offline Ready on Android App
                           </span>
                         ) : null}
                       </div>
                       {r.current_file_summary?.is_downloadable ? (
                         <a
                           href={`/api/v1/institutes/current/content/files/${r.current_file_summary.id}/download`}
-                          className="shrink-0 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0B1324] transition-colors hover:border-[#0F766E]"
+                          className="shrink-0 rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#171918] hover:border-[#1B4332] hover:text-[#1B4332]"
                         >
                           Download PDF
                         </a>
@@ -340,7 +380,7 @@ export default function StudentLearnPortalPage() {
                           href={r.external_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="shrink-0 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0F766E] transition-colors hover:border-[#0F766E]"
+                          className="shrink-0 rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#1B4332] hover:border-[#1B4332]"
                         >
                           Open Link
                         </a>
@@ -352,26 +392,26 @@ export default function StudentLearnPortalPage() {
             </section>
 
             {/* Homework Assignments */}
-            <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-              <h2 className="mb-4 text-sm font-semibold text-[#0B1324]">
-                Homework &amp; Assignments ({assignments.length})
-              </h2>
+            <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
+              <div className="border-b border-[#E6E2D8] px-5 py-4">
+                <h2 className="text-sm font-semibold text-[#171918]">Homework &amp; Assignments ({assignments.length})</h2>
+              </div>
               {assignments.length === 0 ? (
-                <p className="text-xs text-[#64748B]">No open homework assignments for your enrolled batches.</p>
+                <p className="px-5 py-6 text-xs text-[#78716C]">No open homework assignments for your enrolled batches.</p>
               ) : (
-                <div className="space-y-3">
+                <div className="divide-y divide-[#ECE8DF]">
                   {assignments.map((a) => (
-                    <div key={a.id} className="space-y-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]/60 p-4">
+                    <div key={a.id} className="space-y-2.5 px-5 py-4">
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-semibold text-[#0B1324]">{a.title}</p>
-                          <p className="mt-0.5 text-xs text-[#64748B]">
+                          <p className="text-sm font-semibold text-[#171918]">{a.title}</p>
+                          <p className="mt-0.5 text-xs text-[#78716C]">
                             {a.subject_name} · Due {new Date(a.due_at).toLocaleDateString()} · {a.max_marks} marks
                           </p>
                         </div>
                         <StatusBadge label={a.status} />
                       </div>
-                      {a.instructions ? <p className="text-xs leading-relaxed text-[#475569]">{a.instructions}</p> : null}
+                      {a.instructions ? <p className="text-xs leading-relaxed text-[#57534E]">{a.instructions}</p> : null}
 
                       {activeHwId === a.id ? (
                         <form onSubmit={handleSubmitHomework} className="space-y-2.5 pt-2">
@@ -381,20 +421,20 @@ export default function StudentLearnPortalPage() {
                             value={answerText}
                             onChange={(e) => setAnswerText(e.target.value)}
                             placeholder="Write your homework answer or derivation summary..."
-                            className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm focus:border-[#0F766E]"
+                            className="w-full rounded-lg border border-[#D6D1C4] bg-white px-3 py-2 text-sm focus:border-[#1B4332]"
                           />
                           <div className="flex flex-wrap gap-2">
                             <button
                               type="submit"
                               disabled={busy}
-                              className="rounded-lg bg-[#0F766E] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#115E59]"
+                              className="rounded-lg bg-[#1B4332] px-3.5 py-1.5 text-xs font-semibold text-[#FAF8F3] hover:bg-[#143326]"
                             >
                               {busy ? "Submitting..." : "Submit Final Answer"}
                             </button>
                             <button
                               type="button"
                               onClick={() => setActiveHwId(null)}
-                              className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-medium text-[#334155]"
+                              className="rounded-lg border border-[#DDD8CC] bg-white px-3.5 py-1.5 text-xs font-medium text-[#57534E]"
                             >
                               Cancel
                             </button>
@@ -407,7 +447,7 @@ export default function StudentLearnPortalPage() {
                             setActiveHwId(a.id);
                             setAnswerText("");
                           }}
-                          className="rounded-lg border border-[#0F766E] bg-white px-3.5 py-1.5 text-xs font-medium text-[#0F766E] transition-colors hover:bg-[#F0FDFA]"
+                          className="rounded-lg border border-[#1B4332] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1B4332] hover:bg-[#EEF5F1]"
                         >
                           Write / Submit Answer
                         </button>
