@@ -31,12 +31,10 @@ FROM node:24-alpine AS runtime
 
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
-    PNPM_HOME="/pnpm" \
-    PATH="/pnpm:$PATH" \
     HOSTNAME="0.0.0.0" \
     PORT=3000
 
-RUN corepack enable && apk add --no-cache curl
+RUN apk add --no-cache curl
 
 WORKDIR /workspace
 
@@ -57,4 +55,4 @@ HEALTHCHECK --interval=20s --timeout=5s --start-period=25s --retries=3 \
     CMD curl -fsS http://127.0.0.1:3000/login >/dev/null || exit 1
 
 WORKDIR /workspace/apps/web
-CMD ["pnpm", "exec", "next", "start", "-H", "0.0.0.0", "-p", "3000"]
+CMD ["./node_modules/.bin/next", "start", "-H", "0.0.0.0", "-p", "3000"]
