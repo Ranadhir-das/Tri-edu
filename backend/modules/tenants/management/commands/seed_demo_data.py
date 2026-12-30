@@ -732,12 +732,28 @@ class Command(BaseCommand):
                 b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n"
                 b"% [DEMO] Apex Science Academy - Rotational Dynamics Revision Notes\n%%EOF"
             )
-            clean_file = create_dev_fixture_clean_file(
-                ctx=teacher_ctx,
-                filename="Rotational_Dynamics_Notes.pdf",
-                content_type="application/pdf",
-                raw_bytes=sample_pdf,
-            )
+            if getattr(settings, "DJANGO_ENV", "") in {"development", "test"}:
+                clean_file = create_dev_fixture_clean_file(
+                    ctx=teacher_ctx,
+                    filename="Rotational_Dynamics_Notes.pdf",
+                    content_type="application/pdf",
+                    raw_bytes=sample_pdf,
+                )
+            else:
+                # Production/staging pilot: use the real S3 + ClamAV scanning pipeline
+                c_intent, c_token = create_upload_intent(
+                    ctx=teacher_ctx,
+                    filename="Rotational_Dynamics_Notes.pdf",
+                    content_type="application/pdf",
+                    size_bytes=len(sample_pdf),
+                    purpose=FileAsset.Purpose.RESOURCE,
+                )
+                clean_file = complete_upload_intent(
+                    ctx=teacher_ctx,
+                    intent_id=c_intent.id,
+                    upload_token=c_token,
+                    raw_bytes=sample_pdf,
+                )
             create_resource(
                 ctx=teacher_ctx,
                 branch_id=b1.id,
