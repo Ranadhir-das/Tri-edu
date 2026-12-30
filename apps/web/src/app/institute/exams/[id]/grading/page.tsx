@@ -145,16 +145,16 @@ export default function ExamManualGradingPage() {
       ) : (
         <div className="space-y-5">
           {attempts.map((att) => (
-            <section key={att.id} className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E2D8] pb-3">
+            <section key={att.id} className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3">
                 <div>
-                  <h2 className="text-base font-semibold text-[#171918]">
+                  <h2 className="text-base font-semibold text-[#111827]">
                     {att.student_name}{" "}
-                    <span className="font-mono text-xs font-normal text-[#78716C]">
+                    <span className="font-mono text-xs font-normal text-[#6B7280]">
                       ({att.admission_number} · Attempt #{att.attempt_number})
                     </span>
                   </h2>
-                  <p className="font-mono text-xs text-[#57534E]">
+                  <p className="font-mono text-xs text-[#4B5563]">
                     Objective: {att.objective_marks} · Manual: {att.manual_marks} · Total:{" "}
                     <strong>{att.total_marks_obtained ?? "Pending descriptive grade"}</strong>
                   </p>
@@ -166,37 +166,37 @@ export default function ExamManualGradingPage() {
                 {att.answers.map((ans) => {
                   const isDesc = ans.question_type.includes("DESCRIPTIVE");
                   return (
-                    <div key={ans.id} className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-4 space-y-2.5">
+                    <div key={ans.id} className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-4 space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-semibold text-[#1B4332]">
+                        <span className="font-mono text-xs font-semibold text-[#1D4ED8]">
                           {ans.question_type} · Max {ans.max_marks} marks
                         </span>
-                        <span className="font-mono text-xs font-semibold text-[#171918]">
+                        <span className="font-mono text-xs font-semibold text-[#111827]">
                           Awarded: {ans.final_marks_awarded ?? "Unscored"}
                         </span>
                       </div>
-                      <p className="text-sm font-medium text-[#171918]">{ans.prompt_text}</p>
+                      <p className="text-sm font-medium text-[#111827]">{ans.prompt_text}</p>
 
                       {isDesc ? (
                         <div className="grid gap-4 lg:grid-cols-2">
-                          <div className="rounded-lg border border-[#DDD8CC] bg-white p-3">
-                            <p className="mb-1 text-[11px] font-semibold uppercase text-[#78716C]">
+                          <div className="rounded-lg border border-[#D1D5DB] bg-white p-3">
+                            <p className="mb-1 text-[11px] font-semibold uppercase text-[#6B7280]">
                               Student Written Response
                             </p>
-                            <p className="whitespace-pre-wrap text-sm text-[#171918]">
+                            <p className="whitespace-pre-wrap text-sm text-[#111827]">
                               {ans.descriptive_answer_text || "(Blank response)"}
                             </p>
                             {ans.grading_rubric ? (
-                              <p className="mt-2 border-t border-[#E6E2D8] pt-2 text-xs text-[#57534E]">
+                              <p className="mt-2 border-t border-[#E5E7EB] pt-2 text-xs text-[#4B5563]">
                                 <strong>Rubric:</strong> {ans.grading_rubric}
                               </p>
                             ) : null}
                           </div>
 
-                          <div className="space-y-2 rounded-lg border border-[#DDD8CC] bg-white p-3">
+                          <div className="space-y-2 rounded-lg border border-[#D1D5DB] bg-white p-3">
                             <div className="grid gap-2 sm:grid-cols-2">
                               <div>
-                                <label className="block text-[11px] font-medium text-[#3F3D39]">
+                                <label className="block text-[11px] font-medium text-[#374151]">
                                   Marks (0 – {ans.max_marks})
                                 </label>
                                 <input
@@ -206,7 +206,7 @@ export default function ExamManualGradingPage() {
                                   max={ans.max_marks}
                                   value={marksByAns[ans.id] ?? ans.manual_marks_awarded ?? ""}
                                   onChange={(e) => setMarksByAns((p) => ({ ...p, [ans.id]: e.target.value }))}
-                                  className="mt-0.5 w-full rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 font-mono text-sm"
+                                  className="mt-0.5 w-full rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 font-mono text-sm"
                                 />
                               </div>
                               <div className="flex items-end">
@@ -214,7 +214,7 @@ export default function ExamManualGradingPage() {
                                   type="button"
                                   disabled={busyId === ans.id || att.status === "IN_PROGRESS"}
                                   onClick={() => handleManualGrade(ans)}
-                                  className="w-full rounded-lg bg-[#1B4332] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#143326] disabled:opacity-50"
+                                  className="w-full rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E40AF] disabled:opacity-50"
                                 >
                                   {busyId === ans.id ? "Saving..." : "Save Descriptive Score"}
                                 </button>
@@ -224,7 +224,7 @@ export default function ExamManualGradingPage() {
                               placeholder="Approved student feedback..."
                               value={feedbackByAns[ans.id] ?? ""}
                               onChange={(e) => setFeedbackByAns((p) => ({ ...p, [ans.id]: e.target.value }))}
-                              className="w-full rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                              className="w-full rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                             />
                             <input
                               placeholder="Private examiner note (never exposed to student/guardian)..."
@@ -235,7 +235,7 @@ export default function ExamManualGradingPage() {
                           </div>
                         </div>
                       ) : (
-                        <p className="text-xs text-[#57534E]">
+                        <p className="text-xs text-[#4B5563]">
                           Auto-grading note: {ans.grading_explanation}
                         </p>
                       )}

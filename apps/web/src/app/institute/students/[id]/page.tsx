@@ -121,7 +121,7 @@ export default function StudentProfileDetailPage() {
               {detail.finance_summary ? (
                 <Link
                   href={`/institute/fees/ledger/${detail.student.id}`}
-                  className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#143326]"
+                  className="rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1E40AF]"
                 >
                   Open Fee Ledger
                 </Link>
@@ -137,44 +137,44 @@ export default function StudentProfileDetailPage() {
       ) : detail ? (
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
-            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
-              <h2 className="text-sm font-semibold text-[#171918]">Student Details</h2>
+            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+              <h2 className="text-sm font-semibold text-[#111827]">Student Details</h2>
               <dl className="mt-3 grid gap-3 sm:grid-cols-2 text-sm">
                 <div>
-                  <dt className="text-xs text-[#78716C]">Email</dt>
-                  <dd className="font-medium text-[#171918]">{detail.student.contact_email}</dd>
+                  <dt className="text-xs text-[#6B7280]">Email</dt>
+                  <dd className="font-medium text-[#111827]">{detail.student.contact_email}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#78716C]">Phone</dt>
-                  <dd className="font-medium text-[#171918]">{detail.student.contact_phone || "—"}</dd>
+                  <dt className="text-xs text-[#6B7280]">Phone</dt>
+                  <dd className="font-medium text-[#111827]">{detail.student.contact_phone || "—"}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#78716C]">Admission Date</dt>
-                  <dd className="font-mono text-xs text-[#171918]">{detail.student.admission_date}</dd>
+                  <dt className="text-xs text-[#6B7280]">Admission Date</dt>
+                  <dd className="font-mono text-xs text-[#111827]">{detail.student.admission_date}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#78716C]">Academic Year</dt>
-                  <dd className="text-[#171918]">{detail.student.academic_year_label || "—"}</dd>
+                  <dt className="text-xs text-[#6B7280]">Academic Year</dt>
+                  <dd className="text-[#111827]">{detail.student.academic_year_label || "—"}</dd>
                 </div>
               </dl>
             </section>
 
-            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-[#171918]">Linked Guardians</h2>
-                <Link href="/institute/guardians" className="text-xs font-medium text-[#1B4332] hover:underline">
+                <h2 className="text-sm font-semibold text-[#111827]">Linked Guardians</h2>
+                <Link href="/institute/guardians" className="text-xs font-medium text-[#1D4ED8] hover:underline">
                   Manage Verification
                 </Link>
               </div>
               {detail.guardians.length === 0 ? (
-                <p className="mt-2 text-xs text-[#78716C]">No guardian relationships linked yet.</p>
+                <p className="mt-2 text-xs text-[#6B7280]">No guardian relationships linked yet.</p>
               ) : (
-                <div className="mt-3 divide-y divide-[#E6E2D8]">
+                <div className="mt-3 divide-y divide-[#E5E7EB]">
                   {detail.guardians.map((g) => (
                     <div key={g.id} className="flex items-center justify-between py-2.5 text-sm">
                       <div>
-                        <p className="font-medium text-[#171918]">{g.guardian_name}</p>
-                        <p className="text-xs text-[#78716C]">
+                        <p className="font-medium text-[#111827]">{g.guardian_name}</p>
+                        <p className="text-xs text-[#6B7280]">
                           {g.guardian_email} · {g.relationship_type.replaceAll("_", " ")}
                         </p>
                       </div>
@@ -185,13 +185,13 @@ export default function StudentProfileDetailPage() {
               )}
             </section>
 
-            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
-              <h2 className="text-sm font-semibold text-[#171918]">Admission History</h2>
+            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+              <h2 className="text-sm font-semibold text-[#111827]">Admission History</h2>
               <ul className="mt-3 space-y-2 text-xs">
                 {detail.history.map((h) => (
-                  <li key={h.id} className="flex items-center justify-between border-b border-[#EFECE4] pb-2">
-                    <span className="font-medium text-[#171918]">{h.event_type.replaceAll("_", " ")}</span>
-                    <span className="text-[#78716C]">{h.actor_email} · {new Date(h.created_at).toLocaleDateString()}</span>
+                  <li key={h.id} className="flex items-center justify-between border-b border-[#FFFFFF] pb-2">
+                    <span className="font-medium text-[#111827]">{h.event_type.replaceAll("_", " ")}</span>
+                    <span className="text-[#6B7280]">{h.actor_email} · {new Date(h.created_at).toLocaleDateString()}</span>
                   </li>
                 ))}
               </ul>
@@ -199,44 +199,44 @@ export default function StudentProfileDetailPage() {
           </div>
 
           <div className="space-y-4">
-            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
-              <h2 className="text-sm font-semibold text-[#171918]">Attendance Summary</h2>
+            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+              <h2 className="text-sm font-semibold text-[#111827]">Attendance Summary</h2>
               {attSummary ? (
                 <div className="mt-3 space-y-1.5 text-sm">
-                  <p className="text-2xl font-semibold tabular-nums text-[#1B4332]">
+                  <p className="text-2xl font-semibold tabular-nums text-[#1D4ED8]">
                     {attSummary.attendance_percentage !== null ? `${attSummary.attendance_percentage}%` : "No marks yet"}
                   </p>
-                  <p className="text-xs text-[#78716C]">
+                  <p className="text-xs text-[#6B7280]">
                     Present: {attSummary.present} · Late: {attSummary.late} · Absent: {attSummary.absent}
                   </p>
                 </div>
               ) : (
-                <p className="mt-2 text-xs text-[#78716C]">No finalized attendance recorded yet.</p>
+                <p className="mt-2 text-xs text-[#6B7280]">No finalized attendance recorded yet.</p>
               )}
             </section>
 
             {detail.finance_summary ? (
-              <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2">
-                <h2 className="text-sm font-semibold text-[#171918]">Fee Summary ({detail.finance_summary.currency})</h2>
+              <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2">
+                <h2 className="text-sm font-semibold text-[#111827]">Fee Summary ({detail.finance_summary.currency})</h2>
                 <dl className="space-y-1.5 text-sm">
                   <div className="flex justify-between">
-                    <dt className="text-[#57534E]">Total Payable</dt>
+                    <dt className="text-[#4B5563]">Total Payable</dt>
                     <dd className="tabular-nums font-medium">{detail.finance_summary.total_payable}</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#57534E]">Recorded Paid</dt>
+                    <dt className="text-[#4B5563]">Recorded Paid</dt>
                     <dd className="tabular-nums text-[#166534]">{detail.finance_summary.total_paid}</dd>
                   </div>
-                  <div className="flex justify-between border-t border-[#E6E2D8] pt-1.5">
-                    <dt className="font-medium text-[#171918]">Outstanding</dt>
-                    <dd className="tabular-nums font-semibold text-[#171918]">
+                  <div className="flex justify-between border-t border-[#E5E7EB] pt-1.5">
+                    <dt className="font-medium text-[#111827]">Outstanding</dt>
+                    <dd className="tabular-nums font-semibold text-[#111827]">
                       {detail.finance_summary.outstanding_balance}
                     </dd>
                   </div>
                 </dl>
               </section>
             ) : (
-              <section className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-4 text-xs text-[#78716C]">
+              <section className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-4 text-xs text-[#6B7280]">
                 Financial balances are hidden from your current role by server-side authorization policy.
               </section>
             )}

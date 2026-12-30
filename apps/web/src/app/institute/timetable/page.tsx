@@ -260,10 +260,10 @@ export default function TimetableAndClassesPage() {
       ) : (
         <div className="space-y-6">
           {/* Weekly Mon–Sun Timetable Grid */}
-          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+          <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[#171918]">Weekly Recurring Timetable Grid</h2>
-              <span className="text-xs text-[#78716C]">
+              <h2 className="text-sm font-semibold text-[#111827]">Weekly Recurring Timetable Grid</h2>
+              <span className="text-xs text-[#6B7280]">
                 Online &amp; Hybrid sessions store scheduling metadata in Gate F (Live video rooms activate in Gate H)
               </span>
             </div>
@@ -271,23 +271,23 @@ export default function TimetableAndClassesPage() {
               {DAYS.map((dayLabel, idx) => {
                 const daySlots = slots.filter((s) => s.day_of_week === idx);
                 return (
-                  <div key={dayLabel} className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-2.5">
-                    <p className="mb-2 border-b border-[#E6E2D8] pb-1 text-xs font-semibold uppercase tracking-wide text-[#3F3D39]">
+                  <div key={dayLabel} className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-2.5">
+                    <p className="mb-2 border-b border-[#E5E7EB] pb-1 text-xs font-semibold uppercase tracking-wide text-[#374151]">
                       {dayLabel}
                     </p>
                     {daySlots.length === 0 ? (
-                      <p className="py-4 text-center text-[11px] text-[#A8A29E]">No slots</p>
+                      <p className="py-4 text-center text-[11px] text-[#9CA3AF]">No slots</p>
                     ) : (
                       <div className="space-y-2">
                         {daySlots.map((slot) => (
-                          <div key={slot.id} className="rounded-lg border border-[#DDD8CC] bg-white p-2 text-xs shadow-xs">
-                            <p className="font-mono text-[11px] font-semibold text-[#1B4332]">
+                          <div key={slot.id} className="rounded-lg border border-[#D1D5DB] bg-white p-2 text-xs shadow-xs">
+                            <p className="font-mono text-[11px] font-semibold text-[#1D4ED8]">
                               {slot.start_time.slice(0, 5)}–{slot.end_time.slice(0, 5)}
                             </p>
-                            <p className="mt-0.5 font-medium text-[#171918]">{slot.subject_name}</p>
-                            <p className="text-[11px] text-[#57534E]">{slot.batch_code} · {slot.teacher_name}</p>
+                            <p className="mt-0.5 font-medium text-[#111827]">{slot.subject_name}</p>
+                            <p className="text-[11px] text-[#4B5563]">{slot.batch_code} · {slot.teacher_name}</p>
                             <div className="mt-1 flex items-center justify-between">
-                              <span className="text-[10px] text-[#78716C]">{slot.classroom_name || "Online"}</span>
+                              <span className="text-[10px] text-[#6B7280]">{slot.classroom_name || "Online"}</span>
                               <StatusBadge label={slot.teaching_mode} />
                             </div>
                           </div>
@@ -302,9 +302,9 @@ export default function TimetableAndClassesPage() {
 
           <div className="grid gap-6 lg:grid-cols-3">
             {/* Concrete Class Sessions */}
-            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 lg:col-span-2 space-y-4">
+            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 lg:col-span-2 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-[#171918]">Concrete Class Sessions ({sessions.length})</h2>
+                <h2 className="text-sm font-semibold text-[#111827]">Concrete Class Sessions ({sessions.length})</h2>
                 {canManage ? (
                   <form onSubmit={handleGenerateSessions} className="flex flex-wrap items-center gap-2">
                     <input
@@ -312,19 +312,19 @@ export default function TimetableAndClassesPage() {
                       value={genStart}
                       onChange={(e) => setGenStart(e.target.value)}
                       aria-label="Generate from date"
-                      className="rounded-lg border border-[#DDD8CC] px-2 py-1 text-xs"
+                      className="rounded-lg border border-[#D1D5DB] px-2 py-1 text-xs"
                     />
                     <input
                       type="date"
                       value={genEnd}
                       onChange={(e) => setGenEnd(e.target.value)}
                       aria-label="Generate to date"
-                      className="rounded-lg border border-[#DDD8CC] px-2 py-1 text-xs"
+                      className="rounded-lg border border-[#D1D5DB] px-2 py-1 text-xs"
                     />
                     <button
                       type="submit"
                       disabled={busy}
-                      className="rounded bg-[#1B4332] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#143326]"
+                      className="rounded bg-[#1D4ED8] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#1E40AF]"
                     >
                       Generate Sessions
                     </button>
@@ -339,8 +339,8 @@ export default function TimetableAndClassesPage() {
                 />
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
-                    <thead className="bg-[#EFECE4] uppercase text-[#57534E]">
+                  <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
+                    <thead className="bg-[#FFFFFF] uppercase text-[#4B5563]">
                       <tr>
                         <th className="px-3 py-2">Start (Local)</th>
                         <th className="px-3 py-2">Batch &amp; Subject</th>
@@ -349,10 +349,10 @@ export default function TimetableAndClassesPage() {
                         <th className="px-3 py-2 text-right">Controls</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E6E2D8]">
+                    <tbody className="divide-y divide-[#E5E7EB]">
                       {sessions.map((s) => (
                         <tr key={s.id}>
-                          <td className="px-3 py-2.5 font-mono text-[#171918]">
+                          <td className="px-3 py-2.5 font-mono text-[#111827]">
                             {new Date(s.scheduled_start_at).toLocaleString([], {
                               month: "short",
                               day: "numeric",
@@ -361,12 +361,12 @@ export default function TimetableAndClassesPage() {
                             })}
                           </td>
                           <td className="px-3 py-2.5">
-                            <p className="font-medium text-[#171918]">{s.subject_name}</p>
-                            <p className="text-[#78716C]">{s.batch_name} ({s.batch_code})</p>
+                            <p className="font-medium text-[#111827]">{s.subject_name}</p>
+                            <p className="text-[#6B7280]">{s.batch_name} ({s.batch_code})</p>
                           </td>
-                          <td className="px-3 py-2.5 text-[#3F3D39]">
+                          <td className="px-3 py-2.5 text-[#374151]">
                             <p>{s.substitute_teacher_name ? `${s.substitute_teacher_name} (Sub)` : s.teacher_name}</p>
-                            <p className="text-[#78716C]">{s.classroom_name || s.teaching_mode}</p>
+                            <p className="text-[#6B7280]">{s.classroom_name || s.teaching_mode}</p>
                           </td>
                           <td className="px-3 py-2.5"><StatusBadge label={s.status} /></td>
                           <td className="px-3 py-2.5 text-right">
@@ -376,7 +376,7 @@ export default function TimetableAndClassesPage() {
                                   type="button"
                                   disabled={busy}
                                   onClick={() => handleSessionAction(s.id, "start")}
-                                  className="rounded bg-[#1B4332] px-2 py-1 text-[11px] font-medium text-white"
+                                  className="rounded bg-[#1D4ED8] px-2 py-1 text-[11px] font-medium text-white"
                                 >
                                   Start
                                 </button>
@@ -386,14 +386,14 @@ export default function TimetableAndClassesPage() {
                                   type="button"
                                   disabled={busy}
                                   onClick={() => handleSessionAction(s.id, "complete")}
-                                  className="rounded-lg border border-[#1B4332] bg-white px-2 py-1 text-[11px] font-medium text-[#1B4332]"
+                                  className="rounded-lg border border-[#1D4ED8] bg-white px-2 py-1 text-[11px] font-medium text-[#1D4ED8]"
                                 >
                                   Complete
                                 </button>
                               ) : null}
                               <Link
                                 href={`/institute/attendance?session=${s.id}`}
-                                className="rounded-lg border border-[#DDD8CC] bg-white px-2 py-1 text-[11px] font-medium text-[#171918] hover:border-[#1B4332]"
+                                className="rounded-lg border border-[#D1D5DB] bg-white px-2 py-1 text-[11px] font-medium text-[#111827] hover:border-[#1D4ED8]"
                               >
                                 Attendance
                               </Link>
@@ -409,16 +409,16 @@ export default function TimetableAndClassesPage() {
 
             {/* Add Weekly Slot Form */}
             {canManage ? (
-              <form onSubmit={handleCreateSlot} className="h-fit rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-                <h2 className="text-sm font-semibold text-[#171918]">Add Weekly Timetable Slot</h2>
-                <p className="text-xs text-[#78716C]">
+              <form onSubmit={handleCreateSlot} className="h-fit rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+                <h2 className="text-sm font-semibold text-[#111827]">Add Weekly Timetable Slot</h2>
+                <p className="text-xs text-[#6B7280]">
                   Overlapping teacher, classroom, or batch schedules are blocked transactionally (HTTP 409).
                 </p>
                 <select
                   value={batchId}
                   onChange={(e) => setBatchId(e.target.value)}
                   aria-label="Batch"
-                  className="w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
                 >
                   {batches.map((b) => (
                     <option key={b.id} value={b.id}>{b.name} ({b.code})</option>
@@ -428,7 +428,7 @@ export default function TimetableAndClassesPage() {
                   value={subjectId}
                   onChange={(e) => setSubjectId(e.target.value)}
                   aria-label="Subject"
-                  className="w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
                 >
                   {subjects.map((s) => (
                     <option key={s.id} value={s.id}>{s.name} ({s.code})</option>
@@ -438,7 +438,7 @@ export default function TimetableAndClassesPage() {
                   value={teacherId}
                   onChange={(e) => setTeacherId(e.target.value)}
                   aria-label="Teacher"
-                  className="w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
                 >
                   {teachers.map((t) => (
                     <option key={t.membership_id} value={t.membership_id}>{t.full_name}</option>
@@ -449,7 +449,7 @@ export default function TimetableAndClassesPage() {
                     value={mode}
                     onChange={(e) => setMode(e.target.value)}
                     aria-label="Teaching mode"
-                    className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-2 text-xs"
+                    className="rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-2 text-xs"
                   >
                     <option value="PHYSICAL">Physical</option>
                     <option value="HYBRID">Hybrid</option>
@@ -459,7 +459,7 @@ export default function TimetableAndClassesPage() {
                     value={dayOfWeek}
                     onChange={(e) => setDayOfWeek(e.target.value)}
                     aria-label="Day of week"
-                    className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-2 text-xs"
+                    className="rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-2 text-xs"
                   >
                     {DAYS.map((d, i) => (
                       <option key={d} value={i}>{d}</option>
@@ -471,7 +471,7 @@ export default function TimetableAndClassesPage() {
                     value={roomId}
                     onChange={(e) => setRoomId(e.target.value)}
                     aria-label="Classroom"
-                    className="w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
                   >
                     {rooms.map((r) => (
                       <option key={r.id} value={r.id}>{r.name} ({r.code})</option>
@@ -484,20 +484,20 @@ export default function TimetableAndClassesPage() {
                     value={startTime}
                     onChange={(e) => setStartTime(e.target.value)}
                     aria-label="Start time"
-                    className="rounded-lg border border-[#DDD8CC] px-2.5 py-2 text-xs"
+                    className="rounded-lg border border-[#D1D5DB] px-2.5 py-2 text-xs"
                   />
                   <input
                     type="time"
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
                     aria-label="End time"
-                    className="rounded-lg border border-[#DDD8CC] px-2.5 py-2 text-xs"
+                    className="rounded-lg border border-[#D1D5DB] px-2.5 py-2 text-xs"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={busy || !batchId || !subjectId || !teacherId}
-                  className="w-full rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white hover:bg-[#143326] disabled:opacity-60"
+                  className="w-full rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white hover:bg-[#1E40AF] disabled:opacity-60"
                 >
                   {busy ? "Checking conflicts..." : "Save Timetable Slot"}
                 </button>

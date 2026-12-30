@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { Text, View } from "react-native";
-import { colors } from "@edtech/design-tokens";
+import React, { useCallback, useEffect, useState } from "react";
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useMobileAuth } from "../../src/auth/AuthContext";
 import { MobileSessionRow } from "../../src/api/client";
 import {
-  MobileActionButton,
   MobileEmptyCard,
   MobileScreenShell,
+  MobileSectionHeader,
+  MobileStatusPill,
+  theme,
 } from "../../src/components/RoleScreenScaffold";
 
 export default function GuardianHomeScreen() {
@@ -16,20 +17,27 @@ export default function GuardianHomeScreen() {
   >([]);
   const [selectedWardId, setSelectedWardId] = useState<string | null>(null);
   const [wardSessions, setWardSessions] = useState<MobileSessionRow[]>([]);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const load = useCallback(async () => {
+    if (!client) return;
+    setRefreshing(true);
+    try {
+      const rows = await client.getVerifiedWards().catch(() => []);
+      setWards(rows);
+      if (rows[0]) {
+        setSelectedWardId(rows[0].student_membership_id);
+        const sess = await client.getSessions(rows[0].student_membership_id).catch(() => []);
+        setWardSessions(sess);
+      }
+    } finally {
+      setRefreshing(false);
+    }
+  }, [client]);
 
   useEffect(() => {
-    if (!client) return;
-    void client
-      .getVerifiedWards()
-      .then((rows) => {
-        setWards(rows);
-        if (rows[0]) {
-          setSelectedWardId(rows[0].student_membership_id);
-          void client.getSessions(rows[0].student_membership_id).then(setWardSessions).catch(() => setWardSessions([]));
-        }
-      })
-      .catch(() => setWards([]));
-  }, [client]);
+    void load();
+  }, [load]);
 
   const handleSelectWard = async (studentMembershipId: string) => {
     setSelectedWardId(studentMembershipId);
@@ -40,66 +48,93 @@ export default function GuardianHomeScreen() {
 
   return (
     <MobileScreenShell
-      title="Guardian Home"
-      subtitle={`Verified family overview for ${me?.user.full_name || "Guardian"}`}
+      title={me?.user.full_name || "Home"}
+      subtitle={me?.active_membership?.institute_name || "Tri - Edu"}
       roleLabel="Guardian"
-      instituteName={me?.active_membership?.institute_name || "Institute"}
+      instituteName={me?.active_membership?.institute_name || "Tri - Edu"}
+      onRefresh={load}
+      refreshing={refreshing}
     >
-      <View
-        style={{
-          backgroundColor: colors.surface,
-          borderWidth: 1,
-          borderColor: colors.borderDefault,
-          borderRadius: 8,
-          padding: 16,
-          gap: 8,
-        }}
-      >
-        <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textSecondary }}>
-          Verified Linked Student(s)
-        </Text>
-        {wards.length === 0 ? (
-          <Text style={{ fontSize: 14, color: colors.textSecondary }}>
-            No institute-verified student links yet. Unverified or revoked relationships grant zero academic or financial access.
-          </Text>
-        ) : (
-          wards.map((w) => (
-            <MobileActionButton
-              key={w.id}
-              label={`${selectedWardId === w.student_membership_id ? "● " : ""}${w.student_name} (${w.relationship_type})`}
-              onPress={() => handleSelectWard(w.student_membership_id)}
-            />
-          ))
-        )}
-      </View>
+      <MobileSectionHeader title="Linked Students" count={wards.length} />
+      {wards.length === 0 ? (
+        <MobileEmptyCard
+          icon="people"
+          gateLabel="Guardian"
+          heading="No linked students yet"
+          body="Institute staff must verify your guardian relationship before student records become visible."
+        />
+      ) : (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+          {wards.map((w) => {
+            const active = selectedWardId === w.student_membership_id;
+            return (
+              <TouchableOpacity
+                key={w.id}
+                onPress={() => handleSelectWard(w.student_membership_id)}
+                style={[styles.chip, active ? styles.chipActive : null]}
+              >
+                <Text style={[styles.chipText, active ? styles.chipTextActive : null]}>
+                  {w.student_name} ({w.relationship_type})
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      )}
 
-      {wardSessions.length > 0 ? (
-        <View
-          style={{
-            backgroundColor: colors.surface,
-            borderWidth: 1,
-            borderColor: colors.borderDefault,
-            borderRadius: 8,
-            padding: 14,
-            gap: 6,
-          }}
-        >
-          <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textSecondary }}>
-            Child&apos;s Scheduled Classes ({wardSessions.length})
-          </Text>
-          {wardSessions.slice(0, 5).map((s) => (
-            <Text key={s.id} style={{ fontSize: 13, color: colors.textPrimary }}>
-              • {s.subject_name} ({s.batch_code}) — {new Date(s.scheduled_start_at).toLocaleString()} [{s.status}]
-            </Text>
+      <MobileSectionHeader title="Class Schedule" count={wardSessions.length} />
+      {wardSessions.length === 0 ? (
+        <MobileEmptyCard
+          icon="calendar"
+          gateLabel="Timetable"
+          heading="No upcoming classes"
+          body="Scheduled classes for the selected student appear here."
+        />
+      ) : (
+        <View style={styles.listGroup}>
+          {wardSessions.slice(0, 6).map((s, idx) => (
+            <View key={s.id} style={[styles.row, idx > 0 ? styles.rowDivider : null]}>
+              <View style={styles.rowBetween}>
+                <Text style={styles.title}>{s.subject_name}</Text>
+                <MobileStatusPill
+                  label={s.status}
+                  tone={s.status === "STARTED" ? "live" : s.status === "COMPLETED" ? "success" : "neutral"}
+                />
+              </View>
+              <Text style={styles.meta}>
+                {s.batch_name} · {new Date(s.scheduled_start_at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
+              </Text>
+            </View>
           ))}
         </View>
-      ) : (
-        <MobileEmptyCard
-          gateLabel="Verified Child Timetable"
-          heading="No upcoming sessions for selected child"
-          body="Use the Attendance and Fees tabs below to inspect your verified child's records. Published exam results activate in Gate G."
-        />
       )}
     </MobileScreenShell>
   );
 }
+
+const styles = StyleSheet.create({
+  chipRow: { gap: 7 },
+  chip: {
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+  },
+  chipActive: { backgroundColor: theme.primary, borderColor: theme.primary },
+  chipText: { fontSize: 12.5, fontWeight: "600", color: theme.inkSecondary },
+  chipTextActive: { color: "#FFFFFF" },
+  listGroup: {
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 12,
+    overflow: "hidden",
+  },
+  rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
+  row: { padding: 13, gap: 4 },
+  rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  title: { fontSize: 14, fontWeight: "700", color: theme.ink },
+  meta: { fontSize: 12, color: theme.inkSecondary },
+});

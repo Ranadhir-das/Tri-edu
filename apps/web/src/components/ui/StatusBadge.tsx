@@ -5,11 +5,11 @@ import React from "react";
 type Variant = "success" | "warning" | "danger" | "info" | "neutral";
 
 const STYLES: Record<Variant, string> = {
-  success: "bg-[#EEF5F1] text-[#1B4332] border-[#C5DDD0]",
+  success: "bg-[#EFF6FF] text-[#1D4ED8] border-[#C5DDD0]",
   warning: "bg-[#FDF6ED] text-[#9A4D10] border-[#F3D6B5]",
   danger: "bg-[#FDF2F2] text-[#9B2226] border-[#F5C6C7]",
   info: "bg-[#EFF4FA] text-[#1E3A5F] border-[#C5D7EC]",
-  neutral: "bg-[#F3F1EA] text-[#44403C] border-[#DDD8CC]",
+  neutral: "bg-[#F3F1EA] text-[#44403C] border-[#D1D5DB]",
 };
 
 export function inferStatusVariant(status: string): Variant {

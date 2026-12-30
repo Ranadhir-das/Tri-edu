@@ -79,14 +79,14 @@ export default function PrintableReceiptPage() {
       <div className="mb-4 flex items-center justify-between print:hidden">
         <Link
           href="/institute/fees"
-          className="rounded-lg border border-[#DDD8CC] bg-white px-3.5 py-2 text-xs font-medium text-[#171918]"
+          className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-medium text-[#111827]"
         >
           ← Back to Fees &amp; Ledger
         </Link>
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-lg bg-[#1B4332] px-4 py-2 text-xs font-medium text-white hover:bg-[#143326]"
+          className="rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-medium text-white hover:bg-[#1E40AF]"
         >
           Print / Save PDF Receipt
         </button>
@@ -97,23 +97,23 @@ export default function PrintableReceiptPage() {
       ) : loading || !receipt ? (
         <LoadingSkeleton rows={5} />
       ) : (
-        <article className="mx-auto max-w-2xl rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-8 shadow-xs print:border-0 print:shadow-none">
-          <div className="flex items-start justify-between border-b-2 border-[#171918] pb-4">
+        <article className="mx-auto max-w-2xl rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-8 shadow-xs print:border-0 print:shadow-none">
+          <div className="flex items-start justify-between border-b-2 border-[#111827] pb-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#1B4332]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
                 Fee Payment Receipt
               </p>
-              <h1 className="mt-1 text-xl font-bold text-[#171918]">
+              <h1 className="mt-1 text-xl font-bold text-[#111827]">
                 {receipt.institute_snapshot.name}
               </h1>
-              <p className="text-xs text-[#57534E]">
+              <p className="text-xs text-[#4B5563]">
                 Branch: {receipt.institute_snapshot.branch_name} ({receipt.institute_snapshot.branch_code})
                 {receipt.institute_snapshot.city ? ` · ${receipt.institute_snapshot.city}` : ""}
               </p>
             </div>
             <div className="text-right">
-              <p className="font-mono text-base font-bold text-[#171918]">{receipt.receipt_number}</p>
-              <p className="font-mono text-xs text-[#78716C]">
+              <p className="font-mono text-base font-bold text-[#111827]">{receipt.receipt_number}</p>
+              <p className="font-mono text-xs text-[#6B7280]">
                 Issued: {new Date(receipt.issued_at).toLocaleDateString()}
               </p>
               <div className="mt-1">
@@ -122,23 +122,23 @@ export default function PrintableReceiptPage() {
             </div>
           </div>
 
-          <div className="mt-5 grid gap-4 border-b border-[#E6E2D8] pb-5 sm:grid-cols-2 text-sm">
+          <div className="mt-5 grid gap-4 border-b border-[#E5E7EB] pb-5 sm:grid-cols-2 text-sm">
             <div>
-              <p className="text-xs font-semibold uppercase text-[#78716C]">Received From</p>
-              <p className="mt-1 font-semibold text-[#171918]">{receipt.student_snapshot.full_name}</p>
-              <p className="font-mono text-xs text-[#57534E]">
+              <p className="text-xs font-semibold uppercase text-[#6B7280]">Received From</p>
+              <p className="mt-1 font-semibold text-[#111827]">{receipt.student_snapshot.full_name}</p>
+              <p className="font-mono text-xs text-[#4B5563]">
                 Admission #: {receipt.student_snapshot.admission_number}
               </p>
             </div>
             <div className="sm:text-right">
-              <p className="text-xs font-semibold uppercase text-[#78716C]">Payment Details</p>
-              <p className="mt-1 font-medium text-[#171918]">
+              <p className="text-xs font-semibold uppercase text-[#6B7280]">Payment Details</p>
+              <p className="mt-1 font-medium text-[#111827]">
                 {receipt.payment_snapshot.payment_method.replaceAll("_", " ")}
                 {receipt.payment_snapshot.reference_number
                   ? ` · Ref: ${receipt.payment_snapshot.reference_number}`
                   : ""}
               </p>
-              <p className="font-mono text-xs text-[#57534E]">
+              <p className="font-mono text-xs text-[#4B5563]">
                 Payment Date: {receipt.payment_snapshot.payment_date}
               </p>
               <p className="mt-0.5 text-[11px] font-medium text-[#92400E]">
@@ -148,23 +148,23 @@ export default function PrintableReceiptPage() {
           </div>
 
           <div className="mt-5">
-            <h2 className="mb-2 text-xs font-semibold uppercase text-[#57534E]">
+            <h2 className="mb-2 text-xs font-semibold uppercase text-[#4B5563]">
               Installment Allocation Breakdown
             </h2>
             <div className="overflow-x-auto ed-scrollbar">
-              <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-sm">
-                <thead className="bg-[#FAF9F5] text-xs uppercase text-[#57534E]">
+              <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
+                <thead className="bg-[#F9FAFB] text-xs uppercase text-[#4B5563]">
                   <tr>
                     <th className="px-3 py-2">#</th>
                     <th className="px-3 py-2">Description</th>
                     <th className="px-3 py-2 text-right">Amount ({receipt.payment_snapshot.currency})</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E6E2D8]">
+                <tbody className="divide-y divide-[#E5E7EB]">
                   {receipt.allocations_snapshot.map((a) => (
                     <tr key={`${a.installment_number}-${a.label}`}>
                       <td className="px-3 py-2 font-mono text-xs">{a.installment_number}</td>
-                      <td className="px-3 py-2 text-[#171918]">{a.label}</td>
+                      <td className="px-3 py-2 text-[#111827]">{a.label}</td>
                       <td className="px-3 py-2 text-right font-mono">{a.allocated_amount}</td>
                     </tr>
                   ))}
@@ -173,23 +173,23 @@ export default function PrintableReceiptPage() {
             </div>
           </div>
 
-          <div className="mt-5 space-y-2 border-t border-[#DDD8CC] pt-4 text-sm">
+          <div className="mt-5 space-y-2 border-t border-[#D1D5DB] pt-4 text-sm">
             <div className="flex justify-between">
-              <span className="font-semibold text-[#171918]">Total Amount Received</span>
+              <span className="font-semibold text-[#111827]">Total Amount Received</span>
               <span className="font-mono text-lg font-bold text-[#166534]">
                 {receipt.payment_snapshot.currency} {receipt.payment_snapshot.amount}
               </span>
             </div>
-            <div className="flex justify-between text-xs text-[#57534E]">
+            <div className="flex justify-between text-xs text-[#4B5563]">
               <span>Remaining Outstanding Balance After This Payment</span>
-              <span className="font-mono font-semibold text-[#171918]">
+              <span className="font-mono font-semibold text-[#111827]">
                 {receipt.payment_snapshot.currency} {receipt.outstanding_after_payment}
               </span>
             </div>
           </div>
 
-          <div className="mt-6 rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3 text-center text-xs text-[#57534E]">
-            <p className="font-semibold text-[#171918]">{receipt.receipt_disclaimer}</p>
+          <div className="mt-6 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-center text-xs text-[#4B5563]">
+            <p className="font-semibold text-[#111827]">{receipt.receipt_disclaimer}</p>
             <p className="mt-0.5">
               Immutable system-generated record. Any subsequent reversal is posted separately without altering this receipt.
             </p>

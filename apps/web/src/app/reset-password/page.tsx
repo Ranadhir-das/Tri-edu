@@ -50,24 +50,24 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F6F5F0] text-[#171918]">
-      <header className="shrink-0 border-b border-[#E6E2D8] bg-white px-4 py-3.5 sm:px-6">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F7F8FA] text-[#111827]">
+      <header className="shrink-0 border-b border-[#E5E7EB] bg-white px-4 py-3.5 sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <Link href="/login" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1B4332] text-xs font-bold text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1D4ED8] text-xs font-bold text-white">
               TE
             </div>
-            <span className="text-sm font-semibold text-[#171918]">Tri - Edu</span>
+            <span className="text-sm font-semibold text-[#111827]">Tri - Edu</span>
           </Link>
-          <Link href="/login" className="text-xs font-medium text-[#1B4332] hover:underline">
+          <Link href="/login" className="text-xs font-medium text-[#1D4ED8] hover:underline">
             Back to Sign In
           </Link>
         </div>
       </header>
 
       <main id="main-content" className="ed-scrollbar flex flex-1 min-h-0 flex-col items-center justify-center overflow-y-auto px-4 py-8">
-        <div className="w-full max-w-md rounded-xl border border-[#E6E2D8] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:p-8">
-          <h1 className="text-xl font-semibold tracking-tight text-[#171918]">Password Recovery</h1>
+        <div className="w-full max-w-md rounded-xl border border-[#E5E7EB] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:p-8">
+          <h1 className="text-xl font-semibold tracking-tight text-[#111827]">Password Recovery</h1>
           {error ? (
             <div className="mt-4">
               <ErrorBanner message={error} />
@@ -76,11 +76,11 @@ export default function ResetPasswordPage() {
 
           {step === "request" ? (
             <form onSubmit={handleRequest} className="mt-4 space-y-4">
-              <p className="text-sm leading-relaxed text-[#57534E]">
+              <p className="text-sm leading-relaxed text-[#4B5563]">
                 Enter your account email to request a password reset token.
               </p>
               <div>
-                <label htmlFor="reset-email" className="block text-xs font-semibold uppercase tracking-wider text-[#3F3D39]">
+                <label htmlFor="reset-email" className="block text-xs font-semibold uppercase tracking-wider text-[#374151]">
                   Email
                 </label>
                 <input
@@ -89,13 +89,13 @@ export default function ResetPasswordPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="mt-1.5 block w-full rounded-lg border border-[#DDD8CC] px-3.5 py-2.5 text-sm focus:border-[#1B4332]"
+                  className="mt-1.5 block w-full rounded-lg border border-[#D1D5DB] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#143326]"
+                className="w-full rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF]"
               >
                 {busy ? "Sending..." : "Request Reset"}
               </button>
@@ -106,7 +106,7 @@ export default function ResetPasswordPage() {
                 {message}
               </p>
               <div>
-                <label htmlFor="reset-token" className="block text-xs font-semibold uppercase tracking-wider text-[#3F3D39]">
+                <label htmlFor="reset-token" className="block text-xs font-semibold uppercase tracking-wider text-[#374151]">
                   Reset Token
                 </label>
                 <input
@@ -115,11 +115,11 @@ export default function ResetPasswordPage() {
                   required
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
-                  className="mt-1.5 block w-full rounded-lg border border-[#DDD8CC] px-3.5 py-2.5 font-mono text-sm focus:border-[#1B4332]"
+                  className="mt-1.5 block w-full rounded-lg border border-[#D1D5DB] px-3.5 py-2.5 font-mono text-sm focus:border-[#1D4ED8]"
                 />
               </div>
               <div>
-                <label htmlFor="reset-new-password" className="block text-xs font-semibold uppercase tracking-wider text-[#3F3D39]">
+                <label htmlFor="reset-new-password" className="block text-xs font-semibold uppercase tracking-wider text-[#374151]">
                   New Password (min 10 characters)
                 </label>
                 <input
@@ -129,13 +129,13 @@ export default function ResetPasswordPage() {
                   minLength={10}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="mt-1.5 block w-full rounded-lg border border-[#DDD8CC] px-3.5 py-2.5 text-sm focus:border-[#1B4332]"
+                  className="mt-1.5 block w-full rounded-lg border border-[#D1D5DB] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#143326]"
+                className="w-full rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF]"
               >
                 {busy ? "Updating..." : "Set New Password"}
               </button>
@@ -147,7 +147,7 @@ export default function ResetPasswordPage() {
               </p>
               <Link
                 href="/login"
-                className="inline-flex w-full justify-center rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#143326]"
+                className="inline-flex w-full justify-center rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF]"
               >
                 Return to Sign In
               </Link>

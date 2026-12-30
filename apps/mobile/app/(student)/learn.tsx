@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  Linking,
   Modal,
   ScrollView,
   StyleSheet,
@@ -19,7 +18,8 @@ import {
   MobileResourceRow,
   MobileStudentExamRow,
 } from "../../src/api/client";
-import { useMobileAuth, WEB_APP_ORIGIN } from "../../src/auth/AuthContext";
+import { useMobileAuth } from "../../src/auth/AuthContext";
+import { InAppStudyReaderModal } from "../../src/components/InAppStudyReaderModal";
 import {
   MobileActionButton,
   MobileEmptyCard,
@@ -69,6 +69,7 @@ export default function StudentLearnScreen() {
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [readerResource, setReaderResource] = useState<MobileResourceRow | null>(null);
 
   // Timed Exam Modal state
   const [activeAttempt, setActiveAttempt] = useState<MobileAttemptPayload | null>(null);
@@ -188,13 +189,9 @@ export default function StudentLearnScreen() {
     await refreshCacheView();
   };
 
-  const handleOpenResource = async (res: MobileResourceRow) => {
-    const target = res.external_url?.trim() || `${WEB_APP_ORIGIN}/student/learn`;
-    try {
-      await Linking.openURL(target);
-    } catch {
-      setError("Could not open material link.");
-    }
+  const handleOpenResource = (res: MobileResourceRow) => {
+    setError(null);
+    setReaderResource(res);
   };
 
   const handleSubmitHw = async (assignmentId: string) => {
@@ -609,6 +606,17 @@ export default function StudentLearnScreen() {
           })
         )
       ) : null}
+
+      {/* IN-APP PDF & STUDY MATERIAL READER (NO BROWSER REDIRECT) */}
+      <InAppStudyReaderModal
+        visible={Boolean(readerResource)}
+        resource={readerResource}
+        cachedRecord={
+          readerResource ? cached.find((c) => c.resourceId === readerResource.id) ?? null : null
+        }
+        client={client}
+        onClose={() => setReaderResource(null)}
+      />
 
       {/* FULL-SCREEN DISTRACTION-FREE EXAM RUNNER */}
       <Modal

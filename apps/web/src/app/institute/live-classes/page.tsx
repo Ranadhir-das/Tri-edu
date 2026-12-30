@@ -228,7 +228,7 @@ export default function InstituteLiveClassesPage() {
             <button
               type="button"
               onClick={() => setShowSchedule((v) => !v)}
-              className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#143326]"
+              className="rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1E40AF]"
             >
               {showSchedule ? "Close Scheduler" : "+ Schedule Live Room"}
             </button>
@@ -237,9 +237,9 @@ export default function InstituteLiveClassesPage() {
       />
 
       {/* Honest LiveKit Infrastructure Mode Disclosure */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] px-4 py-3 text-xs">
-        <div className="flex items-center gap-2 text-[#3F3D39]">
-          <ShieldAlert className="h-4 w-4 shrink-0 text-[#1B4332]" />
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] px-4 py-3 text-xs">
+        <div className="flex items-center gap-2 text-[#374151]">
+          <ShieldAlert className="h-4 w-4 shrink-0 text-[#1D4ED8]" />
           <span>
             {livekitMode === "LIVEKIT_SERVER"
               ? "Connected to configured LiveKit SFU server. Short-lived HS256 JWT credentials and raw-body signed webhooks active."
@@ -263,11 +263,11 @@ export default function InstituteLiveClassesPage() {
       {showSchedule ? (
         <form
           onSubmit={handleSchedule}
-          className="mb-6 rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4"
+          className="mb-6 rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4"
         >
           <div>
-            <h2 className="text-sm font-semibold text-[#171918]">Bind Live Classroom to Scheduled Session</h2>
-            <p className="text-xs text-[#78716C]">
+            <h2 className="text-sm font-semibold text-[#111827]">Bind Live Classroom to Scheduled Session</h2>
+            <p className="text-xs text-[#6B7280]">
               Only ONLINE or HYBRID class sessions can host a live room. Create new sessions in Timetable &amp; Classes first if none appear below.
             </p>
           </div>
@@ -282,12 +282,12 @@ export default function InstituteLiveClassesPage() {
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
               <label className="space-y-1 text-xs">
-                <span className="font-medium text-[#3F3D39]">Class Session (ONLINE / HYBRID)</span>
+                <span className="font-medium text-[#374151]">Class Session (ONLINE / HYBRID)</span>
                 <select
                   required
                   value={selectedSessionId}
                   onChange={(e) => setSelectedSessionId(e.target.value)}
-                  className="w-full rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
                 >
                   {sessions.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -297,16 +297,16 @@ export default function InstituteLiveClassesPage() {
                 </select>
               </label>
               <label className="space-y-1 text-xs">
-                <span className="font-medium text-[#3F3D39]">Classroom Display Title</span>
+                <span className="font-medium text-[#374151]">Classroom Display Title</span>
                 <input
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Optional custom room title"
-                  className="w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
                 />
               </label>
               <label className="space-y-1 text-xs">
-                <span className="font-medium text-[#3F3D39]">
+                <span className="font-medium text-[#374151]">
                   Minimum Online Presence % for PRESENT Recommendation
                 </span>
                 <input
@@ -315,21 +315,21 @@ export default function InstituteLiveClassesPage() {
                   max={100}
                   value={minPct}
                   onChange={(e) => setMinPct(Number(e.target.value))}
-                  className="w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm font-mono"
+                  className="w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm font-mono"
                 />
               </label>
               <label className="space-y-1 text-xs">
-                <span className="font-medium text-[#3F3D39]">Max Participants (Pilot Cap ≤ 120)</span>
+                <span className="font-medium text-[#374151]">Max Participants (Pilot Cap ≤ 120)</span>
                 <input
                   type="number"
                   min={2}
                   max={500}
                   value={maxParticipants}
                   onChange={(e) => setMaxParticipants(Number(e.target.value))}
-                  className="w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm font-mono"
+                  className="w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm font-mono"
                 />
               </label>
-              <div className="md:col-span-2 flex flex-wrap gap-5 pt-1 text-xs text-[#3F3D39]">
+              <div className="md:col-span-2 flex flex-wrap gap-5 pt-1 text-xs text-[#374151]">
                 <label className="flex items-center gap-2">
                   <input type="checkbox" checked={chatEnabled} onChange={(e) => setChatEnabled(e.target.checked)} />
                   Moderated Chat Enabled
@@ -342,7 +342,7 @@ export default function InstituteLiveClassesPage() {
                   <input type="checkbox" checked={studentCam} onChange={(e) => setStudentCam(e.target.checked)} />
                   Allow Student Camera on Join
                 </label>
-                <span className="text-[#78716C]">
+                <span className="text-[#6B7280]">
                   Recording egress is disabled &amp; deferred to Gate H2 (T-H03).
                 </span>
               </div>
@@ -350,14 +350,14 @@ export default function InstituteLiveClassesPage() {
                 <button
                   type="button"
                   onClick={() => setShowSchedule(false)}
-                  className="rounded-lg border border-[#DDD8CC] px-3.5 py-2 text-xs font-medium"
+                  className="rounded-lg border border-[#D1D5DB] px-3.5 py-2 text-xs font-medium"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="rounded-lg bg-[#1B4332] px-4 py-2 text-xs font-medium text-white hover:bg-[#143326]"
+                  className="rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-medium text-white hover:bg-[#1E40AF]"
                 >
                   {busy ? "Scheduling..." : "Create Live Room"}
                 </button>
@@ -376,8 +376,8 @@ export default function InstituteLiveClassesPage() {
             onClick={() => setStatusFilter(st)}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
               statusFilter === st
-                ? "border-[#1B4332] bg-[#1B4332] text-white"
-                : "border-[#DDD8CC] bg-white text-[#3F3D39] hover:border-[#1B4332]"
+                ? "border-[#1D4ED8] bg-[#1D4ED8] text-white"
+                : "border-[#D1D5DB] bg-white text-[#374151] hover:border-[#1D4ED8]"
             }`}
           >
             {st || "All Rooms"}
@@ -397,7 +397,7 @@ export default function InstituteLiveClassesPage() {
           {rooms.map((r) => (
             <div
               key={r.id}
-              className="flex flex-col justify-between rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4"
+              className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4"
             >
               <div className="space-y-2">
                 <div className="flex flex-wrap items-start justify-between gap-2">
@@ -406,11 +406,11 @@ export default function InstituteLiveClassesPage() {
                       {r.status === "LIVE" ? (
                         <Radio className="h-4 w-4 text-[#166534]" />
                       ) : (
-                        <Video className="h-4 w-4 text-[#78716C]" />
+                        <Video className="h-4 w-4 text-[#6B7280]" />
                       )}
-                      <h3 className="text-sm font-semibold text-[#171918]">{r.title}</h3>
+                      <h3 className="text-sm font-semibold text-[#111827]">{r.title}</h3>
                     </div>
-                    <p className="mt-0.5 text-xs text-[#78716C]">
+                    <p className="mt-0.5 text-xs text-[#6B7280]">
                       {r.subject_name} · {r.batch_name} ({r.batch_code}) · {r.branch_name}
                     </p>
                   </div>
@@ -420,20 +420,20 @@ export default function InstituteLiveClassesPage() {
                   </div>
                 </div>
 
-                <dl className="grid grid-cols-2 gap-2 rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3 text-xs">
+                <dl className="grid grid-cols-2 gap-2 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-xs">
                   <div>
-                    <dt className="text-[#78716C]">Host Teacher</dt>
-                    <dd className="font-medium text-[#171918]">{r.host_teacher_name}</dd>
+                    <dt className="text-[#6B7280]">Host Teacher</dt>
+                    <dd className="font-medium text-[#111827]">{r.host_teacher_name}</dd>
                   </div>
                   <div>
-                    <dt className="text-[#78716C]">Attendance Rule</dt>
-                    <dd className="font-mono font-medium text-[#171918]">
+                    <dt className="text-[#6B7280]">Attendance Rule</dt>
+                    <dd className="font-mono font-medium text-[#111827]">
                       ≥ {r.min_attendance_duration_pct}% live presence
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#78716C]">Scheduled</dt>
-                    <dd className="font-mono text-[#3F3D39]">
+                    <dt className="text-[#6B7280]">Scheduled</dt>
+                    <dd className="font-mono text-[#374151]">
                       {new Date(r.scheduled_start_at).toLocaleString([], {
                         month: "short",
                         day: "numeric",
@@ -443,30 +443,30 @@ export default function InstituteLiveClassesPage() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#78716C]">Reconciliation</dt>
-                    <dd className="text-[#3F3D39]">
+                    <dt className="text-[#6B7280]">Reconciliation</dt>
+                    <dd className="text-[#374151]">
                       {r.attendance_reconciled_at ? "Synced to Draft Register" : "Pending Review"}
                     </dd>
                   </div>
                 </dl>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E6E2D8] pt-3">
-                <span className="font-mono text-[11px] text-[#78716C]">Room: {r.livekit_room_name}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E7EB] pt-3">
+                <span className="font-mono text-[11px] text-[#6B7280]">Room: {r.livekit_room_name}</span>
                 <div className="flex items-center gap-2">
                   {r.status === "SCHEDULED" ? (
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => handleStartRoom(r.id)}
-                      className="rounded-lg border border-[#1B4332] bg-white px-3 py-1.5 text-xs font-medium text-[#1B4332] hover:bg-[#EEF5F1]"
+                      className="rounded-lg border border-[#1D4ED8] bg-white px-3 py-1.5 text-xs font-medium text-[#1D4ED8] hover:bg-[#EFF6FF]"
                     >
                       Start Live Class
                     </button>
                   ) : null}
                   <Link
                     href={`/institute/live-classes/${r.id}`}
-                    className="rounded-lg bg-[#1B4332] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#143326]"
+                    className="rounded-lg bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#1E40AF]"
                   >
                     {r.status === "ENDED" ? "Review & Reconcile →" : "Open Host Studio →"}
                   </Link>

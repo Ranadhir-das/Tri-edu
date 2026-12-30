@@ -257,15 +257,15 @@ export default function ReportsAndExportsPage() {
       ) : null}
 
       {/* Filters & Audited CSV Exports */}
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3 rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
         <div className="flex flex-wrap gap-3">
           <div>
-            <label htmlFor="rep-br" className="block text-[11px] font-medium text-[#57534E]">Branch Scope</label>
+            <label htmlFor="rep-br" className="block text-[11px] font-medium text-[#4B5563]">Branch Scope</label>
             <select
               id="rep-br"
               value={branchId}
               onChange={(e) => setBranchId(e.target.value)}
-              className="mt-0.5 rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs"
+              className="mt-0.5 rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs"
             >
               <option value="">All Authorized Branches</option>
               {branches.map((b) => (
@@ -274,23 +274,23 @@ export default function ReportsAndExportsPage() {
             </select>
           </div>
           <div>
-            <label htmlFor="rep-from" className="block text-[11px] font-medium text-[#57534E]">Date From</label>
+            <label htmlFor="rep-from" className="block text-[11px] font-medium text-[#4B5563]">Date From</label>
             <input
               id="rep-from"
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="mt-0.5 rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+              className="mt-0.5 rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
             />
           </div>
           <div>
-            <label htmlFor="rep-to" className="block text-[11px] font-medium text-[#57534E]">Date To</label>
+            <label htmlFor="rep-to" className="block text-[11px] font-medium text-[#4B5563]">Date To</label>
             <input
               id="rep-to"
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="mt-0.5 rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+              className="mt-0.5 rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
             />
           </div>
         </div>
@@ -299,26 +299,26 @@ export default function ReportsAndExportsPage() {
           <div className="flex flex-wrap gap-2">
             <a
               href={`/api/v1/institutes/current/reports/exports/enrollment${exportQuery}`}
-              className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
+              className="rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] hover:border-[#1D4ED8]"
             >
               Export Enrollment CSV
             </a>
             <a
               href={`/api/v1/institutes/current/reports/exports/attendance${exportQuery}`}
-              className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
+              className="rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] hover:border-[#1D4ED8]"
             >
               Export Attendance CSV
             </a>
             <a
               href={`/api/v1/institutes/current/reports/exports/academics${exportQuery}`}
-              className="rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
+              className="rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] hover:border-[#1D4ED8]"
             >
               Export Academics CSV
             </a>
             {!financeDenied && finance ? (
               <a
                 href={`/api/v1/institutes/current/reports/exports/finance${exportQuery}`}
-                className="rounded-lg bg-[#1B4332] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#143326]"
+                className="rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E40AF]"
               >
                 Export Finance CSV
               </a>
@@ -333,33 +333,33 @@ export default function ReportsAndExportsPage() {
         <div className="space-y-6">
           {/* Enrollment & Conversion */}
           {enrollment ? (
-            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-[#171918]">Admissions &amp; Student Enrollment</h2>
-                <span className="text-xs text-[#78716C]">{enrollment.marks_reports_note}</span>
+                <h2 className="text-sm font-semibold text-[#111827]">Admissions &amp; Student Enrollment</h2>
+                <span className="text-xs text-[#6B7280]">{enrollment.marks_reports_note}</span>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Active Students</p>
-                  <p className="font-mono text-lg font-semibold text-[#171918]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Active Students</p>
+                  <p className="font-mono text-lg font-semibold text-[#111827]">
                     {enrollment.summary.active_students} / {enrollment.summary.total_students}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Withdrawn</p>
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Withdrawn</p>
                   <p className="font-mono text-lg font-semibold text-[#991B1B]">
                     {enrollment.summary.withdrawn_students}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Enquiries Logged</p>
-                  <p className="font-mono text-lg font-semibold text-[#171918]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Enquiries Logged</p>
+                  <p className="font-mono text-lg font-semibold text-[#111827]">
                     {enrollment.summary.total_enquiries}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Conversion Rate</p>
-                  <p className="font-mono text-lg font-semibold text-[#1B4332]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Conversion Rate</p>
+                  <p className="font-mono text-lg font-semibold text-[#1D4ED8]">
                     {enrollment.summary.enquiry_conversion_pct}%
                   </p>
                 </div>
@@ -367,8 +367,8 @@ export default function ReportsAndExportsPage() {
 
               {enrollment.batch_utilization.length > 0 ? (
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
-                    <thead className="bg-[#FAF9F5] uppercase text-[#57534E]">
+                  <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
+                    <thead className="bg-[#F9FAFB] uppercase text-[#4B5563]">
                       <tr>
                         <th className="px-3 py-2">Batch</th>
                         <th className="px-3 py-2">Branch</th>
@@ -377,14 +377,14 @@ export default function ReportsAndExportsPage() {
                         <th className="px-3 py-2 text-right">Utilization</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E6E2D8]">
+                    <tbody className="divide-y divide-[#E5E7EB]">
                       {enrollment.batch_utilization.map((b) => (
                         <tr key={b.batch_id}>
-                          <td className="px-3 py-2 font-medium text-[#171918]">{b.batch_name} ({b.batch_code})</td>
+                          <td className="px-3 py-2 font-medium text-[#111827]">{b.batch_name} ({b.batch_code})</td>
                           <td className="px-3 py-2 font-mono">{b.branch_code}</td>
-                          <td className="px-3 py-2 text-[#57534E]">{b.course_name}</td>
+                          <td className="px-3 py-2 text-[#4B5563]">{b.course_name}</td>
                           <td className="px-3 py-2 text-right font-mono">{b.active_enrollments}/{b.capacity}</td>
-                          <td className="px-3 py-2 text-right font-mono font-semibold text-[#1B4332]">{b.utilization_pct}%</td>
+                          <td className="px-3 py-2 text-right font-mono font-semibold text-[#1D4ED8]">{b.utilization_pct}%</td>
                         </tr>
                       ))}
                     </tbody>
@@ -396,33 +396,33 @@ export default function ReportsAndExportsPage() {
 
           {/* Attendance & Chronic Absences */}
           {attendance ? (
-            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
-              <h2 className="text-sm font-semibold text-[#171918]">Attendance &amp; Chronic Absence Indicators</h2>
+            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+              <h2 className="text-sm font-semibold text-[#111827]">Attendance &amp; Chronic Absence Indicators</h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Overall Student Attendance</p>
-                  <p className="font-mono text-lg font-semibold text-[#1B4332]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Overall Student Attendance</p>
+                  <p className="font-mono text-lg font-semibold text-[#1D4ED8]">
                     {attendance.student_attendance.overall_attendance_pct !== null
                       ? `${attendance.student_attendance.overall_attendance_pct}%`
                       : "No finalized records"}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Present / Late / Absent</p>
-                  <p className="font-mono text-sm font-semibold text-[#171918]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Present / Late / Absent</p>
+                  <p className="font-mono text-sm font-semibold text-[#111827]">
                     {attendance.student_attendance.present}P · {attendance.student_attendance.late}L ·{" "}
                     {attendance.student_attendance.absent}A
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Active Teacher Allocations</p>
-                  <p className="font-mono text-lg font-semibold text-[#171918]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Active Teacher Allocations</p>
+                  <p className="font-mono text-lg font-semibold text-[#111827]">
                     {attendance.teacher_summary.active_teacher_assignments}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Staff Work Check-Ins</p>
-                  <p className="font-mono text-lg font-semibold text-[#171918]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Staff Work Check-Ins</p>
+                  <p className="font-mono text-lg font-semibold text-[#111827]">
                     {attendance.teacher_summary.staff_work_checkins}
                   </p>
                 </div>
@@ -434,7 +434,7 @@ export default function ReportsAndExportsPage() {
                     Chronic Absence Watchlist (&lt; {attendance.student_attendance.chronic_threshold_pct}%)
                   </p>
                   <div className="overflow-x-auto ed-scrollbar">
-                    <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
+                    <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
                       <thead className="bg-[#FEF2F2] text-[#991B1B]">
                         <tr>
                           <th className="px-3 py-2">Admission #</th>
@@ -443,11 +443,11 @@ export default function ReportsAndExportsPage() {
                           <th className="px-3 py-2 text-right">Rate</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E6E2D8]">
+                      <tbody className="divide-y divide-[#E5E7EB]">
                         {attendance.chronic_absence_students.map((c) => (
                           <tr key={c.student_profile_id}>
                             <td className="px-3 py-2 font-mono">{c.admission_number}</td>
-                            <td className="px-3 py-2 font-medium text-[#171918]">{c.full_name}</td>
+                            <td className="px-3 py-2 font-medium text-[#111827]">{c.full_name}</td>
                             <td className="px-3 py-2 text-right font-mono">{c.attended}/{c.countable_sessions}</td>
                             <td className="px-3 py-2 text-right font-mono font-semibold text-[#991B1B]">{c.attendance_pct}%</td>
                           </tr>
@@ -457,7 +457,7 @@ export default function ReportsAndExportsPage() {
                   </div>
                 </div>
               ) : (
-                <p className="text-xs text-[#78716C]">
+                <p className="text-xs text-[#6B7280]">
                   Zero students currently below the {attendance.student_attendance.chronic_threshold_pct}% attendance threshold.
                 </p>
               )}
@@ -466,46 +466,46 @@ export default function ReportsAndExportsPage() {
 
           {/* Academic Performance & Assessments (Gate G) */}
           {academics ? (
-            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-[#171918]">
+                <h2 className="text-sm font-semibold text-[#111827]">
                   Academic Performance, Marks Distribution &amp; Homework Completion
                 </h2>
-                <span className="font-mono text-xs text-[#78716C]">
+                <span className="font-mono text-xs text-[#6B7280]">
                   Based on {academics.scope.published_assessment_count} published exam(s) · {academics.published_results.scored_records} scored result(s)
                 </span>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Published Mean Score</p>
-                  <p className="font-mono text-lg font-semibold text-[#1B4332]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Published Mean Score</p>
+                  <p className="font-mono text-lg font-semibold text-[#1D4ED8]">
                     {academics.published_results.average_percentage !== null
                       ? `${academics.published_results.average_percentage}%`
                       : "—"}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Pass / Fail / N/A</p>
-                  <p className="font-mono text-sm font-semibold text-[#171918]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Pass / Fail / N/A</p>
+                  <p className="font-mono text-sm font-semibold text-[#111827]">
                     {academics.published_results.passed}P · {academics.published_results.failed}F ·{" "}
                     {academics.published_results.not_attempted}NA
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Exam Attempts</p>
-                  <p className="font-mono text-lg font-semibold text-[#171918]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Exam Attempts</p>
+                  <p className="font-mono text-lg font-semibold text-[#111827]">
                     {academics.examination_participation.total_attempts}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Pending Manual Grading</p>
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Pending Manual Grading</p>
                   <p className="font-mono text-lg font-semibold text-[#92400E]">
                     {academics.examination_participation.pending_manual_grading}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Homework Completion</p>
-                  <p className="font-mono text-lg font-semibold text-[#171918]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Homework Completion</p>
+                  <p className="font-mono text-lg font-semibold text-[#111827]">
                     {academics.homework_completion.completion_pct !== null
                       ? `${academics.homework_completion.completion_pct}%`
                       : "—"}
@@ -515,22 +515,22 @@ export default function ReportsAndExportsPage() {
               {academics.subject_performance.length > 0 ? (
                 <div className="grid gap-4 md:grid-cols-2">
                   <div>
-                    <p className="mb-1.5 text-xs font-semibold text-[#57534E]">Subject-Wise Published Performance</p>
+                    <p className="mb-1.5 text-xs font-semibold text-[#4B5563]">Subject-Wise Published Performance</p>
                     <div className="overflow-x-auto ed-scrollbar">
-                      <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
-                        <thead className="bg-[#FAF9F5] text-[#57534E]">
+                      <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
+                        <thead className="bg-[#F9FAFB] text-[#4B5563]">
                           <tr>
                             <th className="px-3 py-1.5">Subject</th>
                             <th className="px-3 py-1.5 text-right">Records</th>
                             <th className="px-3 py-1.5 text-right">Avg %</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E6E2D8]">
+                        <tbody className="divide-y divide-[#E5E7EB]">
                           {academics.subject_performance.map((s) => (
                             <tr key={s.subject_name}>
-                              <td className="px-3 py-1.5 font-medium text-[#171918]">{s.subject_name}</td>
+                              <td className="px-3 py-1.5 font-medium text-[#111827]">{s.subject_name}</td>
                               <td className="px-3 py-1.5 text-right font-mono">{s.scored_count}</td>
-                              <td className="px-3 py-1.5 text-right font-mono font-semibold text-[#1B4332]">{s.average_percentage}%</td>
+                              <td className="px-3 py-1.5 text-right font-mono font-semibold text-[#1D4ED8]">{s.average_percentage}%</td>
                             </tr>
                           ))}
                         </tbody>
@@ -538,7 +538,7 @@ export default function ReportsAndExportsPage() {
                     </div>
                   </div>
                   <div>
-                    <p className="mb-1.5 text-xs font-semibold text-[#57534E]">Marks Distribution Bands</p>
+                    <p className="mb-1.5 text-xs font-semibold text-[#4B5563]">Marks Distribution Bands</p>
                     <div className="grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-5">
                       {[
                         ["90–100%", academics.marks_distribution["90_100"] ?? 0],
@@ -547,9 +547,9 @@ export default function ReportsAndExportsPage() {
                         ["35–59%", academics.marks_distribution["35_59"] ?? 0],
                         ["<35%", academics.marks_distribution["below_35"] ?? 0],
                       ].map(([label, cnt]) => (
-                        <div key={String(label)} className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-2">
-                          <p className="text-[10px] text-[#78716C]">{label}</p>
-                          <p className="mt-0.5 font-mono text-sm font-semibold text-[#171918]">{cnt}</p>
+                        <div key={String(label)} className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-2">
+                          <p className="text-[10px] text-[#6B7280]">{label}</p>
+                          <p className="mt-0.5 font-mono text-sm font-semibold text-[#111827]">{cnt}</p>
                         </div>
                       ))}
                     </div>
@@ -560,41 +560,41 @@ export default function ReportsAndExportsPage() {
           ) : null}
 
           {/* Role-Gated Finance Summary */}
-          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-[#171918]">Financial Collections, Dues &amp; Reversals</h2>
+          <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#111827]">Financial Collections, Dues &amp; Reversals</h2>
             {financeDenied ? (
               <p className="rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3 py-2 text-xs text-[#92400E]">
                 Financial report aggregates are restricted to authorized Finance / Administration roles.
               </p>
             ) : finance ? (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Total Payable</p>
-                  <p className="font-mono text-base font-semibold text-[#171918]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Total Payable</p>
+                  <p className="font-mono text-base font-semibold text-[#111827]">
                     {finance.currency} {finance.total_payable}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Period Collected ({finance.period_payment_count})</p>
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Period Collected ({finance.period_payment_count})</p>
                   <p className="font-mono text-base font-semibold text-[#166534]">
                     {finance.currency} {finance.period_collected}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Outstanding Dues</p>
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Outstanding Dues</p>
                   <p className="font-mono text-base font-semibold text-[#92400E]">
                     {finance.currency} {finance.outstanding_dues}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Overdue ({finance.overdue_installments_count})</p>
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Overdue ({finance.overdue_installments_count})</p>
                   <p className="font-mono text-base font-semibold text-[#991B1B]">
                     {finance.currency} {finance.overdue_amount}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] p-3">
-                  <p className="text-xs text-[#78716C]">Reversals ({finance.reversals_count})</p>
-                  <p className="font-mono text-base font-semibold text-[#57534E]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                  <p className="text-xs text-[#6B7280]">Reversals ({finance.reversals_count})</p>
+                  <p className="font-mono text-base font-semibold text-[#4B5563]">
                     {finance.currency} {finance.reversals_total}
                   </p>
                 </div>

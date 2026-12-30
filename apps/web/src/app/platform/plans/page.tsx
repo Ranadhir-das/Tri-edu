@@ -100,9 +100,9 @@ export default function PlatformPlansPage() {
           {loading ? (
             <LoadingSkeleton rows={4} />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
-              <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-sm">
-                <thead className="bg-[#EFECE4] text-xs uppercase text-[#57534E]">
+            <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+              <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
+                <thead className="bg-[#FFFFFF] text-xs uppercase text-[#4B5563]">
                   <tr>
                     <th className="px-4 py-3">Plan</th>
                     <th className="px-4 py-3 text-right">Branches</th>
@@ -111,12 +111,12 @@ export default function PlatformPlansPage() {
                     <th className="px-4 py-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E6E2D8]">
+                <tbody className="divide-y divide-[#E5E7EB]">
                   {plans.map((p) => (
                     <tr key={p.id}>
                       <td className="px-4 py-3">
-                        <p className="font-medium text-[#171918]">{p.name}</p>
-                        <p className="font-mono text-xs text-[#78716C]">{p.code}</p>
+                        <p className="font-medium text-[#111827]">{p.name}</p>
+                        <p className="font-mono text-xs text-[#6B7280]">{p.code}</p>
                       </td>
                       <td className="px-4 py-3 text-right font-mono tabular-nums">{p.default_max_branches}</td>
                       <td className="px-4 py-3 text-right font-mono tabular-nums">{p.default_max_students}</td>
@@ -132,15 +132,15 @@ export default function PlatformPlansPage() {
           )}
         </div>
 
-        <form onSubmit={handleCreate} className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3 h-fit">
-          <h2 className="text-sm font-semibold text-[#171918]">Create Plan Template</h2>
+        <form onSubmit={handleCreate} className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3 h-fit">
+          <h2 className="text-sm font-semibold text-[#111827]">Create Plan Template</h2>
           <input
             type="text"
             required
             placeholder="Plan code (e.g. academy-plus)"
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            className="w-full rounded-lg border border-[#DDD8CC] px-3 py-2 font-mono text-sm"
+            className="w-full rounded-lg border border-[#D1D5DB] px-3 py-2 font-mono text-sm"
           />
           <input
             type="text"
@@ -148,7 +148,7 @@ export default function PlatformPlansPage() {
             placeholder="Display name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-lg border border-[#DDD8CC] px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
           />
           <div className="grid grid-cols-3 gap-2">
             <input
@@ -157,7 +157,7 @@ export default function PlatformPlansPage() {
               value={maxBranches}
               onChange={(e) => setMaxBranches(e.target.value)}
               aria-label="Max branches"
-              className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-sm tabular-nums"
+              className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-sm tabular-nums"
             />
             <input
               type="number"
@@ -165,7 +165,7 @@ export default function PlatformPlansPage() {
               value={maxStudents}
               onChange={(e) => setMaxStudents(e.target.value)}
               aria-label="Max students"
-              className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-sm tabular-nums"
+              className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-sm tabular-nums"
             />
             <input
               type="number"
@@ -173,12 +173,12 @@ export default function PlatformPlansPage() {
               value={maxStaff}
               onChange={(e) => setMaxStaff(e.target.value)}
               aria-label="Max staff"
-              className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-sm tabular-nums"
+              className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-sm tabular-nums"
             />
           </div>
           <button
             type="submit"
-            className="w-full rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white hover:bg-[#143326]"
+            className="w-full rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white hover:bg-[#1E40AF]"
           >
             Create Plan
           </button>

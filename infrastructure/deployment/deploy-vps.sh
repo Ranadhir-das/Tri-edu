@@ -108,6 +108,11 @@ rtc:
   port_range_end: 50100
   use_external_ip: false
   node_ip: ${VPS_PUBLIC_IP:-31.97.235.2}
+turn:
+  enabled: true
+  domain: ${DOMAIN}
+  udp_port: 3478
+  external_tls: false
 keys:
   ${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}
 webhook:
@@ -120,6 +125,7 @@ LKEOF
 chmod 600 "$DEPLOY_DIR/livekit/livekit.yaml"
 if command -v ufw >/dev/null 2>&1; then
   ufw allow 7881/tcp >/dev/null 2>&1 || true
+  ufw allow 3478/udp >/dev/null 2>&1 || true
   ufw allow 50000:50100/udp >/dev/null 2>&1 || true
 fi
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d postgres valkey s3 clamav livekit

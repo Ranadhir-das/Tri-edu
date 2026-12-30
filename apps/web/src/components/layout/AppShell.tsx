@@ -274,21 +274,21 @@ export function AppShell({
   const renderSidebar = (isMobileDrawer: boolean) => {
     const compact = !isMobileDrawer && sidebarCollapsed;
     return (
-      <div className="flex h-full flex-col bg-[#EFECE4] text-[#292524] select-none">
+      <div className="flex h-full flex-col bg-white text-[#111827] select-none">
         {/* Fixed Top Brand Header */}
         <div
-          className={`flex h-15 shrink-0 items-center border-b border-[#DFDBD0] ${
+          className={`flex h-15 shrink-0 items-center border-b border-[#E5E7EB] ${
             compact ? "justify-center px-2" : "justify-between px-4"
           }`}
         >
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1B4332] font-editorial text-sm font-semibold tracking-tight text-[#FAF8F3]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1D4ED8] text-xs font-extrabold tracking-tight text-white">
               TE
             </div>
             {!compact ? (
               <div className="min-w-0 leading-tight">
-                <p className="truncate text-[14px] font-bold tracking-tight text-[#171918]">Tri - Edu</p>
-                <p className="truncate text-[11px] font-medium text-[#6B665D]">{surfaceSubtitle}</p>
+                <p className="truncate text-[14px] font-bold tracking-tight text-[#111827]">Tri - Edu</p>
+                <p className="truncate text-[11px] font-medium text-[#6B7280]">{surfaceSubtitle}</p>
               </div>
             ) : null}
           </div>
@@ -296,7 +296,7 @@ export function AppShell({
           {isMobileDrawer ? (
             <button
               type="button"
-              className="rounded-lg p-1.5 text-[#57534E] transition-colors hover:bg-[#E4E0D4] hover:text-[#171918]"
+              className="rounded-lg p-1.5 text-[#4B5563] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827]"
               onClick={() => setMobileNavOpen(false)}
               aria-label="Close navigation menu"
             >
@@ -306,7 +306,7 @@ export function AppShell({
             <button
               type="button"
               onClick={() => setSidebarCollapsed(true)}
-              className="rounded-lg p-1.5 text-[#6B665D] transition-colors hover:bg-[#E4E0D4] hover:text-[#171918]"
+              className="rounded-lg p-1.5 text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827]"
               aria-label="Collapse sidebar"
               title="Collapse sidebar"
             >
@@ -318,20 +318,20 @@ export function AppShell({
         {/* Fixed Active Context Banner */}
         {!compact ? (
           <div className="shrink-0 px-3 pt-3 pb-1">
-            <div className="rounded-xl border border-[#DFDBD0] bg-white/85 px-3 py-2.5">
+            <div className="rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-2">
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-[#1B4332]" aria-hidden="true" />
-                <p className="truncate text-xs font-semibold text-[#171918]">{contextHeading}</p>
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+                <p className="truncate text-xs font-semibold text-[#111827]">{contextHeading}</p>
               </div>
-              <p className="mt-0.5 truncate pl-4 text-[11px] text-[#6B665D]">{roleBadge}</p>
+              <p className="mt-0.5 truncate pl-4 text-[11px] text-[#6B7280]">{roleBadge}</p>
             </div>
           </div>
         ) : (
-          <div className="flex shrink-0 justify-center border-b border-[#DFDBD0] py-2">
+          <div className="flex shrink-0 justify-center border-b border-[#E5E7EB] py-2">
             <button
               type="button"
               onClick={() => setSidebarCollapsed(false)}
-              className="rounded-lg p-2 text-[#6B665D] transition-colors hover:bg-[#E4E0D4] hover:text-[#171918]"
+              className="rounded-lg p-2 text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827]"
               aria-label="Expand sidebar"
               title="Expand sidebar"
             >
@@ -348,11 +348,11 @@ export function AppShell({
           {navGroups.map((group, groupIdx) => (
             <div key={group.title} className="space-y-0.5">
               {!compact ? (
-                <p className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#7D786E]">
+                <p className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6B7280]">
                   {group.title}
                 </p>
               ) : groupIdx > 0 ? (
-                <div className="mx-2 mb-2 border-t border-[#DFDBD0]" />
+                <div className="mx-2 mb-2 border-t border-[#E5E7EB]" />
               ) : null}
               {group.items.map((item) => {
                 const Icon = item.icon;
@@ -373,26 +373,26 @@ export function AppShell({
                       compact ? "justify-center px-2 py-2.5" : "justify-between px-2.5 py-2"
                     } ${
                       isActive
-                        ? "bg-white font-semibold text-[#171918] ring-1 ring-[#DDD8CC] shadow-[0_1px_2px_rgba(23,25,24,0.05)]"
-                        : "font-medium text-[#4A463F] hover:bg-[#E5E1D6]/75 hover:text-[#171918]"
+                        ? "bg-[#EFF6FF] font-semibold text-[#1D4ED8]"
+                        : "font-medium text-[#4B5563] hover:bg-[#F3F4F6] hover:text-[#111827]"
                     }`}
                   >
                     {isActive && !compact ? (
                       <span
-                        className="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-r-full bg-[#1B4332]"
+                        className="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-r-full bg-[#1D4ED8]"
                         aria-hidden="true"
                       />
                     ) : null}
                     <span className={`flex min-w-0 items-center ${compact ? "" : "gap-2.5"}`}>
                       <Icon
                         className={`h-4 w-4 shrink-0 transition-colors ${
-                          isActive ? "text-[#1B4332]" : "text-[#787268] group-hover:text-[#171918]"
+                          isActive ? "text-[#1D4ED8]" : "text-[#6B7280] group-hover:text-[#111827]"
                         }`}
                       />
                       {!compact ? <span className="truncate">{item.label}</span> : null}
                     </span>
                     {!compact && item.futureGate ? (
-                      <span className="shrink-0 whitespace-nowrap rounded-md bg-[#E5E1D6] px-1.5 py-0.5 text-[10px] font-medium text-[#57534E]">
+                      <span className="shrink-0 whitespace-nowrap rounded-md bg-[#F3F4F6] px-1.5 py-0.5 text-[10px] font-medium text-[#4B5563]">
                         {item.futureGate}
                       </span>
                     ) : null}
@@ -404,27 +404,27 @@ export function AppShell({
         </nav>
 
         {/* Fixed Bottom Utility Footer */}
-        <div className="shrink-0 space-y-0.5 border-t border-[#DFDBD0] bg-[#E8E4DA]/75 p-2.5">
+        <div className="shrink-0 space-y-0.5 border-t border-[#E5E7EB] bg-[#F9FAFB] p-2.5">
           <Link
             href="/select-membership"
             title={compact ? "Switch Workspace / Role" : undefined}
             onClick={() => setMobileNavOpen(false)}
-            className={`flex items-center rounded-lg text-xs font-medium text-[#4A463F] transition-colors hover:bg-white/75 hover:text-[#171918] ${
+            className={`flex items-center rounded-lg text-xs font-medium text-[#4B5563] transition-colors hover:bg-white hover:text-[#111827] ${
               compact ? "justify-center p-2" : "gap-2.5 px-2.5 py-2"
             }`}
           >
-            <ArrowLeftRight className="h-4 w-4 shrink-0 text-[#6B665D]" />
+            <ArrowLeftRight className="h-4 w-4 shrink-0 text-[#6B7280]" />
             {!compact ? <span className="truncate">Switch Workspace / Role</span> : null}
           </Link>
           <Link
             href="/account"
             title={compact ? "Account, MFA & Sessions" : undefined}
             onClick={() => setMobileNavOpen(false)}
-            className={`flex items-center rounded-lg text-xs font-medium text-[#4A463F] transition-colors hover:bg-white/75 hover:text-[#171918] ${
+            className={`flex items-center rounded-lg text-xs font-medium text-[#4B5563] transition-colors hover:bg-white hover:text-[#111827] ${
               compact ? "justify-center p-2" : "gap-2.5 px-2.5 py-2"
             }`}
           >
-            <UserCircle className="h-4 w-4 shrink-0 text-[#6B665D]" />
+            <UserCircle className="h-4 w-4 shrink-0 text-[#6B7280]" />
             {!compact ? <span className="truncate">Account, MFA &amp; Sessions</span> : null}
           </Link>
           <button
@@ -432,7 +432,7 @@ export function AppShell({
             onClick={handleLogout}
             aria-label="Sign Out"
             title={compact ? "Sign Out" : undefined}
-            className={`flex w-full items-center rounded-lg text-xs font-medium text-[#9B2226] transition-colors hover:bg-[#FDF2F2] ${
+            className={`flex w-full items-center rounded-lg text-xs font-medium text-[#DC2626] transition-colors hover:bg-[#FEF2F2] ${
               compact ? "justify-center p-2" : "gap-2.5 px-2.5 py-2"
             }`}
           >
@@ -445,10 +445,10 @@ export function AppShell({
   };
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-[#F6F5F0] text-[#171918] print:block print:h-auto print:overflow-visible print:bg-white">
+    <div className="flex h-dvh w-full overflow-hidden bg-[#F7F8FA] text-[#111827] print:block print:h-auto print:overflow-visible print:bg-white">
       {/* Fixed Desktop Sidebar */}
       <aside
-        className={`hidden h-full shrink-0 border-r border-[#DFDBD0] transition-[width] duration-200 lg:block print:hidden ${
+        className={`hidden h-full shrink-0 border-r border-[#E5E7EB] transition-[width] duration-200 lg:block print:hidden ${
           sidebarCollapsed ? "w-[72px]" : "w-[258px]"
         }`}
       >
@@ -465,7 +465,7 @@ export function AppShell({
         >
           <div className="h-full w-[276px] max-w-[85vw] shrink-0 shadow-2xl">{renderSidebar(true)}</div>
           <div
-            className="flex-1 bg-[#171918]/45 backdrop-blur-[2px]"
+            className="flex-1 bg-[#111827]/45 backdrop-blur-[2px]"
             onClick={() => setMobileNavOpen(false)}
             aria-hidden="true"
           />
@@ -474,25 +474,25 @@ export function AppShell({
 
       {/* Right Column: Fixed Header + Scrollable Main + Fixed Footer */}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden print:block print:overflow-visible">
-        <header className="z-20 flex h-15 shrink-0 items-center justify-between gap-3 border-b border-[#E6E2D8] bg-white/95 px-4 backdrop-blur-xs sm:px-6 print:hidden">
+        <header className="z-20 flex h-15 shrink-0 items-center justify-between gap-3 border-b border-[#E5E7EB] bg-white/95 px-4 backdrop-blur-xs sm:px-6 print:hidden">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DDD8CC] bg-[#FAF9F5] text-[#292524] transition-colors hover:bg-[#EFECE4] lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] text-[#292524] transition-colors hover:bg-[#FFFFFF] lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-4 w-4" />
             </button>
             <div className="flex min-w-0 items-center gap-2">
-              <span className="truncate text-sm font-semibold tracking-tight text-[#171918] sm:text-[15px]">
+              <span className="truncate text-sm font-semibold tracking-tight text-[#111827] sm:text-[15px]">
                 {contextHeading}
               </span>
               <span className="shrink-0">
                 <StatusBadge label={roleBadge} variant="neutral" />
               </span>
               {surface !== "platform" && me?.active_membership && !me.active_membership.all_branches_access ? (
-                <span className="hidden shrink-0 items-center rounded-md border border-[#DDD8CC] bg-[#FAF9F5] px-2 py-0.5 text-[11px] font-medium text-[#57534E] md:inline-flex">
+                <span className="hidden shrink-0 items-center rounded-md border border-[#D1D5DB] bg-[#F9FAFB] px-2 py-0.5 text-[11px] font-medium text-[#4B5563] md:inline-flex">
                   {me.active_membership.branch_ids.length} Branch Scoped
                 </span>
               ) : null}
@@ -503,13 +503,13 @@ export function AppShell({
             {me ? (
               <Link
                 href="/account"
-                className="flex items-center gap-2.5 rounded-lg border border-transparent px-2 py-1.5 transition-colors hover:border-[#E6E2D8] hover:bg-[#FAF9F5]"
+                className="flex items-center gap-2.5 rounded-lg border border-transparent px-2 py-1.5 transition-colors hover:border-[#E5E7EB] hover:bg-[#F9FAFB]"
               >
                 <div className="hidden max-w-[190px] text-right leading-tight sm:block">
-                  <p className="truncate text-xs font-semibold text-[#171918]">{me.user.full_name}</p>
-                  <p className="truncate text-[11px] text-[#78716C]">{me.user.email}</p>
+                  <p className="truncate text-xs font-semibold text-[#111827]">{me.user.full_name}</p>
+                  <p className="truncate text-[11px] text-[#6B7280]">{me.user.email}</p>
                 </div>
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1B4332] text-xs font-semibold text-[#FAF8F3]">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1D4ED8] text-xs font-semibold text-white">
                   {initials}
                 </div>
               </Link>
@@ -524,21 +524,21 @@ export function AppShell({
           <div className="mx-auto w-full max-w-[1380px] min-w-0">{children}</div>
         </main>
 
-        <footer className="shrink-0 border-t border-[#E6E2D8] bg-[#FAF9F5] px-4 py-2 sm:px-6 lg:px-8 print:hidden">
-          <div className="mx-auto flex w-full max-w-[1380px] flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-[#78716C]">
+        <footer className="shrink-0 border-t border-[#E5E7EB] bg-[#F9FAFB] px-4 py-2 sm:px-6 lg:px-8 print:hidden">
+          <div className="mx-auto flex w-full max-w-[1380px] flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-[#6B7280]">
             <div className="flex min-w-0 items-center gap-2">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1B4332]" aria-hidden="true" />
-              <span className="truncate font-medium text-[#44403C]">{contextHeading}</span>
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+              <span className="truncate font-medium text-[#374151]">{contextHeading}</span>
             </div>
             <div className="flex shrink-0 items-center gap-3">
-              <Link href="/select-membership" className="hover:text-[#171918] hover:underline">
+              <Link href="/select-membership" className="hover:text-[#111827] hover:underline">
                 Workspaces
               </Link>
-              <Link href="/account" className="hover:text-[#171918] hover:underline">
+              <Link href="/account" className="hover:text-[#111827] hover:underline">
                 Security
               </Link>
-              <span className="hidden md:inline text-[#D6D1C4]">·</span>
-              <span className="hidden md:inline font-medium text-[#57534E]">Tri - Edu</span>
+              <span className="hidden md:inline text-[#D1D5DB]">·</span>
+              <span className="hidden md:inline font-medium text-[#4B5563]">Tri - Edu</span>
             </div>
           </div>
         </footer>

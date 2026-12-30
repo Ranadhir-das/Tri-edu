@@ -7,13 +7,13 @@ import { AlertCircle, ShieldAlert, Inbox, RefreshCw } from "lucide-react";
 export function LoadingSkeleton({ rows = 4 }: { rows?: number }) {
   return (
     <div
-      className="animate-pulse space-y-3 rounded-xl border border-[#E6E2D8] bg-white p-5 sm:p-6"
+      className="animate-pulse space-y-3 rounded-xl border border-[#E5E7EB] bg-white p-5 sm:p-6"
       aria-busy="true"
       aria-label="Loading"
     >
       <div className="h-5 w-48 max-w-full rounded-lg bg-[#EAE6DC]" />
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="h-10 w-full rounded-lg bg-[#F4F2EC]" />
+        <div key={i} className="h-10 w-full rounded-lg bg-[#F3F4F6]" />
       ))}
     </div>
   );
@@ -30,11 +30,11 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#D6D1C4] bg-white px-6 py-12 text-center">
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-[#E6E2D8] bg-[#FAF9F5] text-[#78716C]">
+      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#6B7280]">
         <Inbox className="h-5 w-5" aria-hidden="true" />
       </div>
-      <h2 className="text-base font-semibold text-[#171918]">{title}</h2>
-      <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#57534E]">{description}</p>
+      <h2 className="text-base font-semibold text-[#111827]">{title}</h2>
+      <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#4B5563]">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );
@@ -87,28 +87,28 @@ export function PermissionDeniedView({
   returnLabel?: string;
 }) {
   return (
-    <div className="mx-auto my-6 max-w-lg rounded-xl border border-[#E6E2D8] bg-white p-6 text-center sm:p-8">
+    <div className="mx-auto my-6 max-w-lg rounded-xl border border-[#E5E7EB] bg-white p-6 text-center sm:p-8">
       <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#F5C6C7] bg-[#FDF2F2] text-[#9B2226]">
         <ShieldAlert className="h-6 w-6" aria-hidden="true" />
       </div>
       <p className="text-xs font-semibold uppercase tracking-wider text-[#9B2226]">403 — Access Denied</p>
-      <h1 className="mt-1.5 font-editorial text-2xl font-semibold text-[#171918]">
+      <h1 className="mt-1.5 font-editorial text-2xl font-semibold text-[#111827]">
         You do not have permission to view this page
       </h1>
-      <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+      <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
         Access is enforced strictly by your verified server-side role and branch scope.
         {contextLabel ? ` Active context: ${contextLabel}.` : ""}
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link
           href={returnHref}
-          className="rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#143326]"
+          className="rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF]"
         >
           {returnLabel}
         </Link>
         <Link
           href="/select-membership"
-          className="rounded-lg border border-[#DDD8CC] bg-white px-4 py-2 text-sm font-medium text-[#171918] transition-colors hover:bg-[#FAF9F5]"
+          className="rounded-lg border border-[#D1D5DB] bg-white px-4 py-2 text-sm font-medium text-[#111827] transition-colors hover:bg-[#F9FAFB]"
         >
           Switch Workspace
         </Link>

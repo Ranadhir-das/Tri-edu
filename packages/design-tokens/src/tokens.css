@@ -1,27 +1,27 @@
 :root {
-  --ed-ink-950: #171918;
-  --ed-navy-900: #1b4332;
+  --ed-ink-950: #111827;
+  --ed-navy-900: #1D4ED8;
   --ed-navy-800: #244f3c;
   --ed-navy-700: #3d4440;
-  --ed-canvas: #f6f5f0;
-  --ed-sidebar: #efece4;
+  --ed-canvas: #F7F8FA;
+  --ed-sidebar: #FFFFFF;
   --ed-surface: #ffffff;
-  --ed-surface-subtle: #f4f2ec;
-  --ed-border-default: #ddd8cc;
-  --ed-border-subtle: #e6e2d8;
-  --ed-text-primary: #171918;
+  --ed-surface-subtle: #F3F4F6;
+  --ed-border-default: #D1D5DB;
+  --ed-border-subtle: #E5E7EB;
+  --ed-text-primary: #111827;
   --ed-text-secondary: #57534e;
   --ed-text-muted: #78716c;
-  --ed-teal-700: #1b4332;
-  --ed-teal-800: #143326;
-  --ed-teal-600: #245a44;
-  --ed-teal-50: #eef5f1;
+  --ed-teal-700: #1D4ED8;
+  --ed-teal-800: #1E40AF;
+  --ed-teal-600: #2563EB;
+  --ed-teal-50: #EFF6FF;
   --ed-teal-border: #c5ddd0;
-  --ed-accent-warm: #b85d19;
-  --ed-focus-ring: #1b4332;
+  --ed-accent-warm: #D97706;
+  --ed-focus-ring: #1D4ED8;
 
-  --ed-success-text: #1b4332;
-  --ed-success-bg: #eef5f1;
+  --ed-success-text: #1D4ED8;
+  --ed-success-bg: #EFF6FF;
   --ed-success-border: #c5ddd0;
   --ed-warning-text: #9a4d10;
   --ed-warning-bg: #fdf6ed;
@@ -34,7 +34,7 @@
   --ed-info-border: #c5d7ec;
   --ed-neutral-text: #44403c;
   --ed-neutral-bg: #f3f1ea;
-  --ed-neutral-border: #ddd8cc;
+  --ed-neutral-border: #D1D5DB;
 
   --ed-radius-sm: 8px;
   --ed-radius-md: 12px;

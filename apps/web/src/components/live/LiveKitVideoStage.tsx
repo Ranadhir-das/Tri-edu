@@ -356,7 +356,7 @@ export function LiveKitVideoStage({
                 <VideoTrackView track={t.cameraTrack} muted={t.isLocal} mirror={t.isLocal} />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#A8A49B]">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1B4332] text-sm font-semibold text-white">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1D4ED8] text-sm font-semibold text-white">
                     {t.name.slice(0, 2).toUpperCase()}
                   </div>
                   <span className="text-xs font-medium text-[#E5E2DA]">{t.name}</span>
@@ -399,7 +399,7 @@ export function LiveKitVideoStage({
             disabled={!isHost && !canPublishAudio}
             onClick={toggleMic}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-45 ${
-              micEnabled ? "bg-[#1B4332] text-white" : "bg-white/10 text-white hover:bg-white/15"
+              micEnabled ? "bg-[#1D4ED8] text-white" : "bg-white/10 text-white hover:bg-white/15"
             }`}
           >
             {micEnabled ? <Mic className="h-3.5 w-3.5" /> : <MicOff className="h-3.5 w-3.5" />}
@@ -411,7 +411,7 @@ export function LiveKitVideoStage({
             disabled={!isHost && !canPublishVideo}
             onClick={toggleCam}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-45 ${
-              camEnabled ? "bg-[#1B4332] text-white" : "bg-white/10 text-white hover:bg-white/15"
+              camEnabled ? "bg-[#1D4ED8] text-white" : "bg-white/10 text-white hover:bg-white/15"
             }`}
           >
             {camEnabled ? <Camera className="h-3.5 w-3.5" /> : <CameraOff className="h-3.5 w-3.5" />}
@@ -423,7 +423,7 @@ export function LiveKitVideoStage({
               type="button"
               onClick={toggleScreen}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
-                screenEnabled ? "bg-[#B85D19] text-white" : "bg-white/10 text-white hover:bg-white/15"
+                screenEnabled ? "bg-[#DC2626] text-white" : "bg-white/10 text-white hover:bg-white/15"
               }`}
             >
               <MonitorUp className="h-3.5 w-3.5" />

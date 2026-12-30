@@ -266,7 +266,7 @@ export default function AcademicsConfigPage() {
         action={
           <Link
             href="/institute/batches"
-            className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#143326]"
+            className="rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1E40AF]"
           >
             Manage Batches
           </Link>
@@ -289,14 +289,14 @@ export default function AcademicsConfigPage() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Academic Years */}
-          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-[#171918]">Academic Years ({years.length})</h2>
+          <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <h2 className="text-sm font-semibold text-[#111827]">Academic Years ({years.length})</h2>
             {years.length === 0 ? (
               <EmptyState title="No academic years" description="Create an active academic year to schedule batches." />
             ) : (
               <div className="overflow-x-auto ed-scrollbar">
-                <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
-                  <thead className="bg-[#FAF9F5] text-[#57534E]">
+                <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
+                  <thead className="bg-[#F9FAFB] text-[#4B5563]">
                     <tr>
                       <th className="px-3 py-2">Code</th>
                       <th className="px-3 py-2">Name</th>
@@ -304,12 +304,12 @@ export default function AcademicsConfigPage() {
                       <th className="px-3 py-2">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E6E2D8]">
+                  <tbody className="divide-y divide-[#E5E7EB]">
                     {years.map((y) => (
                       <tr key={y.id}>
-                        <td className="px-3 py-2 font-mono font-medium text-[#171918]">{y.code}</td>
-                        <td className="px-3 py-2 text-[#171918]">{y.name}</td>
-                        <td className="px-3 py-2 font-mono text-[#57534E]">
+                        <td className="px-3 py-2 font-mono font-medium text-[#111827]">{y.code}</td>
+                        <td className="px-3 py-2 text-[#111827]">{y.name}</td>
+                        <td className="px-3 py-2 font-mono text-[#4B5563]">
                           {y.start_date} → {y.end_date}
                         </td>
                         <td className="px-3 py-2"><StatusBadge label={y.status} /></td>
@@ -320,14 +320,14 @@ export default function AcademicsConfigPage() {
               </div>
             )}
             {canManage ? (
-              <form onSubmit={handleCreateYear} className="grid grid-cols-2 gap-2 border-t border-[#E6E2D8] pt-3">
+              <form onSubmit={handleCreateYear} className="grid grid-cols-2 gap-2 border-t border-[#E5E7EB] pt-3">
                 <input
                   required
                   value={ayCode}
                   onChange={(e) => setAyCode(e.target.value)}
                   placeholder="AY-2027-28"
                   aria-label="Academic year code"
-                  className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                 />
                 <input
                   required
@@ -335,7 +335,7 @@ export default function AcademicsConfigPage() {
                   onChange={(e) => setAyName(e.target.value)}
                   placeholder="Academic Year 2027-28"
                   aria-label="Academic year name"
-                  className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                 />
                 <input
                   type="date"
@@ -343,7 +343,7 @@ export default function AcademicsConfigPage() {
                   value={ayStart}
                   onChange={(e) => setAyStart(e.target.value)}
                   aria-label="Start date"
-                  className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                 />
                 <input
                   type="date"
@@ -351,12 +351,12 @@ export default function AcademicsConfigPage() {
                   value={ayEnd}
                   onChange={(e) => setAyEnd(e.target.value)}
                   aria-label="End date"
-                  className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                 />
                 <button
                   type="submit"
                   disabled={busy}
-                  className="col-span-2 rounded-lg bg-[#1B4332] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#143326]"
+                  className="col-span-2 rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E40AF]"
                 >
                   Add Academic Year
                 </button>
@@ -365,28 +365,28 @@ export default function AcademicsConfigPage() {
           </section>
 
           {/* Subjects */}
-          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-[#171918]">Subjects Catalog ({subjects.length})</h2>
+          <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <h2 className="text-sm font-semibold text-[#111827]">Subjects Catalog ({subjects.length})</h2>
             <div className="flex flex-wrap gap-2">
               {subjects.map((s) => (
                 <span
                   key={s.id}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDD8CC] bg-[#FAF9F5] px-2.5 py-1 text-xs text-[#171918]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-2.5 py-1 text-xs text-[#111827]"
                 >
-                  <span className="font-mono font-semibold text-[#1B4332]">{s.code}</span>
+                  <span className="font-mono font-semibold text-[#1D4ED8]">{s.code}</span>
                   <span>{s.name}</span>
                 </span>
               ))}
             </div>
             {canManage ? (
-              <form onSubmit={handleCreateSubject} className="grid grid-cols-3 gap-2 border-t border-[#E6E2D8] pt-3">
+              <form onSubmit={handleCreateSubject} className="grid grid-cols-3 gap-2 border-t border-[#E5E7EB] pt-3">
                 <input
                   required
                   value={subCode}
                   onChange={(e) => setSubCode(e.target.value)}
                   placeholder="BIO"
                   aria-label="Subject code"
-                  className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                 />
                 <input
                   required
@@ -394,12 +394,12 @@ export default function AcademicsConfigPage() {
                   onChange={(e) => setSubName(e.target.value)}
                   placeholder="Biology"
                   aria-label="Subject name"
-                  className="col-span-2 rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                  className="col-span-2 rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                 />
                 <button
                   type="submit"
                   disabled={busy}
-                  className="col-span-3 rounded-lg bg-[#1B4332] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#143326]"
+                  className="col-span-3 rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E40AF]"
                 >
                   Add Subject
                 </button>
@@ -408,21 +408,21 @@ export default function AcademicsConfigPage() {
           </section>
 
           {/* Courses */}
-          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-[#171918]">Courses &amp; Subject Mappings ({courses.length})</h2>
+          <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <h2 className="text-sm font-semibold text-[#111827]">Courses &amp; Subject Mappings ({courses.length})</h2>
             <div className="space-y-2.5">
               {courses.map((c) => (
-                <div key={c.id} className="rounded-lg border border-[#E6E2D8] p-3">
+                <div key={c.id} className="rounded-lg border border-[#E5E7EB] p-3">
                   <div className="flex items-center justify-between">
-                    <p className="text-sm font-medium text-[#171918]">
-                      {c.name} <span className="font-mono text-xs text-[#78716C]">({c.code})</span>
+                    <p className="text-sm font-medium text-[#111827]">
+                      {c.name} <span className="font-mono text-xs text-[#6B7280]">({c.code})</span>
                     </p>
                     <StatusBadge label={c.status} />
                   </div>
-                  <p className="mt-0.5 text-xs text-[#78716C]">{c.academic_level || "General Level"}</p>
+                  <p className="mt-0.5 text-xs text-[#6B7280]">{c.academic_level || "General Level"}</p>
                   <div className="mt-2 flex flex-wrap gap-1">
                     {c.subjects.map((s) => (
-                      <span key={s.id} className="rounded bg-[#EFECE4] px-2 py-0.5 text-[11px] text-[#3F3D39]">
+                      <span key={s.id} className="rounded bg-[#FFFFFF] px-2 py-0.5 text-[11px] text-[#374151]">
                         {s.code}: {s.name}
                       </span>
                     ))}
@@ -431,7 +431,7 @@ export default function AcademicsConfigPage() {
               ))}
             </div>
             {canManage ? (
-              <form onSubmit={handleCreateCourse} className="space-y-2.5 border-t border-[#E6E2D8] pt-3">
+              <form onSubmit={handleCreateCourse} className="space-y-2.5 border-t border-[#E5E7EB] pt-3">
                 <div className="grid grid-cols-3 gap-2">
                   <input
                     required
@@ -439,7 +439,7 @@ export default function AcademicsConfigPage() {
                     onChange={(e) => setCrsCode(e.target.value)}
                     placeholder="NEET-26"
                     aria-label="Course code"
-                    className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                    className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                   />
                   <input
                     required
@@ -447,7 +447,7 @@ export default function AcademicsConfigPage() {
                     onChange={(e) => setCrsName(e.target.value)}
                     placeholder="NEET Medical 2026"
                     aria-label="Course name"
-                    className="col-span-2 rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                    className="col-span-2 rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                   />
                 </div>
                 <input
@@ -455,11 +455,11 @@ export default function AcademicsConfigPage() {
                   onChange={(e) => setCrsLevel(e.target.value)}
                   placeholder="Academic Level (e.g. Class 12)"
                   aria-label="Academic level"
-                  className="w-full rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                 />
                 <div className="flex flex-wrap gap-2">
                   {subjects.map((s) => (
-                    <label key={s.id} className="flex items-center gap-1 text-xs text-[#3F3D39]">
+                    <label key={s.id} className="flex items-center gap-1 text-xs text-[#374151]">
                       <input
                         type="checkbox"
                         checked={selectedSubjectIds.includes(s.id)}
@@ -472,7 +472,7 @@ export default function AcademicsConfigPage() {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full rounded-lg bg-[#1B4332] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#143326]"
+                  className="w-full rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E40AF]"
                 >
                   Create Course
                 </button>
@@ -481,11 +481,11 @@ export default function AcademicsConfigPage() {
           </section>
 
           {/* Classrooms */}
-          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
-            <h2 className="text-sm font-semibold text-[#171918]">Branch Classrooms ({rooms.length})</h2>
+          <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <h2 className="text-sm font-semibold text-[#111827]">Branch Classrooms ({rooms.length})</h2>
             <div className="overflow-x-auto ed-scrollbar">
-              <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
-                <thead className="bg-[#FAF9F5] text-[#57534E]">
+              <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
+                <thead className="bg-[#F9FAFB] text-[#4B5563]">
                   <tr>
                     <th className="px-3 py-2">Branch</th>
                     <th className="px-3 py-2">Room</th>
@@ -493,27 +493,27 @@ export default function AcademicsConfigPage() {
                     <th className="px-3 py-2 text-right">Seats</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E6E2D8]">
+                <tbody className="divide-y divide-[#E5E7EB]">
                   {rooms.map((r) => (
                     <tr key={r.id}>
-                      <td className="px-3 py-2 font-mono text-[#57534E]">{r.branch_code}</td>
-                      <td className="px-3 py-2 font-medium text-[#171918]">
-                        {r.name} <span className="font-mono text-[#78716C]">({r.code})</span>
+                      <td className="px-3 py-2 font-mono text-[#4B5563]">{r.branch_code}</td>
+                      <td className="px-3 py-2 font-medium text-[#111827]">
+                        {r.name} <span className="font-mono text-[#6B7280]">({r.code})</span>
                       </td>
                       <td className="px-3 py-2"><StatusBadge label={r.room_type} /></td>
-                      <td className="px-3 py-2 text-right font-mono text-[#171918]">{r.capacity}</td>
+                      <td className="px-3 py-2 text-right font-mono text-[#111827]">{r.capacity}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
             {canManage ? (
-              <form onSubmit={handleCreateRoom} className="grid grid-cols-2 gap-2 border-t border-[#E6E2D8] pt-3">
+              <form onSubmit={handleCreateRoom} className="grid grid-cols-2 gap-2 border-t border-[#E5E7EB] pt-3">
                 <select
                   value={roomBranchId}
                   onChange={(e) => setRoomBranchId(e.target.value)}
                   aria-label="Room branch"
-                  className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1.5 text-xs"
                 >
                   {branches.map((b) => (
                     <option key={b.id} value={b.id}>{b.name} ({b.code})</option>
@@ -523,7 +523,7 @@ export default function AcademicsConfigPage() {
                   value={roomType}
                   onChange={(e) => setRoomType(e.target.value)}
                   aria-label="Room type"
-                  className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1.5 text-xs"
                 >
                   <option value="PHYSICAL">Physical</option>
                   <option value="HYBRID">Hybrid</option>
@@ -535,7 +535,7 @@ export default function AcademicsConfigPage() {
                   onChange={(e) => setRoomCode(e.target.value)}
                   placeholder="R-201"
                   aria-label="Room code"
-                  className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                 />
                 <input
                   required
@@ -543,7 +543,7 @@ export default function AcademicsConfigPage() {
                   onChange={(e) => setRoomName(e.target.value)}
                   placeholder="Lecture Hall B"
                   aria-label="Room name"
-                  className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                 />
                 <input
                   type="number"
@@ -552,12 +552,12 @@ export default function AcademicsConfigPage() {
                   value={roomCap}
                   onChange={(e) => setRoomCap(e.target.value)}
                   aria-label="Room capacity"
-                  className="rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs"
+                  className="rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs"
                 />
                 <button
                   type="submit"
                   disabled={busy || !roomBranchId}
-                  className="rounded-lg bg-[#1B4332] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#143326]"
+                  className="rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E40AF]"
                 >
                   Add Classroom
                 </button>

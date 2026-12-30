@@ -140,15 +140,15 @@ export default function AccountSecurityPage() {
       ) : null}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-[#E6E2D8] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <section className="rounded-xl border border-[#E5E7EB] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-semibold text-[#171918]">Multi-Factor Authentication (TOTP)</h2>
+            <h2 className="text-base font-semibold text-[#111827]">Multi-Factor Authentication (TOTP)</h2>
             <StatusBadge
               label={me.user.mfa_enabled ? "ENABLED" : "NOT CONFIGURED"}
               variant={me.user.mfa_enabled ? "success" : "warning"}
             />
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+          <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
             Required for platform operators and institute administrators. Compatible with standard RFC 6238 TOTP apps.
           </p>
 
@@ -156,24 +156,24 @@ export default function AccountSecurityPage() {
             <button
               type="button"
               onClick={handleInitMfa}
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#143326]"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#1E40AF]"
             >
               <ShieldCheck className="h-4 w-4" />
               {me.user.mfa_enabled ? "Reconfigure TOTP Device" : "Enable TOTP MFA"}
             </button>
           ) : (
-            <div className="mt-5 space-y-4 rounded-xl border border-[#E6E2D8] bg-[#FAF9F5] p-4">
+            <div className="mt-5 space-y-4 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-4">
               <div>
-                <p className="text-xs font-semibold text-[#57534E]">Manual TOTP Secret</p>
-                <p className="mt-1.5 break-all rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 font-mono text-xs text-[#171918]">
+                <p className="text-xs font-semibold text-[#4B5563]">Manual TOTP Secret</p>
+                <p className="mt-1.5 break-all rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 font-mono text-xs text-[#111827]">
                   {mfaSetup.secret}
                 </p>
               </div>
               <div>
-                <p className="text-xs font-semibold text-[#57534E]">Single-Use Recovery Codes (save securely)</p>
+                <p className="text-xs font-semibold text-[#4B5563]">Single-Use Recovery Codes (save securely)</p>
                 <div className="mt-1.5 grid grid-cols-2 gap-2 font-mono text-xs">
                   {mfaSetup.recovery_codes.map((c) => (
-                    <span key={c} className="rounded-lg border border-[#DDD8CC] bg-white px-2.5 py-1.5 text-center">
+                    <span key={c} className="rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1.5 text-center">
                       {c}
                     </span>
                   ))}
@@ -186,11 +186,11 @@ export default function AccountSecurityPage() {
                   value={totpCode}
                   onChange={(e) => setTotpCode(e.target.value)}
                   placeholder="Enter 6-digit code"
-                  className="flex-1 rounded-lg border border-[#DDD8CC] bg-white px-3 py-2 font-mono text-sm focus:border-[#1B4332]"
+                  className="flex-1 rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 font-mono text-sm focus:border-[#1D4ED8]"
                 />
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#143326]"
+                  className="rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF]"
                 >
                   Confirm
                 </button>
@@ -199,9 +199,9 @@ export default function AccountSecurityPage() {
           )}
         </section>
 
-        <section className="rounded-xl border border-[#E6E2D8] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <section className="rounded-xl border border-[#E5E7EB] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-semibold text-[#171918]">Active Sessions</h2>
+            <h2 className="text-base font-semibold text-[#111827]">Active Sessions</h2>
             <button
               type="button"
               onClick={handleLogoutAll}
@@ -210,15 +210,15 @@ export default function AccountSecurityPage() {
               Sign Out All Devices
             </button>
           </div>
-          <div className="mt-4 divide-y divide-[#E6E2D8]">
+          <div className="mt-4 divide-y divide-[#E5E7EB]">
             {sessions.map((s) => (
               <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium text-[#171918]">{s.device_name || s.client_type}</span>
+                    <span className="font-medium text-[#111827]">{s.device_name || s.client_type}</span>
                     {s.is_current ? <StatusBadge label="CURRENT" variant="success" /> : null}
                   </div>
-                  <p className="mt-0.5 text-xs text-[#78716C] tabular-nums">
+                  <p className="mt-0.5 text-xs text-[#6B7280] tabular-nums">
                     {s.client_type} &middot; IP {s.ip_address || "local"} &middot; Created{" "}
                     {new Date(s.created_at).toLocaleString()}
                   </p>
@@ -227,7 +227,7 @@ export default function AccountSecurityPage() {
                   <button
                     type="button"
                     onClick={() => handleRevokeSession(s.id)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#DDD8CC] px-2.5 py-1.5 text-xs font-medium text-[#3F3D39] transition-colors hover:bg-[#FAF9F5]"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#D1D5DB] px-2.5 py-1.5 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F9FAFB]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Revoke

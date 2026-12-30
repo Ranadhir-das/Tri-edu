@@ -68,16 +68,16 @@ export default function AcceptInvitationPage() {
   };
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F6F5F0] text-[#171918]">
-      <header className="shrink-0 border-b border-[#E6E2D8] bg-white px-4 py-3.5 sm:px-6">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F7F8FA] text-[#111827]">
+      <header className="shrink-0 border-b border-[#E5E7EB] bg-white px-4 py-3.5 sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1B4332] text-xs font-bold text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1D4ED8] text-xs font-bold text-white">
               TE
             </div>
-            <span className="text-sm font-semibold text-[#171918]">Tri - Edu</span>
+            <span className="text-sm font-semibold text-[#111827]">Tri - Edu</span>
           </div>
-          <Link href="/login" className="text-xs font-medium text-[#1B4332] hover:underline">
+          <Link href="/login" className="text-xs font-medium text-[#1D4ED8] hover:underline">
             Sign In
           </Link>
         </div>
@@ -90,13 +90,13 @@ export default function AcceptInvitationPage() {
           ) : done ? (
             <div className="rounded-xl border border-[#BBF7D0] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:p-8">
               <h1 className="text-lg font-semibold text-[#166534]">Invitation accepted</h1>
-              <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+              <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
                 Your account and institute membership are now active. Sign in with your email and new password.
               </p>
               <button
                 type="button"
                 onClick={() => router.push("/login")}
-                className="mt-5 w-full rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#143326]"
+                className="mt-5 w-full rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF]"
               >
                 Proceed to Sign In
               </button>
@@ -104,18 +104,18 @@ export default function AcceptInvitationPage() {
           ) : !invite ? (
             <div className="space-y-4">
               <ErrorBanner message={error?.message || "This invitation link is invalid or expired."} />
-              <Link href="/login" className="inline-block text-sm font-medium text-[#1B4332] hover:underline">
+              <Link href="/login" className="inline-block text-sm font-medium text-[#1D4ED8] hover:underline">
                 Return to sign in
               </Link>
             </div>
           ) : (
-            <div className="rounded-xl border border-[#E6E2D8] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#1B4332]">Workspace Invitation</p>
-              <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-[#171918]">
+            <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">Workspace Invitation</p>
+              <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-[#111827]">
                 Join {invite.institute_name || "Tri - Edu"}
               </h1>
-              <p className="mt-1 text-sm text-[#57534E]">
-                Invited as <strong className="text-[#171918]">{invite.role_name || "Member"}</strong> ({invite.email}).
+              <p className="mt-1 text-sm text-[#4B5563]">
+                Invited as <strong className="text-[#111827]">{invite.role_name || "Member"}</strong> ({invite.email}).
               </p>
 
               {error ? (
@@ -126,7 +126,7 @@ export default function AcceptInvitationPage() {
 
               <form onSubmit={handleAccept} className="mt-5 space-y-4">
                 <div>
-                  <label htmlFor="fullName" className="block text-xs font-semibold uppercase tracking-wider text-[#3F3D39]">
+                  <label htmlFor="fullName" className="block text-xs font-semibold uppercase tracking-wider text-[#374151]">
                     Full Name
                   </label>
                   <input
@@ -135,12 +135,12 @@ export default function AcceptInvitationPage() {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="mt-1.5 block w-full rounded-lg border border-[#DDD8CC] px-3.5 py-2.5 text-sm focus:border-[#1B4332]"
+                    className="mt-1.5 block w-full rounded-lg border border-[#D1D5DB] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="newPassword" className="block text-xs font-semibold uppercase tracking-wider text-[#3F3D39]">
+                  <label htmlFor="newPassword" className="block text-xs font-semibold uppercase tracking-wider text-[#374151]">
                     Create Password (minimum 10 characters)
                   </label>
                   <input
@@ -150,7 +150,7 @@ export default function AcceptInvitationPage() {
                     minLength={10}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="mt-1.5 block w-full rounded-lg border border-[#DDD8CC] px-3.5 py-2.5 text-sm focus:border-[#1B4332]"
+                    className="mt-1.5 block w-full rounded-lg border border-[#D1D5DB] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8]"
                   />
                   {error?.fieldErrors?.password ? (
                     <p className="mt-1 text-xs text-[#991B1B]">{error.fieldErrors.password.join(" ")}</p>
@@ -160,7 +160,7 @@ export default function AcceptInvitationPage() {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#143326] disabled:opacity-60"
+                  className="w-full rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF] disabled:opacity-60"
                 >
                   {busy ? "Activating membership..." : "Accept Invitation & Activate Account"}
                 </button>

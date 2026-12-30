@@ -31,7 +31,7 @@ function PhoneFrame({
   return (
     <div
       data-testid={id}
-      className="flex w-full max-w-[360px] flex-col overflow-hidden rounded-2xl border-2 border-[#171918] bg-[#F6F5F0] shadow-sm"
+      className="flex w-full max-w-[360px] flex-col overflow-hidden rounded-2xl border-2 border-[#111827] bg-[#F7F8FA] shadow-sm"
     >
       <div className="border-b border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-center text-[10px] font-semibold uppercase tracking-wider text-[#92400E]">
         Web Design Preview — Not Native Android/iOS Runtime Screenshot
@@ -51,32 +51,32 @@ function PhoneFrame({
 
       <div className="min-h-[420px] flex-1 space-y-3 p-4">
         <div>
-          <h2 className="text-lg font-semibold text-[#171918]">{heading}</h2>
-          <p className="text-xs text-[#57534E]">{subtitle}</p>
+          <h2 className="text-lg font-semibold text-[#111827]">{heading}</h2>
+          <p className="text-xs text-[#4B5563]">{subtitle}</p>
         </div>
 
         {extraBanner ? (
-          <div className="rounded-xl border border-[#E6E2D8] bg-white p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-            <p className="text-[11px] font-semibold uppercase text-[#78716C]">Verified Linked Student(s)</p>
-            <p className="mt-1 text-sm font-semibold text-[#171918]">{extraBanner}</p>
+          <div className="rounded-xl border border-[#E5E7EB] bg-white p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            <p className="text-[11px] font-semibold uppercase text-[#6B7280]">Verified Linked Student(s)</p>
+            <p className="mt-1 text-sm font-semibold text-[#111827]">{extraBanner}</p>
           </div>
         ) : null}
 
-        <div className="space-y-2 rounded-xl border border-[#E6E2D8] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-          <span className="inline-block rounded-md bg-[#EFECE4] px-2 py-0.5 text-[11px] font-semibold text-[#57534E]">
+        <div className="space-y-2 rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <span className="inline-block rounded-md bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#4B5563]">
             {cardGate}
           </span>
-          <h3 className="text-sm font-semibold text-[#171918]">{cardTitle}</h3>
-          <p className="text-xs leading-5 text-[#57534E]">{cardBody}</p>
+          <h3 className="text-sm font-semibold text-[#111827]">{cardTitle}</h3>
+          <p className="text-xs leading-5 text-[#4B5563]">{cardBody}</p>
         </div>
       </div>
 
-      <nav className="grid grid-cols-5 border-t border-[#E6E2D8] bg-white px-1 py-2.5 text-center">
+      <nav className="grid grid-cols-5 border-t border-[#E5E7EB] bg-white px-1 py-2.5 text-center">
         {tabs.map((tab) => (
           <div
             key={tab}
             className={`text-[11px] font-medium ${
-              tab === activeTab ? "font-semibold text-[#1B4332]" : "text-[#78716C]"
+              tab === activeTab ? "font-semibold text-[#1D4ED8]" : "text-[#6B7280]"
             }`}
           >
             {tab}
@@ -89,16 +89,16 @@ function PhoneFrame({
 
 export default function MobileDesignPreviewPage() {
   return (
-    <main id="main-content" className="min-h-dvh bg-[#F6F5F0] p-4 sm:p-6">
+    <main id="main-content" className="min-h-dvh bg-[#F7F8FA] p-4 sm:p-6">
       <div className="mx-auto max-w-6xl space-y-6">
-        <div className="border-b border-[#E6E2D8] pb-4">
+        <div className="border-b border-[#E5E7EB] pb-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#92400E]">
             Gate D Visual Verification — Shared Design Token Preview (Not Native Runtime)
           </p>
-          <h1 className="mt-1 text-xl font-semibold text-[#171918]">
+          <h1 className="mt-1 text-xl font-semibold text-[#111827]">
             Mobile Role Experience Previews (Teacher, Student &amp; Guardian)
           </h1>
-          <p className="mt-1 text-sm text-[#57534E]">
+          <p className="mt-1 text-sm text-[#4B5563]">
             Mirrors the exact React Native Expo Router layouts in <code>apps/mobile/app/</code> using shared{" "}
             <code>@edtech/design-tokens</code>. Native Android/iOS runtime screenshots require an AVD/physical device
             and macOS/EAS Build respectively.

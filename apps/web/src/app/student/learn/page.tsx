@@ -176,14 +176,14 @@ export default function StudentLearnPortalPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/student/live-classes"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1B4332] bg-white px-3.5 py-2 text-xs font-semibold text-[#1B4332] transition-colors hover:bg-[#EEF5F1]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1D4ED8] bg-white px-3.5 py-2 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-[#EFF6FF]"
             >
               <Video className="h-3.5 w-3.5" />
               Live Classrooms
             </Link>
             <Link
               href="/student/results"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#143326]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#1E40AF]"
             >
               <Award className="h-3.5 w-3.5" />
               Published Results
@@ -198,7 +198,7 @@ export default function StudentLearnPortalPage() {
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-5 rounded-xl border border-[#C5DDD0] bg-[#EEF5F1] px-4 py-3 text-sm text-[#1B4332]">
+        <div className="mb-5 rounded-xl border border-[#C5DDD0] bg-[#EFF6FF] px-4 py-3 text-sm text-[#1D4ED8]">
           {notice}
         </div>
       ) : null}
@@ -209,7 +209,7 @@ export default function StudentLearnPortalPage() {
         <div className="space-y-6">
           {/* Active Live Classroom Callout (if class is LIVE right now) */}
           {activeLiveRoom ? (
-            <section className="flex flex-col gap-4 rounded-xl border border-[#1B4332] bg-[#1B4332] p-5 text-[#FAF8F3] sm:flex-row sm:items-center sm:justify-between">
+            <section className="flex flex-col gap-4 rounded-xl border border-[#1D4ED8] bg-[#1D4ED8] p-5 text-[#FAF8F3] sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <div className="inline-flex items-center gap-2 rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-[#FAF8F3]">
                   <Radio className="h-3.5 w-3.5 text-emerald-300" />
@@ -222,7 +222,7 @@ export default function StudentLearnPortalPage() {
               </div>
               <Link
                 href={`/student/live-classes/${activeLiveRoom.id}`}
-                className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#FAF8F3] px-4 py-2.5 text-xs font-semibold text-[#1B4332] transition-colors hover:bg-white"
+                className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#FAF8F3] px-4 py-2.5 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-white"
               >
                 Enter Live Classroom →
               </Link>
@@ -231,34 +231,34 @@ export default function StudentLearnPortalPage() {
 
           {/* Horizontal Student Study Strip + Android APK Banner */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <section className="grid grid-cols-3 divide-x divide-[#E6E2D8] overflow-hidden rounded-xl border border-[#E6E2D8] bg-white lg:col-span-7">
+            <section className="grid grid-cols-3 divide-x divide-[#E5E7EB] overflow-hidden rounded-xl border border-[#E5E7EB] bg-white lg:col-span-7">
               <div className="p-4 sm:p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Examinations</p>
-                <p className="mt-1.5 font-mono text-2xl font-semibold text-[#171918]">{exams.length}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Examinations</p>
+                <p className="mt-1.5 font-mono text-2xl font-semibold text-[#111827]">{exams.length}</p>
               </div>
               <div className="p-4 sm:p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Study Notes</p>
-                <p className="mt-1.5 font-mono text-2xl font-semibold text-[#171918]">{resources.length}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Study Notes</p>
+                <p className="mt-1.5 font-mono text-2xl font-semibold text-[#111827]">{resources.length}</p>
               </div>
               <div className="p-4 sm:p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Homework</p>
-                <p className="mt-1.5 font-mono text-2xl font-semibold text-[#171918]">{assignments.length}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Homework</p>
+                <p className="mt-1.5 font-mono text-2xl font-semibold text-[#111827]">{assignments.length}</p>
               </div>
             </section>
 
-            <section className="flex items-center justify-between gap-4 rounded-xl border border-[#E6E2D8] bg-[#FAF9F5] p-4 sm:px-5 lg:col-span-5">
+            <section className="flex items-center justify-between gap-4 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-4 sm:px-5 lg:col-span-5">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1B4332] text-[#FAF8F3]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1D4ED8] text-[#FAF8F3]">
                   <Smartphone className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#171918]">Tri - Edu Student Android App</p>
-                  <p className="text-xs text-[#57534E]">Live classes, offline notes &amp; timed tests on phone</p>
+                  <p className="text-sm font-semibold text-[#111827]">Tri - Edu Student Android App</p>
+                  <p className="text-xs text-[#4B5563]">Live classes, offline notes &amp; timed tests on phone</p>
                 </div>
               </div>
               <a
                 href="/downloads/tri-edu-student.apk"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#143326]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#1E40AF]"
               >
                 <Download className="h-3.5 w-3.5" />
                 APK
@@ -267,10 +267,10 @@ export default function StudentLearnPortalPage() {
           </div>
 
           {/* Examinations & Chapter Tests */}
-          <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E2D8] px-5 py-4">
-              <h2 className="text-sm font-semibold text-[#171918]">Examinations &amp; Chapter Tests ({exams.length})</h2>
-              <span className="text-xs text-[#78716C]">Timed · Auto-saved continuously</span>
+          <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] px-5 py-4">
+              <h2 className="text-sm font-semibold text-[#111827]">Examinations &amp; Chapter Tests ({exams.length})</h2>
+              <span className="text-xs text-[#6B7280]">Timed · Auto-saved continuously</span>
             </div>
             {exams.length === 0 ? (
               <div className="p-5">
@@ -290,14 +290,14 @@ export default function StudentLearnPortalPage() {
                       <div className="space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <p className="text-sm font-semibold text-[#171918]">{ex.title}</p>
-                            <p className="mt-0.5 text-xs text-[#78716C]">
+                            <p className="text-sm font-semibold text-[#111827]">{ex.title}</p>
+                            <p className="mt-0.5 text-xs text-[#6B7280]">
                               {ex.subject_name} · {ex.question_count} questions · {ex.max_marks} marks
                             </p>
                           </div>
                           <StatusBadge label={ex.derived_window_state} />
                         </div>
-                        <p className="font-mono text-xs text-[#57534E]">
+                        <p className="font-mono text-xs text-[#4B5563]">
                           Duration: {ex.duration_minutes}m
                           {ex.accommodation_extra_minutes > 0 ? ` (+${ex.accommodation_extra_minutes}m)` : ""}
                           {" · "}Attempts: {ex.student_attempts_used}/{ex.max_attempts}
@@ -307,21 +307,21 @@ export default function StudentLearnPortalPage() {
                         {ex.active_attempt_id ? (
                           <Link
                             href={`/student/exams/attempts/${ex.active_attempt_id}`}
-                            className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] hover:bg-[#143326]"
+                            className="rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] hover:bg-[#1E40AF]"
                           >
                             Resume Active Attempt →
                           </Link>
                         ) : canTake ? (
                           <Link
                             href={`/student/exams/${ex.id}`}
-                            className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] hover:bg-[#143326]"
+                            className="rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] hover:bg-[#1E40AF]"
                           >
                             Read Instructions &amp; Start
                           </Link>
                         ) : (
                           <Link
                             href="/student/results"
-                            className="rounded-lg border border-[#DDD8CC] bg-white px-3.5 py-2 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
+                            className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-medium text-[#111827] hover:border-[#1D4ED8]"
                           >
                             Check Published Results
                           </Link>
@@ -336,34 +336,34 @@ export default function StudentLearnPortalPage() {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Study Materials */}
-            <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
-              <div className="flex flex-col gap-2.5 border-b border-[#E6E2D8] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <h2 className="text-sm font-semibold text-[#171918]">
+            <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+              <div className="flex flex-col gap-2.5 border-b border-[#E5E7EB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <h2 className="text-sm font-semibold text-[#111827]">
                   Study Materials ({filteredResources.length})
                 </h2>
                 <div className="relative w-full sm:w-52">
-                  <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#A8A29E]" />
+                  <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF]" />
                   <input
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Filter notes..."
-                    className="w-full rounded-lg border border-[#DDD8CC] bg-[#FAF9F5] py-1.5 pr-3 pl-8 text-xs focus:border-[#1B4332] focus:bg-white"
+                    className="w-full rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] py-1.5 pr-3 pl-8 text-xs focus:border-[#1D4ED8] focus:bg-white"
                   />
                 </div>
               </div>
               {filteredResources.length === 0 ? (
-                <p className="px-5 py-6 text-xs text-[#78716C]">No published study materials for your batch yet.</p>
+                <p className="px-5 py-6 text-xs text-[#6B7280]">No published study materials for your batch yet.</p>
               ) : (
                 <div className="divide-y divide-[#ECE8DF]">
                   {filteredResources.map((r) => (
-                    <div key={r.id} className="flex flex-wrap items-start justify-between gap-3 px-5 py-3.5 hover:bg-[#FAF9F5]">
+                    <div key={r.id} className="flex flex-wrap items-start justify-between gap-3 px-5 py-3.5 hover:bg-[#F9FAFB]">
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-[#171918]">{r.title}</p>
-                        <p className="mt-0.5 text-xs text-[#78716C]">
+                        <p className="text-sm font-medium text-[#111827]">{r.title}</p>
+                        <p className="mt-0.5 text-xs text-[#6B7280]">
                           {r.subject_name} {r.chapter ? `· ${r.chapter}` : ""}
                         </p>
                         {r.allow_offline_download ? (
-                          <span className="mt-1.5 inline-block rounded-md border border-[#C5DDD0] bg-[#EEF5F1] px-2 py-0.5 text-[10px] font-medium text-[#1B4332]">
+                          <span className="mt-1.5 inline-block rounded-md border border-[#C5DDD0] bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-medium text-[#1D4ED8]">
                             Offline Ready on Android App
                           </span>
                         ) : null}
@@ -371,7 +371,7 @@ export default function StudentLearnPortalPage() {
                       {r.current_file_summary?.is_downloadable ? (
                         <a
                           href={`/api/v1/institutes/current/content/files/${r.current_file_summary.id}/download`}
-                          className="shrink-0 rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#171918] hover:border-[#1B4332] hover:text-[#1B4332]"
+                          className="shrink-0 rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
                         >
                           Download PDF
                         </a>
@@ -380,7 +380,7 @@ export default function StudentLearnPortalPage() {
                           href={r.external_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="shrink-0 rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#1B4332] hover:border-[#1B4332]"
+                          className="shrink-0 rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#1D4ED8] hover:border-[#1D4ED8]"
                         >
                           Open Link
                         </a>
@@ -392,26 +392,26 @@ export default function StudentLearnPortalPage() {
             </section>
 
             {/* Homework Assignments */}
-            <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
-              <div className="border-b border-[#E6E2D8] px-5 py-4">
-                <h2 className="text-sm font-semibold text-[#171918]">Homework &amp; Assignments ({assignments.length})</h2>
+            <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+              <div className="border-b border-[#E5E7EB] px-5 py-4">
+                <h2 className="text-sm font-semibold text-[#111827]">Homework &amp; Assignments ({assignments.length})</h2>
               </div>
               {assignments.length === 0 ? (
-                <p className="px-5 py-6 text-xs text-[#78716C]">No open homework assignments for your enrolled batches.</p>
+                <p className="px-5 py-6 text-xs text-[#6B7280]">No open homework assignments for your enrolled batches.</p>
               ) : (
                 <div className="divide-y divide-[#ECE8DF]">
                   {assignments.map((a) => (
                     <div key={a.id} className="space-y-2.5 px-5 py-4">
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-semibold text-[#171918]">{a.title}</p>
-                          <p className="mt-0.5 text-xs text-[#78716C]">
+                          <p className="text-sm font-semibold text-[#111827]">{a.title}</p>
+                          <p className="mt-0.5 text-xs text-[#6B7280]">
                             {a.subject_name} · Due {new Date(a.due_at).toLocaleDateString()} · {a.max_marks} marks
                           </p>
                         </div>
                         <StatusBadge label={a.status} />
                       </div>
-                      {a.instructions ? <p className="text-xs leading-relaxed text-[#57534E]">{a.instructions}</p> : null}
+                      {a.instructions ? <p className="text-xs leading-relaxed text-[#4B5563]">{a.instructions}</p> : null}
 
                       {activeHwId === a.id ? (
                         <form onSubmit={handleSubmitHomework} className="space-y-2.5 pt-2">
@@ -421,20 +421,20 @@ export default function StudentLearnPortalPage() {
                             value={answerText}
                             onChange={(e) => setAnswerText(e.target.value)}
                             placeholder="Write your homework answer or derivation summary..."
-                            className="w-full rounded-lg border border-[#D6D1C4] bg-white px-3 py-2 text-sm focus:border-[#1B4332]"
+                            className="w-full rounded-lg border border-[#D6D1C4] bg-white px-3 py-2 text-sm focus:border-[#1D4ED8]"
                           />
                           <div className="flex flex-wrap gap-2">
                             <button
                               type="submit"
                               disabled={busy}
-                              className="rounded-lg bg-[#1B4332] px-3.5 py-1.5 text-xs font-semibold text-[#FAF8F3] hover:bg-[#143326]"
+                              className="rounded-lg bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-semibold text-[#FAF8F3] hover:bg-[#1E40AF]"
                             >
                               {busy ? "Submitting..." : "Submit Final Answer"}
                             </button>
                             <button
                               type="button"
                               onClick={() => setActiveHwId(null)}
-                              className="rounded-lg border border-[#DDD8CC] bg-white px-3.5 py-1.5 text-xs font-medium text-[#57534E]"
+                              className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#4B5563]"
                             >
                               Cancel
                             </button>
@@ -447,7 +447,7 @@ export default function StudentLearnPortalPage() {
                             setActiveHwId(a.id);
                             setAnswerText("");
                           }}
-                          className="rounded-lg border border-[#1B4332] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1B4332] hover:bg-[#EEF5F1]"
+                          className="rounded-lg border border-[#1D4ED8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1D4ED8] hover:bg-[#EFF6FF]"
                         >
                           Write / Submit Answer
                         </button>

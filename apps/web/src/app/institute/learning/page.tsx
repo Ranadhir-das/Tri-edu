@@ -128,13 +128,13 @@ export default function InstituteLearningDashboardPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/institute/resources"
-              className="rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#143326]"
+              className="rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#1E40AF]"
             >
               Upload Study Material
             </Link>
             <Link
               href="/institute/exams"
-              className="rounded-lg border border-[#DDD8CC] bg-white px-3.5 py-2 text-xs font-medium text-[#171918] transition-colors hover:border-[#1B4332]"
+              className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-medium text-[#111827] transition-colors hover:border-[#1D4ED8]"
             >
               Manage Examinations
             </Link>
@@ -153,53 +153,53 @@ export default function InstituteLearningDashboardPage() {
       ) : (
         <div className="space-y-6">
           {/* Horizontal Learning Metrics Ledger */}
-          <section className="grid grid-cols-1 divide-y divide-[#E6E2D8] overflow-hidden rounded-xl border border-[#E6E2D8] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-            <div className="border-b border-[#E6E2D8] p-5 sm:border-r lg:border-b-0 lg:border-r-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Published Notes</p>
-              <p className="mt-2 font-mono text-2xl font-semibold text-[#171918]">
+          <section className="grid grid-cols-1 divide-y divide-[#E5E7EB] overflow-hidden rounded-xl border border-[#E5E7EB] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            <div className="border-b border-[#E5E7EB] p-5 sm:border-r lg:border-b-0 lg:border-r-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Published Notes</p>
+              <p className="mt-2 font-mono text-2xl font-semibold text-[#111827]">
                 {publishedResources}
-                <span className="ml-1.5 text-sm font-normal text-[#78716C]">/ {resources.length}</span>
+                <span className="ml-1.5 text-sm font-normal text-[#6B7280]">/ {resources.length}</span>
               </p>
-              <Link href="/institute/resources" className="mt-1.5 inline-block text-xs font-semibold text-[#1B4332] hover:underline">
+              <Link href="/institute/resources" className="mt-1.5 inline-block text-xs font-semibold text-[#1D4ED8] hover:underline">
                 Resource Library →
               </Link>
             </div>
 
-            <div className="border-b border-[#E6E2D8] p-5 lg:border-b-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Homework</p>
-              <p className="mt-2 font-mono text-2xl font-semibold text-[#171918]">{assignments.length}</p>
-              <Link href="/institute/assignments" className="mt-1.5 inline-block text-xs font-semibold text-[#1B4332] hover:underline">
+            <div className="border-b border-[#E5E7EB] p-5 lg:border-b-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Homework</p>
+              <p className="mt-2 font-mono text-2xl font-semibold text-[#111827]">{assignments.length}</p>
+              <Link href="/institute/assignments" className="mt-1.5 inline-block text-xs font-semibold text-[#1D4ED8] hover:underline">
                 Submission Queue →
               </Link>
             </div>
 
-            <div className="border-b border-[#E6E2D8] p-5 sm:border-r sm:border-b-0 lg:border-r-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Examinations</p>
-              <p className="mt-2 font-mono text-2xl font-semibold text-[#171918]">
+            <div className="border-b border-[#E5E7EB] p-5 sm:border-r sm:border-b-0 lg:border-r-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Examinations</p>
+              <p className="mt-2 font-mono text-2xl font-semibold text-[#111827]">
                 {openExams} Open
                 <span className="ml-2 font-sans text-xs font-semibold text-[#9A4D10]">
                   · {pendingManualGrading} to grade
                 </span>
               </p>
-              <Link href="/institute/exams" className="mt-1.5 inline-block text-xs font-semibold text-[#1B4332] hover:underline">
+              <Link href="/institute/exams" className="mt-1.5 inline-block text-xs font-semibold text-[#1D4ED8] hover:underline">
                 Assessment Console →
               </Link>
             </div>
 
             <div className="p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Private Storage</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Private Storage</p>
               {storage ? (
                 <>
-                  <p className="mt-2 font-mono text-xl font-semibold text-[#171918]">
+                  <p className="mt-2 font-mono text-xl font-semibold text-[#111827]">
                     {formatBytes(storage.used_bytes)}
-                    <span className="ml-1.5 text-xs font-normal text-[#78716C]">({storage.file_count} files)</span>
+                    <span className="ml-1.5 text-xs font-normal text-[#6B7280]">({storage.file_count} files)</span>
                   </p>
-                  <p className="mt-1.5 text-xs text-[#78716C]">
+                  <p className="mt-1.5 text-xs text-[#6B7280]">
                     Quarantined: <span className="font-mono font-semibold text-[#9A4D10]">{storage.quarantined_count}</span>
                   </p>
                 </>
               ) : (
-                <p className="mt-2 text-xs text-[#78716C]">Scoped to administration roles</p>
+                <p className="mt-2 text-xs text-[#6B7280]">Scoped to administration roles</p>
               )}
             </div>
           </section>
@@ -223,32 +223,32 @@ export default function InstituteLearningDashboardPage() {
           ) : null}
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
-              <div className="flex items-center justify-between border-b border-[#E6E2D8] px-5 py-4">
-                <h2 className="text-sm font-semibold text-[#171918]">Recent Homework Assignments</h2>
-                <Link href="/institute/assignments" className="text-xs font-semibold text-[#1B4332] hover:underline">
+            <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+              <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-4">
+                <h2 className="text-sm font-semibold text-[#111827]">Recent Homework Assignments</h2>
+                <Link href="/institute/assignments" className="text-xs font-semibold text-[#1D4ED8] hover:underline">
                   View all
                 </Link>
               </div>
               {assignments.length === 0 ? (
-                <p className="px-5 py-6 text-xs text-[#78716C]">No homework assignments created yet.</p>
+                <p className="px-5 py-6 text-xs text-[#6B7280]">No homework assignments created yet.</p>
               ) : (
                 <div className="divide-y divide-[#ECE8DF]">
                   {assignments.slice(0, 5).map((a) => (
-                    <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 hover:bg-[#FAF9F5]">
+                    <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 hover:bg-[#F9FAFB]">
                       <div className="min-w-0 flex-1">
                         <Link
                           href={`/institute/assignments/${a.id}`}
-                          className="block truncate text-sm font-medium text-[#171918] hover:text-[#1B4332]"
+                          className="block truncate text-sm font-medium text-[#111827] hover:text-[#1D4ED8]"
                         >
                           {a.title}
                         </Link>
-                        <p className="mt-0.5 truncate text-xs text-[#78716C]">
+                        <p className="mt-0.5 truncate text-xs text-[#6B7280]">
                           {a.subject_name} · {a.batch_name} · Due {new Date(a.due_at).toLocaleDateString()}
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <span className="font-mono text-xs text-[#57534E]">{a.submission_count} sub</span>
+                        <span className="font-mono text-xs text-[#4B5563]">{a.submission_count} sub</span>
                         <StatusBadge label={a.status} />
                       </div>
                     </div>
@@ -257,27 +257,27 @@ export default function InstituteLearningDashboardPage() {
               )}
             </section>
 
-            <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
-              <div className="flex items-center justify-between border-b border-[#E6E2D8] px-5 py-4">
-                <h2 className="text-sm font-semibold text-[#171918]">Examinations &amp; Grading Pipeline</h2>
-                <Link href="/institute/results" className="text-xs font-semibold text-[#1B4332] hover:underline">
+            <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+              <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-4">
+                <h2 className="text-sm font-semibold text-[#111827]">Examinations &amp; Grading Pipeline</h2>
+                <Link href="/institute/results" className="text-xs font-semibold text-[#1D4ED8] hover:underline">
                   Results →
                 </Link>
               </div>
               {exams.length === 0 ? (
-                <p className="px-5 py-6 text-xs text-[#78716C]">No examinations configured yet.</p>
+                <p className="px-5 py-6 text-xs text-[#6B7280]">No examinations configured yet.</p>
               ) : (
                 <div className="divide-y divide-[#ECE8DF]">
                   {exams.slice(0, 5).map((ex) => (
-                    <div key={ex.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 hover:bg-[#FAF9F5]">
+                    <div key={ex.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 hover:bg-[#F9FAFB]">
                       <div className="min-w-0 flex-1">
                         <Link
                           href={`/institute/exams/${ex.id}`}
-                          className="block truncate text-sm font-medium text-[#171918] hover:text-[#1B4332]"
+                          className="block truncate text-sm font-medium text-[#111827] hover:text-[#1D4ED8]"
                         >
                           {ex.title}
                         </Link>
-                        <p className="mt-0.5 truncate text-xs text-[#78716C]">
+                        <p className="mt-0.5 truncate text-xs text-[#6B7280]">
                           {ex.subject_name} · {ex.attempt_count} attempt(s)
                         </p>
                       </div>
@@ -285,7 +285,7 @@ export default function InstituteLearningDashboardPage() {
                         <StatusBadge label={ex.derived_window_state} />
                         <Link
                           href={`/institute/exams/${ex.id}/grading`}
-                          className="rounded-lg border border-[#DDD8CC] px-2.5 py-1 text-[11px] font-medium text-[#171918] hover:border-[#1B4332]"
+                          className="rounded-lg border border-[#D1D5DB] px-2.5 py-1 text-[11px] font-medium text-[#111827] hover:border-[#1D4ED8]"
                         >
                           Grade ({ex.pending_manual_grading_count})
                         </Link>

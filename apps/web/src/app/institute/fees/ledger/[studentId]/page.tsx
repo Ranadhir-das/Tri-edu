@@ -132,7 +132,7 @@ export default function StudentFeeLedgerPage() {
         action={
           <Link
             href={`/institute/students/${params.studentId}`}
-            className="rounded-lg border border-[#DDD8CC] bg-white px-3.5 py-2 text-xs font-medium text-[#171918] hover:border-[#1B4332]"
+            className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-medium text-[#111827] hover:border-[#1D4ED8]"
           >
             Student Profile
           </Link>
@@ -146,20 +146,20 @@ export default function StudentFeeLedgerPage() {
       ) : (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
-              <p className="text-xs text-[#78716C]">Total Net Payable</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-[#171918]">
+            <div className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+              <p className="text-xs text-[#6B7280]">Total Net Payable</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-[#111827]">
                 {data.summary.currency} {data.summary.total_payable}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
-              <p className="text-xs text-[#78716C]">Total Settled Payments</p>
+            <div className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+              <p className="text-xs text-[#6B7280]">Total Settled Payments</p>
               <p className="mt-1 font-mono text-xl font-semibold text-[#166534]">
                 {data.summary.currency} {data.summary.total_paid}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
-              <p className="text-xs text-[#78716C]">Reconciled Outstanding Balance</p>
+            <div className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+              <p className="text-xs text-[#6B7280]">Reconciled Outstanding Balance</p>
               <p className="mt-1 font-mono text-xl font-semibold text-[#92400E]">
                 {data.summary.currency} {data.summary.outstanding_balance}
               </p>
@@ -168,13 +168,13 @@ export default function StudentFeeLedgerPage() {
 
           {/* Agreements & Installment Schedule */}
           {data.agreements.map((agr) => (
-            <section key={agr.id} className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <section key={agr.id} className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-semibold text-[#171918]">
+                  <h2 className="text-sm font-semibold text-[#111827]">
                     {agr.agreement_number} — {agr.plan_name_snapshot}
                   </h2>
-                  <p className="text-xs text-[#78716C]">
+                  <p className="text-xs text-[#6B7280]">
                     Gross: {agr.currency} {agr.gross_amount} · Concession: {agr.currency} {agr.approved_concession_amount} · Net:{" "}
                     {agr.currency} {agr.net_payable_amount}
                   </p>
@@ -183,8 +183,8 @@ export default function StudentFeeLedgerPage() {
               </div>
 
               <div className="overflow-x-auto ed-scrollbar">
-                <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
-                  <thead className="bg-[#FAF9F5] uppercase text-[#57534E]">
+                <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
+                  <thead className="bg-[#F9FAFB] uppercase text-[#4B5563]">
                     <tr>
                       <th className="px-3 py-2">#</th>
                       <th className="px-3 py-2">Installment</th>
@@ -195,12 +195,12 @@ export default function StudentFeeLedgerPage() {
                       <th className="px-3 py-2">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E6E2D8]">
+                  <tbody className="divide-y divide-[#E5E7EB]">
                     {agr.installments.map((inst) => (
                       <tr key={inst.id}>
                         <td className="px-3 py-2 font-mono">{inst.installment_number}</td>
-                        <td className="px-3 py-2 font-medium text-[#171918]">{inst.label}</td>
-                        <td className="px-3 py-2 font-mono text-[#57534E]">{inst.due_date}</td>
+                        <td className="px-3 py-2 font-medium text-[#111827]">{inst.label}</td>
+                        <td className="px-3 py-2 font-mono text-[#4B5563]">{inst.due_date}</td>
                         <td className="px-3 py-2 text-right font-mono">{inst.amount_due}</td>
                         <td className="px-3 py-2 text-right font-mono text-[#166534]">{inst.amount_paid}</td>
                         <td className="px-3 py-2 text-right font-mono font-semibold">{inst.balance}</td>
@@ -215,19 +215,19 @@ export default function StudentFeeLedgerPage() {
 
           {/* Receipts */}
           {data.payments.length > 0 ? (
-            <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-              <h2 className="text-sm font-semibold text-[#171918]">Manual Payments &amp; Receipts</h2>
+            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+              <h2 className="text-sm font-semibold text-[#111827]">Manual Payments &amp; Receipts</h2>
               <div className="flex flex-wrap gap-3">
                 {data.payments.map((p) => (
                   <div
                     key={p.id}
-                    className="flex items-center justify-between gap-4 rounded-lg border border-[#E6E2D8] bg-[#FAF9F5] px-4 py-2.5 text-xs"
+                    className="flex items-center justify-between gap-4 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-2.5 text-xs"
                   >
                     <div>
-                      <p className="font-mono font-semibold text-[#171918]">
+                      <p className="font-mono font-semibold text-[#111827]">
                         {p.receipt_number} · {p.currency} {p.amount}
                       </p>
-                      <p className="text-[#78716C]">
+                      <p className="text-[#6B7280]">
                         {p.payment_date} · {p.payment_method.replaceAll("_", " ")} {p.reference_number ? `(${p.reference_number})` : ""}
                       </p>
                     </div>
@@ -236,7 +236,7 @@ export default function StudentFeeLedgerPage() {
                       {p.receipt_id ? (
                         <Link
                           href={`/institute/fees/receipts/${p.receipt_id}`}
-                          className="rounded-lg border border-[#1B4332] bg-white px-2.5 py-1 font-medium text-[#1B4332]"
+                          className="rounded-lg border border-[#1D4ED8] bg-white px-2.5 py-1 font-medium text-[#1D4ED8]"
                         >
                           Print Receipt
                         </Link>
@@ -249,13 +249,13 @@ export default function StudentFeeLedgerPage() {
           ) : null}
 
           {/* Append-only Accounting Journal */}
-          <section className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
-            <div className="border-b border-[#E6E2D8] px-4 py-3">
-              <h2 className="text-sm font-semibold text-[#171918]">Immutable Append-Only Accounting Journal</h2>
+          <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+            <div className="border-b border-[#E5E7EB] px-4 py-3">
+              <h2 className="text-sm font-semibold text-[#111827]">Immutable Append-Only Accounting Journal</h2>
             </div>
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-[#E6E2D8] text-left text-xs">
-                <thead className="bg-[#EFECE4] uppercase text-[#57534E]">
+              <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
+                <thead className="bg-[#FFFFFF] uppercase text-[#4B5563]">
                   <tr>
                     <th className="px-4 py-2.5">Timestamp</th>
                     <th className="px-4 py-2.5">Entry Type</th>
@@ -265,16 +265,16 @@ export default function StudentFeeLedgerPage() {
                     <th className="px-4 py-2.5 text-right">Running Bal</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E6E2D8]">
+                <tbody className="divide-y divide-[#E5E7EB]">
                   {data.ledger.map((row) => (
                     <tr key={row.id}>
-                      <td className="px-4 py-2.5 font-mono text-[#78716C]">
+                      <td className="px-4 py-2.5 font-mono text-[#6B7280]">
                         {new Date(row.created_at).toLocaleString()}
                       </td>
                       <td className="px-4 py-2.5"><StatusBadge label={row.entry_type} variant="neutral" /></td>
-                      <td className="px-4 py-2.5 text-[#171918]">
+                      <td className="px-4 py-2.5 text-[#111827]">
                         <p>{row.description}</p>
-                        <p className="text-[10px] text-[#78716C]">Posted by {row.actor_email}</p>
+                        <p className="text-[10px] text-[#6B7280]">Posted by {row.actor_email}</p>
                       </td>
                       <td className="px-4 py-2.5 text-right font-mono text-[#991B1B]">
                         {Number(row.debit_amount) > 0 ? row.debit_amount : "—"}
@@ -282,7 +282,7 @@ export default function StudentFeeLedgerPage() {
                       <td className="px-4 py-2.5 text-right font-mono text-[#166534]">
                         {Number(row.credit_amount) > 0 ? row.credit_amount : "—"}
                       </td>
-                      <td className="px-4 py-2.5 text-right font-mono font-semibold text-[#171918]">
+                      <td className="px-4 py-2.5 text-right font-mono font-semibold text-[#111827]">
                         {row.running_balance}
                       </td>
                     </tr>

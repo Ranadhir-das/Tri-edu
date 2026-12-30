@@ -233,7 +233,7 @@ export default function InstituteOverviewPage() {
             {hasPermission("live.session.host") || hasPermission("academics.manage") ? (
               <Link
                 href="/institute/live-classes"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1B4332] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#143326]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#1E40AF]"
               >
                 <Radio className="h-3.5 w-3.5" />
                 Live Classrooms
@@ -254,67 +254,67 @@ export default function InstituteOverviewPage() {
           {/* Cohesive Horizontal Metric Ledger Strip */}
           <section
             aria-label="Institute operational ledger"
-            className="grid grid-cols-1 divide-y divide-[#E6E2D8] overflow-hidden rounded-xl border border-[#E6E2D8] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
+            className="grid grid-cols-1 divide-y divide-[#E5E7EB] overflow-hidden rounded-xl border border-[#E5E7EB] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
           >
-            <div className="border-b border-[#E6E2D8] p-5 sm:border-r lg:border-b-0 lg:border-r-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Active Branches</p>
-              <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#171918] tabular-nums">
+            <div className="border-b border-[#E5E7EB] p-5 sm:border-r lg:border-b-0 lg:border-r-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Active Branches</p>
+              <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#111827] tabular-nums">
                 {data.counts.active_branches}
                 {data.subscription ? (
-                  <span className="ml-1.5 text-sm font-normal text-[#78716C]">/ {data.subscription.max_branches}</span>
+                  <span className="ml-1.5 text-sm font-normal text-[#6B7280]">/ {data.subscription.max_branches}</span>
                 ) : null}
               </p>
-              <p className="mt-1 text-xs text-[#78716C]">{data.subscription?.plan_name || "Active tenant"}</p>
+              <p className="mt-1 text-xs text-[#6B7280]">{data.subscription?.plan_name || "Active tenant"}</p>
             </div>
 
             {enrollment ? (
               <>
-                <div className="border-b border-[#E6E2D8] p-5 lg:border-b-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">Active Students</p>
-                  <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#171918] tabular-nums">
+                <div className="border-b border-[#E5E7EB] p-5 lg:border-b-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Active Students</p>
+                  <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#111827] tabular-nums">
                     {enrollment.summary.active_students}
                     {data.subscription ? (
-                      <span className="ml-1.5 text-sm font-normal text-[#78716C]">
+                      <span className="ml-1.5 text-sm font-normal text-[#6B7280]">
                         / {data.subscription.max_students}
                       </span>
                     ) : null}
                   </p>
-                  <p className="mt-1 text-xs text-[#78716C]">{enrollment.summary.total_students} total registered</p>
+                  <p className="mt-1 text-xs text-[#6B7280]">{enrollment.summary.total_students} total registered</p>
                 </div>
 
-                <div className="border-b border-[#E6E2D8] p-5 sm:border-r sm:border-b-0 lg:border-r-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                <div className="border-b border-[#E5E7EB] p-5 sm:border-r sm:border-b-0 lg:border-r-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
                     Admissions Pipeline
                   </p>
-                  <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#171918] tabular-nums">
+                  <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#111827] tabular-nums">
                     {enrollment.summary.total_enquiries}
-                    <span className="ml-2 font-sans text-xs font-semibold text-[#1B4332]">
+                    <span className="ml-2 font-sans text-xs font-semibold text-[#1D4ED8]">
                       {enrollment.summary.enquiry_conversion_pct}% conv.
                     </span>
                   </p>
-                  <p className="mt-1 text-xs text-[#78716C]">
+                  <p className="mt-1 text-xs text-[#6B7280]">
                     {enrollment.summary.converted_enquiries} converted enquiries
                   </p>
                 </div>
               </>
             ) : (
-              <div className="border-b border-[#E6E2D8] p-5 lg:border-b-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+              <div className="border-b border-[#E5E7EB] p-5 lg:border-b-0">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
                   Active Staff &amp; Members
                 </p>
-                <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#171918] tabular-nums">
+                <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#111827] tabular-nums">
                   {data.counts.active_members ?? "—"}
                 </p>
-                <p className="mt-1 text-xs text-[#78716C]">Authorized memberships</p>
+                <p className="mt-1 text-xs text-[#6B7280]">Authorized memberships</p>
               </div>
             )}
 
             {finance ? (
               <div className="p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
                   Collections ({finance.currency})
                 </p>
-                <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#1B4332] tabular-nums">
+                <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#1D4ED8] tabular-nums">
                   {finance.total_recorded_collections}
                 </p>
                 <p className="mt-1 text-xs tabular-nums text-[#9A4D10]">
@@ -323,13 +323,13 @@ export default function InstituteOverviewPage() {
               </div>
             ) : (
               <div className="p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
                   Pending Invitations
                 </p>
-                <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#171918] tabular-nums">
+                <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#111827] tabular-nums">
                   {data.counts.pending_invitations ?? "—"}
                 </p>
-                <p className="mt-1 text-xs text-[#78716C]">Awaiting account setup</p>
+                <p className="mt-1 text-xs text-[#6B7280]">Awaiting account setup</p>
               </div>
             )}
           </section>
@@ -338,20 +338,20 @@ export default function InstituteOverviewPage() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-8">
               {/* Live & Upcoming Class Sessions */}
-              <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E2D8] px-5 py-4">
+              <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] px-5 py-4">
                   <div>
-                    <h2 className="text-sm font-semibold text-[#171918]">Class Schedule &amp; Active Sessions</h2>
-                    <p className="text-xs text-[#78716C]">Scheduled physical, online, and hybrid classes</p>
+                    <h2 className="text-sm font-semibold text-[#111827]">Class Schedule &amp; Active Sessions</h2>
+                    <p className="text-xs text-[#6B7280]">Scheduled physical, online, and hybrid classes</p>
                   </div>
                   {hasPermission("academics.read") ? (
-                    <Link href="/institute/timetable" className="text-xs font-semibold text-[#1B4332] hover:underline">
+                    <Link href="/institute/timetable" className="text-xs font-semibold text-[#1D4ED8] hover:underline">
                       Open Timetable →
                     </Link>
                   ) : null}
                 </div>
                 {sessions.length === 0 ? (
-                  <p className="px-5 py-8 text-xs text-[#78716C]">
+                  <p className="px-5 py-8 text-xs text-[#6B7280]">
                     No class sessions scheduled yet. Configure timetables under Academics &amp; Classes.
                   </p>
                 ) : (
@@ -359,17 +359,17 @@ export default function InstituteOverviewPage() {
                     {sessions.map((s) => (
                       <div
                         key={s.id}
-                        className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[#FAF9F5]"
+                        className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[#F9FAFB]"
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="text-sm font-semibold text-[#171918]">
+                            <p className="text-sm font-semibold text-[#111827]">
                               {s.subject_name} · {s.batch_name}
                             </p>
                             <StatusBadge label={s.status} />
                             <StatusBadge label={s.teaching_mode} />
                           </div>
-                          <p className="mt-0.5 font-mono text-xs text-[#78716C]">
+                          <p className="mt-0.5 font-mono text-xs text-[#6B7280]">
                             {new Date(s.scheduled_start_at).toLocaleString([], {
                               weekday: "short",
                               month: "short",
@@ -383,7 +383,7 @@ export default function InstituteOverviewPage() {
                         </div>
                         <Link
                           href={`/institute/attendance?session=${s.id}`}
-                          className="shrink-0 rounded-lg border border-[#DDD8CC] bg-white px-3 py-1.5 text-xs font-medium text-[#171918] transition-colors hover:border-[#1B4332] hover:text-[#1B4332]"
+                          className="shrink-0 rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
                         >
                           Register
                         </Link>
@@ -394,14 +394,14 @@ export default function InstituteOverviewPage() {
               </section>
 
               {/* Batch Seat Occupancy Ledger */}
-              <section className="rounded-xl border border-[#E6E2D8] bg-white p-5">
+              <section className="rounded-xl border border-[#E5E7EB] bg-white p-5">
                 <div className="mb-4 flex items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-sm font-semibold text-[#171918]">Batch Seat Utilization</h2>
-                    <p className="text-xs text-[#78716C]">Active enrollments against configured batch caps</p>
+                    <h2 className="text-sm font-semibold text-[#111827]">Batch Seat Utilization</h2>
+                    <p className="text-xs text-[#6B7280]">Active enrollments against configured batch caps</p>
                   </div>
                   {hasPermission("academics.read") ? (
-                    <Link href="/institute/batches" className="text-xs font-semibold text-[#1B4332] hover:underline">
+                    <Link href="/institute/batches" className="text-xs font-semibold text-[#1D4ED8] hover:underline">
                       Manage Batches →
                     </Link>
                   ) : null}
@@ -411,14 +411,14 @@ export default function InstituteOverviewPage() {
                     {enrollment.batch_utilization.slice(0, 6).map((b) => (
                       <div key={b.batch_name}>
                         <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="truncate font-medium text-[#171918]">{b.batch_name}</span>
-                          <span className="shrink-0 font-mono text-[#57534E] tabular-nums">
+                          <span className="truncate font-medium text-[#111827]">{b.batch_name}</span>
+                          <span className="shrink-0 font-mono text-[#4B5563] tabular-nums">
                             {b.active_enrollments} / {b.capacity} ({b.utilization_pct}%)
                           </span>
                         </div>
                         <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#ECE8DF]">
                           <div
-                            className="h-1.5 rounded-full bg-[#1B4332]"
+                            className="h-1.5 rounded-full bg-[#1D4ED8]"
                             style={{ width: `${Math.min(100, b.utilization_pct)}%` }}
                           />
                         </div>
@@ -426,7 +426,7 @@ export default function InstituteOverviewPage() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-[#78716C]">
+                  <p className="text-xs text-[#6B7280]">
                     Configure academic years, courses, and batches under Academics to track seat utilization.
                   </p>
                 )}
@@ -435,9 +435,9 @@ export default function InstituteOverviewPage() {
 
             {/* Right Column: Clean Editorial Operations Index + Plan Ledger */}
             <div className="space-y-6 lg:col-span-4">
-              <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-white">
-                <div className="border-b border-[#E6E2D8] px-5 py-4">
-                  <h2 className="text-sm font-semibold text-[#171918]">
+              <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
+                <div className="border-b border-[#E5E7EB] px-5 py-4">
+                  <h2 className="text-sm font-semibold text-[#111827]">
                     {roleCategory === "ACCOUNTANT"
                       ? "Finance Desk Workflows"
                       : roleCategory === "RECEPTIONIST"
@@ -450,38 +450,38 @@ export default function InstituteOverviewPage() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="group flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-[#FAF9F5]"
+                      className="group flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-[#F9FAFB]"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-[#171918] group-hover:text-[#1B4332]">{item.label}</p>
-                        <p className="text-xs text-[#78716C]">{item.hint}</p>
+                        <p className="text-sm font-medium text-[#111827] group-hover:text-[#1D4ED8]">{item.label}</p>
+                        <p className="text-xs text-[#6B7280]">{item.hint}</p>
                       </div>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#A8A29E] group-hover:text-[#1B4332]" />
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9CA3AF] group-hover:text-[#1D4ED8]" />
                     </Link>
                   ))}
                 </div>
               </section>
 
               {data.subscription ? (
-                <section className="rounded-xl border border-[#E6E2D8] bg-white p-5">
+                <section className="rounded-xl border border-[#E5E7EB] bg-white p-5">
                   <div className="mb-3 flex items-center justify-between">
-                    <h2 className="text-sm font-semibold text-[#171918]">Institute Plan</h2>
+                    <h2 className="text-sm font-semibold text-[#111827]">Institute Plan</h2>
                     <StatusBadge label={data.subscription.status} />
                   </div>
                   <dl className="space-y-2.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <dt className="text-[#78716C]">Tier</dt>
-                      <dd className="font-semibold text-[#171918]">{data.subscription.plan_name}</dd>
+                      <dt className="text-[#6B7280]">Tier</dt>
+                      <dd className="font-semibold text-[#111827]">{data.subscription.plan_name}</dd>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <dt className="text-[#78716C]">Staff Quota</dt>
-                      <dd className="font-mono text-[#171918]">
+                      <dt className="text-[#6B7280]">Staff Quota</dt>
+                      <dd className="font-mono text-[#111827]">
                         {data.counts.active_members ?? "—"} / {data.subscription.max_staff}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <dt className="text-[#78716C]">Locale</dt>
-                      <dd className="font-mono text-[#57534E]">
+                      <dt className="text-[#6B7280]">Locale</dt>
+                      <dd className="font-mono text-[#4B5563]">
                         {data.institute.timezone} · {data.institute.currency}
                       </dd>
                     </div>

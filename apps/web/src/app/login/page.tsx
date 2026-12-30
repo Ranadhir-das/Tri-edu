@@ -94,24 +94,24 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F6F5F0] text-[#171918]">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F7F8FA] text-[#111827]">
       {/* Fixed Editorial Brand Header */}
-      <header className="shrink-0 border-b border-[#E6E2D8] bg-white px-4 py-3.5 sm:px-6">
+      <header className="shrink-0 border-b border-[#E5E7EB] bg-white px-4 py-3.5 sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1B4332] font-editorial text-sm font-semibold text-[#FAF8F3]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1D4ED8] font-editorial text-sm font-semibold text-[#FAF8F3]">
               TE
             </div>
             <div className="leading-tight">
-              <p className="text-sm font-bold tracking-tight text-[#171918]">Tri - Edu</p>
-              <p className="text-[11px] text-[#78716C]">Academic Operations &amp; Live Classrooms</p>
+              <p className="text-sm font-bold tracking-tight text-[#111827]">Tri - Edu</p>
+              <p className="text-[11px] text-[#6B7280]">Academic Operations &amp; Live Classrooms</p>
             </div>
           </div>
           <a
             href="/downloads/tri-edu-student.apk"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDD8CC] bg-[#FAF9F5] px-3 py-1.5 text-xs font-medium text-[#171918] transition-colors hover:border-[#1B4332] hover:bg-[#EEF5F1]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#1D4ED8] hover:bg-[#EFF6FF]"
           >
-            <Download className="h-3.5 w-3.5 text-[#1B4332]" />
+            <Download className="h-3.5 w-3.5 text-[#1D4ED8]" />
             <span className="hidden sm:inline">Student Android App (.apk)</span>
             <span className="sm:hidden">Android App</span>
           </a>
@@ -124,14 +124,14 @@ export default function LoginPage() {
         className="ed-scrollbar flex flex-1 min-h-0 flex-col items-center justify-center overflow-y-auto px-4 py-8 sm:py-12"
       >
         <div className="w-full max-w-[420px] space-y-4">
-          <div className="rounded-xl border border-[#E6E2D8] bg-white p-6 sm:p-8">
+          <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 sm:p-8">
             {!mfaStep ? (
               <>
                 <div className="mb-6">
-                  <h1 className="font-editorial text-2xl font-semibold tracking-tight text-[#171918]">
+                  <h1 className="font-editorial text-2xl font-semibold tracking-tight text-[#111827]">
                     Sign in to your workspace
                   </h1>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#4B5563]">
                     Enter your institute email to access your administrator, faculty, or student desk.
                   </p>
                 </div>
@@ -146,7 +146,7 @@ export default function LoginPage() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#57534E]"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#4B5563]"
                     >
                       Work Email
                     </label>
@@ -159,7 +159,7 @@ export default function LoginPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@institute.org"
-                      className="mt-1.5 block w-full rounded-lg border border-[#D6D1C4] bg-[#FAF9F5]/60 px-3.5 py-2.5 text-sm text-[#171918] placeholder:text-[#A8A29E] transition-colors focus:border-[#1B4332] focus:bg-white"
+                      className="mt-1.5 block w-full rounded-lg border border-[#D6D1C4] bg-[#F9FAFB]/60 px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] transition-colors focus:border-[#1D4ED8] focus:bg-white"
                     />
                   </div>
 
@@ -167,11 +167,11 @@ export default function LoginPage() {
                     <div className="flex items-center justify-between gap-2">
                       <label
                         htmlFor="password"
-                        className="block text-xs font-semibold uppercase tracking-wider text-[#57534E]"
+                        className="block text-xs font-semibold uppercase tracking-wider text-[#4B5563]"
                       >
                         Password
                       </label>
-                      <Link href="/reset-password" className="text-xs font-medium text-[#1B4332] hover:underline">
+                      <Link href="/reset-password" className="text-xs font-medium text-[#1D4ED8] hover:underline">
                         Forgot password?
                       </Link>
                     </div>
@@ -183,14 +183,14 @@ export default function LoginPage() {
                       autoComplete="current-password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="mt-1.5 block w-full rounded-lg border border-[#D6D1C4] bg-[#FAF9F5]/60 px-3.5 py-2.5 text-sm text-[#171918] transition-colors focus:border-[#1B4332] focus:bg-white"
+                      className="mt-1.5 block w-full rounded-lg border border-[#D6D1C4] bg-[#F9FAFB]/60 px-3.5 py-2.5 text-sm text-[#111827] transition-colors focus:border-[#1D4ED8] focus:bg-white"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={busy}
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-[#FAF8F3] transition-colors hover:bg-[#143326] disabled:opacity-60"
+                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-[#FAF8F3] transition-colors hover:bg-[#1E40AF] disabled:opacity-60"
                   >
                     <Lock className="h-4 w-4" aria-hidden="true" />
                     {busy ? "Signing in..." : "Sign in"}
@@ -200,14 +200,14 @@ export default function LoginPage() {
             ) : (
               <>
                 <div className="mb-6">
-                  <div className="mb-3 inline-flex items-center gap-1.5 rounded-md border border-[#C5DDD0] bg-[#EEF5F1] px-2.5 py-1 text-xs font-semibold text-[#1B4332]">
+                  <div className="mb-3 inline-flex items-center gap-1.5 rounded-md border border-[#C5DDD0] bg-[#EFF6FF] px-2.5 py-1 text-xs font-semibold text-[#1D4ED8]">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Multi-Factor Verification Required
                   </div>
-                  <h1 className="font-editorial text-2xl font-semibold tracking-tight text-[#171918]">
+                  <h1 className="font-editorial text-2xl font-semibold tracking-tight text-[#111827]">
                     Enter verification code
                   </h1>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#4B5563]">
                     Enter the 6-digit code from your authenticator app or a single-use recovery code.
                   </p>
                 </div>
@@ -222,7 +222,7 @@ export default function LoginPage() {
                   <div>
                     <label
                       htmlFor="mfa-code"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#57534E]"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#4B5563]"
                     >
                       Authenticator or Recovery Code
                     </label>
@@ -235,13 +235,13 @@ export default function LoginPage() {
                       value={mfaCode}
                       onChange={(e) => setMfaCode(e.target.value)}
                       placeholder="123456 or XXXX-XXXX"
-                      className="mt-1.5 block w-full rounded-lg border border-[#D6D1C4] bg-white px-3.5 py-2.5 font-mono text-sm text-[#171918] focus:border-[#1B4332]"
+                      className="mt-1.5 block w-full rounded-lg border border-[#D6D1C4] bg-white px-3.5 py-2.5 font-mono text-sm text-[#111827] focus:border-[#1D4ED8]"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={busy}
-                    className="w-full rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#143326] disabled:opacity-60"
+                    className="w-full rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF] disabled:opacity-60"
                   >
                     {busy ? "Verifying..." : "Verify & Continue"}
                   </button>
@@ -249,14 +249,14 @@ export default function LoginPage() {
               </>
             )}
 
-            <div className="mt-6 border-t border-[#ECE8DF] pt-4 text-xs leading-relaxed text-[#78716C]">
+            <div className="mt-6 border-t border-[#ECE8DF] pt-4 text-xs leading-relaxed text-[#6B7280]">
               HttpOnly cookie authentication · CSRF protected · Strict institute isolation
             </div>
           </div>
         </div>
       </main>
 
-      <footer className="shrink-0 border-t border-[#E6E2D8] bg-[#FAF9F5] px-4 py-2.5 text-center text-[11px] text-[#78716C] sm:px-6">
+      <footer className="shrink-0 border-t border-[#E5E7EB] bg-[#F9FAFB] px-4 py-2.5 text-center text-[11px] text-[#6B7280] sm:px-6">
         Tri - Edu · Coaching ERP, LMS &amp; Live Classrooms
       </footer>
     </div>

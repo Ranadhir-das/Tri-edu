@@ -1,12 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Linking, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { useMobileAuth, WEB_APP_ORIGIN } from "../../src/auth/AuthContext";
+import { useMobileAuth } from "../../src/auth/AuthContext";
 import {
   MobileAttendanceHistory,
   MobileFeeLedgerPayload,
-  MobileLiveChatMessage,
   MobileLiveJoinGrant,
   MobileLiveRoom,
   MobileResourceRow,
@@ -19,6 +18,7 @@ import {
   MobileStatusPill,
   theme,
 } from "../../src/components/RoleScreenScaffold";
+import { LiveClassroomModal } from "../../src/components/LiveClassroomModal";
 
 type SubView = "LIVE" | "COURSES" | "RECORDS";
 
@@ -27,10 +27,9 @@ export default function StudentClassesScreen() {
   const { me, client } = useMobileAuth();
   const [tab, setTab] = useState<SubView>("LIVE");
   const [liveRooms, setLiveRooms] = useState<MobileLiveRoom[]>([]);
+  const [activeRoom, setActiveRoom] = useState<MobileLiveRoom | null>(null);
   const [activeGrant, setActiveGrant] = useState<MobileLiveJoinGrant | null>(null);
-  const [chatMessages, setChatMessages] = useState<MobileLiveChatMessage[]>([]);
-  const [chatDraft, setChatDraft] = useState("");
-  const [handRaised, setHandRaised] = useState(false);
+  const [joiningId, setJoiningId] = useState<string | null>(null);
   const [liveNotice, setLiveNotice] = useState("");
   const [liveError, setLiveError] = useState("");
   const [sessions, setSessions] = useState<MobileSessionRow[]>([]);
@@ -64,77 +63,34 @@ export default function StudentClassesScreen() {
     void loadAll();
   }, [loadAll]);
 
-  const refreshLiveChat = useCallback(
-    async (roomId: string) => {
-      if (!client) return;
-      try {
-        const detail = await client.getLiveRoomDetail(roomId);
-        setChatMessages(detail.chat_messages || []);
-      } catch {
-        // ignore transient refresh failure
-      }
-    },
-    [client],
-  );
-
-  const handleJoinLive = async (roomId: string) => {
+  const handleJoinLive = async (room: MobileLiveRoom) => {
     if (!client) return;
     setLiveError("");
     setLiveNotice("");
+    setJoiningId(room.id);
     try {
-      const grant = await client.requestLiveJoinToken(roomId, "android");
-      await client.sendLivePresence(roomId, "JOINED");
+      const grant = await client.requestLiveJoinToken(room.id, "android");
+      await client.sendLivePresence(room.id, "JOINED");
       setActiveGrant(grant);
-      setHandRaised(false);
-      await refreshLiveChat(roomId);
-      setLiveNotice("Connected to classroom. Open video stream or use class chat below.");
+      setActiveRoom(room);
     } catch (err) {
-      setLiveError(err instanceof Error ? err.message : "Could not join classroom.");
+      setLiveError(err instanceof Error ? err.message : "Could not join live classroom.");
+    } finally {
+      setJoiningId(null);
     }
   };
 
-  const handleToggleHand = async (roomId: string) => {
-    if (!client) return;
-    const next = !handRaised;
-    try {
-      await client.toggleLiveHandRaise(roomId, next, next ? "Question from student" : "");
-      setHandRaised(next);
-      setLiveNotice(next ? "Hand raised for your teacher." : "Hand lowered.");
-    } catch (err) {
-      setLiveError(err instanceof Error ? err.message : "Could not update hand state.");
-    }
-  };
-
-  const handleSendChat = async (roomId: string) => {
-    if (!client || !chatDraft.trim()) return;
-    try {
-      await client.sendLiveChatMessage(roomId, chatDraft.trim());
-      setChatDraft("");
-      await refreshLiveChat(roomId);
-    } catch (err) {
-      setLiveError(err instanceof Error ? err.message : "Could not send message.");
-    }
-  };
-
-  const handleLeaveLive = async (roomId: string) => {
-    if (!client) return;
-    try {
-      await client.sendLivePresence(roomId, "LEFT");
-      setActiveGrant(null);
-      setChatMessages([]);
-      setHandRaised(false);
-      setLiveNotice("Left classroom. Attendance duration recorded.");
-    } catch (err) {
-      setLiveError(err instanceof Error ? err.message : "Could not leave cleanly.");
-    }
-  };
-
-  const openWebRtcStage = async (roomId: string) => {
-    const url = `${WEB_APP_ORIGIN}/student/live-classes/${roomId}`;
-    try {
-      await Linking.openURL(url);
-    } catch {
-      setLiveError(`Open ${url} in Chrome to join live video & audio.`);
+  const handleLeaveLive = async () => {
+    const roomId = activeRoom?.id;
+    setActiveRoom(null);
+    setActiveGrant(null);
+    if (client && roomId) {
+      try {
+        await client.sendLivePresence(roomId, "LEFT");
+        setLiveNotice("Left live classroom. Attendance duration logged.");
+      } catch {
+        // ignore disconnect race
+      }
     }
   };
 
@@ -184,7 +140,7 @@ export default function StudentClassesScreen() {
       onRefresh={loadAll}
       refreshing={refreshing}
     >
-      {/* Clean Underline Tab Strip */}
+      {/* Clean Tab Strip */}
       <View style={styles.tabStrip}>
         {(
           [
@@ -232,7 +188,6 @@ export default function StudentClassesScreen() {
           />
         ) : (
           liveRooms.map((room) => {
-            const isJoined = activeGrant?.room_id === room.id;
             const isLive = room.status === "LIVE";
             return (
               <View key={room.id} style={styles.card}>
@@ -268,95 +223,20 @@ export default function StudentClassesScreen() {
                 </Text>
 
                 {isLive ? (
-                  isJoined ? (
-                    <View style={styles.livePanel}>
-                      <MobileActionButton
-                        label="Open Video & Audio Stream"
-                        variant="live"
-                        icon="videocam"
-                        onPress={() => openWebRtcStage(room.id)}
-                      />
-
-                      <View style={styles.btnRow}>
-                        <View style={{ flex: 1 }}>
-                          <MobileActionButton
-                            label={handRaised ? "Lower Hand" : "Raise Hand"}
-                            variant="secondary"
-                            icon="hand-right"
-                            compact
-                            onPress={() => handleToggleHand(room.id)}
-                          />
-                        </View>
-                        <View style={{ flex: 1 }}>
-                          <MobileActionButton
-                            label="Leave"
-                            variant="secondary"
-                            icon="exit"
-                            compact
-                            onPress={() => handleLeaveLive(room.id)}
-                          />
-                        </View>
-                      </View>
-
-                      {room.chat_enabled ? (
-                        <View style={styles.chatBox}>
-                          <View style={styles.rowBetween}>
-                            <Text style={styles.chatTitle}>Class Chat</Text>
-                            <TouchableOpacity
-                              onPress={() => refreshLiveChat(room.id)}
-                              style={styles.refreshBtn}
-                            >
-                              <Ionicons name="refresh" size={13} color={theme.primary} />
-                              <Text style={styles.refreshText}>Refresh</Text>
-                            </TouchableOpacity>
-                          </View>
-
-                          {chatMessages.length === 0 ? (
-                            <Text style={styles.chatEmpty}>No messages yet. Ask a question below.</Text>
-                          ) : (
-                            chatMessages.slice(-6).map((m) => (
-                              <View key={m.id} style={styles.chatMsg}>
-                                <Text style={styles.chatSender}>{m.sender_name}</Text>
-                                <Text style={styles.chatBody}>
-                                  {m.is_deleted ? "Message removed by host" : m.body}
-                                </Text>
-                              </View>
-                            ))
-                          )}
-
-                          <View style={styles.chatInputRow}>
-                            <TextInput
-                              value={chatDraft}
-                              onChangeText={setChatDraft}
-                              placeholder="Write a message..."
-                              placeholderTextColor="#9CA3AF"
-                              style={styles.chatInput}
-                            />
-                            <TouchableOpacity
-                              onPress={() => handleSendChat(room.id)}
-                              style={styles.chatSendBtn}
-                            >
-                              <Ionicons name="send" size={15} color="#FFFFFF" />
-                            </TouchableOpacity>
-                          </View>
-                        </View>
-                      ) : null}
-                    </View>
-                  ) : (
-                    <View style={styles.joinRow}>
-                      <MobileActionButton
-                        label="Join Live Classroom"
-                        variant="live"
-                        icon="videocam"
-                        compact
-                        onPress={() => handleJoinLive(room.id)}
-                      />
-                    </View>
-                  )
+                  <View style={styles.joinRow}>
+                    <MobileActionButton
+                      label={joiningId === room.id ? "Joining..." : "Join Live Classroom"}
+                      variant="live"
+                      icon="videocam"
+                      compact
+                      disabled={joiningId === room.id}
+                      onPress={() => handleJoinLive(room)}
+                    />
+                  </View>
                 ) : (
                   <Text style={styles.waitingHint}>
                     {room.status === "SCHEDULED"
-                      ? "Available once your teacher starts the class."
+                      ? "Opens once your teacher starts the live classroom."
                       : "Session completed."}
                   </Text>
                 )}
@@ -486,6 +366,16 @@ export default function StudentClassesScreen() {
           )}
         </>
       ) : null}
+
+      {/* FULL-SCREEN IN-APP LIVEKIT WEBRTC CLASSROOM */}
+      <LiveClassroomModal
+        visible={Boolean(activeRoom && activeGrant)}
+        room={activeRoom}
+        grant={activeGrant}
+        isHost={false}
+        client={client}
+        onLeave={handleLeaveLive}
+      />
     </MobileScreenShell>
   );
 }
@@ -550,59 +440,6 @@ const styles = StyleSheet.create({
   cardSub: { fontSize: 11.5, color: theme.inkMuted },
   waitingHint: { fontSize: 12, color: theme.inkMuted, marginTop: 2 },
   joinRow: { marginTop: 6, alignSelf: "flex-start" },
-
-  livePanel: {
-    marginTop: 8,
-    paddingTop: 12,
-    borderTopWidth: 1,
-    borderTopColor: theme.borderLight,
-    gap: 9,
-  },
-  btnRow: { flexDirection: "row", gap: 8 },
-
-  chatBox: {
-    backgroundColor: theme.bg,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 10,
-    padding: 11,
-    gap: 8,
-  },
-  chatTitle: { fontSize: 12, fontWeight: "700", color: theme.ink },
-  refreshBtn: { flexDirection: "row", alignItems: "center", gap: 3 },
-  refreshText: { fontSize: 11.5, fontWeight: "600", color: theme.primary },
-  chatEmpty: { fontSize: 12, color: theme.inkMuted },
-  chatMsg: {
-    backgroundColor: theme.surface,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 7,
-    borderWidth: 1,
-    borderColor: theme.borderLight,
-    gap: 1,
-  },
-  chatSender: { fontSize: 11, fontWeight: "700", color: theme.primary },
-  chatBody: { fontSize: 12.5, color: theme.ink },
-  chatInputRow: { flexDirection: "row", gap: 7 },
-  chatInput: {
-    flex: 1,
-    height: 38,
-    backgroundColor: theme.surface,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    fontSize: 13,
-    color: theme.ink,
-  },
-  chatSendBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 8,
-    backgroundColor: theme.primary,
-    alignItems: "center",
-    justifyContent: "center",
-  },
 
   listGroup: {
     backgroundColor: theme.surface,

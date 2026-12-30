@@ -1,25 +1,36 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Text, View } from "react-native";
-import { colors } from "@edtech/design-tokens";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useMobileAuth } from "../../src/auth/AuthContext";
-import { MobileLiveRoom, MobileRegisterPayload, MobileSessionRow } from "../../src/api/client";
+import {
+  MobileLiveJoinGrant,
+  MobileLiveRoom,
+  MobileRegisterPayload,
+  MobileSessionRow,
+} from "../../src/api/client";
 import { sharedAttendanceDraftStore } from "../../src/offline/attendanceDraftStore";
 import {
   MobileActionButton,
   MobileEmptyCard,
   MobileScreenShell,
+  MobileSectionHeader,
+  MobileStatusPill,
+  theme,
 } from "../../src/components/RoleScreenScaffold";
+import { LiveClassroomModal } from "../../src/components/LiveClassroomModal";
 
 export default function TeacherClassesScreen() {
   const { me, client } = useMobileAuth();
   const [sessions, setSessions] = useState<MobileSessionRow[]>([]);
   const [liveRooms, setLiveRooms] = useState<MobileLiveRoom[]>([]);
-  const [liveMode, setLiveMode] = useState("");
+  const [activeRoom, setActiveRoom] = useState<MobileLiveRoom | null>(null);
+  const [activeGrant, setActiveGrant] = useState<MobileLiveJoinGrant | null>(null);
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [register, setRegister] = useState<MobileRegisterPayload | null>(null);
   const [marks, setMarks] = useState<Record<string, string>>({});
   const [pendingSync, setPendingSync] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
 
   const openRegister = useCallback(
     async (sessionId: string) => {
@@ -40,7 +51,7 @@ export default function TeacherClassesScreen() {
           for (const e of localDraft.entries) map[e.enrollment_id] = e.status;
           setPendingSync(true);
           if (localDraft.syncState === "CONFLICT") {
-            setStatusMsg(`Draft sync conflict: ${localDraft.conflictMessage || "Register updated elsewhere."}`);
+            setStatusMsg(`Conflict: ${localDraft.conflictMessage || "Register updated elsewhere."}`);
           }
         } else {
           setPendingSync(false);
@@ -53,41 +64,61 @@ export default function TeacherClassesScreen() {
     [client, me],
   );
 
-  useEffect(() => {
+  const loadAll = useCallback(async () => {
     if (!client) return;
-    void client
-      .getSessions()
-      .then((rows) => {
-        setSessions(rows);
-        if (rows[0]) void openRegister(rows[0].id);
-      })
-      .catch(() => setSessions([]));
-    void client
-      .getLiveRooms()
-      .then((res) => {
-        setLiveRooms(res.rooms);
-        setLiveMode(res.livekit_mode);
-      })
-      .catch(() => setLiveRooms([]));
+    setRefreshing(true);
+    try {
+      const [rows, live] = await Promise.all([
+        client.getSessions().catch(() => [] as MobileSessionRow[]),
+        client.getLiveRooms().catch(() => ({ livekit_mode: "", rooms: [] as MobileLiveRoom[] })),
+      ]);
+      setSessions(rows);
+      setLiveRooms(live.rooms);
+      if (rows[0]) await openRegister(rows[0].id);
+    } finally {
+      setRefreshing(false);
+    }
   }, [client, openRegister]);
 
-  const handleLiveHostAction = async (roomId: string, action: "start" | "end" | "reconcile") => {
+  useEffect(() => {
+    void loadAll();
+  }, [loadAll]);
+
+  const handleLiveHostAction = async (room: MobileLiveRoom, action: "start" | "host" | "end" | "reconcile") => {
     if (!client) return;
     try {
       if (action === "start") {
-        await client.startLiveRoom(roomId);
-        setStatusMsg("Live classroom started for enrolled students.");
+        const updated = await client.startLiveRoom(room.id);
+        setStatusMsg("Live classroom started.");
+        const grant = await client.requestLiveJoinToken(updated.id, "android");
+        await client.sendLivePresence(updated.id, "JOINED");
+        setActiveGrant(grant);
+        setActiveRoom(updated);
+      } else if (action === "host") {
+        const grant = await client.requestLiveJoinToken(room.id, "android");
+        await client.sendLivePresence(room.id, "JOINED");
+        setActiveGrant(grant);
+        setActiveRoom(room);
       } else if (action === "end") {
-        await client.endLiveRoom(roomId);
-        setStatusMsg("Live classroom ended. Reconcile presence into draft register.");
+        await client.endLiveRoom(room.id);
+        setStatusMsg("Live classroom ended. Sync attendance to register below.");
       } else {
-        await client.reconcileLiveAttendanceToDraft(roomId);
-        setStatusMsg("Online participation synced to DRAFT register. Review & finalize below.");
+        await client.reconcileLiveAttendanceToDraft(room.id);
+        setStatusMsg("Online attendance synced to draft register.");
       }
       const fresh = await client.getLiveRooms();
       setLiveRooms(fresh.rooms);
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : "Live classroom action failed.");
+    }
+  };
+
+  const handleLeaveHostStudio = async () => {
+    const roomId = activeRoom?.id;
+    setActiveRoom(null);
+    setActiveGrant(null);
+    if (client && roomId) {
+      await client.sendLivePresence(roomId, "LEFT").catch(() => undefined);
     }
   };
 
@@ -121,11 +152,11 @@ export default function TeacherClassesScreen() {
     if (res.synced && res.payload) {
       setRegister(res.payload);
       setPendingSync(false);
-      setStatusMsg(`Draft synced to server (v${res.payload.register.version}).`);
+      setStatusMsg(`Draft saved (v${res.payload.register.version}).`);
     } else if (res.conflict) {
-      setStatusMsg(`Conflict detected: ${res.message}`);
+      setStatusMsg(`Conflict: ${res.message}`);
     } else {
-      setStatusMsg("Saved locally (Pending Sync). Finalization requires online connection.");
+      setStatusMsg("Saved locally. Connect online to finalize.");
     }
   };
 
@@ -135,7 +166,7 @@ export default function TeacherClassesScreen() {
       await handleSaveDraft();
       const fin = await client.finalizeRegister(activeSessionId);
       setRegister(fin);
-      setStatusMsg("Register finalized.");
+      setStatusMsg("Attendance register finalized.");
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : "Finalization failed.");
     }
@@ -143,142 +174,211 @@ export default function TeacherClassesScreen() {
 
   return (
     <MobileScreenShell
-      title="Classes & Attendance"
-      subtitle="Draft sync with optimistic concurrency (online finalization required)"
+      title="Classes"
+      subtitle="Live classrooms & attendance register"
       roleLabel="Teacher"
-      instituteName={me?.active_membership?.institute_name || "Institute"}
+      instituteName={me?.active_membership?.institute_name || "Tri - Edu"}
+      onRefresh={loadAll}
+      refreshing={refreshing}
     >
       {statusMsg ? (
-        <Text style={{ fontSize: 13, color: colors.teal700, fontWeight: "500" }}>{statusMsg}</Text>
+        <View style={styles.infoBanner}>
+          <Ionicons name="checkmark-circle" size={15} color={theme.primary} />
+          <Text style={styles.infoText}>{statusMsg}</Text>
+        </View>
       ) : null}
+
       {pendingSync ? (
-        <Text style={{ fontSize: 12, color: "#92400E", fontWeight: "600" }}>
-          Pending Sync — Local account-scoped draft stored safely
-        </Text>
+        <View style={styles.warnBanner}>
+          <Ionicons name="cloud-offline" size={15} color={theme.warning} />
+          <Text style={styles.warnText}>Offline draft saved locally — pending sync</Text>
+        </View>
       ) : null}
 
       {liveRooms.length > 0 ? (
-        <View
-          style={{
-            backgroundColor: colors.surface,
-            borderWidth: 1,
-            borderColor: colors.borderDefault,
-            borderRadius: 8,
-            padding: 14,
-            gap: 8,
-          }}
-        >
-          <Text style={{ fontSize: 14, fontWeight: "600", color: colors.textPrimary }}>
-            Live Interactive Classrooms ({liveRooms.length})
-          </Text>
-          {liveMode ? (
-            <Text style={{ fontSize: 11, color: colors.textSecondary }}>
-              Transport Mode: {liveMode}
-            </Text>
-          ) : null}
-          {liveRooms.slice(0, 3).map((room) => (
-            <View
-              key={room.id}
-              style={{
-                borderTopWidth: 1,
-                borderTopColor: "#E2E8F0",
-                paddingTop: 8,
-                gap: 6,
-              }}
-            >
-              <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textPrimary }}>
-                {room.title} [{room.status}]
+        <>
+          <MobileSectionHeader title="Live Classrooms" count={liveRooms.length} />
+          {liveRooms.slice(0, 4).map((room) => (
+            <View key={room.id} style={styles.card}>
+              <View style={styles.rowBetween}>
+                <Text style={styles.subjTag}>{room.subject_name}</Text>
+                <MobileStatusPill
+                  label={room.status}
+                  tone={room.status === "LIVE" ? "live" : room.status === "ENDED" ? "neutral" : "primary"}
+                />
+              </View>
+              <Text style={styles.cardTitle}>{room.title}</Text>
+              <Text style={styles.meta}>
+                {room.batch_name} · {room.teaching_mode}
               </Text>
-              <Text style={{ fontSize: 11, color: colors.textSecondary }}>
-                {room.subject_name} · {room.batch_name} · ≥ {room.min_attendance_duration_pct}% presence
-              </Text>
-              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+              <View style={styles.btnRow}>
                 {room.status === "SCHEDULED" ? (
                   <MobileActionButton
-                    label="Start Live"
-                    onPress={() => handleLiveHostAction(room.id, "start")}
+                    label="Start & Host Live"
+                    icon="videocam"
+                    compact
+                    onPress={() => handleLiveHostAction(room, "start")}
                   />
                 ) : null}
                 {room.status === "LIVE" ? (
-                  <MobileActionButton
-                    label="End Live"
-                    onPress={() => handleLiveHostAction(room.id, "end")}
-                  />
+                  <>
+                    <MobileActionButton
+                      label="Open Host Studio"
+                      variant="live"
+                      icon="videocam"
+                      compact
+                      onPress={() => handleLiveHostAction(room, "host")}
+                    />
+                    <MobileActionButton
+                      label="End Live"
+                      variant="secondary"
+                      icon="stop-circle"
+                      compact
+                      onPress={() => handleLiveHostAction(room, "end")}
+                    />
+                  </>
                 ) : null}
                 {room.status === "ENDED" ? (
                   <MobileActionButton
                     label="Sync Attendance to Draft"
-                    onPress={() => handleLiveHostAction(room.id, "reconcile")}
+                    variant="secondary"
+                    icon="sync"
+                    compact
+                    onPress={() => handleLiveHostAction(room, "reconcile")}
                   />
                 ) : null}
               </View>
             </View>
           ))}
-        </View>
+        </>
       ) : null}
 
+      <MobileSectionHeader title="Attendance Register" />
       {sessions.length === 0 ? (
         <MobileEmptyCard
-          gateLabel="Teacher Classes"
+          icon="clipboard"
+          gateLabel="Attendance"
           heading="No assigned sessions"
-          body="Assigned class sessions and attendance registers will appear here."
+          body="Assigned class attendance registers appear here."
         />
-      ) : (
-        <>
-          {register ? (
-            <View
-              style={{
-                backgroundColor: colors.surface,
-                borderWidth: 1,
-                borderColor: colors.borderDefault,
-                borderRadius: 8,
-                padding: 14,
-                gap: 10,
-              }}
-            >
-              <Text style={{ fontSize: 14, fontWeight: "600", color: colors.textPrimary }}>
-                Register ({register.register.status} · v{register.register.version})
-              </Text>
-              {register.records.map((rec) => (
-                <View
-                  key={rec.id}
-                  style={{
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    paddingVertical: 6,
-                    borderBottomWidth: 1,
-                    borderBottomColor: "#E2E8F0",
-                  }}
-                >
-                  <View>
-                    <Text style={{ fontSize: 14, fontWeight: "500", color: colors.textPrimary }}>
-                      {rec.student_name}
-                    </Text>
-                    <Text style={{ fontSize: 11, color: colors.textSecondary }}>
-                      {rec.admission_number} {rec.qr_checked_in ? "· QR Evidence" : ""}
+      ) : register ? (
+        <View style={styles.card}>
+          <View style={styles.rowBetween}>
+            <Text style={styles.cardTitle}>Class Register</Text>
+            <MobileStatusPill
+              label={`${register.register.status} · v${register.register.version}`}
+              tone={register.register.status === "FINALIZED" ? "success" : "primary"}
+            />
+          </View>
+          <View style={styles.regList}>
+            {register.records.map((rec, idx) => {
+              const st = marks[rec.enrollment] || rec.status;
+              return (
+                <View key={rec.id} style={[styles.regRow, idx > 0 ? styles.rowDivider : null]}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.studentName}>{rec.student_name}</Text>
+                    <Text style={styles.meta}>
+                      {rec.admission_number}
+                      {rec.qr_checked_in ? " · QR Checked In" : ""}
                     </Text>
                   </View>
                   {register.register.status === "DRAFT" ? (
-                    <MobileActionButton
-                      label={marks[rec.enrollment] || rec.status}
+                    <TouchableOpacity
                       onPress={() => cycleMark(rec.enrollment)}
-                    />
+                      style={[
+                        styles.markChip,
+                        st === "PRESENT"
+                          ? { backgroundColor: theme.successSoft }
+                          : st === "ABSENT"
+                            ? { backgroundColor: theme.liveSoft }
+                            : { backgroundColor: theme.surfaceMuted },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.markText,
+                          st === "PRESENT"
+                            ? { color: theme.success }
+                            : st === "ABSENT"
+                              ? { color: theme.live }
+                              : { color: theme.inkSecondary },
+                        ]}
+                      >
+                        {st}
+                      </Text>
+                    </TouchableOpacity>
                   ) : (
-                    <Text style={{ fontSize: 12, fontWeight: "600", color: colors.textPrimary }}>{rec.status}</Text>
+                    <MobileStatusPill label={rec.status} tone={rec.status === "PRESENT" ? "success" : "neutral"} />
                   )}
                 </View>
-              ))}
-              {register.register.status === "DRAFT" ? (
-                <View style={{ gap: 8 }}>
-                  <MobileActionButton label="Save Draft" onPress={handleSaveDraft} />
-                  <MobileActionButton label="Finalize Attendance Register" onPress={handleFinalize} />
-                </View>
-              ) : null}
+              );
+            })}
+          </View>
+          {register.register.status === "DRAFT" ? (
+            <View style={styles.btnRow}>
+              <View style={{ flex: 1 }}>
+                <MobileActionButton label="Save Draft" variant="secondary" compact onPress={handleSaveDraft} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <MobileActionButton label="Finalize" icon="checkmark-done" compact onPress={handleFinalize} />
+              </View>
             </View>
           ) : null}
-        </>
-      )}
+        </View>
+      ) : null}
+
+      <LiveClassroomModal
+        visible={Boolean(activeRoom && activeGrant)}
+        room={activeRoom}
+        grant={activeGrant}
+        isHost
+        client={client}
+        onLeave={handleLeaveHostStudio}
+      />
     </MobileScreenShell>
   );
 }
+
+const styles = StyleSheet.create({
+  infoBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    backgroundColor: theme.primarySoft,
+    borderWidth: 1,
+    borderColor: theme.primaryBorder,
+    borderRadius: 10,
+    padding: 10,
+  },
+  infoText: { flex: 1, fontSize: 12, color: theme.primary, fontWeight: "500" },
+  warnBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    backgroundColor: theme.warningSoft,
+    borderWidth: 1,
+    borderColor: theme.warningBorder,
+    borderRadius: 10,
+    padding: 10,
+  },
+  warnText: { flex: 1, fontSize: 12, color: theme.warning, fontWeight: "600" },
+  card: {
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 12,
+    padding: 14,
+    gap: 8,
+  },
+  rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  subjTag: { fontSize: 11.5, fontWeight: "700", color: theme.primary },
+  cardTitle: { fontSize: 14.5, fontWeight: "700", color: theme.ink },
+  meta: { fontSize: 12, color: theme.inkSecondary },
+  btnRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 4 },
+  regList: { borderTopWidth: 1, borderTopColor: theme.borderLight, marginTop: 2 },
+  rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
+  regRow: { flexDirection: "row", alignItems: "center", paddingVertical: 10, gap: 8 },
+  studentName: { fontSize: 13.5, fontWeight: "600", color: theme.ink },
+  markChip: { borderRadius: 7, paddingHorizontal: 10, paddingVertical: 6 },
+  markText: { fontSize: 11, fontWeight: "700" },
+});

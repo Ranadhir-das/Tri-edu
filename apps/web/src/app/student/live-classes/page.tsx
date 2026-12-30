@@ -122,46 +122,46 @@ export default function StudentLiveClassesPage() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {rooms.map((r) => (
-            <div key={r.id} className="rounded-xl border border-[#E6E2D8] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <div key={r.id} className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
                     {r.status === "LIVE" ? (
                       <Radio className="h-4 w-4 text-[#166534]" />
                     ) : (
-                      <Video className="h-4 w-4 text-[#78716C]" />
+                      <Video className="h-4 w-4 text-[#6B7280]" />
                     )}
-                    <h2 className="text-sm font-semibold text-[#171918]">{r.title}</h2>
+                    <h2 className="text-sm font-semibold text-[#111827]">{r.title}</h2>
                   </div>
-                  <p className="mt-0.5 text-xs text-[#78716C]">
+                  <p className="mt-0.5 text-xs text-[#6B7280]">
                     {r.subject_name} · {r.batch_name} · Teacher: {r.host_teacher_name}
                   </p>
                 </div>
                 <StatusBadge label={r.status} />
               </div>
 
-              <p className="font-mono text-xs text-[#57534E]">
+              <p className="font-mono text-xs text-[#4B5563]">
                 Scheduled: {new Date(r.scheduled_start_at).toLocaleString()} · Minimum attendance presence: ≥{" "}
                 {r.min_attendance_duration_pct}%
               </p>
 
-              <div className="flex items-center justify-end border-t border-[#E6E2D8] pt-3">
+              <div className="flex items-center justify-end border-t border-[#E5E7EB] pt-3">
                 {r.status === "LIVE" ? (
                   <Link
                     href={`/student/live-classes/${r.id}`}
-                    className="rounded-lg bg-[#1B4332] px-4 py-2 text-xs font-medium text-white hover:bg-[#143326]"
+                    className="rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-medium text-white hover:bg-[#1E40AF]"
                   >
                     Enter Classroom &amp; Pre-Join Check →
                   </Link>
                 ) : r.status === "ENDED" ? (
                   <Link
                     href={`/student/live-classes/${r.id}`}
-                    className="rounded-lg border border-[#DDD8CC] bg-white px-3.5 py-1.5 text-xs font-medium text-[#171918]"
+                    className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827]"
                   >
                     View Session Summary
                   </Link>
                 ) : (
-                  <span className="text-xs text-[#78716C]">Opens once teacher starts the class</span>
+                  <span className="text-xs text-[#6B7280]">Opens once teacher starts the class</span>
                 )}
               </div>
             </div>
