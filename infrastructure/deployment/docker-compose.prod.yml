@@ -184,6 +184,9 @@ services:
       DJANGO_DB_ROLE: app
       DATABASE_HOST: postgres
       DATABASE_PORT: "5432"
+      MOBILE_RELEASE_MANIFEST_PATH: /app/downloads/releases.json
+    volumes:
+      - ../../downloads:/app/downloads:ro
     ports:
       - "127.0.0.1:8120:8000"
     depends_on:

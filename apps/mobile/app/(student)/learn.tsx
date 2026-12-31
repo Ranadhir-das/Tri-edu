@@ -27,6 +27,7 @@ import {
   MobileStatusPill,
   theme,
 } from "../../src/components/RoleScreenScaffold";
+import { formatFriendlyStatus, formatFullDate } from "../../src/utils/formatters";
 import {
   CachedResourceRecord,
   OfflineStorageSummary,
@@ -323,13 +324,13 @@ export default function StudentLearnScreen() {
       onRefresh={loadAll}
       refreshing={refreshing}
     >
-      {/* Clean Tab Selector */}
+      {/* Clean Segmented Selector */}
       <View style={styles.tabStrip}>
         {(
           [
-            { key: "MATERIALS", label: `Notes (${resources.length})` },
-            { key: "HOMEWORK", label: `Homework (${assignments.length})` },
-            { key: "EXAMS", label: `Exams (${exams.length})` },
+            { key: "MATERIALS", label: "Notes" },
+            { key: "HOMEWORK", label: "Homework" },
+            { key: "EXAMS", label: "Exams" },
           ] as const
         ).map((item) => {
           const active = tab === item.key;
@@ -500,11 +501,14 @@ export default function StudentLearnScreen() {
               <View key={a.id} style={styles.card}>
                 <View style={styles.rowBetween}>
                   <Text style={styles.subjectLabel}>{a.subject_name}</Text>
-                  <MobileStatusPill label={a.status} tone={a.status === "PUBLISHED" ? "primary" : "neutral"} />
+                  <MobileStatusPill
+                    label={formatFriendlyStatus(a.status)}
+                    tone={a.status === "PUBLISHED" ? "primary" : "neutral"}
+                  />
                 </View>
                 <Text style={styles.itemTitle}>{a.title}</Text>
                 <Text style={styles.meta}>
-                  Due {new Date(a.due_at).toLocaleDateString()} ·{" "}
+                  Due {formatFullDate(a.due_at)} ·{" "}
                   {a.max_marks ? `${a.max_marks} marks` : "Practice"}
                 </Text>
 
@@ -572,7 +576,7 @@ export default function StudentLearnScreen() {
                 <View style={styles.rowBetween}>
                   <Text style={styles.subjectLabel}>{ex.subject_name}</Text>
                   <MobileStatusPill
-                    label={ex.derived_window_state}
+                    label={formatFriendlyStatus(ex.derived_window_state)}
                     tone={ex.derived_window_state === "OPEN" ? "success" : "neutral"}
                   />
                 </View>
@@ -853,144 +857,136 @@ export default function StudentLearnScreen() {
 const styles = StyleSheet.create({
   tabStrip: {
     flexDirection: "row",
-    backgroundColor: theme.surface,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 10,
-    padding: 3,
-    gap: 3,
+    backgroundColor: theme.surfaceMuted,
+    borderRadius: 12,
+    padding: 4,
+    gap: 4,
   },
-  tabBtn: { flex: 1, height: 34, borderRadius: 7, alignItems: "center", justifyContent: "center" },
-  tabBtnActive: { backgroundColor: theme.primarySoft },
-  tabLabel: { fontSize: 12, fontWeight: "600", color: theme.inkSecondary },
-  tabLabelActive: { color: theme.primary, fontWeight: "700" },
+  tabBtn: { flex: 1, height: 38, borderRadius: 9, alignItems: "center", justifyContent: "center" },
+  tabBtnActive: { backgroundColor: theme.surface },
+  tabLabel: { fontSize: 13.5, fontWeight: "600", color: theme.inkSecondary },
+  tabLabelActive: { color: theme.ink, fontWeight: "700" },
 
   okBanner: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 7,
+    gap: 8,
     backgroundColor: theme.successSoft,
-    borderWidth: 1,
-    borderColor: theme.successBorder,
-    borderRadius: 10,
-    padding: 10,
+    borderRadius: 12,
+    padding: 12,
   },
-  okText: { flex: 1, color: theme.success, fontSize: 12, fontWeight: "500" },
+  okText: { flex: 1, color: theme.success, fontSize: 13, fontWeight: "600" },
   errBanner: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 7,
+    gap: 8,
     backgroundColor: theme.liveSoft,
-    borderWidth: 1,
-    borderColor: theme.liveBorder,
-    borderRadius: 10,
-    padding: 10,
+    borderRadius: 12,
+    padding: 12,
   },
-  errText: { flex: 1, color: theme.live, fontSize: 12, fontWeight: "500" },
+  errText: { flex: 1, color: theme.live, fontSize: 13, fontWeight: "600" },
 
   searchBar: {
-    height: 42,
+    height: 48,
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 10,
-    paddingHorizontal: 12,
+    borderRadius: 14,
+    paddingHorizontal: 14,
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: 10,
   },
-  searchInput: { flex: 1, fontSize: 13.5, color: theme.ink },
+  searchInput: { flex: 1, fontSize: 14.5, color: theme.ink },
   savedChip: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
     backgroundColor: theme.successSoft,
-    borderRadius: 6,
-    paddingHorizontal: 7,
-    paddingVertical: 3,
+    borderRadius: 999,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
   },
-  savedChipText: { fontSize: 11, fontWeight: "700", color: theme.success },
+  savedChipText: { fontSize: 11.5, fontWeight: "700", color: theme.success },
 
-  chipRow: { gap: 7, paddingVertical: 1 },
+  chipRow: { gap: 8, paddingVertical: 1 },
   filterChip: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    borderRadius: 999,
+    paddingHorizontal: 15,
+    paddingVertical: 8,
   },
   filterChipActive: { backgroundColor: theme.primary, borderColor: theme.primary },
-  filterChipText: { fontSize: 12, fontWeight: "600", color: theme.inkSecondary },
+  filterChipText: { fontSize: 13, fontWeight: "600", color: theme.inkSecondary },
   filterChipTextActive: { color: "#FFFFFF" },
 
   listGroup: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
+    borderRadius: 16,
     overflow: "hidden",
   },
   rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
-  itemRow: { flexDirection: "row", padding: 13, gap: 11, alignItems: "flex-start" },
+  itemRow: { flexDirection: "row", padding: 16, gap: 13, alignItems: "flex-start" },
   itemIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 9,
+    width: 42,
+    height: 42,
+    borderRadius: 12,
     backgroundColor: theme.primarySoft,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 2,
   },
-  itemBody: { flex: 1, gap: 3 },
+  itemBody: { flex: 1, gap: 4 },
 
   card: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
-    padding: 14,
-    gap: 6,
+    borderRadius: 16,
+    padding: 16,
+    gap: 7,
   },
   syncCard: {
     backgroundColor: theme.warningSoft,
-    borderWidth: 1,
-    borderColor: theme.warningBorder,
-    borderRadius: 12,
-    padding: 12,
+    borderRadius: 14,
+    padding: 14,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 8,
+    gap: 10,
   },
-  syncText: { flex: 1, fontSize: 12.5, fontWeight: "600", color: theme.warning },
+  syncText: { flex: 1, fontSize: 13.5, fontWeight: "600", color: theme.warning },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  subjectLabel: { fontSize: 11.5, fontWeight: "700", color: theme.primary },
-  itemTitle: { fontSize: 14.5, fontWeight: "700", color: theme.ink },
-  meta: { fontSize: 12, color: theme.inkSecondary },
-  caption: { fontSize: 11.5, color: theme.inkMuted },
-  actionRow: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginTop: 6 },
-  examMetaRow: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginTop: 2 },
-  metaChip: { flexDirection: "row", alignItems: "center", gap: 4 },
+  subjectLabel: { fontSize: 12.5, fontWeight: "600", color: theme.primary },
+  itemTitle: { fontSize: 15.5, fontWeight: "700", color: theme.ink, lineHeight: 21 },
+  meta: { fontSize: 13, color: theme.inkSecondary },
+  caption: { fontSize: 12.5, color: theme.inkMuted },
+  actionRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 },
+  examMetaRow: { flexDirection: "row", flexWrap: "wrap", gap: 14, marginTop: 3 },
+  metaChip: { flexDirection: "row", alignItems: "center", gap: 5 },
   textArea: {
     backgroundColor: theme.bg,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 9,
-    padding: 11,
-    minHeight: 88,
-    fontSize: 13.5,
+    borderRadius: 12,
+    padding: 13,
+    minHeight: 96,
+    fontSize: 14.5,
     color: theme.ink,
     textAlignVertical: "top",
   },
   numInput: {
-    height: 44,
+    height: 48,
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 9,
-    paddingHorizontal: 12,
-    fontSize: 15,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    fontSize: 15.5,
     color: theme.ink,
   },
 

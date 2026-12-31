@@ -10,22 +10,34 @@ import {
 import { useMobileAuth } from "../../src/auth/AuthContext";
 import { useGuardianWards } from "../../src/auth/GuardianWardContext";
 import {
+  MobileDetailSheet,
   MobileEmptyCard,
   MobileScreenShell,
   MobileSectionHeader,
   MobileStatusPill,
   theme,
 } from "../../src/components/RoleScreenScaffold";
+import {
+  cleanDisplayName,
+  formatFriendlyStatus,
+  formatFullDate,
+  formatShortDate,
+  formatShortTime,
+  getInitials,
+} from "../../src/utils/formatters";
 
 type SubTab = "MARKS" | "SCHEDULE" | "HOMEWORK";
+type PublishedResultItem = MobileAcademicProgress["published_results"][number];
 
 export default function GuardianProgressScreen() {
   const router = useRouter();
   const { me, client } = useMobileAuth();
-  const { wards, selectedWardId, setSelectedWardId, refreshWardsAndInboxCount } = useGuardianWards();
+  const { wards, selectedWard, selectedWardId, setSelectedWardId, refreshWardsAndInboxCount } =
+    useGuardianWards();
   const [subTab, setSubTab] = useState<SubTab>("MARKS");
   const [progress, setProgress] = useState<MobileAcademicProgress | null>(null);
   const [homework, setHomework] = useState<MobileWardHomeworkRow[]>([]);
+  const [selectedResult, setSelectedResult] = useState<PublishedResultItem | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -70,34 +82,33 @@ export default function GuardianProgressScreen() {
   return (
     <MobileScreenShell
       title="Exams & Marks"
-      subtitle="Published results, exam schedule & homework"
+      subtitle={selectedWard ? cleanDisplayName(selectedWard.student_name) : "Academic progress"}
       roleLabel="Parent"
       instituteName={me?.active_membership?.institute_name || "Tri - Edu"}
       onRefresh={onRefresh}
       refreshing={refreshing}
       headerRight={
         <TouchableOpacity
-          accessibilityLabel="Account and profile"
+          accessibilityLabel="Open profile"
           onPress={() => router.push("/(guardian)/more")}
-          style={styles.profileBtn}
+          style={styles.avatarBtn}
         >
-          <Ionicons name="person-circle" size={24} color={theme.inkSecondary} />
+          <Text style={styles.avatarBtnText}>{getInitials(me?.user.full_name, "P")}</Text>
         </TouchableOpacity>
       }
     >
       {error ? (
         <View style={styles.errBanner}>
-          <Ionicons name="alert-circle" size={15} color={theme.live} />
+          <Ionicons name="alert-circle" size={16} color={theme.live} />
           <Text style={styles.errText}>{error}</Text>
         </View>
       ) : null}
 
       {wards.length === 0 ? (
         <MobileEmptyCard
-          icon="school"
-          gateLabel="Parent Portal"
-          heading="No linked students"
-          body="Academic marks, exams, and homework appear here once your guardian link is verified."
+          icon="school-outline"
+          heading="No linked student"
+          body="Published marks, exam dates, and homework appear here once your link is verified."
         />
       ) : (
         <>
@@ -112,7 +123,7 @@ export default function GuardianProgressScreen() {
                     style={[styles.chip, active ? styles.chipActive : null]}
                   >
                     <Text style={[styles.chipText, active ? styles.chipTextActive : null]}>
-                      {w.student_name}
+                      {cleanDisplayName(w.student_name)}
                     </Text>
                   </TouchableOpacity>
                 );
@@ -122,34 +133,13 @@ export default function GuardianProgressScreen() {
 
           {progress ? (
             <>
-              <View style={styles.metricStrip}>
-                <View style={styles.cell}>
-                  <Text style={[styles.val, { color: theme.primary }]}>
-                    {progress.average_percentage !== null ? `${progress.average_percentage}%` : "—"}
-                  </Text>
-                  <Text style={styles.lbl}>Average</Text>
-                </View>
-                <View style={styles.div} />
-                <View style={styles.cell}>
-                  <Text style={styles.val}>{progress.assessment_count}</Text>
-                  <Text style={styles.lbl}>Published</Text>
-                </View>
-                <View style={styles.div} />
-                <View style={styles.cell}>
-                  <Text style={styles.val}>
-                    {progress.homework_summary.submitted}/{progress.homework_summary.total}
-                  </Text>
-                  <Text style={styles.lbl}>Homework</Text>
-                </View>
-              </View>
-
-              {/* Segmented Sub-Tab Control */}
+              {/* Clean Segmented Switch */}
               <View style={styles.segmentWrap}>
                 {(
                   [
-                    { id: "MARKS", label: `Marks (${progress.published_results.length})` },
-                    { id: "SCHEDULE", label: `Exams (${examSchedule.length})` },
-                    { id: "HOMEWORK", label: `Homework (${homework.length})` },
+                    { id: "MARKS", label: "Marks" },
+                    { id: "SCHEDULE", label: "Schedule" },
+                    { id: "HOMEWORK", label: "Homework" },
                   ] as const
                 ).map((t) => {
                   const active = subTab === t.id;
@@ -169,13 +159,31 @@ export default function GuardianProgressScreen() {
 
               {subTab === "MARKS" ? (
                 <>
+                  <View style={styles.summaryCard}>
+                    <View style={styles.summaryCell}>
+                      <Text style={[styles.summaryVal, { color: theme.primary }]}>
+                        {progress.average_percentage !== null ? `${progress.average_percentage}%` : "—"}
+                      </Text>
+                      <Text style={styles.summaryLbl}>Average</Text>
+                    </View>
+                    <View style={styles.divider} />
+                    <View style={styles.summaryCell}>
+                      <Text style={styles.summaryVal}>{progress.assessment_count}</Text>
+                      <Text style={styles.summaryLbl}>Exams</Text>
+                    </View>
+                    <View style={styles.divider} />
+                    <View style={styles.summaryCell}>
+                      <Text style={styles.summaryVal}>
+                        {progress.homework_summary.submitted}/{progress.homework_summary.total}
+                      </Text>
+                      <Text style={styles.summaryLbl}>Homework</Text>
+                    </View>
+                  </View>
+
                   {progress.subject_performance.length > 0 ? (
                     <>
-                      <MobileSectionHeader
-                        title="Subject-Wise Performance"
-                        count={progress.subject_performance.length}
-                      />
-                      <View style={styles.listGroup}>
+                      <MobileSectionHeader title="By subject" />
+                      <View style={styles.cardList}>
                         {progress.subject_performance.map((sp, idx) => {
                           const pctNum = Math.min(100, Math.max(0, Number(sp.average_percentage) || 0));
                           return (
@@ -187,10 +195,6 @@ export default function GuardianProgressScreen() {
                               <View style={styles.barTrack}>
                                 <View style={[styles.barFill, { width: `${pctNum}%` }]} />
                               </View>
-                              <Text style={styles.metaMuted}>
-                                Based on {sp.assessment_count} published{" "}
-                                {sp.assessment_count === 1 ? "assessment" : "assessments"}
-                              </Text>
                             </View>
                           );
                         })}
@@ -198,48 +202,37 @@ export default function GuardianProgressScreen() {
                     </>
                   ) : null}
 
-                  <MobileSectionHeader title="Published Report Cards" count={progress.published_results.length} />
+                  <MobileSectionHeader title="Report cards" count={progress.published_results.length} />
                   {progress.published_results.length === 0 ? (
                     <MobileEmptyCard
-                      icon="document-text"
-                      gateLabel="Results"
+                      icon="document-text-outline"
                       heading="No published results yet"
-                      body="Official graded exam results appear here once published by your institute."
+                      body="Official graded results appear here once released by teachers."
                     />
                   ) : (
-                    <View style={styles.listGroup}>
+                    <View style={styles.cardList}>
                       {progress.published_results.map((r, idx) => (
-                        <View key={r.id} style={[styles.row, idx > 0 ? styles.rowDivider : null]}>
+                        <TouchableOpacity
+                          key={r.id}
+                          activeOpacity={0.72}
+                          onPress={() => setSelectedResult(r)}
+                          style={[styles.row, idx > 0 ? styles.rowDivider : null]}
+                        >
                           <View style={styles.rowBetween}>
                             <Text style={styles.subj}>{r.subject_name}</Text>
-                            <View style={styles.badgeRow}>
-                              {r.grade_label ? (
-                                <MobileStatusPill label={`Grade ${r.grade_label}`} tone="primary" />
-                              ) : null}
-                              <MobileStatusPill
-                                label={r.outcome}
-                                tone={r.outcome === "PASSED" || r.outcome === "PASS" ? "success" : "live"}
-                              />
-                            </View>
+                            <MobileStatusPill
+                              label={r.grade_label ? `${r.grade_label} · ${formatFriendlyStatus(r.outcome)}` : formatFriendlyStatus(r.outcome)}
+                              tone={r.outcome === "PASSED" || r.outcome === "PASS" ? "success" : "live"}
+                            />
                           </View>
                           <Text style={styles.title}>{r.exam_title}</Text>
-                          <Text style={styles.scoreLine}>
-                            Score: {r.obtained_marks ?? "—"} / {r.max_marks}
-                            {r.percentage ? `  (${r.percentage}%)` : ""}
-                          </Text>
-                          {r.published_at ? (
-                            <Text style={styles.metaMuted}>
-                              Published {new Date(r.published_at).toLocaleDateString()}
-                              {r.revision_count > 0 ? ` · Revised (${r.revision_count})` : ""}
+                          <View style={styles.rowBetween}>
+                            <Text style={styles.scoreLine}>
+                              {r.obtained_marks ?? "—"} / {r.max_marks} ({r.percentage ?? "—"}%)
                             </Text>
-                          ) : null}
-                          {r.approved_feedback ? (
-                            <View style={styles.feedbackBox}>
-                              <Ionicons name="chatbubble-ellipses" size={13} color={theme.success} />
-                              <Text style={styles.feedback}>{r.approved_feedback}</Text>
-                            </View>
-                          ) : null}
-                        </View>
+                            <Text style={styles.tapHint}>View report →</Text>
+                          </View>
+                        </TouchableOpacity>
                       ))}
                     </View>
                   )}
@@ -248,24 +241,23 @@ export default function GuardianProgressScreen() {
 
               {subTab === "SCHEDULE" ? (
                 <>
-                  <MobileSectionHeader title="Assigned Exam Schedule" count={examSchedule.length} />
+                  <MobileSectionHeader title="Exam schedule" count={examSchedule.length} />
                   {examSchedule.length === 0 ? (
                     <MobileEmptyCard
-                      icon="calendar"
-                      gateLabel="Exam Schedule"
+                      icon="calendar-outline"
                       heading="No exams scheduled"
-                      body="Published upcoming and active tests for your child's batch appear here."
+                      body="Upcoming and active tests for your child's batch appear here."
                     />
                   ) : (
-                    <View style={styles.listGroup}>
+                    <View style={styles.cardList}>
                       {examSchedule.map((ex, idx) => (
                         <View key={ex.id} style={[styles.row, idx > 0 ? styles.rowDivider : null]}>
                           <View style={styles.rowBetween}>
                             <Text style={styles.subj}>
-                              {ex.subject_name} · {ex.exam_type.replace(/_/g, " ")}
+                              {ex.subject_name} · {formatFriendlyStatus(ex.exam_type)}
                             </Text>
                             <MobileStatusPill
-                              label={ex.window_state}
+                              label={formatFriendlyStatus(ex.window_state)}
                               tone={
                                 ex.window_state === "OPEN"
                                   ? "live"
@@ -277,35 +269,11 @@ export default function GuardianProgressScreen() {
                           </View>
                           <Text style={styles.title}>{ex.title}</Text>
                           <Text style={styles.meta}>
-                            Opens{" "}
-                            {new Date(ex.opens_at).toLocaleString([], {
-                              month: "short",
-                              day: "numeric",
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })}{" "}
-                            · {ex.duration_minutes} mins · Max {ex.max_marks} marks
+                            {formatShortDate(ex.opens_at)}, {formatShortTime(ex.opens_at)} · {ex.duration_minutes} min · {ex.max_marks} marks
                           </Text>
-                          <View style={styles.rowBetween}>
-                            <Text style={styles.metaMuted}>
-                              Closes{" "}
-                              {new Date(ex.closes_at).toLocaleString([], {
-                                month: "short",
-                                day: "numeric",
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              })}
-                            </Text>
-                            <MobileStatusPill
-                              label={ex.student_attempt_status.replace(/_/g, " ")}
-                              tone={
-                                ex.student_attempt_status === "GRADED" ||
-                                ex.student_attempt_status === "SUBMITTED"
-                                  ? "success"
-                                  : "warning"
-                              }
-                            />
-                          </View>
+                          <Text style={styles.metaMuted}>
+                            Status: {formatFriendlyStatus(ex.student_attempt_status)}
+                          </Text>
                         </View>
                       ))}
                     </View>
@@ -315,16 +283,15 @@ export default function GuardianProgressScreen() {
 
               {subTab === "HOMEWORK" ? (
                 <>
-                  <MobileSectionHeader title="Homework & Assignments" count={homework.length} />
+                  <MobileSectionHeader title="Homework" count={homework.length} />
                   {homework.length === 0 ? (
                     <MobileEmptyCard
-                      icon="create"
-                      gateLabel="Homework"
-                      heading="No assignments yet"
-                      body="Assigned homework, submission status, and teacher feedback appear here."
+                      icon="create-outline"
+                      heading="No homework assigned"
+                      body="Homework tasks, due dates, and teacher feedback will show here."
                     />
                   ) : (
-                    <View style={styles.listGroup}>
+                    <View style={styles.cardList}>
                       {homework.map((h, idx) => {
                         const title = h.title || h.assignment_title || "Assignment";
                         const st = (h.completion_status || h.submission_status || "PENDING").toUpperCase();
@@ -335,34 +302,26 @@ export default function GuardianProgressScreen() {
                           >
                             <View style={styles.rowBetween}>
                               <Text style={styles.subj}>{h.subject_name}</Text>
-                              <View style={styles.badgeRow}>
-                                {h.is_late ? <MobileStatusPill label="LATE" tone="live" /> : null}
-                                <MobileStatusPill
-                                  label={st.replace(/_/g, " ")}
-                                  tone={
-                                    st === "GRADED" || st === "SUBMITTED"
+                              <MobileStatusPill
+                                label={h.is_late ? "Late" : formatFriendlyStatus(st)}
+                                tone={
+                                  h.is_late
+                                    ? "live"
+                                    : st === "GRADED" || st === "SUBMITTED"
                                       ? "success"
-                                      : st === "NOT_SUBMITTED"
-                                        ? "warning"
-                                        : "neutral"
-                                  }
-                                />
-                              </View>
+                                      : "warning"
+                                }
+                              />
                             </View>
                             <Text style={styles.title}>{title}</Text>
-                            <Text style={styles.metaMuted}>
-                              Due {new Date(h.due_at).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" })}
+                            <Text style={styles.meta}>
+                              Due {formatFullDate(h.due_at)}
                               {h.published_marks && h.max_marks
-                                ? ` · Score: ${h.published_marks} / ${h.max_marks}`
-                                : h.max_marks
-                                  ? ` · Max ${h.max_marks} marks`
-                                  : ""}
+                                ? ` · Score ${h.published_marks}/${h.max_marks}`
+                                : ""}
                             </Text>
                             {h.published_feedback ? (
-                              <View style={styles.feedbackBox}>
-                                <Ionicons name="chatbubble-ellipses" size={13} color={theme.success} />
-                                <Text style={styles.feedback}>{h.published_feedback}</Text>
-                              </View>
+                              <Text style={styles.feedbackInline}>{h.published_feedback}</Text>
                             ) : null}
                           </View>
                         );
@@ -375,104 +334,154 @@ export default function GuardianProgressScreen() {
           ) : null}
         </>
       )}
+
+      {/* Interactive Report Card Sheet */}
+      <MobileDetailSheet
+        visible={Boolean(selectedResult)}
+        title={selectedResult?.exam_title || "Report card"}
+        subtitle={selectedResult ? `${selectedResult.subject_name} · ${formatFullDate(selectedResult.published_at)}` : undefined}
+        onClose={() => setSelectedResult(null)}
+      >
+        {selectedResult ? (
+          <>
+            <View style={styles.sheetScoreBox}>
+              <Text style={styles.sheetBigScore}>
+                {selectedResult.obtained_marks ?? "—"}
+                <Text style={styles.sheetMaxScore}> / {selectedResult.max_marks}</Text>
+              </Text>
+              <View style={styles.sheetMetaRow}>
+                {selectedResult.percentage ? (
+                  <Text style={styles.sheetPct}>{selectedResult.percentage}%</Text>
+                ) : null}
+                {selectedResult.grade_label ? (
+                  <MobileStatusPill label={`Grade ${selectedResult.grade_label}`} tone="primary" />
+                ) : null}
+                <MobileStatusPill
+                  label={formatFriendlyStatus(selectedResult.outcome)}
+                  tone={selectedResult.outcome === "PASSED" || selectedResult.outcome === "PASS" ? "success" : "live"}
+                />
+              </View>
+            </View>
+
+            {selectedResult.approved_feedback ? (
+              <View style={styles.sheetFeedbackBox}>
+                <Text style={styles.sheetFeedbackLabel}>Teacher feedback</Text>
+                <Text style={styles.sheetFeedbackText}>{selectedResult.approved_feedback}</Text>
+              </View>
+            ) : null}
+
+            {selectedResult.revision_count > 0 ? (
+              <Text style={styles.metaMuted}>
+                Updated after re-evaluation ({selectedResult.revision_count} revision)
+              </Text>
+            ) : null}
+          </>
+        ) : null}
+      </MobileDetailSheet>
     </MobileScreenShell>
   );
 }
 
 const styles = StyleSheet.create({
-  profileBtn: { width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center" },
+  avatarBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  avatarBtnText: { fontSize: 13.5, fontWeight: "700", color: theme.primary },
   errBanner: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 7,
+    gap: 8,
     backgroundColor: theme.liveSoft,
-    borderWidth: 1,
-    borderColor: theme.liveBorder,
-    borderRadius: 10,
-    padding: 10,
+    borderRadius: 12,
+    padding: 12,
   },
-  errText: { flex: 1, color: theme.live, fontSize: 12 },
-  chipRow: { gap: 7 },
+  errText: { flex: 1, color: theme.live, fontSize: 13 },
+  chipRow: { gap: 8 },
   chip: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
+    borderRadius: 999,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
   },
   chipActive: { backgroundColor: theme.primary, borderColor: theme.primary },
-  chipText: { fontSize: 12, fontWeight: "600", color: theme.inkSecondary },
+  chipText: { fontSize: 13.5, fontWeight: "600", color: theme.inkSecondary },
   chipTextActive: { color: "#FFFFFF" },
-  metricStrip: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: theme.surface,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 12,
-    paddingVertical: 14,
-  },
-  cell: { flex: 1, alignItems: "center", gap: 2 },
-  val: { fontSize: 17, fontWeight: "800", color: theme.ink },
-  lbl: { fontSize: 11, color: theme.inkMuted },
-  div: { width: 1, height: 26, backgroundColor: theme.border },
   segmentWrap: {
     flexDirection: "row",
     backgroundColor: theme.surfaceMuted,
-    borderRadius: 10,
-    padding: 3,
-    gap: 3,
+    borderRadius: 12,
+    padding: 4,
+    gap: 4,
   },
   segmentBtn: {
     flex: 1,
-    paddingVertical: 8,
-    borderRadius: 8,
+    height: 38,
+    borderRadius: 9,
     alignItems: "center",
     justifyContent: "center",
   },
-  segmentBtnActive: {
+  segmentBtnActive: { backgroundColor: theme.surface },
+  segmentText: { fontSize: 13.5, fontWeight: "600", color: theme.inkSecondary },
+  segmentTextActive: { color: theme.ink, fontWeight: "700" },
+  summaryCard: {
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: theme.surface,
+    borderRadius: 16,
+    paddingVertical: 18,
     borderWidth: 1,
     borderColor: theme.border,
   },
-  segmentText: { fontSize: 12, fontWeight: "600", color: theme.inkSecondary },
-  segmentTextActive: { color: theme.primary, fontWeight: "700" },
-  listGroup: {
+  summaryCell: { flex: 1, alignItems: "center", gap: 3 },
+  summaryVal: { fontSize: 20, fontWeight: "800", color: theme.ink },
+  summaryLbl: { fontSize: 12, color: theme.inkMuted },
+  divider: { width: 1, height: 30, backgroundColor: theme.border },
+  cardList: {
     backgroundColor: theme.surface,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
     overflow: "hidden",
   },
   rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
-  row: { padding: 13, gap: 5 },
-  rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  badgeRow: { flexDirection: "row", alignItems: "center", gap: 5 },
-  subj: { fontSize: 11.5, fontWeight: "700", color: theme.primary },
-  title: { fontSize: 14, fontWeight: "700", color: theme.ink },
-  pctBold: { fontSize: 14, fontWeight: "800", color: theme.primary },
-  barTrack: {
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: theme.surfaceMuted,
-    overflow: "hidden",
-    marginVertical: 2,
+  row: { padding: 16, gap: 6 },
+  rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 },
+  subj: { fontSize: 12.5, fontWeight: "600", color: theme.primary },
+  title: { fontSize: 15.5, fontWeight: "700", color: theme.ink, lineHeight: 21 },
+  pctBold: { fontSize: 15, fontWeight: "800", color: theme.primary },
+  barTrack: { height: 7, borderRadius: 4, backgroundColor: theme.surfaceMuted, overflow: "hidden" },
+  barFill: { height: "100%", borderRadius: 4, backgroundColor: theme.primary },
+  scoreLine: { fontSize: 14, fontWeight: "600", color: theme.ink },
+  tapHint: { fontSize: 12.5, fontWeight: "600", color: theme.primary },
+  meta: { fontSize: 13, color: theme.inkSecondary, lineHeight: 18 },
+  metaMuted: { fontSize: 12.5, color: theme.inkMuted },
+  feedbackInline: { fontSize: 13, color: theme.success, lineHeight: 19, marginTop: 2 },
+  sheetScoreBox: {
+    backgroundColor: theme.bg,
+    borderRadius: 16,
+    padding: 18,
+    alignItems: "center",
+    gap: 10,
   },
-  barFill: { height: 6, borderRadius: 3, backgroundColor: theme.primary },
-  scoreLine: { fontSize: 13, fontWeight: "600", color: theme.ink },
-  meta: { fontSize: 12, color: theme.inkSecondary },
-  metaMuted: { fontSize: 11.5, color: theme.inkMuted },
-  feedbackBox: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 6,
+  sheetBigScore: { fontSize: 34, fontWeight: "800", color: theme.ink, letterSpacing: -0.6 },
+  sheetMaxScore: { fontSize: 18, fontWeight: "500", color: theme.inkMuted },
+  sheetMetaRow: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
+  sheetPct: { fontSize: 16, fontWeight: "700", color: theme.primary },
+  sheetFeedbackBox: {
     backgroundColor: theme.successSoft,
-    borderWidth: 1,
-    borderColor: theme.successBorder,
-    borderRadius: 8,
-    padding: 8,
-    marginTop: 3,
+    borderRadius: 14,
+    padding: 14,
+    gap: 5,
   },
-  feedback: { flex: 1, fontSize: 12, color: theme.success, lineHeight: 17 },
+  sheetFeedbackLabel: { fontSize: 12.5, fontWeight: "700", color: theme.success },
+  sheetFeedbackText: { fontSize: 14, color: theme.ink, lineHeight: 21 },
 });

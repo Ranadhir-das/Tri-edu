@@ -1,29 +1,25 @@
 import React from "react";
-import { View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { IoniconName, theme } from "../../src/components/RoleScreenScaffold";
 
-function SolidNavIcon({ name, focused }: { name: IoniconName; focused: boolean }) {
+function TabIcon({
+  activeName,
+  inactiveName,
+  focused,
+}: {
+  activeName: IoniconName;
+  inactiveName: IoniconName;
+  focused: boolean;
+}) {
   return (
-    <View style={{ alignItems: "center", justifyContent: "center", width: 44, height: 28 }}>
-      {focused ? (
-        <View
-          style={{
-            position: "absolute",
-            top: -8,
-            width: 24,
-            height: 2.5,
-            borderRadius: 2,
-            backgroundColor: theme.primary,
-          }}
-        />
-      ) : null}
+    <View style={[styles.pillWrap, focused ? styles.pillWrapActive : null]}>
       <Ionicons
-        name={name}
+        name={focused ? activeName : inactiveName}
         size={21}
-        color={focused ? theme.primary : "#8C95A6"}
+        color={focused ? theme.primary : "#7C8391"}
       />
     </View>
   );
@@ -31,25 +27,25 @@ function SolidNavIcon({ name, focused }: { name: IoniconName; focused: boolean }
 
 export default function StudentTabsLayout() {
   const insets = useSafeAreaInsets();
-  const bottomPad = Math.max(insets.bottom, 6);
+  const bottomPad = Math.max(insets.bottom, 8);
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: theme.primary,
-        tabBarInactiveTintColor: "#6B7280",
+        tabBarInactiveTintColor: "#7C8391",
         tabBarLabelStyle: {
-          fontSize: 10.5,
+          fontSize: 11.5,
           fontWeight: "600",
-          marginTop: 1,
+          marginTop: 2,
         },
         tabBarStyle: {
           backgroundColor: theme.surface,
           borderTopColor: theme.border,
           borderTopWidth: 1,
-          height: 56 + bottomPad,
-          paddingTop: 7,
+          height: 62 + bottomPad,
+          paddingTop: 6,
           paddingBottom: bottomPad,
         },
       }}
@@ -58,37 +54,60 @@ export default function StudentTabsLayout() {
         name="today"
         options={{
           title: "Home",
-          tabBarIcon: ({ focused }) => <SolidNavIcon name="home" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon activeName="home" inactiveName="home-outline" focused={focused} />
+          ),
         }}
       />
       <Tabs.Screen
         name="classes"
         options={{
           title: "Classes",
-          tabBarIcon: ({ focused }) => <SolidNavIcon name="videocam" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon activeName="videocam" inactiveName="videocam-outline" focused={focused} />
+          ),
         }}
       />
       <Tabs.Screen
         name="learn"
         options={{
           title: "Study",
-          tabBarIcon: ({ focused }) => <SolidNavIcon name="book" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon activeName="book" inactiveName="book-outline" focused={focused} />
+          ),
         }}
       />
       <Tabs.Screen
         name="results"
         options={{
           title: "Results",
-          tabBarIcon: ({ focused }) => <SolidNavIcon name="stats-chart" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon activeName="ribbon" inactiveName="ribbon-outline" focused={focused} />
+          ),
         }}
       />
       <Tabs.Screen
         name="more"
         options={{
           title: "Profile",
-          tabBarIcon: ({ focused }) => <SolidNavIcon name="person" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon activeName="person" inactiveName="person-outline" focused={focused} />
+          ),
         }}
       />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  pillWrap: {
+    width: 48,
+    height: 30,
+    borderRadius: 15,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  pillWrapActive: {
+    backgroundColor: theme.primarySoft,
+  },
+});

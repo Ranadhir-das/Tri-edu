@@ -109,19 +109,19 @@ export default function LoginPage() {
           </div>
           <div className="flex items-center gap-2">
             <a
-              href="/downloads/tri-edu-student-v1.0.4.apk"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-2.5 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#1D4ED8] hover:bg-[#EFF6FF]"
+              href="/downloads/tri-edu-student-v1.1.0.apk"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-2.5 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#1B439B] hover:bg-[#EEF3FF]"
             >
-              <Download className="h-3.5 w-3.5 text-[#1D4ED8]" />
-              <span className="hidden sm:inline">Student APK (v1.0.4)</span>
+              <Download className="h-3.5 w-3.5 text-[#1B439B]" />
+              <span className="hidden sm:inline">Student APK (v1.1.0)</span>
               <span className="sm:hidden">Student APK</span>
             </a>
             <a
-              href="/downloads/tri-edu-parent-v1.0.5.apk"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1D4ED8]/30 bg-[#EFF6FF] px-2.5 py-1.5 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-[#DBEAFE]"
+              href="/downloads/tri-edu-parent-v1.1.0.apk"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#0F6B61]/30 bg-[#EAF7F4] px-2.5 py-1.5 text-xs font-semibold text-[#0F6B61] transition-colors hover:bg-[#D5F0E8]"
             >
-              <Download className="h-3.5 w-3.5 text-[#1D4ED8]" />
-              <span className="hidden sm:inline">Parent APK (v1.0.5)</span>
+              <Download className="h-3.5 w-3.5 text-[#0F6B61]" />
+              <span className="hidden sm:inline">Parent APK (v1.1.0)</span>
               <span className="sm:hidden">Parent APK</span>
             </a>
           </div>

@@ -3,19 +3,41 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useMobileAuth } from "../../src/auth/AuthContext";
+import { useAppUpdate } from "../../src/updates/AppUpdateContext";
 import { MobileInboxPayload } from "../../src/api/client";
+import { resolveMobileMode } from "../../src/security/deepLinkGuard";
 import {
+  MobileActionButton,
+  MobileDetailSheet,
   MobileScreenShell,
   MobileSectionHeader,
   MobileStatusPill,
   theme,
 } from "../../src/components/RoleScreenScaffold";
 import { OfflineStorageSummary, sharedResourceOfflineStore } from "../../src/offline/resourceOfflineStore";
+import {
+  cleanDisplayName,
+  formatFriendlyStatus,
+  formatFullDate,
+  formatShortDate,
+  getInitials,
+} from "../../src/utils/formatters";
+
+type NoticeItem = MobileInboxPayload["notifications"][number];
 
 export default function StudentMoreScreen() {
   const router = useRouter();
   const { me, client, signOut } = useMobileAuth();
+  const {
+    installedVersion,
+    updateAvailable,
+    checking,
+    lastCheckMessage,
+    checkForUpdate,
+    openUpdateModal,
+  } = useAppUpdate();
   const [inbox, setInbox] = useState<MobileInboxPayload | null>(null);
+  const [activeNotice, setActiveNotice] = useState<NoticeItem | null>(null);
   const [storage, setStorage] = useState<OfflineStorageSummary>({ fileCount: 0, totalBytes: 0, expiredCount: 0 });
   const [noticeMsg, setNoticeMsg] = useState("");
   const [refreshing, setRefreshing] = useState(false);
@@ -45,10 +67,16 @@ export default function StudentMoreScreen() {
     void load();
   }, [load]);
 
-  const handleMarkRead = async (id: string) => {
-    if (!client) return;
-    await client.markInboxRead(id).catch(() => undefined);
-    await load();
+  const handleOpenNotice = async (item: NoticeItem) => {
+    setActiveNotice(item);
+    if (!item.is_read && client) {
+      await client.markInboxRead(item.id).catch(() => undefined);
+      setInbox((prev) => {
+        if (!prev) return prev;
+        const next = prev.notifications.map((n) => (n.id === item.id ? { ...n, is_read: true } : n));
+        return { unread_count: next.filter((n) => !n.is_read).length, notifications: next };
+      });
+    }
   };
 
   const handleClearOffline = async () => {
@@ -58,68 +86,62 @@ export default function StudentMoreScreen() {
     await load();
   };
 
-  const initials = (me?.user.full_name || "ST")
-    .replace(/^\[DEMO\]\s*/i, "")
-    .split(" ")
-    .filter(Boolean)
-    .map((p) => p[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+  const mobileRoles = (me?.memberships || []).filter(
+    (m) => resolveMobileMode(m.role_category) !== null,
+  );
 
   return (
     <MobileScreenShell
       title="Profile"
-      subtitle="Account, notices & settings"
+      subtitle={me?.active_membership?.institute_name || "Tri - Edu"}
       roleLabel="Student"
       instituteName={me?.active_membership?.institute_name || "Tri - Edu"}
       onRefresh={load}
       refreshing={refreshing}
     >
-      {/* Compact Account Identity Row */}
       <View style={styles.profileCard}>
         <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{initials || "ST"}</Text>
+          <Text style={styles.avatarText}>{getInitials(me?.user.full_name, "S")}</Text>
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={styles.profileName} numberOfLines={1}>
-            {me?.user.full_name || "Student"}
+            {cleanDisplayName(me?.user.full_name, "Student")}
           </Text>
           <Text style={styles.profileEmail} numberOfLines={1}>
             {me?.user.email}
           </Text>
         </View>
-        <MobileStatusPill label={me?.active_membership?.role_name || "Student"} tone="primary" />
       </View>
 
       {noticeMsg ? (
         <View style={styles.okBanner}>
-          <Ionicons name="checkmark-circle" size={15} color={theme.success} />
+          <Ionicons name="checkmark-circle" size={16} color={theme.success} />
           <Text style={styles.okText}>{noticeMsg}</Text>
         </View>
       ) : null}
 
-      {/* Notices */}
       <MobileSectionHeader title="Notices" count={inbox?.unread_count ?? 0} />
-
-      <View style={styles.listGroup}>
+      <View style={styles.cardList}>
         {inbox && inbox.notifications.length > 0 ? (
-          inbox.notifications.slice(0, 8).map((n, idx) => (
+          inbox.notifications.slice(0, 6).map((n, idx) => (
             <TouchableOpacity
               key={n.id}
-              activeOpacity={0.7}
-              onPress={() => {
-                if (!n.is_read) void handleMarkRead(n.id);
-              }}
+              activeOpacity={0.72}
+              onPress={() => handleOpenNotice(n)}
               style={[styles.noticeRow, idx > 0 ? styles.rowDivider : null]}
             >
-              <View style={[styles.unreadDot, { opacity: n.is_read ? 0 : 1 }]} />
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text style={[styles.noticeTitle, !n.is_read ? { fontWeight: "700" } : null]}>
-                  {n.title}
-                </Text>
-                <Text style={styles.meta}>{n.body}</Text>
+              <View style={styles.noticeTop}>
+                <View style={styles.titleRow}>
+                  {!n.is_read ? <View style={styles.unreadDot} /> : null}
+                  <Text style={styles.rowTitle} numberOfLines={1}>
+                    {n.title}
+                  </Text>
+                </View>
+                <Text style={styles.dateText}>{formatShortDate(n.created_at)}</Text>
               </View>
+              <Text style={styles.meta} numberOfLines={2}>
+                {n.body}
+              </Text>
             </TouchableOpacity>
           ))
         ) : (
@@ -129,58 +151,96 @@ export default function StudentMoreScreen() {
         )}
       </View>
 
-      {/* Settings & Account Actions (Native Grouped Rows) */}
-      <MobileSectionHeader title="Account & Storage" />
-
-      <View style={styles.listGroup}>
-        <View style={styles.settingRow}>
-          <View style={styles.settingIcon}>
-            <Ionicons name="cloud-done" size={17} color={theme.primary} />
+      <MobileSectionHeader title="App & Storage" />
+      <View style={styles.cardList}>
+        <TouchableOpacity
+          activeOpacity={0.72}
+          disabled={checking}
+          onPress={() => {
+            if (updateAvailable) openUpdateModal();
+            else void checkForUpdate(true);
+          }}
+          style={styles.settingRow}
+        >
+          <View style={[styles.settingIcon, { backgroundColor: theme.primarySoft }]}>
+            <Ionicons name="cloud-download-outline" size={18} color={theme.primary} />
           </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.settingTitle}>Offline Downloads</Text>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={styles.rowTitle}>
+              {updateAvailable ? "Install App Update" : "Check for Updates"}
+            </Text>
             <Text style={styles.meta}>
-              {storage.fileCount} file(s) · {(storage.totalBytes / 1024).toFixed(1)} KB
+              {checking
+                ? "Checking for newer version..."
+                : lastCheckMessage || `Installed version v${installedVersion}`}
+            </Text>
+          </View>
+          {updateAvailable ? (
+            <MobileStatusPill label="Update" tone="primary" />
+          ) : (
+            <Ionicons name="chevron-forward" size={17} color={theme.inkMuted} />
+          )}
+        </TouchableOpacity>
+
+        <View style={[styles.settingRow, styles.rowDivider]}>
+          <View style={[styles.settingIcon, { backgroundColor: theme.surfaceMuted }]}>
+            <Ionicons name="folder-outline" size={18} color={theme.inkSecondary} />
+          </View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={styles.rowTitle}>Offline notes</Text>
+            <Text style={styles.meta}>
+              {storage.fileCount} saved · {(storage.totalBytes / 1024).toFixed(1)} KB
             </Text>
           </View>
           {storage.fileCount > 0 ? (
-            <TouchableOpacity onPress={handleClearOffline} hitSlop={8}>
+            <TouchableOpacity onPress={handleClearOffline} hitSlop={10}>
               <Text style={styles.clearLink}>Clear</Text>
             </TouchableOpacity>
           ) : null}
         </View>
 
-        <TouchableOpacity
-          activeOpacity={0.7}
-          onPress={() => router.push("/(auth)/select-membership")}
-          style={[styles.settingRow, styles.rowDivider]}
-        >
-          <View style={styles.settingIcon}>
-            <Ionicons name="swap-horizontal" size={17} color={theme.primary} />
-          </View>
-          <Text style={[styles.settingTitle, { flex: 1 }]}>Switch Workspace</Text>
-          <Ionicons name="chevron-forward" size={16} color={theme.inkMuted} />
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          activeOpacity={0.7}
-          onPress={async () => {
-            await signOut();
-            router.replace("/(auth)/login");
-          }}
-          style={[styles.settingRow, styles.rowDivider]}
-        >
-          <View style={[styles.settingIcon, { backgroundColor: theme.liveSoft }]}>
-            <Ionicons name="log-out" size={17} color={theme.live} />
-          </View>
-          <Text style={[styles.settingTitle, { flex: 1, color: theme.live }]}>Sign Out</Text>
-          <Ionicons name="chevron-forward" size={16} color={theme.inkMuted} />
-        </TouchableOpacity>
+        {mobileRoles.length > 1 ? (
+          <TouchableOpacity
+            activeOpacity={0.72}
+            onPress={() => router.push("/(auth)/select-membership")}
+            style={[styles.settingRow, styles.rowDivider]}
+          >
+            <View style={[styles.settingIcon, { backgroundColor: theme.surfaceMuted }]}>
+              <Ionicons name="swap-horizontal" size={18} color={theme.inkSecondary} />
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={styles.rowTitle}>Switch workspace</Text>
+              <Text style={styles.meta}>Change institute or role</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={17} color={theme.inkMuted} />
+          </TouchableOpacity>
+        ) : null}
       </View>
 
-      <Text style={{ textAlign: "center", fontSize: 11, color: theme.inkMuted, marginTop: 4 }}>
-        Tri - Edu Student App · v1.0.4
-      </Text>
+      <MobileActionButton
+        label="Sign Out"
+        danger
+        icon="log-out-outline"
+        onPress={async () => {
+          await signOut();
+          router.replace("/(auth)/login");
+        }}
+      />
+
+      <Text style={styles.versionText}>Tri - Edu · v{installedVersion}</Text>
+
+      <MobileDetailSheet
+        visible={Boolean(activeNotice)}
+        title={activeNotice?.title || "Notice"}
+        subtitle={
+          activeNotice
+            ? `${formatFriendlyStatus(activeNotice.category)} · ${formatFullDate(activeNotice.created_at)}`
+            : undefined
+        }
+        onClose={() => setActiveNotice(null)}
+      >
+        <Text style={styles.sheetBody}>{activeNotice?.body}</Text>
+      </MobileDetailSheet>
     </MobileScreenShell>
   );
 }
@@ -189,77 +249,58 @@ const styles = StyleSheet.create({
   profileCard: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: 14,
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
-    padding: 14,
+    borderRadius: 16,
+    padding: 16,
   },
   avatar: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: theme.primary,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  avatarText: { color: "#FFFFFF", fontSize: 15, fontWeight: "800" },
-  profileName: { fontSize: 15, fontWeight: "700", color: theme.ink },
-  profileEmail: { fontSize: 12, color: theme.inkSecondary },
-
-  okBanner: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 7,
-    backgroundColor: theme.successSoft,
-    borderWidth: 1,
-    borderColor: theme.successBorder,
-    borderRadius: 10,
-    padding: 10,
-  },
-  okText: { flex: 1, color: theme.success, fontSize: 12, fontWeight: "500" },
-
-  listGroup: {
-    backgroundColor: theme.surface,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 12,
-    overflow: "hidden",
-  },
-  rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
-  noticeRow: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    padding: 13,
-    gap: 10,
-  },
-  unreadDot: {
-    width: 7,
-    height: 7,
-    borderRadius: 4,
-    backgroundColor: theme.primary,
-    marginTop: 5,
-  },
-  noticeTitle: { fontSize: 13.5, fontWeight: "500", color: theme.ink },
-  emptyNotice: { padding: 14 },
-  meta: { fontSize: 12, color: theme.inkSecondary, lineHeight: 17 },
-
-  settingRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    gap: 11,
-  },
-  settingIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 9,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: theme.primarySoft,
     alignItems: "center",
     justifyContent: "center",
   },
-  settingTitle: { fontSize: 14, fontWeight: "600", color: theme.ink },
-  clearLink: { fontSize: 12.5, fontWeight: "600", color: theme.live },
+  avatarText: { fontSize: 17, fontWeight: "800", color: theme.primary },
+  profileName: { fontSize: 17, fontWeight: "700", color: theme.ink },
+  profileEmail: { fontSize: 13, color: theme.inkSecondary },
+  okBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    backgroundColor: theme.successSoft,
+    borderRadius: 12,
+    padding: 12,
+  },
+  okText: { fontSize: 13, color: theme.success, fontWeight: "600" },
+  cardList: {
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 16,
+    overflow: "hidden",
+  },
+  rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
+  noticeRow: { padding: 15, gap: 5 },
+  noticeTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  titleRow: { flexDirection: "row", alignItems: "center", gap: 7, flex: 1 },
+  unreadDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: theme.primary },
+  dateText: { fontSize: 12, color: theme.inkMuted },
+  emptyNotice: { padding: 16 },
+  settingRow: { flexDirection: "row", alignItems: "center", padding: 15, gap: 12 },
+  settingIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  rowTitle: { fontSize: 15, fontWeight: "700", color: theme.ink, flexShrink: 1 },
+  meta: { fontSize: 13, color: theme.inkSecondary, lineHeight: 18 },
+  clearLink: { fontSize: 13.5, fontWeight: "700", color: theme.live },
+  versionText: { textAlign: "center", fontSize: 12, color: theme.inkMuted, marginTop: 4 },
+  sheetBody: { fontSize: 15, color: theme.inkSecondary, lineHeight: 23 },
 });

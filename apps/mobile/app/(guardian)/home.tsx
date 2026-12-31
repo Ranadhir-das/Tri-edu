@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useMobileAuth } from "../../src/auth/AuthContext";
 import { useGuardianWards } from "../../src/auth/GuardianWardContext";
+import { useAppUpdate } from "../../src/updates/AppUpdateContext";
 import {
   MobileAcademicProgress,
   MobileAttendanceHistory,
@@ -13,19 +14,24 @@ import {
   MobileWardHomeworkRow,
 } from "../../src/api/client";
 import {
+  MobileDetailSheet,
   MobileEmptyCard,
   MobileScreenShell,
   MobileSectionHeader,
   MobileStatusPill,
   theme,
 } from "../../src/components/RoleScreenScaffold";
-
-function formatMoney(amountStr: string | undefined, currency = "INR"): string {
-  const n = Number(amountStr || 0);
-  if (!Number.isFinite(n)) return `${currency} ${amountStr || "0"}`;
-  const prefix = currency === "INR" ? "₹" : `${currency} `;
-  return `${prefix}${Math.round(n).toLocaleString("en-IN")}`;
-}
+import {
+  cleanDisplayName,
+  formatFriendlyStatus,
+  formatFullDate,
+  formatMoney,
+  formatShortDate,
+  formatShortTime,
+  getFirstName,
+  getInitials,
+  getTimeGreeting,
+} from "../../src/utils/formatters";
 
 export default function GuardianHomeScreen() {
   const router = useRouter();
@@ -38,6 +44,7 @@ export default function GuardianHomeScreen() {
     setUnreadNoticeCount,
     refreshWardsAndInboxCount,
   } = useGuardianWards();
+  const { updateAvailable, latestRelease, openUpdateModal } = useAppUpdate();
 
   const [sessions, setSessions] = useState<MobileSessionRow[]>([]);
   const [att, setAtt] = useState<MobileAttendanceHistory | null>(null);
@@ -45,6 +52,7 @@ export default function GuardianHomeScreen() {
   const [homework, setHomework] = useState<MobileWardHomeworkRow[]>([]);
   const [fees, setFees] = useState<MobileFeeLedgerPayload | null>(null);
   const [inbox, setInbox] = useState<MobileInboxPayload | null>(null);
+  const [openNotice, setOpenNotice] = useState<MobileInboxPayload["notifications"][number] | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
   const loadWardData = useCallback(
@@ -83,9 +91,7 @@ export default function GuardianHomeScreen() {
     setRefreshing(true);
     try {
       await refreshWardsAndInboxCount();
-      if (selectedWardId) {
-        await loadWardData(selectedWardId);
-      }
+      if (selectedWardId) await loadWardData(selectedWardId);
     } finally {
       setRefreshing(false);
     }
@@ -95,18 +101,36 @@ export default function GuardianHomeScreen() {
     void loadWardData(selectedWardId);
   }, [selectedWardId, loadWardData]);
 
+  const handleOpenNotice = async (item: MobileInboxPayload["notifications"][number]) => {
+    setOpenNotice(item);
+    if (!item.is_read && client) {
+      await client.markInboxRead(item.id).catch(() => undefined);
+      setInbox((prev) => {
+        if (!prev) return prev;
+        const next = prev.notifications.map((n) => (n.id === item.id ? { ...n, is_read: true } : n));
+        const unread = next.filter((n) => !n.is_read).length;
+        setUnreadNoticeCount(unread);
+        return { unread_count: unread, notifications: next };
+      });
+    }
+  };
+
   const pendingHomework = homework.filter((h) => {
     const st = (h.completion_status || h.submission_status || "").toUpperCase();
     return st === "NOT_SUBMITTED" || st === "OVERDUE" || h.is_late;
   });
 
+  const childName = cleanDisplayName(
+    progress?.student_profile?.full_name || selectedWard?.student_name,
+    "Student",
+  );
   const primaryBatch = progress?.student_profile?.batches?.[0];
-  const admissionNo = progress?.student_profile?.admission_number || att?.records?.[0]?.admission_number;
-  const branchName = progress?.student_profile?.branch_name;
+  const dueAmount = Number(fees?.summary?.outstanding_balance || 0);
+  const unreadCount = inbox?.unread_count ?? 0;
 
   return (
     <MobileScreenShell
-      title={me?.user.full_name || "Parent Home"}
+      title={`${getTimeGreeting()}, ${getFirstName(me?.user.full_name, "Parent")}`}
       subtitle={me?.active_membership?.institute_name || "Tri - Edu Parent"}
       roleLabel="Parent"
       instituteName={me?.active_membership?.institute_name || "Tri - Edu"}
@@ -114,20 +138,30 @@ export default function GuardianHomeScreen() {
       refreshing={refreshing}
       headerRight={
         <TouchableOpacity
-          accessibilityLabel="Account and profile"
+          accessibilityLabel="Open profile"
           onPress={() => router.push("/(guardian)/more")}
-          style={styles.profileBtn}
+          style={styles.avatarBtn}
         >
-          <Ionicons name="person-circle" size={24} color={theme.inkSecondary} />
+          <Text style={styles.avatarBtnText}>{getInitials(me?.user.full_name, "P")}</Text>
         </TouchableOpacity>
       }
     >
+      {updateAvailable && latestRelease ? (
+        <TouchableOpacity activeOpacity={0.82} onPress={openUpdateModal} style={styles.updateBar}>
+          <Ionicons name="cloud-download" size={18} color={theme.primary} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.updateTitle}>Update v{latestRelease.latest_version} available</Text>
+            <Text style={styles.updateSub}>Tap to install directly inside the app</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={16} color={theme.primary} />
+        </TouchableOpacity>
+      ) : null}
+
       {wards.length === 0 ? (
         <MobileEmptyCard
-          icon="people"
-          gateLabel="Parent Portal"
-          heading="No linked students yet"
-          body="Institute staff must verify your guardian relationship before student attendance, marks, and fees appear."
+          icon="people-outline"
+          heading="No linked student yet"
+          body="Once your institute verifies your parent link, attendance, exam marks, and fees will appear here."
         />
       ) : (
         <>
@@ -142,7 +176,7 @@ export default function GuardianHomeScreen() {
                     style={[styles.chip, active ? styles.chipActive : null]}
                   >
                     <Text style={[styles.chipText, active ? styles.chipTextActive : null]}>
-                      {w.student_name}
+                      {cleanDisplayName(w.student_name)}
                     </Text>
                   </TouchableOpacity>
                 );
@@ -150,327 +184,338 @@ export default function GuardianHomeScreen() {
             </ScrollView>
           ) : null}
 
-          {/* Verified Student Identity Card */}
+          {/* Calm Student Banner */}
           {selectedWard ? (
             <View style={styles.studentCard}>
-              <View style={styles.studentTop}>
-                <View style={styles.avatar}>
-                  <Ionicons name="school" size={18} color={theme.primary} />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.studentName} numberOfLines={1}>
-                    {progress?.student_profile?.full_name || selectedWard.student_name}
-                  </Text>
-                  <Text style={styles.studentMeta} numberOfLines={1}>
-                    {[
-                      admissionNo,
-                      primaryBatch ? primaryBatch.name : null,
-                      branchName ? `${branchName} Branch` : null,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ") || `${selectedWard.relationship_type} · Verified Ward`}
-                  </Text>
-                </View>
-                <MobileStatusPill label="Verified" tone="success" />
+              <View style={styles.studentAvatar}>
+                <Text style={styles.studentAvatarText}>{getInitials(childName, "S")}</Text>
               </View>
-              {primaryBatch?.course_name ? (
-                <View style={styles.courseRow}>
-                  <Ionicons name="book" size={13} color={theme.inkMuted} />
-                  <Text style={styles.courseText}>
-                    {primaryBatch.course_name} · Relationship: {selectedWard.relationship_type}
-                  </Text>
-                </View>
-              ) : null}
+              <View style={{ flex: 1, gap: 3 }}>
+                <Text style={styles.studentName} numberOfLines={1}>
+                  {childName}
+                </Text>
+                <Text style={styles.studentMeta} numberOfLines={1}>
+                  {[
+                    primaryBatch?.name,
+                    progress?.student_profile?.admission_number,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") || `${formatFriendlyStatus(selectedWard.relationship_type)} · Verified`}
+                </Text>
+              </View>
             </View>
           ) : null}
 
-          {/* 4-Tile Operational Overview (Real Live Backend Values) */}
-          <View style={styles.kpiGrid}>
-            <TouchableOpacity
-              activeOpacity={0.75}
-              style={styles.kpiTile}
-              onPress={() => router.push("/(guardian)/attendance")}
-            >
-              <View style={styles.kpiHead}>
-                <Ionicons name="calendar" size={15} color={theme.primary} />
-                <Text style={styles.kpiLabel}>Attendance</Text>
-              </View>
-              <Text style={[styles.kpiVal, { color: theme.primary }]}>
-                {att?.summary.attendance_percentage !== null && att?.summary.attendance_percentage !== undefined
-                  ? `${att.summary.attendance_percentage}%`
-                  : "—"}
-              </Text>
-              <Text style={styles.kpiSub}>
-                {att ? `${att.summary.present} present · ${att.summary.absent} absent` : "No classes yet"}
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              activeOpacity={0.75}
-              style={styles.kpiTile}
-              onPress={() => router.push("/(guardian)/progress")}
-            >
-              <View style={styles.kpiHead}>
-                <Ionicons name="school" size={15} color={theme.success} />
-                <Text style={styles.kpiLabel}>Exam Avg</Text>
-              </View>
-              <Text style={[styles.kpiVal, { color: theme.success }]}>
-                {progress?.average_percentage ? `${progress.average_percentage}%` : "—"}
-              </Text>
-              <Text style={styles.kpiSub}>
-                {progress ? `${progress.assessment_count} graded · ${progress.homework_summary.submitted}/${progress.homework_summary.total} HW` : "No results yet"}
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              activeOpacity={0.75}
-              style={styles.kpiTile}
-              onPress={() => router.push("/(guardian)/fees")}
-            >
-              <View style={styles.kpiHead}>
-                <Ionicons name="wallet" size={15} color={theme.warning} />
-                <Text style={styles.kpiLabel}>Fee Balance</Text>
-              </View>
-              <Text
-                style={[
-                  styles.kpiVal,
-                  {
-                    color:
-                      Number(fees?.summary?.outstanding_balance || 0) > 0 ? theme.warning : theme.success,
-                  },
-                ]}
+          {/* Balanced 2x2 Interactive Summary Grid */}
+          <View style={styles.kpiRows}>
+            <View style={styles.kpiRow}>
+              <TouchableOpacity
+                activeOpacity={0.75}
+                style={styles.kpiCard}
+                onPress={() => router.push("/(guardian)/attendance")}
               >
-                {fees?.summary
-                  ? Number(fees.summary.outstanding_balance) > 0
-                    ? formatMoney(fees.summary.outstanding_balance, fees.summary.currency)
-                    : "Paid"
-                  : "—"}
-              </Text>
-              <Text style={styles.kpiSub}>
-                {fees?.summary
-                  ? `Paid ${formatMoney(fees.summary.total_paid, fees.summary.currency)}`
-                  : "No fee plan"}
-              </Text>
-            </TouchableOpacity>
+                <View style={[styles.kpiIcon, { backgroundColor: theme.primarySoft }]}>
+                  <Ionicons name="calendar" size={18} color={theme.primary} />
+                </View>
+                <Text style={styles.kpiValue}>
+                  {att?.summary.attendance_percentage !== null && att?.summary.attendance_percentage !== undefined
+                    ? `${att.summary.attendance_percentage}%`
+                    : "—"}
+                </Text>
+                <Text style={styles.kpiLabel}>Attendance</Text>
+                <Text style={styles.kpiHint}>
+                  {att ? `${att.summary.present} present` : "No classes yet"}
+                </Text>
+              </TouchableOpacity>
 
-            <TouchableOpacity
-              activeOpacity={0.75}
-              style={styles.kpiTile}
-              onPress={() => router.push("/(guardian)/notices")}
-            >
-              <View style={styles.kpiHead}>
-                <Ionicons name="notifications" size={15} color={(inbox?.unread_count ?? 0) > 0 ? theme.live : theme.inkSecondary} />
+              <TouchableOpacity
+                activeOpacity={0.75}
+                style={styles.kpiCard}
+                onPress={() => router.push("/(guardian)/progress")}
+              >
+                <View style={[styles.kpiIcon, { backgroundColor: theme.successSoft }]}>
+                  <Ionicons name="ribbon" size={18} color={theme.success} />
+                </View>
+                <Text style={styles.kpiValue}>
+                  {progress?.average_percentage ? `${progress.average_percentage}%` : "—"}
+                </Text>
+                <Text style={styles.kpiLabel}>Exam average</Text>
+                <Text style={styles.kpiHint}>
+                  {progress ? `${progress.assessment_count} graded` : "No results yet"}
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.kpiRow}>
+              <TouchableOpacity
+                activeOpacity={0.75}
+                style={styles.kpiCard}
+                onPress={() => router.push("/(guardian)/fees")}
+              >
+                <View style={[styles.kpiIcon, { backgroundColor: theme.warningSoft }]}>
+                  <Ionicons name="wallet" size={18} color={theme.warning} />
+                </View>
+                <Text style={styles.kpiValue}>
+                  {fees?.summary
+                    ? dueAmount > 0
+                      ? formatMoney(dueAmount, fees.summary.currency)
+                      : "Paid"
+                    : "—"}
+                </Text>
+                <Text style={styles.kpiLabel}>Fees due</Text>
+                <Text style={styles.kpiHint}>
+                  {fees?.summary
+                    ? `${formatMoney(fees.summary.total_paid, fees.summary.currency)} paid`
+                    : "No fee plan"}
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                activeOpacity={0.75}
+                style={styles.kpiCard}
+                onPress={() => router.push("/(guardian)/notices")}
+              >
+                <View
+                  style={[
+                    styles.kpiIcon,
+                    { backgroundColor: unreadCount > 0 ? theme.liveSoft : theme.surfaceMuted },
+                  ]}
+                >
+                  <Ionicons
+                    name="notifications"
+                    size={18}
+                    color={unreadCount > 0 ? theme.live : theme.inkSecondary}
+                  />
+                </View>
+                <Text style={styles.kpiValue}>
+                  {unreadCount > 0 ? `${unreadCount} new` : `${inbox?.notifications.length ?? 0}`}
+                </Text>
                 <Text style={styles.kpiLabel}>Notices</Text>
-              </View>
-              <Text style={[styles.kpiVal, (inbox?.unread_count ?? 0) > 0 ? { color: theme.live } : null]}>
-                {inbox ? (inbox.unread_count > 0 ? `${inbox.unread_count} New` : `${inbox.notifications.length}`) : "—"}
-              </Text>
-              <Text style={styles.kpiSub}>
-                {inbox && inbox.unread_count > 0 ? "Unread alerts" : "All caught up"}
-              </Text>
-            </TouchableOpacity>
+                <Text style={styles.kpiHint}>{unreadCount > 0 ? "Tap to read" : "All caught up"}</Text>
+              </TouchableOpacity>
+            </View>
           </View>
 
-          {/* Latest Institute Notices Preview */}
-          <MobileSectionHeader
-            title="Latest Notices"
-            count={inbox?.notifications.length ?? 0}
-            actionLabel="All notices"
-            onAction={() => router.push("/(guardian)/notices")}
-          />
-          {!inbox || inbox.notifications.length === 0 ? (
-            <MobileEmptyCard
-              icon="notifications"
-              gateLabel="Notices"
-              heading="No notices yet"
-              body="Announcements, exam alerts, absence updates, and fee notices appear here."
-            />
-          ) : (
-            <View style={styles.listGroup}>
-              {inbox.notifications.slice(0, 2).map((n, idx) => (
-                <TouchableOpacity
-                  key={n.id}
-                  activeOpacity={0.75}
-                  onPress={() => router.push("/(guardian)/notices")}
-                  style={[styles.row, idx > 0 ? styles.rowDivider : null]}
-                >
-                  <View style={styles.rowBetween}>
-                    <View style={styles.titleWithDot}>
-                      {!n.is_read ? <View style={styles.unreadDot} /> : null}
-                      <Text style={styles.title} numberOfLines={1}>
-                        {n.title}
-                      </Text>
-                    </View>
-                    <MobileStatusPill label={n.category} tone={n.is_read ? "neutral" : "primary"} />
-                  </View>
-                  <Text style={styles.meta} numberOfLines={2}>
-                    {n.body}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          )}
-
-          {/* Pending Homework Highlights */}
-          {pendingHomework.length > 0 ? (
+          {/* Latest Notices — Tappable to Read Immediately */}
+          {inbox && inbox.notifications.length > 0 ? (
             <>
               <MobileSectionHeader
-                title="Pending Homework"
-                count={pendingHomework.length}
-                actionLabel="View all"
-                onAction={() => router.push("/(guardian)/progress")}
+                title="Recent notices"
+                actionLabel="See all"
+                onAction={() => router.push("/(guardian)/notices")}
               />
-              <View style={styles.listGroup}>
-                {pendingHomework.slice(0, 2).map((h, idx) => (
-                  <View
-                    key={h.assignment_id || `${h.title || h.assignment_title}-${idx}`}
-                    style={[styles.row, idx > 0 ? styles.rowDivider : null]}
+              <View style={styles.cardList}>
+                {inbox.notifications.slice(0, 2).map((n, idx) => (
+                  <TouchableOpacity
+                    key={n.id}
+                    activeOpacity={0.72}
+                    onPress={() => handleOpenNotice(n)}
+                    style={[styles.listRow, idx > 0 ? styles.rowDivider : null]}
                   >
-                    <View style={styles.rowBetween}>
-                      <Text style={styles.subj}>{h.subject_name}</Text>
-                      <MobileStatusPill
-                        label={h.is_late ? "LATE" : "PENDING"}
-                        tone={h.is_late ? "live" : "warning"}
-                      />
+                    <View style={styles.rowTop}>
+                      <View style={styles.titleRow}>
+                        {!n.is_read ? <View style={styles.unreadDot} /> : null}
+                        <Text style={styles.rowTitle} numberOfLines={1}>
+                          {n.title}
+                        </Text>
+                      </View>
+                      <Text style={styles.rowDate}>{formatShortDate(n.created_at)}</Text>
                     </View>
-                    <Text style={styles.title}>{h.title || h.assignment_title}</Text>
-                    <Text style={styles.meta}>
-                      Due {new Date(h.due_at).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" })}
+                    <Text style={styles.rowBody} numberOfLines={2}>
+                      {n.body}
                     </Text>
-                  </View>
+                  </TouchableOpacity>
                 ))}
               </View>
             </>
           ) : null}
 
-          {/* Class Timetable */}
-          <MobileSectionHeader title="Class Schedule" count={sessions.length} />
+          {/* Pending Homework (only if action needed) */}
+          {pendingHomework.length > 0 ? (
+            <>
+              <MobileSectionHeader
+                title="Homework due"
+                count={pendingHomework.length}
+                actionLabel="View all"
+                onAction={() => router.push("/(guardian)/progress")}
+              />
+              <View style={styles.cardList}>
+                {pendingHomework.slice(0, 2).map((h, idx) => (
+                  <TouchableOpacity
+                    key={h.assignment_id || idx}
+                    activeOpacity={0.72}
+                    onPress={() => router.push("/(guardian)/progress")}
+                    style={[styles.listRow, idx > 0 ? styles.rowDivider : null]}
+                  >
+                    <View style={styles.rowTop}>
+                      <Text style={styles.rowTitle} numberOfLines={1}>
+                        {h.title || h.assignment_title}
+                      </Text>
+                      <MobileStatusPill
+                        label={h.is_late ? "Late" : `Due ${formatShortDate(h.due_at)}`}
+                        tone={h.is_late ? "live" : "warning"}
+                      />
+                    </View>
+                    <Text style={styles.rowBody}>{h.subject_name}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </>
+          ) : null}
+
+          {/* Upcoming Classes */}
+          <MobileSectionHeader title="Class schedule" count={sessions.length} />
           {sessions.length === 0 ? (
             <MobileEmptyCard
-              icon="calendar"
-              gateLabel="Timetable"
+              icon="calendar-outline"
               heading="No upcoming classes"
-              body="Scheduled classes for the selected student appear here."
+              body="Scheduled classes for your child will show here."
             />
           ) : (
-            <View style={styles.listGroup}>
-              {sessions.slice(0, 5).map((s, idx) => (
-                <View key={s.id} style={[styles.row, idx > 0 ? styles.rowDivider : null]}>
-                  <View style={styles.rowBetween}>
-                    <Text style={styles.title}>{s.subject_name}</Text>
-                    <MobileStatusPill
-                      label={s.status}
-                      tone={s.status === "STARTED" ? "live" : s.status === "COMPLETED" ? "success" : "neutral"}
-                    />
+            <View style={styles.cardList}>
+              {sessions.slice(0, 3).map((s, idx) => (
+                <View key={s.id} style={[styles.scheduleRow, idx > 0 ? styles.rowDivider : null]}>
+                  <View style={styles.timeBox}>
+                    <Text style={styles.timeText}>{formatShortTime(s.scheduled_start_at)}</Text>
+                    <Text style={styles.dateText}>{formatShortDate(s.scheduled_start_at)}</Text>
                   </View>
-                  {s.topic ? (
-                    <Text style={styles.topicText} numberOfLines={1}>
-                      {s.topic}
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={styles.rowTitle} numberOfLines={1}>
+                      {s.subject_name}
                     </Text>
-                  ) : null}
-                  <Text style={styles.meta}>
-                    {s.batch_name} · {s.teacher_name}
-                  </Text>
-                  <Text style={styles.metaMuted}>
-                    {new Date(s.scheduled_start_at).toLocaleString([], {
-                      month: "short",
-                      day: "numeric",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}{" "}
-                    · {s.classroom_name || s.teaching_mode}
-                  </Text>
+                    <Text style={styles.rowBody} numberOfLines={1}>
+                      {cleanDisplayName(s.teacher_name)} · {s.classroom_name || formatFriendlyStatus(s.teaching_mode)}
+                    </Text>
+                  </View>
+                  <MobileStatusPill
+                    label={formatFriendlyStatus(s.status)}
+                    tone={s.status === "STARTED" ? "live" : s.status === "COMPLETED" ? "success" : "neutral"}
+                  />
                 </View>
               ))}
             </View>
           )}
         </>
       )}
+
+      <MobileDetailSheet
+        visible={Boolean(openNotice)}
+        title={openNotice?.title || "Notice"}
+        subtitle={
+          openNotice
+            ? `${formatFriendlyStatus(openNotice.category)} · ${formatFullDate(openNotice.created_at)}`
+            : undefined
+        }
+        onClose={() => setOpenNotice(null)}
+      >
+        <Text style={styles.sheetBody}>{openNotice?.body}</Text>
+      </MobileDetailSheet>
     </MobileScreenShell>
   );
 }
 
 const styles = StyleSheet.create({
-  profileBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+  avatarBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
     alignItems: "center",
     justifyContent: "center",
   },
-  chipRow: { gap: 7 },
+  avatarBtnText: { fontSize: 13.5, fontWeight: "700", color: theme.primary },
+  updateBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    backgroundColor: theme.primarySoft,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  updateTitle: { fontSize: 14, fontWeight: "700", color: theme.primary },
+  updateSub: { fontSize: 12.5, color: theme.inkSecondary, marginTop: 1 },
+  chipRow: { gap: 8 },
   chip: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
+    borderRadius: 999,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
   },
   chipActive: { backgroundColor: theme.primary, borderColor: theme.primary },
-  chipText: { fontSize: 12.5, fontWeight: "600", color: theme.inkSecondary },
+  chipText: { fontSize: 13.5, fontWeight: "600", color: theme.inkSecondary },
   chipTextActive: { color: "#FFFFFF" },
   studentCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 13,
     backgroundColor: theme.surface,
+    borderRadius: 16,
+    padding: 16,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
-    padding: 13,
-    gap: 10,
   },
-  studentTop: { flexDirection: "row", alignItems: "center", gap: 10 },
-  avatar: {
-    width: 38,
-    height: 38,
-    borderRadius: 10,
+  studentAvatar: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
     backgroundColor: theme.primarySoft,
     alignItems: "center",
     justifyContent: "center",
   },
-  studentName: { fontSize: 15, fontWeight: "700", color: theme.ink },
-  studentMeta: { fontSize: 12, color: theme.inkSecondary, marginTop: 1 },
-  courseRow: {
-    flexDirection: "row",
+  studentAvatarText: { fontSize: 15, fontWeight: "800", color: theme.primary },
+  studentName: { fontSize: 16.5, fontWeight: "700", color: theme.ink },
+  studentMeta: { fontSize: 13, color: theme.inkSecondary },
+  kpiRows: { gap: 12 },
+  kpiRow: { flexDirection: "row", gap: 12 },
+  kpiCard: {
+    flex: 1,
+    backgroundColor: theme.surface,
+    borderRadius: 16,
+    padding: 16,
+    gap: 5,
+    borderWidth: 1,
+    borderColor: theme.border,
+  },
+  kpiIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 11,
     alignItems: "center",
-    gap: 6,
-    borderTopWidth: 1,
-    borderTopColor: theme.borderLight,
-    paddingTop: 8,
+    justifyContent: "center",
+    marginBottom: 4,
   },
-  courseText: { fontSize: 11.5, color: theme.inkMuted, flex: 1 },
-  kpiGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 10,
-  },
-  kpiTile: {
-    width: "48.3%",
+  kpiValue: { fontSize: 21, fontWeight: "800", color: theme.ink, letterSpacing: -0.4 },
+  kpiLabel: { fontSize: 13.5, fontWeight: "600", color: theme.ink },
+  kpiHint: { fontSize: 12, color: theme.inkMuted },
+  cardList: {
     backgroundColor: theme.surface,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
-    padding: 12,
-    gap: 4,
-  },
-  kpiHead: { flexDirection: "row", alignItems: "center", gap: 6 },
-  kpiLabel: { fontSize: 11.5, fontWeight: "600", color: theme.inkSecondary },
-  kpiVal: { fontSize: 18, fontWeight: "800", color: theme.ink, marginTop: 2 },
-  kpiSub: { fontSize: 11, color: theme.inkMuted },
-  listGroup: {
-    backgroundColor: theme.surface,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 12,
     overflow: "hidden",
   },
   rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
-  row: { padding: 13, gap: 4 },
-  rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  titleWithDot: { flexDirection: "row", alignItems: "center", gap: 6, flex: 1 },
-  unreadDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: theme.primary },
-  subj: { fontSize: 11.5, fontWeight: "700", color: theme.primary },
-  title: { fontSize: 13.5, fontWeight: "700", color: theme.ink, flexShrink: 1 },
-  topicText: { fontSize: 12.5, fontWeight: "500", color: theme.ink },
-  meta: { fontSize: 12, color: theme.inkSecondary, lineHeight: 17 },
-  metaMuted: { fontSize: 11.5, color: theme.inkMuted },
+  listRow: { padding: 16, gap: 5 },
+  rowTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 },
+  titleRow: { flexDirection: "row", alignItems: "center", gap: 7, flex: 1 },
+  unreadDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: theme.primary },
+  rowTitle: { fontSize: 15, fontWeight: "700", color: theme.ink, flexShrink: 1 },
+  rowDate: { fontSize: 12, color: theme.inkMuted, fontWeight: "500" },
+  rowBody: { fontSize: 13.5, color: theme.inkSecondary, lineHeight: 19 },
+  scheduleRow: { flexDirection: "row", alignItems: "center", padding: 15, gap: 12 },
+  timeBox: {
+    width: 66,
+    paddingVertical: 7,
+    borderRadius: 10,
+    backgroundColor: theme.bg,
+    alignItems: "center",
+  },
+  timeText: { fontSize: 12.5, fontWeight: "700", color: theme.ink },
+  dateText: { fontSize: 11.5, color: theme.inkMuted, marginTop: 1 },
+  sheetBody: { fontSize: 15, color: theme.inkSecondary, lineHeight: 23 },
 });

@@ -19,6 +19,14 @@ import {
   theme,
 } from "../../src/components/RoleScreenScaffold";
 import { LiveClassroomModal } from "../../src/components/LiveClassroomModal";
+import {
+  cleanDisplayName,
+  formatFriendlyStatus,
+  formatFullDate,
+  formatMoney,
+  formatShortDate,
+  formatShortTime,
+} from "../../src/utils/formatters";
 
 type SubView = "LIVE" | "COURSES" | "RECORDS";
 
@@ -87,7 +95,7 @@ export default function StudentClassesScreen() {
     if (client && roomId) {
       try {
         await client.sendLivePresence(roomId, "LEFT");
-        setLiveNotice("Left live classroom. Attendance duration logged.");
+        setLiveNotice("Left live classroom. Attendance logged.");
       } catch {
         // ignore disconnect race
       }
@@ -97,7 +105,7 @@ export default function StudentClassesScreen() {
   const courseCards = useMemo(() => {
     const map = new Map<
       string,
-      { subject: string; batches: Set<string>; teachers: Set<string>; sessionsCount: number; notesCount: number; liveCount: number }
+      { subject: string; batches: Set<string>; sessionsCount: number; notesCount: number; liveCount: number }
     >();
     const ensure = (subject: string) => {
       const key = subject || "General";
@@ -105,7 +113,6 @@ export default function StudentClassesScreen() {
         map.set(key, {
           subject: key,
           batches: new Set(),
-          teachers: new Set(),
           sessionsCount: 0,
           notesCount: 0,
           liveCount: 0,
@@ -116,7 +123,6 @@ export default function StudentClassesScreen() {
     for (const s of sessions) {
       const entry = ensure(s.subject_name);
       entry.batches.add(s.batch_name);
-      entry.teachers.add(s.teacher_name);
       entry.sessionsCount += 1;
     }
     for (const r of resources) {
@@ -125,7 +131,6 @@ export default function StudentClassesScreen() {
     for (const l of liveRooms) {
       const entry = ensure(l.subject_name);
       entry.batches.add(l.batch_name);
-      entry.teachers.add(l.host_teacher_name);
       entry.liveCount += 1;
     }
     return Array.from(map.values());
@@ -134,19 +139,18 @@ export default function StudentClassesScreen() {
   return (
     <MobileScreenShell
       title="Classes"
-      subtitle="Live sessions, courses, attendance & fees"
+      subtitle="Live sessions, courses & attendance"
       roleLabel="Student"
       instituteName={me?.active_membership?.institute_name || "Tri - Edu"}
       onRefresh={loadAll}
       refreshing={refreshing}
     >
-      {/* Clean Tab Strip */}
-      <View style={styles.tabStrip}>
+      <View style={styles.segmentWrap}>
         {(
           [
-            { key: "LIVE", label: `Live (${liveRooms.length})` },
-            { key: "COURSES", label: `Courses (${courseCards.length})` },
-            { key: "RECORDS", label: "Attendance & Fees" },
+            { key: "LIVE", label: "Live" },
+            { key: "COURSES", label: "Courses" },
+            { key: "RECORDS", label: "Records" },
           ] as const
         ).map((item) => {
           const active = tab === item.key;
@@ -154,9 +158,9 @@ export default function StudentClassesScreen() {
             <TouchableOpacity
               key={item.key}
               onPress={() => setTab(item.key)}
-              style={[styles.tabBtn, active ? styles.tabBtnActive : null]}
+              style={[styles.segmentBtn, active ? styles.segmentBtnActive : null]}
             >
-              <Text style={[styles.tabLabel, active ? styles.tabLabelActive : null]}>
+              <Text style={[styles.segmentText, active ? styles.segmentTextActive : null]}>
                 {item.label}
               </Text>
             </TouchableOpacity>
@@ -166,69 +170,54 @@ export default function StudentClassesScreen() {
 
       {liveNotice ? (
         <View style={styles.okBanner}>
-          <Ionicons name="checkmark-circle" size={15} color={theme.success} />
+          <Ionicons name="checkmark-circle" size={16} color={theme.success} />
           <Text style={styles.okBannerText}>{liveNotice}</Text>
         </View>
       ) : null}
       {liveError ? (
         <View style={styles.errBanner}>
-          <Ionicons name="alert-circle" size={15} color={theme.live} />
+          <Ionicons name="alert-circle" size={16} color={theme.live} />
           <Text style={styles.errBannerText}>{liveError}</Text>
         </View>
       ) : null}
 
-      {/* TAB 1: LIVE CLASSROOMS */}
       {tab === "LIVE" ? (
         liveRooms.length === 0 ? (
           <MobileEmptyCard
-            icon="videocam"
-            gateLabel="Live Classes"
-            heading="No live classes scheduled"
+            icon="videocam-outline"
+            heading="No live classes right now"
             body="Scheduled online and hybrid classrooms for your batches appear here."
           />
         ) : (
           liveRooms.map((room) => {
             const isLive = room.status === "LIVE";
             return (
-              <View key={room.id} style={styles.card}>
+              <View key={room.id} style={[styles.card, isLive ? { borderColor: theme.liveBorder } : null]}>
                 <View style={styles.rowBetween}>
-                  <View style={styles.subjectRow}>
-                    <Ionicons
-                      name={isLive ? "radio" : "videocam"}
-                      size={14}
-                      color={isLive ? theme.live : theme.primary}
-                    />
-                    <Text style={[styles.subjectText, isLive ? { color: theme.live } : null]}>
-                      {room.subject_name}
-                    </Text>
-                  </View>
+                  <Text style={[styles.subjectText, isLive ? { color: theme.live } : null]}>
+                    {room.subject_name}
+                  </Text>
                   <MobileStatusPill
-                    label={room.status}
+                    label={formatFriendlyStatus(room.status)}
                     tone={isLive ? "live" : room.status === "ENDED" ? "neutral" : "primary"}
                   />
                 </View>
 
                 <Text style={styles.cardTitle}>{room.title}</Text>
                 <Text style={styles.cardMeta}>
-                  {room.host_teacher_name} · {room.batch_name}
+                  {cleanDisplayName(room.host_teacher_name)} · {room.batch_name}
                 </Text>
                 <Text style={styles.cardSub}>
-                  {new Date(room.scheduled_start_at).toLocaleString([], {
-                    month: "short",
-                    day: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}{" "}
-                  · {room.teaching_mode}
+                  {formatShortDate(room.scheduled_start_at)}, {formatShortTime(room.scheduled_start_at)} ·{" "}
+                  {formatFriendlyStatus(room.teaching_mode)}
                 </Text>
 
                 {isLive ? (
-                  <View style={styles.joinRow}>
+                  <View style={{ marginTop: 6 }}>
                     <MobileActionButton
-                      label={joiningId === room.id ? "Joining..." : "Join Live Classroom"}
+                      label={joiningId === room.id ? "Connecting..." : "Join Live Classroom"}
                       variant="live"
                       icon="videocam"
-                      compact
                       disabled={joiningId === room.id}
                       onPress={() => handleJoinLive(room)}
                     />
@@ -236,8 +225,8 @@ export default function StudentClassesScreen() {
                 ) : (
                   <Text style={styles.waitingHint}>
                     {room.status === "SCHEDULED"
-                      ? "Opens once your teacher starts the live classroom."
-                      : "Session completed."}
+                      ? "Opens once your teacher starts the session."
+                      : "This session has ended."}
                   </Text>
                 )}
               </View>
@@ -246,28 +235,26 @@ export default function StudentClassesScreen() {
         )
       ) : null}
 
-      {/* TAB 2: COURSES */}
       {tab === "COURSES" ? (
         courseCards.length === 0 ? (
           <MobileEmptyCard
-            icon="school"
-            gateLabel="Courses"
-            heading="No courses enrolled"
+            icon="school-outline"
+            heading="No courses yet"
             body="Your enrolled batches and subjects will appear here."
           />
         ) : (
-          <View style={styles.listGroup}>
+          <View style={styles.cardList}>
             {courseCards.map((c, idx) => (
               <TouchableOpacity
                 key={c.subject}
-                activeOpacity={0.75}
+                activeOpacity={0.72}
                 onPress={() => router.push("/(student)/learn")}
                 style={[styles.courseRow, idx > 0 ? styles.rowDivider : null]}
               >
                 <View style={styles.courseIcon}>
-                  <Ionicons name="book" size={17} color={theme.primary} />
+                  <Ionicons name="book" size={18} color={theme.primary} />
                 </View>
-                <View style={styles.courseBody}>
+                <View style={{ flex: 1, gap: 3 }}>
                   <Text style={styles.cardTitle}>{c.subject}</Text>
                   {c.batches.size > 0 ? (
                     <Text style={styles.cardMeta} numberOfLines={1}>
@@ -275,82 +262,66 @@ export default function StudentClassesScreen() {
                     </Text>
                   ) : null}
                   <Text style={styles.cardSub}>
-                    {c.sessionsCount} classes · {c.notesCount} notes · {c.liveCount} live
+                    {c.sessionsCount} classes · {c.notesCount} notes
                   </Text>
                 </View>
-                <Ionicons name="chevron-forward" size={16} color={theme.inkMuted} />
+                <Ionicons name="chevron-forward" size={18} color={theme.inkMuted} />
               </TouchableOpacity>
             ))}
           </View>
         )
       ) : null}
 
-      {/* TAB 3: ATTENDANCE & FEES */}
       {tab === "RECORDS" ? (
         <>
           {fees?.summary ? (
             <View style={styles.card}>
-              <Text style={styles.sectionKicker}>Fee Summary</Text>
+              <Text style={styles.sectionTitle}>Fee balance</Text>
               <View style={styles.feeStrip}>
                 <View style={styles.feeCol}>
-                  <Text style={styles.feeVal}>{fees.summary.total_payable}</Text>
-                  <Text style={styles.feeLbl}>Payable ({fees.summary.currency})</Text>
+                  <Text style={styles.feeVal}>
+                    {formatMoney(fees.summary.total_payable, fees.summary.currency)}
+                  </Text>
+                  <Text style={styles.feeLbl}>Payable</Text>
                 </View>
                 <View style={styles.feeDiv} />
                 <View style={styles.feeCol}>
                   <Text style={[styles.feeVal, { color: theme.success }]}>
-                    {fees.summary.total_paid}
+                    {formatMoney(fees.summary.total_paid, fees.summary.currency)}
                   </Text>
                   <Text style={styles.feeLbl}>Paid</Text>
                 </View>
                 <View style={styles.feeDiv} />
                 <View style={styles.feeCol}>
                   <Text style={[styles.feeVal, { color: theme.warning }]}>
-                    {fees.summary.outstanding_balance}
+                    {formatMoney(fees.summary.outstanding_balance, fees.summary.currency)}
                   </Text>
                   <Text style={styles.feeLbl}>Due</Text>
                 </View>
               </View>
-
-              {fees.payments.length > 0 ? (
-                <View style={styles.receiptWrap}>
-                  {fees.payments.slice(0, 5).map((p, idx) => (
-                    <View
-                      key={p.id}
-                      style={[styles.receiptRow, idx > 0 ? styles.rowDivider : null]}
-                    >
-                      <View>
-                        <Text style={styles.receiptNo}>{p.receipt_number || "Receipt"}</Text>
-                        <Text style={styles.cardSub}>{p.payment_date}</Text>
-                      </View>
-                      <Text style={styles.receiptAmt}>
-                        {p.currency} {p.amount}
-                      </Text>
-                    </View>
-                  ))}
-                </View>
-              ) : null}
             </View>
           ) : null}
 
           {att && att.records.length > 0 ? (
-            <View style={styles.listGroup}>
-              {att.records.slice(0, 12).map((r, idx) => (
+            <View style={styles.cardList}>
+              {att.records.slice(0, 20).map((r, idx) => (
                 <View key={r.id} style={[styles.attRow, idx > 0 ? styles.rowDivider : null]}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.attSubj}>{r.subject_name}</Text>
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={styles.cardTitle}>{r.subject_name}</Text>
                     <Text style={styles.cardSub}>
-                      {new Date(r.session_start_at).toLocaleDateString()} · {r.batch_name}
+                      {formatFullDate(r.session_start_at)} · {r.batch_name}
                     </Text>
                   </View>
                   <MobileStatusPill
-                    label={r.status}
+                    label={formatFriendlyStatus(r.status)}
                     tone={
                       r.status === "PRESENT"
                         ? "success"
                         : r.status === "ABSENT"
                           ? "live"
-                          : "warning"
+                          : r.status === "UNMARKED"
+                            ? "neutral"
+                            : "warning"
                     }
                   />
                 </View>
@@ -358,16 +329,14 @@ export default function StudentClassesScreen() {
             </View>
           ) : (
             <MobileEmptyCard
-              icon="calendar"
-              gateLabel="Attendance"
+              icon="calendar-outline"
               heading="No attendance records yet"
-              body="Verified attendance history appears here after classes are finalized."
+              body="Attendance appears here after classes are finalized."
             />
           )}
         </>
       ) : null}
 
-      {/* FULL-SCREEN IN-APP LIVEKIT WEBRTC CLASSROOM */}
       <LiveClassroomModal
         visible={Boolean(activeRoom && activeGrant)}
         room={activeRoom}
@@ -381,113 +350,81 @@ export default function StudentClassesScreen() {
 }
 
 const styles = StyleSheet.create({
-  tabStrip: {
+  segmentWrap: {
     flexDirection: "row",
-    backgroundColor: theme.surface,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: 10,
-    padding: 3,
-    gap: 3,
+    backgroundColor: theme.surfaceMuted,
+    borderRadius: 12,
+    padding: 4,
+    gap: 4,
   },
-  tabBtn: {
+  segmentBtn: {
     flex: 1,
-    height: 34,
-    borderRadius: 7,
+    height: 38,
+    borderRadius: 9,
     alignItems: "center",
     justifyContent: "center",
   },
-  tabBtnActive: { backgroundColor: theme.primarySoft },
-  tabLabel: { fontSize: 12, fontWeight: "600", color: theme.inkSecondary },
-  tabLabelActive: { color: theme.primary, fontWeight: "700" },
+  segmentBtnActive: { backgroundColor: theme.surface },
+  segmentText: { fontSize: 13.5, fontWeight: "600", color: theme.inkSecondary },
+  segmentTextActive: { color: theme.ink, fontWeight: "700" },
 
   okBanner: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 7,
+    gap: 8,
     backgroundColor: theme.successSoft,
-    borderWidth: 1,
-    borderColor: theme.successBorder,
-    borderRadius: 10,
-    padding: 10,
+    borderRadius: 12,
+    padding: 12,
   },
-  okBannerText: { flex: 1, color: theme.success, fontSize: 12, fontWeight: "500" },
+  okBannerText: { flex: 1, color: theme.success, fontSize: 13, fontWeight: "600" },
   errBanner: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 7,
+    gap: 8,
     backgroundColor: theme.liveSoft,
-    borderWidth: 1,
-    borderColor: theme.liveBorder,
-    borderRadius: 10,
-    padding: 10,
+    borderRadius: 12,
+    padding: 12,
   },
-  errBannerText: { flex: 1, color: theme.live, fontSize: 12, fontWeight: "500" },
+  errBannerText: { flex: 1, color: theme.live, fontSize: 13, fontWeight: "600" },
 
   card: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
-    padding: 14,
+    borderRadius: 16,
+    padding: 16,
     gap: 6,
   },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  subjectRow: { flexDirection: "row", alignItems: "center", gap: 5 },
-  subjectText: { fontSize: 12, fontWeight: "700", color: theme.primary },
-  cardTitle: { fontSize: 14.5, fontWeight: "700", color: theme.ink },
-  cardMeta: { fontSize: 12.5, color: theme.inkSecondary },
-  cardSub: { fontSize: 11.5, color: theme.inkMuted },
-  waitingHint: { fontSize: 12, color: theme.inkMuted, marginTop: 2 },
-  joinRow: { marginTop: 6, alignSelf: "flex-start" },
+  subjectText: { fontSize: 12.5, fontWeight: "700", color: theme.primary },
+  cardTitle: { fontSize: 15.5, fontWeight: "700", color: theme.ink, lineHeight: 21 },
+  cardMeta: { fontSize: 13.5, color: theme.inkSecondary },
+  cardSub: { fontSize: 12.5, color: theme.inkMuted },
+  waitingHint: { fontSize: 12.5, color: theme.inkMuted, marginTop: 4 },
 
-  listGroup: {
+  cardList: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
+    borderRadius: 16,
     overflow: "hidden",
   },
   rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
-  courseRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 14,
-    paddingVertical: 13,
-    gap: 11,
-  },
+  courseRow: { flexDirection: "row", alignItems: "center", padding: 15, gap: 13 },
   courseIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 9,
+    width: 42,
+    height: 42,
+    borderRadius: 12,
     backgroundColor: theme.primarySoft,
     alignItems: "center",
     justifyContent: "center",
   },
-  courseBody: { flex: 1, gap: 2 },
 
-  sectionKicker: { fontSize: 12.5, fontWeight: "700", color: theme.ink },
+  sectionTitle: { fontSize: 14, fontWeight: "700", color: theme.ink, marginBottom: 4 },
   feeStrip: { flexDirection: "row", alignItems: "center", paddingVertical: 8 },
-  feeCol: { flex: 1, alignItems: "center", gap: 2 },
-  feeVal: { fontSize: 15, fontWeight: "800", color: theme.ink },
-  feeLbl: { fontSize: 10.5, color: theme.inkMuted },
-  feeDiv: { width: 1, height: 24, backgroundColor: theme.border },
-  receiptWrap: { borderTopWidth: 1, borderTopColor: theme.borderLight, marginTop: 4 },
-  receiptRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingVertical: 9,
-  },
-  receiptNo: { fontSize: 13, fontWeight: "600", color: theme.ink },
-  receiptAmt: { fontSize: 13, fontWeight: "700", color: theme.ink },
-
-  attRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 14,
-    paddingVertical: 11,
-    gap: 8,
-  },
-  attSubj: { fontSize: 13.5, fontWeight: "600", color: theme.ink },
+  feeCol: { flex: 1, alignItems: "center", gap: 3 },
+  feeVal: { fontSize: 16, fontWeight: "800", color: theme.ink },
+  feeLbl: { fontSize: 12, color: theme.inkMuted },
+  feeDiv: { width: 1, height: 28, backgroundColor: theme.border },
+  attRow: { flexDirection: "row", alignItems: "center", padding: 15, gap: 10 },
 });

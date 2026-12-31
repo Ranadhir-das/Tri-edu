@@ -6,19 +6,24 @@ import { Ionicons } from "@expo/vector-icons";
 import { IoniconName, theme } from "../../src/components/RoleScreenScaffold";
 import { GuardianWardProvider, useGuardianWards } from "../../src/auth/GuardianWardContext";
 
-function SolidNavIcon({
-  name,
+function TabIcon({
+  activeName,
+  inactiveName,
   focused,
   badgeCount = 0,
 }: {
-  name: IoniconName;
+  activeName: IoniconName;
+  inactiveName: IoniconName;
   focused: boolean;
   badgeCount?: number;
 }) {
   return (
-    <View style={styles.iconWrap}>
-      {focused ? <View style={styles.activeBar} /> : null}
-      <Ionicons name={name} size={21} color={focused ? theme.primary : "#8C95A6"} />
+    <View style={[styles.pillWrap, focused ? styles.pillWrapActive : null]}>
+      <Ionicons
+        name={focused ? activeName : inactiveName}
+        size={21}
+        color={focused ? theme.primary : "#7C8391"}
+      />
       {badgeCount > 0 ? (
         <View style={styles.badge}>
           <Text style={styles.badgeText}>{badgeCount > 9 ? "9+" : badgeCount}</Text>
@@ -30,7 +35,7 @@ function SolidNavIcon({
 
 function GuardianTabsInner() {
   const insets = useSafeAreaInsets();
-  const bottomPad = Math.max(insets.bottom, 6);
+  const bottomPad = Math.max(insets.bottom, 8);
   const { unreadNoticeCount } = useGuardianWards();
 
   return (
@@ -38,14 +43,18 @@ function GuardianTabsInner() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: theme.primary,
-        tabBarInactiveTintColor: "#6B7280",
-        tabBarLabelStyle: { fontSize: 10.5, fontWeight: "600", marginTop: 1 },
+        tabBarInactiveTintColor: "#7C8391",
+        tabBarLabelStyle: {
+          fontSize: 11.5,
+          fontWeight: "600",
+          marginTop: 2,
+        },
         tabBarStyle: {
           backgroundColor: theme.surface,
           borderTopColor: theme.border,
           borderTopWidth: 1,
-          height: 56 + bottomPad,
-          paddingTop: 7,
+          height: 62 + bottomPad,
+          paddingTop: 6,
           paddingBottom: bottomPad,
         },
       }}
@@ -54,21 +63,27 @@ function GuardianTabsInner() {
         name="home"
         options={{
           title: "Home",
-          tabBarIcon: ({ focused }) => <SolidNavIcon name="home" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon activeName="home" inactiveName="home-outline" focused={focused} />
+          ),
         }}
       />
       <Tabs.Screen
         name="attendance"
         options={{
           title: "Attendance",
-          tabBarIcon: ({ focused }) => <SolidNavIcon name="calendar" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon activeName="calendar" inactiveName="calendar-outline" focused={focused} />
+          ),
         }}
       />
       <Tabs.Screen
         name="progress"
         options={{
           title: "Exams",
-          tabBarIcon: ({ focused }) => <SolidNavIcon name="school" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon activeName="school" inactiveName="school-outline" focused={focused} />
+          ),
         }}
       />
       <Tabs.Screen
@@ -76,7 +91,12 @@ function GuardianTabsInner() {
         options={{
           title: "Notices",
           tabBarIcon: ({ focused }) => (
-            <SolidNavIcon name="notifications" focused={focused} badgeCount={unreadNoticeCount} />
+            <TabIcon
+              activeName="notifications"
+              inactiveName="notifications-outline"
+              focused={focused}
+              badgeCount={unreadNoticeCount}
+            />
           ),
         }}
       />
@@ -84,7 +104,9 @@ function GuardianTabsInner() {
         name="fees"
         options={{
           title: "Fees",
-          tabBarIcon: ({ focused }) => <SolidNavIcon name="wallet" focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon activeName="wallet" inactiveName="wallet-outline" focused={focused} />
+          ),
         }}
       />
       <Tabs.Screen
@@ -106,19 +128,20 @@ export default function GuardianTabsLayout() {
 }
 
 const styles = StyleSheet.create({
-  iconWrap: { alignItems: "center", justifyContent: "center", width: 44, height: 28 },
-  activeBar: {
-    position: "absolute",
-    top: -8,
-    width: 24,
-    height: 2.5,
-    borderRadius: 2,
-    backgroundColor: theme.primary,
+  pillWrap: {
+    width: 48,
+    height: 30,
+    borderRadius: 15,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  pillWrapActive: {
+    backgroundColor: theme.primarySoft,
   },
   badge: {
     position: "absolute",
-    top: -2,
-    right: 5,
+    top: -1,
+    right: 6,
     minWidth: 16,
     height: 16,
     borderRadius: 8,

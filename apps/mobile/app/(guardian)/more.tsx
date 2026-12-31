@@ -4,7 +4,8 @@ import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useMobileAuth } from "../../src/auth/AuthContext";
 import { useGuardianWards } from "../../src/auth/GuardianWardContext";
-import { APP_DISPLAY_NAME, APP_VERSION } from "../../src/config/appVariant";
+import { useAppUpdate } from "../../src/updates/AppUpdateContext";
+import { APP_DISPLAY_NAME } from "../../src/config/appVariant";
 import { resolveMobileMode } from "../../src/security/deepLinkGuard";
 import {
   MobileActionButton,
@@ -13,11 +14,20 @@ import {
   MobileStatusPill,
   theme,
 } from "../../src/components/RoleScreenScaffold";
+import { cleanDisplayName, formatFriendlyStatus, getInitials } from "../../src/utils/formatters";
 
 export default function GuardianMoreScreen() {
   const router = useRouter();
   const { me, signOut } = useMobileAuth();
   const { wards } = useGuardianWards();
+  const {
+    installedVersion,
+    updateAvailable,
+    checking,
+    lastCheckMessage,
+    checkForUpdate,
+    openUpdateModal,
+  } = useAppUpdate();
 
   const mobileRoles = (me?.memberships || []).filter(
     (m) => resolveMobileMode(m.role_category) !== null,
@@ -25,7 +35,7 @@ export default function GuardianMoreScreen() {
 
   return (
     <MobileScreenShell
-      title="Parent Profile"
+      title="Profile"
       subtitle={me?.active_membership?.institute_name || APP_DISPLAY_NAME}
       roleLabel="Parent"
       instituteName={me?.active_membership?.institute_name || APP_DISPLAY_NAME}
@@ -40,63 +50,88 @@ export default function GuardianMoreScreen() {
         </TouchableOpacity>
       }
     >
-      <View style={styles.card}>
-        <View style={styles.profileRow}>
-          <View style={styles.avatar}>
-            <Ionicons name="person" size={20} color={theme.primary} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.name}>{me?.user.full_name}</Text>
-            <Text style={styles.meta}>{me?.user.email}</Text>
-          </View>
-          <MobileStatusPill label="Guardian" tone="primary" />
+      <View style={styles.profileCard}>
+        <View style={styles.avatar}>
+          <Text style={styles.avatarText}>{getInitials(me?.user.full_name, "P")}</Text>
         </View>
-        <View style={styles.divider} />
-        <View style={styles.infoRow}>
-          <Text style={styles.infoLabel}>Institute</Text>
-          <Text style={styles.infoVal}>{me?.active_membership?.institute_name || "—"}</Text>
-        </View>
-        <View style={styles.infoRow}>
-          <Text style={styles.infoLabel}>Access Level</Text>
-          <Text style={styles.infoVal}>{me?.active_membership?.role_name || "Parent / Guardian"}</Text>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={styles.name}>{cleanDisplayName(me?.user.full_name, "Parent")}</Text>
+          <Text style={styles.meta}>{me?.user.email}</Text>
         </View>
       </View>
 
-      <MobileSectionHeader title="Verified Linked Students" count={wards.length} />
-      <View style={styles.listGroup}>
+      <MobileSectionHeader title="Linked students" count={wards.length} />
+      <View style={styles.cardList}>
         {wards.length === 0 ? (
           <View style={styles.row}>
-            <Text style={styles.meta}>No verified student links on this account yet.</Text>
+            <Text style={styles.meta}>No verified student links yet.</Text>
           </View>
         ) : (
           wards.map((w, idx) => (
             <View key={w.id} style={[styles.row, idx > 0 ? styles.rowDivider : null]}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.wardName}>{w.student_name}</Text>
-                <Text style={styles.meta}>
-                  Relationship: {w.relationship_type}
-                  {w.student_email ? ` · ${w.student_email}` : ""}
-                </Text>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={styles.rowTitle}>{cleanDisplayName(w.student_name)}</Text>
+                <Text style={styles.meta}>{formatFriendlyStatus(w.relationship_type)}</Text>
               </View>
-              <MobileStatusPill label={w.status || "VERIFIED"} tone="success" />
+              <MobileStatusPill label="Verified" tone="success" />
             </View>
           ))
         )}
       </View>
 
-      {mobileRoles.length > 1 ? (
-        <MobileActionButton
-          label="Switch Authorized Workspace"
-          variant="secondary"
-          icon="swap-horizontal"
-          onPress={() => router.replace("/(auth)/select-membership")}
-        />
-      ) : null}
+      <MobileSectionHeader title="App & Account" />
+      <View style={styles.cardList}>
+        <TouchableOpacity
+          activeOpacity={0.72}
+          disabled={checking}
+          onPress={() => {
+            if (updateAvailable) openUpdateModal();
+            else void checkForUpdate(true);
+          }}
+          style={styles.row}
+        >
+          <View style={[styles.rowIcon, { backgroundColor: theme.primarySoft }]}>
+            <Ionicons name="cloud-download-outline" size={18} color={theme.primary} />
+          </View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={styles.rowTitle}>
+              {updateAvailable ? "Install App Update" : "Check for Updates"}
+            </Text>
+            <Text style={styles.meta}>
+              {checking
+                ? "Checking for newer version..."
+                : lastCheckMessage || `Installed version v${installedVersion}`}
+            </Text>
+          </View>
+          {updateAvailable ? (
+            <MobileStatusPill label="Update" tone="primary" />
+          ) : (
+            <Ionicons name="chevron-forward" size={17} color={theme.inkMuted} />
+          )}
+        </TouchableOpacity>
+
+        {mobileRoles.length > 1 ? (
+          <TouchableOpacity
+            activeOpacity={0.72}
+            onPress={() => router.replace("/(auth)/select-membership")}
+            style={[styles.row, styles.rowDivider]}
+          >
+            <View style={[styles.rowIcon, { backgroundColor: theme.surfaceMuted }]}>
+              <Ionicons name="swap-horizontal" size={18} color={theme.inkSecondary} />
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={styles.rowTitle}>Switch workspace</Text>
+              <Text style={styles.meta}>Change institute or role</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={17} color={theme.inkMuted} />
+          </TouchableOpacity>
+        ) : null}
+      </View>
 
       <MobileActionButton
         label="Sign Out"
         danger
-        icon="log-out"
+        icon="log-out-outline"
         onPress={async () => {
           await signOut();
           router.replace("/(auth)/login");
@@ -104,7 +139,7 @@ export default function GuardianMoreScreen() {
       />
 
       <Text style={styles.versionText}>
-        {APP_DISPLAY_NAME} · v{APP_VERSION} · Secure Guardian Session
+        {APP_DISPLAY_NAME} · v{installedVersion}
       </Text>
     </MobileScreenShell>
   );
@@ -114,50 +149,52 @@ const styles = StyleSheet.create({
   backBtn: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 8,
-    backgroundColor: theme.surfaceMuted,
-  },
-  backText: { fontSize: 12, fontWeight: "700", color: theme.ink },
-  card: {
+    gap: 5,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 10,
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
-    padding: 14,
-    gap: 10,
   },
-  profileRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  backText: { fontSize: 13, fontWeight: "700", color: theme.ink },
+  profileCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    backgroundColor: theme.surface,
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: theme.border,
+  },
   avatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: theme.primarySoft,
     alignItems: "center",
     justifyContent: "center",
   },
-  name: { fontSize: 15, fontWeight: "700", color: theme.ink },
-  meta: { fontSize: 12, color: theme.inkSecondary },
-  divider: { height: 1, backgroundColor: theme.borderLight },
-  infoRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 8 },
-  infoLabel: { fontSize: 12, color: theme.inkMuted },
-  infoVal: { fontSize: 12.5, fontWeight: "600", color: theme.ink },
-  listGroup: {
+  avatarText: { fontSize: 17, fontWeight: "800", color: theme.primary },
+  name: { fontSize: 17, fontWeight: "700", color: theme.ink },
+  meta: { fontSize: 13, color: theme.inkSecondary },
+  cardList: {
     backgroundColor: theme.surface,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
     overflow: "hidden",
   },
   rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
-  row: { flexDirection: "row", alignItems: "center", padding: 13, gap: 8 },
-  wardName: { fontSize: 13.5, fontWeight: "700", color: theme.ink },
-  versionText: {
-    textAlign: "center",
-    fontSize: 11,
-    color: theme.inkMuted,
-    marginTop: 4,
+  row: { flexDirection: "row", alignItems: "center", padding: 15, gap: 12 },
+  rowIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
   },
+  rowTitle: { fontSize: 15, fontWeight: "700", color: theme.ink },
+  versionText: { textAlign: "center", fontSize: 12, color: theme.inkMuted, marginTop: 4 },
 });

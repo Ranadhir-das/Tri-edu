@@ -1,13 +1,20 @@
 from __future__ import annotations
 
+import json
+import os
+from pathlib import Path
+from typing import Any
+
 from django.conf import settings
 from django.db import connection
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiTypes, extend_schema
 from rest_framework import serializers, status
 from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+from modules.common.responses import api_response
 
 
 class HealthStatusSerializer(serializers.Serializer):
@@ -78,3 +85,77 @@ class HealthReadyView(APIView):
                 {"status": "unavailable", "database": "error", "rls_role_safe": False},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
+
+
+_DEFAULT_MOBILE_RELEASES: dict[str, dict[str, Any]] = {
+    "student": {
+        "variant": "student",
+        "app_name": "Tri - Edu",
+        "package_id": "com.triedu.student",
+        "latest_version": "1.1.0",
+        "latest_version_code": 7,
+        "min_supported_version_code": 5,
+        "force_update": False,
+        "apk_url": "https://tri-edu.teachermitra.com/downloads/tri-edu-student-v1.1.0.apk",
+        "sha256": "",
+        "size_bytes": 0,
+        "release_notes": [
+            "Simplified, calmer layout across Home, Classes, Study, and Results",
+            "Interactive report cards, notice sheets, and quick class check-in",
+            "Built-in secure in-app update installer",
+        ],
+    },
+    "parent": {
+        "variant": "parent",
+        "app_name": "Tri - Edu Parent",
+        "package_id": "com.triedu.parent",
+        "latest_version": "1.1.0",
+        "latest_version_code": 7,
+        "min_supported_version_code": 6,
+        "force_update": False,
+        "apk_url": "https://tri-edu.teachermitra.com/downloads/tri-edu-parent-v1.1.0.apk",
+        "sha256": "",
+        "size_bytes": 0,
+        "release_notes": [
+            "Simplified, calmer parent workspace with Forest Teal palette",
+            "Interactive report cards, payment receipt viewer, and notice reader",
+            "Built-in secure in-app update installer",
+        ],
+    },
+}
+
+
+class MobileAppReleaseView(APIView):
+    """Public unauthenticated release manifest for Tri - Edu Student & Parent in-app updates."""
+
+    authentication_classes: list[type] = []
+    permission_classes = [AllowAny]
+
+    @extend_schema(
+        operation_id="mobile_app_release_retrieve",
+        responses={200: OpenApiTypes.OBJECT},
+        tags=["Mobile"],
+    )
+    def get(self, request: Request) -> Response:
+        variant = (request.query_params.get("variant") or "student").strip().lower()
+        if variant not in ("student", "parent"):
+            variant = "student"
+
+        manifest_candidates = [
+            Path(os.environ.get("MOBILE_RELEASE_MANIFEST_PATH", "/app/downloads/releases.json")),
+            Path(settings.BASE_DIR).parent / "downloads" / "releases.json",
+        ]
+        release_info: dict[str, Any] = dict(_DEFAULT_MOBILE_RELEASES[variant])
+        for candidate in manifest_candidates:
+            try:
+                if candidate.is_file():
+                    raw = json.loads(candidate.read_text(encoding="utf-8"))
+                    if isinstance(raw, dict) and isinstance(raw.get(variant), dict):
+                        release_info.update(raw[variant])
+                        break
+            except Exception:  # noqa: BLE001
+                continue
+
+        resp = api_response(release_info)
+        resp["Cache-Control"] = "no-store, no-cache, must-revalidate"
+        return resp

@@ -3,7 +3,7 @@ from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 from modules.assignments.views import AssignmentListCreateView
-from modules.common.views import HealthLiveView, HealthReadyView
+from modules.common.views import HealthLiveView, HealthReadyView, MobileAppReleaseView
 from modules.identity.views import MeProfileView
 from modules.live_classes.views import LiveKitWebhookView
 from modules.notifications.views import NoticeListCreateView
@@ -12,6 +12,7 @@ from modules.tenants.institute_views import CurrentInstituteDetailView
 urlpatterns = [
     path("health/live", HealthLiveView.as_view(), name="health-live"),
     path("health/ready", HealthReadyView.as_view(), name="health-ready"),
+    path("api/v1/mobile/app-release", MobileAppReleaseView.as_view(), name="mobile-app-release"),
     path("api/v1/auth/", include("modules.identity.urls")),
     path("api/v1/me", MeProfileView.as_view(), name="me-profile"),
     path("api/v1/me/", include("modules.identity.me_urls")),

@@ -1,19 +1,25 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
 import { useMobileAuth } from "../../src/auth/AuthContext";
 import { useGuardianWards } from "../../src/auth/GuardianWardContext";
 import { MobileInboxPayload } from "../../src/api/client";
 import {
+  MobileDetailSheet,
   MobileEmptyCard,
   MobileScreenShell,
-  MobileSectionHeader,
   MobileStatusPill,
   theme,
 } from "../../src/components/RoleScreenScaffold";
+import {
+  formatFriendlyStatus,
+  formatFullDate,
+  formatShortDate,
+  getInitials,
+} from "../../src/utils/formatters";
 
 type NoticeFilter = "ALL" | "UNREAD" | "ACADEMIC" | "FINANCE";
+type NoticeItem = MobileInboxPayload["notifications"][number];
 
 export default function GuardianNoticesScreen() {
   const router = useRouter();
@@ -21,7 +27,7 @@ export default function GuardianNoticesScreen() {
   const { setUnreadNoticeCount } = useGuardianWards();
   const [inbox, setInbox] = useState<MobileInboxPayload | null>(null);
   const [filter, setFilter] = useState<NoticeFilter>("ALL");
-  const [markingId, setMarkingId] = useState<string | null>(null);
+  const [activeNotice, setActiveNotice] = useState<NoticeItem | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async () => {
@@ -40,24 +46,19 @@ export default function GuardianNoticesScreen() {
     void load();
   }, [load]);
 
-  const handleMarkRead = async (notificationId: string) => {
-    if (!client || markingId) return;
-    setMarkingId(notificationId);
-    try {
-      await client.markInboxRead(notificationId);
+  const handleOpenNotice = async (item: NoticeItem) => {
+    setActiveNotice(item);
+    if (!item.is_read && client) {
+      await client.markInboxRead(item.id).catch(() => undefined);
       setInbox((prev) => {
         if (!prev) return prev;
         const nextItems = prev.notifications.map((n) =>
-          n.id === notificationId ? { ...n, is_read: true, read_at: new Date().toISOString() } : n,
+          n.id === item.id ? { ...n, is_read: true, read_at: new Date().toISOString() } : n,
         );
         const nextUnread = nextItems.filter((n) => !n.is_read).length;
         setUnreadNoticeCount(nextUnread);
         return { unread_count: nextUnread, notifications: nextItems };
       });
-    } catch {
-      // ignore transient network failure; user can pull to refresh
-    } finally {
-      setMarkingId(null);
     }
   };
 
@@ -73,44 +74,32 @@ export default function GuardianNoticesScreen() {
   return (
     <MobileScreenShell
       title="Notices"
-      subtitle="Institute announcements, alerts & updates"
+      subtitle={
+        (inbox?.unread_count ?? 0) > 0
+          ? `${inbox?.unread_count} unread announcements`
+          : "All caught up"
+      }
       roleLabel="Parent"
       instituteName={me?.active_membership?.institute_name || "Tri - Edu"}
       onRefresh={load}
       refreshing={refreshing}
       headerRight={
         <TouchableOpacity
-          accessibilityLabel="Account and profile"
+          accessibilityLabel="Open profile"
           onPress={() => router.push("/(guardian)/more")}
-          style={styles.profileBtn}
+          style={styles.avatarBtn}
         >
-          <Ionicons name="person-circle" size={24} color={theme.inkSecondary} />
+          <Text style={styles.avatarBtnText}>{getInitials(me?.user.full_name, "P")}</Text>
         </TouchableOpacity>
       }
     >
-      <View style={styles.summaryBar}>
-        <View style={styles.summaryLeft}>
-          <Ionicons
-            name="notifications"
-            size={17}
-            color={(inbox?.unread_count ?? 0) > 0 ? theme.primary : theme.inkMuted}
-          />
-          <Text style={styles.summaryText}>
-            {(inbox?.unread_count ?? 0) > 0
-              ? `${inbox?.unread_count} unread ${inbox?.unread_count === 1 ? "notice" : "notices"}`
-              : "All notices read"}
-          </Text>
-        </View>
-        <Text style={styles.summaryTotal}>{allItems.length} total</Text>
-      </View>
-
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
         {(
           [
             { id: "ALL", label: "All" },
             { id: "UNREAD", label: `Unread (${inbox?.unread_count ?? 0})` },
             { id: "ACADEMIC", label: "Academic" },
-            { id: "FINANCE", label: "Finance" },
+            { id: "FINANCE", label: "Fees" },
           ] as const
         ).map((f) => {
           const active = filter === f.id;
@@ -126,35 +115,26 @@ export default function GuardianNoticesScreen() {
         })}
       </ScrollView>
 
-      <MobileSectionHeader title="Announcements & Alerts" count={filtered.length} />
-
       {filtered.length === 0 ? (
         <MobileEmptyCard
-          icon="notifications-off"
-          gateLabel="Notice Board"
-          heading={filter === "UNREAD" ? "No unread notices" : "No notices found"}
-          body="Published institute announcements, absence notifications, exam updates, and fee receipts appear here."
+          icon="notifications-off-outline"
+          heading={filter === "UNREAD" ? "No unread notices" : "No notices yet"}
+          body="Announcements, exam alerts, absence updates, and fee notices appear here."
         />
       ) : (
-        <View style={styles.listGroup}>
+        <View style={styles.cardList}>
           {filtered.map((n, idx) => (
             <TouchableOpacity
               key={n.id}
-              activeOpacity={n.is_read ? 1 : 0.75}
-              onPress={() => {
-                if (!n.is_read) void handleMarkRead(n.id);
-              }}
-              style={[
-                styles.row,
-                idx > 0 ? styles.rowDivider : null,
-                !n.is_read ? styles.rowUnread : null,
-              ]}
+              activeOpacity={0.72}
+              onPress={() => handleOpenNotice(n)}
+              style={[styles.row, idx > 0 ? styles.rowDivider : null]}
             >
-              <View style={styles.rowBetween}>
+              <View style={styles.rowTop}>
                 <View style={styles.catRow}>
                   {!n.is_read ? <View style={styles.unreadDot} /> : null}
                   <MobileStatusPill
-                    label={n.category}
+                    label={formatFriendlyStatus(n.category)}
                     tone={
                       n.category.toUpperCase() === "FINANCE"
                         ? "warning"
@@ -164,93 +144,71 @@ export default function GuardianNoticesScreen() {
                     }
                   />
                 </View>
-                <Text style={styles.dateText}>
-                  {new Date(n.created_at).toLocaleDateString([], {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                </Text>
+                <Text style={styles.dateText}>{formatShortDate(n.created_at)}</Text>
               </View>
-
               <Text style={styles.title}>{n.title}</Text>
-              <Text style={styles.body}>{n.body}</Text>
-
-              {!n.is_read ? (
-                <View style={styles.actionRow}>
-                  <TouchableOpacity
-                    disabled={markingId === n.id}
-                    onPress={() => handleMarkRead(n.id)}
-                    style={styles.markBtn}
-                  >
-                    <Ionicons name="checkmark-done" size={14} color={theme.primary} />
-                    <Text style={styles.markBtnText}>
-                      {markingId === n.id ? "Marking..." : "Mark as read"}
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-              ) : null}
+              <Text style={styles.body} numberOfLines={2}>
+                {n.body}
+              </Text>
             </TouchableOpacity>
           ))}
         </View>
       )}
+
+      <MobileDetailSheet
+        visible={Boolean(activeNotice)}
+        title={activeNotice?.title || "Notice"}
+        subtitle={
+          activeNotice
+            ? `${formatFriendlyStatus(activeNotice.category)} · ${formatFullDate(activeNotice.created_at)}`
+            : undefined
+        }
+        onClose={() => setActiveNotice(null)}
+      >
+        <Text style={styles.sheetBody}>{activeNotice?.body}</Text>
+      </MobileDetailSheet>
     </MobileScreenShell>
   );
 }
 
 const styles = StyleSheet.create({
-  profileBtn: { width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center" },
-  summaryBar: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+  avatarBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
-    paddingHorizontal: 13,
-    paddingVertical: 11,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  summaryLeft: { flexDirection: "row", alignItems: "center", gap: 8 },
-  summaryText: { fontSize: 13, fontWeight: "700", color: theme.ink },
-  summaryTotal: { fontSize: 12, color: theme.inkMuted, fontWeight: "600" },
-  filterRow: { gap: 7 },
+  avatarBtnText: { fontSize: 13.5, fontWeight: "700", color: theme.primary },
+  filterRow: { gap: 8 },
   filterPill: {
     backgroundColor: theme.surface,
     borderWidth: 1,
     borderColor: theme.border,
     borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
   },
   filterPillActive: { backgroundColor: theme.primarySoft, borderColor: theme.primaryBorder },
-  filterText: { fontSize: 12, fontWeight: "600", color: theme.inkSecondary },
+  filterText: { fontSize: 13, fontWeight: "600", color: theme.inkSecondary },
   filterTextActive: { color: theme.primary },
-  listGroup: {
+  cardList: {
     backgroundColor: theme.surface,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 12,
     overflow: "hidden",
   },
   rowDivider: { borderTopWidth: 1, borderTopColor: theme.borderLight },
-  row: { padding: 14, gap: 6 },
-  rowUnread: { backgroundColor: "#F8FAFF" },
-  rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  catRow: { flexDirection: "row", alignItems: "center", gap: 6 },
-  unreadDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: theme.primary },
-  dateText: { fontSize: 11, color: theme.inkMuted },
-  title: { fontSize: 14, fontWeight: "700", color: theme.ink, lineHeight: 19 },
-  body: { fontSize: 12.5, color: theme.inkSecondary, lineHeight: 18 },
-  actionRow: { flexDirection: "row", justifyContent: "flex-end", marginTop: 2 },
-  markBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 7,
-    backgroundColor: theme.primarySoft,
-  },
-  markBtnText: { fontSize: 11.5, fontWeight: "700", color: theme.primary },
+  row: { padding: 16, gap: 6 },
+  rowTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  catRow: { flexDirection: "row", alignItems: "center", gap: 7 },
+  unreadDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: theme.primary },
+  dateText: { fontSize: 12, color: theme.inkMuted },
+  title: { fontSize: 15.5, fontWeight: "700", color: theme.ink, lineHeight: 21 },
+  body: { fontSize: 13.5, color: theme.inkSecondary, lineHeight: 19 },
+  sheetBody: { fontSize: 15, color: theme.inkSecondary, lineHeight: 23 },
 });

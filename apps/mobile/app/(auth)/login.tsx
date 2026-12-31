@@ -18,9 +18,9 @@ import {
   APP_DISPLAY_NAME,
   APP_EMAIL_PLACEHOLDER,
   APP_LOGIN_SUBTITLE,
-  APP_VERSION,
   IS_PARENT_APP,
 } from "../../src/config/appVariant";
+import { useAppUpdate } from "../../src/updates/AppUpdateContext";
 import { resolveMobileMode } from "../../src/security/deepLinkGuard";
 import { theme } from "../../src/components/RoleScreenScaffold";
 
@@ -28,6 +28,7 @@ export default function MobileLoginScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { signIn, selectMembership, signOut, sessionExpiredMessage, clearExpiredNotice } = useMobileAuth();
+  const { installedVersion, updateAvailable, openUpdateModal } = useAppUpdate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -66,7 +67,7 @@ export default function MobileLoginScreen() {
         }
         await signOut();
         setError(
-          "This account does not have an active Parent/Guardian role. Please sign in with your registered Parent email or use the Tri - Edu Student app.",
+          "This account is not registered as a Parent. Sign in with your Parent email or open the Tri - Edu Student app.",
         );
         return;
       }
@@ -93,7 +94,6 @@ export default function MobileLoginScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          {/* Compact, calm Brand Header */}
           <View style={styles.brandBlock}>
             <View style={styles.logoMark}>
               <Text style={styles.logoText}>TE</Text>
@@ -102,26 +102,32 @@ export default function MobileLoginScreen() {
             <Text style={styles.appSub}>{APP_LOGIN_SUBTITLE}</Text>
           </View>
 
+          {updateAvailable ? (
+            <TouchableOpacity style={styles.updatePill} onPress={openUpdateModal} activeOpacity={0.8}>
+              <Ionicons name="cloud-download" size={16} color={theme.primary} />
+              <Text style={styles.updatePillText}>A newer version is ready · Tap to update</Text>
+            </TouchableOpacity>
+          ) : null}
+
           {sessionExpiredMessage ? (
             <View style={styles.warnBox}>
-              <Ionicons name="alert-circle" size={16} color={theme.warning} />
+              <Ionicons name="alert-circle" size={17} color={theme.warning} />
               <Text style={styles.warnText}>{sessionExpiredMessage}</Text>
             </View>
           ) : null}
 
           {error ? (
             <View style={styles.errorBox}>
-              <Ionicons name="close-circle" size={16} color={theme.live} />
+              <Ionicons name="close-circle" size={17} color={theme.live} />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           ) : null}
 
-          {/* Clean Borderless Form Section */}
           <View style={styles.form}>
             <View style={styles.field}>
-              <Text style={styles.label}>Email</Text>
+              <Text style={styles.label}>Email address</Text>
               <View style={styles.inputRow}>
-                <Ionicons name="mail" size={16} color={theme.inkMuted} />
+                <Ionicons name="mail-outline" size={18} color={theme.inkMuted} />
                 <TextInput
                   style={styles.input}
                   autoCapitalize="none"
@@ -138,20 +144,20 @@ export default function MobileLoginScreen() {
             <View style={styles.field}>
               <Text style={styles.label}>Password</Text>
               <View style={styles.inputRow}>
-                <Ionicons name="lock-closed" size={16} color={theme.inkMuted} />
+                <Ionicons name="lock-closed-outline" size={18} color={theme.inkMuted} />
                 <TextInput
                   style={styles.input}
                   secureTextEntry={!showPassword}
                   value={password}
                   onChangeText={setPassword}
-                  placeholder="Enter password"
+                  placeholder="Enter your password"
                   placeholderTextColor="#9CA3AF"
                   onSubmitEditing={handleSignIn}
                 />
-                <TouchableOpacity onPress={() => setShowPassword((v) => !v)} hitSlop={8}>
+                <TouchableOpacity onPress={() => setShowPassword((v) => !v)} hitSlop={10}>
                   <Ionicons
-                    name={showPassword ? "eye-off" : "eye"}
-                    size={18}
+                    name={showPassword ? "eye-off-outline" : "eye-outline"}
+                    size={19}
                     color={theme.inkMuted}
                   />
                 </TouchableOpacity>
@@ -160,21 +166,21 @@ export default function MobileLoginScreen() {
 
             <TouchableOpacity
               accessibilityRole="button"
-              activeOpacity={0.85}
+              activeOpacity={0.82}
               disabled={busy}
               onPress={handleSignIn}
               style={[styles.signInBtn, busy ? { opacity: 0.65 } : null]}
             >
-              <Text style={styles.signInText}>{busy ? "Signing in..." : "Sign in"}</Text>
-              {!busy ? <Ionicons name="arrow-forward" size={16} color="#FFFFFF" /> : null}
+              <Text style={styles.signInText}>{busy ? "Signing in..." : "Continue"}</Text>
+              {!busy ? <Ionicons name="arrow-forward" size={17} color="#FFFFFF" /> : null}
             </TouchableOpacity>
           </View>
 
           <View style={styles.footer}>
             <View style={styles.serverRow}>
-              <Ionicons name="shield-checkmark" size={13} color={theme.success} />
+              <Ionicons name="shield-checkmark" size={14} color={theme.success} />
               <Text style={styles.serverText}>
-                {hostDisplay} · v{APP_VERSION}
+                {hostDisplay} · v{installedVersion}
                 {IS_PARENT_APP ? " · Parent" : ""}
               </Text>
             </View>
@@ -190,75 +196,82 @@ const styles = StyleSheet.create({
   scroll: {
     flexGrow: 1,
     justifyContent: "center",
-    paddingHorizontal: 24,
-    paddingVertical: 32,
-    gap: 20,
+    paddingHorizontal: 26,
+    paddingVertical: 36,
+    gap: 22,
   },
-  brandBlock: { alignItems: "flex-start", gap: 6, marginBottom: 4 },
+  brandBlock: { alignItems: "flex-start", gap: 6 },
   logoMark: {
-    width: 44,
-    height: 44,
-    borderRadius: 11,
+    width: 48,
+    height: 48,
+    borderRadius: 14,
     backgroundColor: theme.primary,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 6,
+    marginBottom: 8,
   },
-  logoText: { color: "#FFFFFF", fontSize: 16, fontWeight: "800", letterSpacing: 0.5 },
-  appTitle: { fontSize: 24, fontWeight: "800", color: theme.ink, letterSpacing: -0.4 },
-  appSub: { fontSize: 14, color: theme.inkSecondary },
+  logoText: { color: "#FFFFFF", fontSize: 17, fontWeight: "800", letterSpacing: 0.5 },
+  appTitle: { fontSize: 27, fontWeight: "800", color: theme.ink, letterSpacing: -0.5 },
+  appSub: { fontSize: 14.5, color: theme.inkSecondary, lineHeight: 21 },
 
-  form: { gap: 14 },
-  field: { gap: 6 },
-  label: { fontSize: 12.5, fontWeight: "600", color: theme.ink },
+  updatePill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    backgroundColor: theme.primarySoft,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+  },
+  updatePillText: { fontSize: 13, fontWeight: "600", color: theme.primary, flex: 1 },
+
+  form: { gap: 16 },
+  field: { gap: 7 },
+  label: { fontSize: 13.5, fontWeight: "600", color: theme.ink },
   inputRow: {
-    height: 46,
+    height: 50,
     borderWidth: 1,
     borderColor: theme.border,
-    borderRadius: 10,
-    paddingHorizontal: 12,
+    borderRadius: 14,
+    paddingHorizontal: 14,
     backgroundColor: theme.bg,
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
   },
-  input: { flex: 1, fontSize: 14.5, color: theme.ink },
+  input: { flex: 1, fontSize: 15, color: theme.ink },
   signInBtn: {
-    height: 46,
+    height: 52,
     backgroundColor: theme.primary,
-    borderRadius: 10,
+    borderRadius: 14,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
     marginTop: 6,
   },
-  signInText: { color: "#FFFFFF", fontSize: 14.5, fontWeight: "700" },
+  signInText: { color: "#FFFFFF", fontSize: 15.5, fontWeight: "700" },
 
   errorBox: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: 9,
     backgroundColor: theme.liveSoft,
-    borderWidth: 1,
-    borderColor: theme.liveBorder,
-    padding: 11,
-    borderRadius: 10,
+    padding: 13,
+    borderRadius: 12,
   },
-  errorText: { flex: 1, color: theme.live, fontSize: 12.5, lineHeight: 17 },
+  errorText: { flex: 1, color: theme.live, fontSize: 13.5, lineHeight: 19 },
   warnBox: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: 9,
     backgroundColor: theme.warningSoft,
-    borderWidth: 1,
-    borderColor: theme.warningBorder,
-    padding: 11,
-    borderRadius: 10,
+    padding: 13,
+    borderRadius: 12,
   },
-  warnText: { flex: 1, color: theme.warning, fontSize: 12.5, lineHeight: 17 },
+  warnText: { flex: 1, color: theme.warning, fontSize: 13.5, lineHeight: 19 },
 
-  footer: { alignItems: "center", marginTop: 16 },
-  serverRow: { flexDirection: "row", alignItems: "center", gap: 5 },
-  serverText: { fontSize: 11.5, color: theme.inkMuted, fontWeight: "500" },
+  footer: { alignItems: "center", marginTop: 18 },
+  serverRow: { flexDirection: "row", alignItems: "center", gap: 6 },
+  serverText: { fontSize: 12, color: theme.inkMuted, fontWeight: "500" },
 });
