@@ -27,6 +27,16 @@ export interface MobileMePayload {
   memberships: MobileMembership[];
 }
 
+export interface MobileVerifiedWard {
+  id: string;
+  student_membership_id: string;
+  student_name: string;
+  student_email?: string;
+  relationship_type: string;
+  status?: string;
+  verified_at?: string | null;
+}
+
 export interface MobileSessionRow {
   id: string;
   branch: string;
@@ -41,6 +51,7 @@ export interface MobileSessionRow {
   scheduled_start_at: string;
   scheduled_end_at: string;
   status: string;
+  topic?: string;
 }
 
 export interface MobileBatchRow {
@@ -86,22 +97,39 @@ export interface MobileAttendanceHistory {
     absent: number;
     excused: number;
     unmarked: number;
+    countable_sessions?: number;
     attendance_percentage: number | null;
+    formula_rule?: string;
   };
   records: Array<{
     id: string;
     session_start_at: string;
     batch_name: string;
     subject_name: string;
+    admission_number?: string;
     status: string;
     qr_checked_in: boolean;
+    marked_at?: string | null;
+    note?: string;
   }>;
+}
+
+export interface MobileFeeInstallment {
+  id: string;
+  installment_number: number;
+  label: string;
+  due_date: string;
+  amount_due: string;
+  amount_paid: string;
+  balance: string;
+  status: string;
 }
 
 export interface MobileFeeLedgerPayload {
   summary: {
     currency: string;
     total_payable: string;
+    total_concessions?: string;
     total_paid: string;
     outstanding_balance: string;
     agreement_count: number;
@@ -110,10 +138,14 @@ export interface MobileFeeLedgerPayload {
     id: string;
     agreement_number: string;
     plan_name_snapshot: string;
+    admission_number?: string;
+    branch_code?: string;
+    components_snapshot?: Array<{ label: string; amount: string; component_type: string }>;
     net_payable_amount: string;
     paid_amount: string;
     outstanding_balance: string;
     status: string;
+    installments?: MobileFeeInstallment[];
   }>;
   payments: Array<{
     id: string;
@@ -121,9 +153,12 @@ export interface MobileFeeLedgerPayload {
     currency: string;
     payment_date: string;
     payment_method: string;
+    reference_number?: string;
+    verification_label?: string;
     status: string;
     receipt_id: string | null;
     receipt_number: string | null;
+    notes?: string;
   }>;
 }
 
@@ -131,10 +166,12 @@ export interface MobileInboxPayload {
   unread_count: number;
   notifications: Array<{
     id: string;
+    notice?: string | null;
     category: string;
     title: string;
     body: string;
     is_read: boolean;
+    read_at?: string | null;
     created_at: string;
   }>;
 }
@@ -197,14 +234,54 @@ export interface MobileStudentExamRow {
   accommodation_extra_minutes: number;
 }
 
+export interface MobileWardHomeworkRow {
+  assignment_id?: string;
+  title?: string;
+  assignment_title?: string;
+  subject_name: string;
+  batch_name?: string;
+  due_at: string;
+  completion_status?: string;
+  submission_status?: string;
+  is_late: boolean;
+  submitted_at?: string | null;
+  published_marks: string | null;
+  max_marks: string | null;
+  published_feedback: string | null;
+}
+
+export interface MobileScheduledExamItem {
+  id: string;
+  title: string;
+  subject_name: string;
+  exam_type: string;
+  opens_at: string;
+  closes_at: string;
+  duration_minutes: number;
+  max_marks: string;
+  passing_marks: string;
+  status: string;
+  window_state: "UPCOMING" | "OPEN" | "CLOSED" | string;
+  student_attempt_status: string;
+}
+
 export interface MobileAcademicProgress {
+  student_profile?: {
+    full_name: string;
+    admission_number: string;
+    branch_name: string;
+    branch_code: string;
+    batches: Array<{ id: string; code: string; name: string; course_name: string }>;
+  } | null;
   assessment_count: number;
   total_published_records: number;
   average_percentage: string | null;
   subject_performance: Array<{ subject_name: string; assessment_count: number; average_percentage: string }>;
+  exam_schedule?: MobileScheduledExamItem[];
   homework_summary: { total: number; submitted: number; graded: number };
   published_results: Array<{
     id: string;
+    exam_id?: string;
     exam_title: string;
     subject_name: string;
     max_marks: string;
@@ -213,6 +290,8 @@ export interface MobileAcademicProgress {
     grade_label: string;
     outcome: string;
     approved_feedback: string;
+    publication_version?: number;
+    published_at?: string | null;
     revision_count: number;
   }>;
 }
@@ -437,12 +516,10 @@ export class MobileApiClient {
     return res.data;
   }
 
-  async getVerifiedWards(): Promise<
-    Array<{ id: string; student_membership_id: string; student_name: string; relationship_type: string }>
-  > {
-    const res = await this.request<{
-      data: Array<{ id: string; student_membership_id: string; student_name: string; relationship_type: string }>;
-    }>("/institutes/current/guardian-links/my-wards");
+  async getVerifiedWards(): Promise<MobileVerifiedWard[]> {
+    const res = await this.request<{ data: MobileVerifiedWard[] }>(
+      "/institutes/current/guardian-links/my-wards",
+    );
     return res.data;
   }
 
@@ -642,32 +719,10 @@ export class MobileApiClient {
     });
   }
 
-  async getWardHomework(studentMembershipId: string): Promise<
-    Array<{
-      assignment_title: string;
-      subject_name: string;
-      due_at: string;
-      submission_status: string;
-      is_late: boolean;
-      published_marks: string | null;
-      max_marks: string | null;
-      published_feedback: string | null;
-    }>
-  > {
-    const res = await this.request<{
-      data: {
-        homework: Array<{
-          assignment_title: string;
-          subject_name: string;
-          due_at: string;
-          submission_status: string;
-          is_late: boolean;
-          published_marks: string | null;
-          max_marks: string | null;
-          published_feedback: string | null;
-        }>;
-      };
-    }>(`/institutes/current/assignments/wards/${studentMembershipId}`);
+  async getWardHomework(studentMembershipId: string): Promise<MobileWardHomeworkRow[]> {
+    const res = await this.request<{ data: { homework: MobileWardHomeworkRow[] } }>(
+      `/institutes/current/assignments/wards/${studentMembershipId}`,
+    );
     return res.data.homework;
   }
 

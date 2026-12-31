@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useMobileAuth } from "../../src/auth/AuthContext";
+import { IS_PARENT_APP } from "../../src/config/appVariant";
 import { resolveMobileMode } from "../../src/security/deepLinkGuard";
 import { MobileStatusPill, theme } from "../../src/components/RoleScreenScaffold";
 
@@ -14,9 +15,10 @@ export default function MobileSelectMembershipScreen() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
-  const mobileMemberships = (me?.memberships || []).filter(
-    (m) => resolveMobileMode(m.role_category) !== null,
-  );
+  const mobileMemberships = (me?.memberships || []).filter((m) => {
+    const resolved = resolveMobileMode(m.role_category);
+    return IS_PARENT_APP ? resolved === "GUARDIAN" : resolved !== null;
+  });
 
   const handleChoose = async (id: string, roleCategory: string) => {
     setError("");

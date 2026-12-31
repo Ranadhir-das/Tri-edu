@@ -1,31 +1,35 @@
 import type { ExpoConfig } from "expo/config";
 
+const isParent = process.env.EXPO_PUBLIC_APP_VARIANT === "parent";
+
 const config: ExpoConfig = {
-  name: "Tri - Edu",
-  slug: "tri-edu",
-  scheme: "triedu",
-  version: "1.0.4",
+  name: isParent ? "Tri - Edu Parent" : "Tri - Edu",
+  slug: isParent ? "tri-edu-parent" : "tri-edu",
+  scheme: isParent ? "trieduparent" : "triedu",
+  version: "1.0.5",
   orientation: "portrait",
   userInterfaceStyle: "light",
   icon: "./assets/icon.png",
   ios: {
     supportsTablet: true,
-    bundleIdentifier: "com.triedu.student",
+    bundleIdentifier: isParent ? "com.triedu.parent" : "com.triedu.student",
   },
   android: {
-    package: "com.triedu.student",
-    versionCode: 5,
+    package: isParent ? "com.triedu.parent" : "com.triedu.student",
+    versionCode: 6,
     adaptiveIcon: {
       foregroundImage: "./assets/adaptive-icon.png",
       backgroundColor: "#1D4ED8",
     },
-    permissions: [
-      "INTERNET",
-      "ACCESS_NETWORK_STATE",
-      "CAMERA",
-      "RECORD_AUDIO",
-      "MODIFY_AUDIO_SETTINGS",
-    ],
+    permissions: isParent
+      ? ["INTERNET", "ACCESS_NETWORK_STATE"]
+      : [
+          "INTERNET",
+          "ACCESS_NETWORK_STATE",
+          "CAMERA",
+          "RECORD_AUDIO",
+          "MODIFY_AUDIO_SETTINGS",
+        ],
   },
   plugins: ["expo-router", "expo-secure-store"],
   experiments: {

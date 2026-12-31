@@ -82,6 +82,12 @@ describe("Mobile Deep-Link Authorization Guard", () => {
 
     const guardianPath = buildRoutePathFromSegments(["(guardian)", "home"], "/home");
     expect(evaluateDeepLink(guardianPath, { isAuthenticated: true, activeMode: "GUARDIAN" }).allowed).toBe(true);
+    expect(
+      evaluateDeepLink("trieduparent://(guardian)/notices", { isAuthenticated: true, activeMode: "GUARDIAN" }).allowed,
+    ).toBe(true);
+    expect(
+      evaluateDeepLink("trieduparent://(guardian)/exam/123", { isAuthenticated: true, activeMode: "GUARDIAN" }).allowed,
+    ).toBe(false);
   });
 });
 

@@ -1437,15 +1437,20 @@ def build_student_academic_progress(
         require_staff_permission(ctx, "assessments.result.read")
 
     with rls_tenant_context(ctx.institute.id):
-        sp = StudentProfile.objects.filter(
-            institute=ctx.institute, membership_id=student_membership_id
-        ).first()
+        sp = (
+            StudentProfile.objects.select_related("primary_branch")
+            .filter(institute=ctx.institute, membership_id=student_membership_id)
+            .first()
+        )
         if sp is None:
             return {
+                "student_profile": None,
                 "assessment_count": 0,
+                "total_published_records": 0,
                 "average_percentage": None,
                 "subject_performance": [],
                 "published_results": [],
+                "exam_schedule": [],
                 "homework_summary": {"total": 0, "submitted": 0, "graded": 0},
             }
 
@@ -1480,11 +1485,69 @@ def build_student_academic_progress(
 
         from modules.assignments.models import Assignment, Submission
 
-        enr_batches = list(
-            BatchEnrollment.objects.filter(
-                institute=ctx.institute, student_profile=sp
-            ).values_list("batch_id", flat=True)
+        enrollments = list(
+            BatchEnrollment.objects.select_related("batch__course")
+            .filter(institute=ctx.institute, student_profile=sp)
         )
+        enr_batches = [e.batch_id for e in enrollments]
+        active_batches = [
+            {
+                "id": str(e.batch_id),
+                "code": e.batch.code,
+                "name": e.batch.name,
+                "course_name": e.batch.course.name,
+            }
+            for e in enrollments
+            if e.status == BatchEnrollment.Status.ACTIVE
+        ]
+
+        # Read-only exam schedule metadata for enrolled batches (strictly no questions, keys, or unpublished marks)
+        now = timezone.now()
+        scheduled_exams = list(
+            Exam.objects.select_related("subject")
+            .filter(
+                institute=ctx.institute,
+                audiences__batch_id__in=enr_batches,
+            )
+            .exclude(status__in=[Exam.Status.DRAFT, Exam.Status.ARCHIVED])
+            .distinct()
+            .order_by("-opens_at")[:25]
+        )
+        latest_attempt_by_exam: dict[UUID, str] = {}
+        if scheduled_exams:
+            for att in (
+                ExamAttempt.objects.filter(
+                    institute=ctx.institute,
+                    student_profile=sp,
+                    exam_id__in=[ex.id for ex in scheduled_exams],
+                )
+                .order_by("exam_id", "-attempt_number")
+                .only("exam_id", "status")
+            ):
+                latest_attempt_by_exam.setdefault(att.exam_id, att.status)
+
+        exam_schedule = [
+            {
+                "id": str(ex.id),
+                "title": ex.title,
+                "subject_name": ex.subject.name,
+                "exam_type": ex.exam_type,
+                "opens_at": ex.opens_at.isoformat(),
+                "closes_at": ex.closes_at.isoformat(),
+                "duration_minutes": ex.duration_minutes,
+                "max_marks": str(ex.max_marks),
+                "passing_marks": str(ex.passing_marks),
+                "status": ex.status,
+                "window_state": (
+                    "UPCOMING"
+                    if now < ex.opens_at
+                    else ("OPEN" if now <= ex.closes_at else "CLOSED")
+                ),
+                "student_attempt_status": latest_attempt_by_exam.get(ex.id, "NOT_STARTED"),
+            }
+            for ex in scheduled_exams
+        ]
+
         total_hw = Assignment.objects.filter(
             institute=ctx.institute,
             batch_id__in=enr_batches,
@@ -1494,10 +1557,18 @@ def build_student_academic_progress(
             institute=ctx.institute, student_profile=sp, current_version_number__gte=1
         )
         return {
+            "student_profile": {
+                "full_name": sp.full_name,
+                "admission_number": sp.admission_number,
+                "branch_name": sp.primary_branch.name if sp.primary_branch else "",
+                "branch_code": sp.primary_branch.code if sp.primary_branch else "",
+                "batches": active_batches,
+            },
             "assessment_count": len(scored),
             "total_published_records": len(pub_results),
             "average_percentage": avg_pct,
             "subject_performance": subject_perf,
+            "exam_schedule": exam_schedule,
             "homework_summary": {
                 "total": total_hw,
                 "submitted": stu_subs.count(),

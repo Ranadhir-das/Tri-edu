@@ -107,14 +107,24 @@ export default function LoginPage() {
               <p className="text-[11px] text-[#6B7280]">Academic Operations &amp; Live Classrooms</p>
             </div>
           </div>
-          <a
-            href="/downloads/tri-edu-student-v1.0.4.apk"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#1D4ED8] hover:bg-[#EFF6FF]"
-          >
-            <Download className="h-3.5 w-3.5 text-[#1D4ED8]" />
-            <span className="hidden sm:inline">Student Android App (v1.0.4)</span>
-            <span className="sm:hidden">Android v1.0.4</span>
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="/downloads/tri-edu-student-v1.0.4.apk"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-2.5 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#1D4ED8] hover:bg-[#EFF6FF]"
+            >
+              <Download className="h-3.5 w-3.5 text-[#1D4ED8]" />
+              <span className="hidden sm:inline">Student APK (v1.0.4)</span>
+              <span className="sm:hidden">Student APK</span>
+            </a>
+            <a
+              href="/downloads/tri-edu-parent-v1.0.5.apk"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1D4ED8]/30 bg-[#EFF6FF] px-2.5 py-1.5 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-[#DBEAFE]"
+            >
+              <Download className="h-3.5 w-3.5 text-[#1D4ED8]" />
+              <span className="hidden sm:inline">Parent APK (v1.0.5)</span>
+              <span className="sm:hidden">Parent APK</span>
+            </a>
+          </div>
         </div>
       </header>
 

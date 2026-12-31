@@ -14,13 +14,20 @@ import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { API_BASE, useMobileAuth } from "../../src/auth/AuthContext";
 import { MobileApiError } from "../../src/api/client";
+import {
+  APP_DISPLAY_NAME,
+  APP_EMAIL_PLACEHOLDER,
+  APP_LOGIN_SUBTITLE,
+  APP_VERSION,
+  IS_PARENT_APP,
+} from "../../src/config/appVariant";
 import { resolveMobileMode } from "../../src/security/deepLinkGuard";
 import { theme } from "../../src/components/RoleScreenScaffold";
 
 export default function MobileLoginScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { signIn, sessionExpiredMessage, clearExpiredNotice } = useMobileAuth();
+  const { signIn, selectMembership, signOut, sessionExpiredMessage, clearExpiredNotice } = useMobileAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -40,6 +47,30 @@ export default function MobileLoginScreen() {
     try {
       const data = await signIn(email.trim(), password);
       const mode = resolveMobileMode(data.active_membership?.role_category);
+
+      if (IS_PARENT_APP) {
+        if (mode === "GUARDIAN") {
+          router.replace("/(guardian)/home");
+          return;
+        }
+        const guardianMembership = (data.memberships || []).find(
+          (m) =>
+            resolveMobileMode(m.role_category) === "GUARDIAN" &&
+            m.status === "ACTIVE" &&
+            m.institute_status === "ACTIVE",
+        );
+        if (guardianMembership) {
+          await selectMembership(guardianMembership.id);
+          router.replace("/(guardian)/home");
+          return;
+        }
+        await signOut();
+        setError(
+          "This account does not have an active Parent/Guardian role. Please sign in with your registered Parent email or use the Tri - Edu Student app.",
+        );
+        return;
+      }
+
       if (mode === "TEACHER") router.replace("/(teacher)/today");
       else if (mode === "STUDENT") router.replace("/(student)/today");
       else if (mode === "GUARDIAN") router.replace("/(guardian)/home");
@@ -67,8 +98,8 @@ export default function MobileLoginScreen() {
             <View style={styles.logoMark}>
               <Text style={styles.logoText}>TE</Text>
             </View>
-            <Text style={styles.appTitle}>Tri - Edu</Text>
-            <Text style={styles.appSub}>Sign in with your institute account</Text>
+            <Text style={styles.appTitle}>{APP_DISPLAY_NAME}</Text>
+            <Text style={styles.appSub}>{APP_LOGIN_SUBTITLE}</Text>
           </View>
 
           {sessionExpiredMessage ? (
@@ -98,7 +129,7 @@ export default function MobileLoginScreen() {
                   keyboardType="email-address"
                   value={email}
                   onChangeText={setEmail}
-                  placeholder="student@institute.org"
+                  placeholder={APP_EMAIL_PLACEHOLDER}
                   placeholderTextColor="#9CA3AF"
                 />
               </View>
@@ -142,7 +173,10 @@ export default function MobileLoginScreen() {
           <View style={styles.footer}>
             <View style={styles.serverRow}>
               <Ionicons name="shield-checkmark" size={13} color={theme.success} />
-              <Text style={styles.serverText}>{hostDisplay} · v1.0.4</Text>
+              <Text style={styles.serverText}>
+                {hostDisplay} · v{APP_VERSION}
+                {IS_PARENT_APP ? " · Parent" : ""}
+              </Text>
             </View>
           </View>
         </ScrollView>
