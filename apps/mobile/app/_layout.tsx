@@ -4,6 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { MobileAuthProvider, useMobileAuth } from "../src/auth/AuthContext";
 import { AppUpdateProvider } from "../src/updates/AppUpdateContext";
+import { FullScreenOverlayProvider } from "../src/components/FullScreenOverlayHost";
 import { buildRoutePathFromSegments, evaluateDeepLink } from "../src/security/deepLinkGuard";
 
 function DeepLinkGuardLayer({ children }: { children: React.ReactNode }) {
@@ -36,10 +37,12 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <MobileAuthProvider>
         <AppUpdateProvider>
-          <StatusBar style="dark" />
-          <DeepLinkGuardLayer>
-            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#F6F6F4" } }} />
-          </DeepLinkGuardLayer>
+          <FullScreenOverlayProvider>
+            <StatusBar style="dark" />
+            <DeepLinkGuardLayer>
+              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#F6F6F4" } }} />
+            </DeepLinkGuardLayer>
+          </FullScreenOverlayProvider>
         </AppUpdateProvider>
       </MobileAuthProvider>
     </SafeAreaProvider>

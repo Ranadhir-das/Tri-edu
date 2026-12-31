@@ -5,8 +5,8 @@ export const APP_VARIANT: MobileAppVariant =
 
 export const IS_PARENT_APP = APP_VARIANT === "parent";
 
-export const APP_VERSION = "1.1.0";
-export const APP_VERSION_CODE = 7;
+export const APP_VERSION = IS_PARENT_APP ? "1.1.0" : "1.1.1";
+export const APP_VERSION_CODE = IS_PARENT_APP ? 7 : 8;
 
 export const APP_DISPLAY_NAME = IS_PARENT_APP ? "Tri - Edu Parent" : "Tri - Edu";
 

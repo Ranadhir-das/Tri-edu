@@ -73,7 +73,7 @@ const ROLE_EXPERIENCES: Record<
     accentColor: "bg-[#F97316]",
     image: "/images/student-study.jpg",
     imageAlt: "Student wearing headphones attending a live class on the Tri-Edu Android app",
-    imageTag: "Tri-Edu Student App · v1.1.0 Android",
+    imageTag: "Tri-Edu Student App · v1.1.1 Android",
     heading: "Live classes, offline notes, and timed tests — all inside one app.",
     description:
       "Zero browser redirects when joining a live lecture or opening a chapter PDF. Students download authorized notes for offline study and complete server-timed exams with automatic answer saving.",
@@ -82,8 +82,8 @@ const ROLE_EXPERIENCES: Record<
       "Built-in PDF study reader with offline downloads for authorized batch materials",
       "Server-authoritative timed assessments, autosave recovery & published report cards",
     ],
-    ctaLabel: "Download Student APK (v1.1.0)",
-    ctaHref: "/downloads/tri-edu-student-v1.1.0.apk",
+    ctaLabel: "Download Student APK (v1.1.1)",
+    ctaHref: "/downloads/tri-edu-student-v1.1.1.apk",
   },
   parent: {
     tabLabel: "Parents & Guardians",
@@ -816,7 +816,7 @@ export function LandingPageClient() {
                     />
                     <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/92 px-3.5 py-1.5 text-xs font-bold text-[#1D4ED8] shadow-sm backdrop-blur-md">
                       <GraduationCap className="h-3.5 w-3.5" />
-                      com.triedu.student · v1.1.0
+                      com.triedu.student · v1.1.1
                     </div>
                   </div>
 
@@ -836,7 +836,7 @@ export function LandingPageClient() {
 
                     <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
                       <a
-                        href="/downloads/tri-edu-student-v1.1.0.apk"
+                        href="/downloads/tri-edu-student-v1.1.1.apk"
                         className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-6 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:w-auto"
                       >
                         <Download className="h-4 w-4" />
@@ -1030,8 +1030,8 @@ export function LandingPageClient() {
                   </Link>
                 </li>
                 <li>
-                  <a href="/downloads/tri-edu-student-v1.1.0.apk" className="transition-colors hover:text-[#2563EB]">
-                    Student Android APK (v1.1.0)
+                  <a href="/downloads/tri-edu-student-v1.1.1.apk" className="transition-colors hover:text-[#2563EB]">
+                    Student Android APK (v1.1.1)
                   </a>
                 </li>
                 <li>

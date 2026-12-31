@@ -6,7 +6,7 @@ const config: ExpoConfig = {
   name: isParent ? "Tri - Edu Parent" : "Tri - Edu",
   slug: isParent ? "tri-edu-parent" : "tri-edu",
   scheme: isParent ? "trieduparent" : "triedu",
-  version: "1.1.0",
+  version: isParent ? "1.1.0" : "1.1.1",
   orientation: "portrait",
   userInterfaceStyle: "light",
   icon: "./assets/icon.png",
@@ -16,7 +16,7 @@ const config: ExpoConfig = {
   },
   android: {
     package: isParent ? "com.triedu.parent" : "com.triedu.student",
-    versionCode: 7,
+    versionCode: isParent ? 7 : 8,
     adaptiveIcon: {
       foregroundImage: "./assets/adaptive-icon.png",
       backgroundColor: "#1D4ED8",

@@ -11,6 +11,8 @@ interface LiveEmbedPayload {
   roomTitle: string;
   canPublishAudio: boolean;
   canPublishVideo: boolean;
+  protectContent?: boolean;
+  watermarkLabel?: string;
 }
 
 declare global {
@@ -42,6 +44,8 @@ export default function LiveClassroomEmbedPage() {
             roomTitle: parsed.roomTitle || "Live Classroom",
             canPublishAudio: Boolean(parsed.canPublishAudio),
             canPublishVideo: Boolean(parsed.canPublishVideo),
+            protectContent: parsed.protectContent !== undefined ? Boolean(parsed.protectContent) : !parsed.isHost,
+            watermarkLabel: typeof parsed.watermarkLabel === "string" ? parsed.watermarkLabel : "",
           });
         }
       } catch {
@@ -76,6 +80,8 @@ export default function LiveClassroomEmbedPage() {
           roomTitle={payload.roomTitle}
           canPublishAudio={payload.canPublishAudio}
           canPublishVideo={payload.canPublishVideo}
+          protectContent={payload.protectContent}
+          watermarkLabel={payload.watermarkLabel}
           onDisconnected={() => {
             window.ReactNativeWebView?.postMessage(JSON.stringify({ type: "DISCONNECTED" }));
           }}

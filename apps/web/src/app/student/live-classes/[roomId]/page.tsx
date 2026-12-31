@@ -397,6 +397,8 @@ export default function StudentLiveClassroomStagePage() {
               roomTitle={room.title}
               canPublishAudio={Boolean(room.student_mic_allowed && !mySession?.is_audio_muted_by_host)}
               canPublishVideo={Boolean(room.student_camera_allowed)}
+              protectContent={true}
+              watermarkLabel={me?.user.email ? `Tri-Edu · ${me.user.email}` : "Tri-Edu · Protected Classroom"}
             />
 
             {/* Raise Hand */}

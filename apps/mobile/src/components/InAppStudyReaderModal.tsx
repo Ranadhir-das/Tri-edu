@@ -4,7 +4,6 @@ import {
   Dimensions,
   FlatList,
   Image,
-  Modal,
   NativeModules,
   ScrollView,
   StyleSheet,
@@ -16,7 +15,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { WebView } from "react-native-webview";
 import { MobileApiClient, MobileResourceRow } from "../api/client";
+import { useMobileAuth } from "../auth/AuthContext";
 import { bytesToBase64, CachedResourceRecord } from "../offline/resourceOfflineStore";
+import { useScreenShield } from "../security/nativeScreenShield";
+import { FullScreenOverlayPortal } from "./FullScreenOverlayHost";
 import { theme } from "./RoleScreenScaffold";
 
 interface RenderedPdfPage {
@@ -37,25 +39,32 @@ interface PdfRendererBridge {
 const pdfBridge = NativeModules.TriEduPdfRenderer as PdfRendererBridge | undefined;
 const WebViewAny = WebView as unknown as React.ComponentType<Record<string, unknown>>;
 
-function buildInAppPdfJsHtml(pdfBase64: string): string {
+function buildInAppPdfJsHtml(pdfBase64: string, watermarkText: string): string {
   const safeB64 = JSON.stringify(pdfBase64);
+  const safeWatermark = JSON.stringify(watermarkText);
   return `<!doctype html>
 <html>
 <head>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=4,user-scalable=yes" />
   <style>
+    * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     body { margin: 0; padding: 12px; background: #ECEEF2; font-family: -apple-system, sans-serif; }
     #status { text-align: center; color: #4B5563; font-size: 13px; padding: 24px 12px; }
-    canvas { display: block; width: 100%; height: auto; margin: 0 auto 12px auto; background: #fff; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .page-wrap { position: relative; margin: 0 auto 12px auto; }
+    canvas { display: block; width: 100%; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .wm { position: absolute; inset: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .wm span { transform: rotate(-28deg); font-size: 14px; font-weight: 700; color: rgba(15, 23, 42, 0.12); white-space: nowrap; letter-spacing: 0.04em; }
+    @media print { body { display: none !important; } }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
-<body>
+<body oncontextmenu="return false;" ondragstart="return false;">
   <div id="status">Rendering PDF inside Tri - Edu...</div>
   <div id="pages"></div>
   <script>
     (async function() {
       try {
+        var wmLabel = ${safeWatermark};
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
         var raw = atob(${safeB64});
         var bytes = new Uint8Array(raw.length);
@@ -66,10 +75,21 @@ function buildInAppPdfJsHtml(pdfBase64: string): string {
         for (var p = 1; p <= Math.min(pdf.numPages, 40); p++) {
           var page = await pdf.getPage(p);
           var vp = page.getViewport({ scale: 1.8 });
+          var wrap = document.createElement('div');
+          wrap.className = 'page-wrap';
           var canvas = document.createElement('canvas');
           canvas.width = vp.width;
           canvas.height = vp.height;
-          container.appendChild(canvas);
+          wrap.appendChild(canvas);
+          if (wmLabel) {
+            var wm = document.createElement('div');
+            wm.className = 'wm';
+            var sp = document.createElement('span');
+            sp.textContent = wmLabel;
+            wm.appendChild(sp);
+            wrap.appendChild(wm);
+          }
+          container.appendChild(wrap);
           await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
         }
       } catch (err) {
@@ -95,6 +115,7 @@ export function InAppStudyReaderModal({
   onClose: () => void;
 }) {
   const insets = useSafeAreaInsets();
+  const { me } = useMobileAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pages, setPages] = useState<RenderedPdfPage[]>([]);
@@ -102,6 +123,14 @@ export function InAppStudyReaderModal({
   const [pdfFallbackHtml, setPdfFallbackHtml] = useState<string | null>(null);
   const [imageDataUri, setImageDataUri] = useState<string | null>(null);
   const [zoom, setZoom] = useState<1 | 1.5 | 2>(1);
+
+  // Enforce OS-level Android FLAG_SECURE (blocks screenshots, screen recording & casting)
+  // while the in-app study / offline PDF viewer is open.
+  useScreenShield(visible, "offline-pdf-reader");
+
+  const watermarkText = me?.user.email
+    ? `Tri-Edu · ${me.user.email}`
+    : "Tri-Edu · Protected Study Material";
 
   const screenWidth = Dimensions.get("window").width;
   const externalUrl = resource?.external_url?.trim() || "";
@@ -170,7 +199,7 @@ export function InAppStudyReaderModal({
             }
           }
           if (!active) return;
-          setPdfFallbackHtml(buildInAppPdfJsHtml(base64Payload));
+          setPdfFallbackHtml(buildInAppPdfJsHtml(base64Payload, watermarkText));
         }
       } catch (err) {
         if (active) {
@@ -184,7 +213,18 @@ export function InAppStudyReaderModal({
     return () => {
       active = false;
     };
-  }, [visible, resource, cachedRecord, client, externalUrl, fileSummary, isImageFile, isPdfFile, filename]);
+  }, [
+    visible,
+    resource,
+    cachedRecord,
+    client,
+    externalUrl,
+    fileSummary,
+    isImageFile,
+    isPdfFile,
+    filename,
+    watermarkText,
+  ]);
 
   const cycleZoom = () => {
     setZoom((z) => (z === 1 ? 1.5 : z === 1.5 ? 2 : 1));
@@ -193,7 +233,7 @@ export function InAppStudyReaderModal({
   const pageWidth = Math.floor((screenWidth - 24) * zoom);
 
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+    <FullScreenOverlayPortal id="study-reader-overlay" visible={visible} onRequestClose={onClose}>
       <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         {/* Crisp In-App Reader Toolbar */}
         <View style={styles.toolbar}>
@@ -210,6 +250,10 @@ export function InAppStudyReaderModal({
               {cachedRecord ? " · Offline" : ""}
             </Text>
           </View>
+          <View style={styles.shieldPill}>
+            <Ionicons name="shield-checkmark" size={12} color="#0F6B61" />
+            <Text style={styles.shieldText}>Protected</Text>
+          </View>
           {pages.length > 0 ? (
             <TouchableOpacity onPress={cycleZoom} style={styles.zoomBtn} hitSlop={8}>
               <Ionicons name="search" size={14} color={theme.primary} />
@@ -222,7 +266,7 @@ export function InAppStudyReaderModal({
         {loading ? (
           <View style={styles.center}>
             <ActivityIndicator size="large" color={theme.primary} />
-            <Text style={styles.statusText}>Opening document in app...</Text>
+            <Text style={styles.statusText}>Opening protected document in app...</Text>
           </View>
         ) : error ? (
           <View style={styles.center}>
@@ -237,11 +281,16 @@ export function InAppStudyReaderModal({
           </View>
         ) : imageDataUri ? (
           <ScrollView contentContainerStyle={styles.imgScroll} maximumZoomScale={3} minimumZoomScale={1}>
-            <Image
-              source={{ uri: imageDataUri }}
-              style={{ width: screenWidth - 24, height: screenWidth * 1.25 }}
-              resizeMode="contain"
-            />
+            <View style={styles.imageStage}>
+              <Image
+                source={{ uri: imageDataUri }}
+                style={{ width: screenWidth - 24, height: screenWidth * 1.25 }}
+                resizeMode="contain"
+              />
+              <View style={styles.watermarkOverlay} pointerEvents="none">
+                <Text style={styles.watermarkText}>{watermarkText}</Text>
+              </View>
+            </View>
           </ScrollView>
         ) : pages.length > 0 ? (
           <FlatList
@@ -258,14 +307,19 @@ export function InAppStudyReaderModal({
                   style={styles.pageWrap}
                 >
                   <View style={styles.pageCard}>
-                    <Image
-                      source={{ uri: item.uri }}
-                      style={{ width: pageWidth, height: pageHeight, backgroundColor: "#FFFFFF" }}
-                      resizeMode="contain"
-                    />
+                    <View style={{ position: "relative" }}>
+                      <Image
+                        source={{ uri: item.uri }}
+                        style={{ width: pageWidth, height: pageHeight, backgroundColor: "#FFFFFF" }}
+                        resizeMode="contain"
+                      />
+                      <View style={styles.watermarkOverlay} pointerEvents="none">
+                        <Text style={styles.watermarkText}>{watermarkText}</Text>
+                      </View>
+                    </View>
                     <View style={styles.pageFooter}>
                       <Text style={styles.pageFooterText}>
-                        Page {item.pageNumber} of {totalPages}
+                        Page {item.pageNumber} of {totalPages} · Screenshots disabled
                       </Text>
                     </View>
                   </View>
@@ -303,7 +357,7 @@ export function InAppStudyReaderModal({
           </View>
         )}
       </View>
-    </Modal>
+    </FullScreenOverlayPortal>
   );
 }
 
@@ -317,7 +371,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    gap: 8,
   },
   iconBtn: {
     width: 34,
@@ -330,13 +384,23 @@ const styles = StyleSheet.create({
   titleWrap: { flex: 1 },
   title: { fontSize: 14.5, fontWeight: "700", color: theme.ink },
   sub: { fontSize: 11.5, color: theme.inkMuted, marginTop: 1 },
+  shieldPill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    backgroundColor: "#EAF7F4",
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+  },
+  shieldText: { fontSize: 11, fontWeight: "700", color: "#0F6B61" },
   zoomBtn: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
     backgroundColor: theme.primarySoft,
     borderRadius: 8,
-    paddingHorizontal: 10,
+    paddingHorizontal: 9,
     paddingVertical: 6,
   },
   zoomText: { fontSize: 12, fontWeight: "700", color: theme.primary },
@@ -361,6 +425,7 @@ const styles = StyleSheet.create({
   },
   closeBtnText: { color: "#FFFFFF", fontSize: 13, fontWeight: "600" },
   imgScroll: { flexGrow: 1, alignItems: "center", justifyContent: "center", padding: 12 },
+  imageStage: { position: "relative" },
   pdfList: { padding: 12, gap: 12 },
   pageWrap: { width: "100%" },
   pageCard: {
@@ -369,6 +434,23 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     borderWidth: 1,
     borderColor: theme.border,
+  },
+  watermarkOverlay: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
+  },
+  watermarkText: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: "rgba(15, 23, 42, 0.11)",
+    transform: [{ rotate: "-28deg" }],
+    letterSpacing: 0.4,
   },
   pageFooter: {
     backgroundColor: theme.surface,

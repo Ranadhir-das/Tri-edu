@@ -39,11 +39,13 @@ function VideoTrackView({
   track,
   muted = false,
   mirror = false,
+  protectContent = false,
   className = "",
 }: {
   track: Track;
   muted?: boolean;
   mirror?: boolean;
+  protectContent?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLVideoElement | null>(null);
@@ -63,7 +65,11 @@ function VideoTrackView({
       autoPlay
       playsInline
       muted={muted}
-      className={`h-full w-full object-cover ${mirror ? "-scale-x-100" : ""} ${className}`}
+      disablePictureInPicture={protectContent}
+      controlsList={protectContent ? "nodownload noremoteplayback noplaybackrate" : undefined}
+      onContextMenu={protectContent ? (e) => e.preventDefault() : undefined}
+      draggable={protectContent ? false : undefined}
+      className={`h-full w-full object-cover ${mirror ? "-scale-x-100" : ""} ${protectContent ? "select-none" : ""} ${className}`}
     />
   );
 }
@@ -127,6 +133,8 @@ export function LiveKitVideoStage({
   roomTitle,
   canPublishAudio,
   canPublishVideo,
+  protectContent = false,
+  watermarkLabel = "",
   onDisconnected,
 }: {
   wsUrl: string;
@@ -136,6 +144,8 @@ export function LiveKitVideoStage({
   roomTitle: string;
   canPublishAudio: boolean;
   canPublishVideo: boolean;
+  protectContent?: boolean;
+  watermarkLabel?: string;
   onDisconnected?: () => void;
 }) {
   const roomRef = useRef<Room | null>(null);
@@ -273,6 +283,19 @@ export function LiveKitVideoStage({
 
   const screenTile = tiles.find((t) => t.screenTrack !== null);
 
+  // Suppress print/save/screenshot shortcuts when student content protection is active
+  useEffect(() => {
+    if (!protectContent) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      if (e.key === "PrintScreen" || ((e.ctrlKey || e.metaKey) && (key === "p" || key === "s"))) {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [protectContent]);
+
   if (livekitMode !== "LIVEKIT_SERVER") {
     return (
       <div className="rounded-xl border border-[#2C332F] bg-[#161917] p-4 text-xs text-[#D6D3C9]">
@@ -289,7 +312,12 @@ export function LiveKitVideoStage({
   }
 
   return (
-    <div className="space-y-3 rounded-xl border border-[#262B28] bg-[#141715] p-4 text-[#EFECE4]">
+    <div
+      onContextMenu={protectContent ? (e) => e.preventDefault() : undefined}
+      className={`space-y-3 rounded-xl border border-[#262B28] bg-[#141715] p-4 text-[#EFECE4] ${
+        protectContent ? "select-none print:hidden" : ""
+      }`}
+    >
       {/* Live WebRTC Status Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
@@ -335,7 +363,22 @@ export function LiveKitVideoStage({
       {/* Active Screen Share Spotlight */}
       {screenTile && screenTile.screenTrack ? (
         <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-white/15 bg-black">
-          <VideoTrackView track={screenTile.screenTrack} muted={screenTile.isLocal} className="object-contain" />
+          <VideoTrackView
+            track={screenTile.screenTrack}
+            muted={screenTile.isLocal}
+            protectContent={protectContent}
+            className="object-contain"
+          />
+          {protectContent && watermarkLabel ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+            >
+              <span className="-rotate-12 font-mono text-xs font-semibold tracking-wider text-white/20">
+                {watermarkLabel}
+              </span>
+            </div>
+          ) : null}
           <span className="absolute bottom-2.5 left-2.5 rounded-md bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white">
             {screenTile.name} — Screen Share
           </span>
@@ -353,7 +396,12 @@ export function LiveKitVideoStage({
               }`}
             >
               {t.cameraTrack ? (
-                <VideoTrackView track={t.cameraTrack} muted={t.isLocal} mirror={t.isLocal} />
+                <VideoTrackView
+                  track={t.cameraTrack}
+                  muted={t.isLocal}
+                  mirror={t.isLocal}
+                  protectContent={protectContent}
+                />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#A8A49B]">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1D4ED8] text-sm font-semibold text-white">
@@ -363,6 +411,16 @@ export function LiveKitVideoStage({
                   <span className="text-xs text-[#8E8B82]">Camera off</span>
                 </div>
               )}
+              {protectContent && watermarkLabel ? (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+                >
+                  <span className="-rotate-12 font-mono text-xs font-semibold tracking-wider text-white/18">
+                    {watermarkLabel}
+                  </span>
+                </div>
+              ) : null}
               <div className="absolute right-2 bottom-2 left-2 flex items-center justify-between gap-2">
                 <span className="truncate rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-medium text-white">
                   {t.name} {t.isLocal ? "(You)" : ""}

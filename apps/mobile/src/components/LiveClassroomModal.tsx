@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
-  Modal,
   PermissionsAndroid,
   Platform,
   ScrollView,
@@ -19,7 +18,9 @@ import {
   MobileLiveJoinGrant,
   MobileLiveRoom,
 } from "../api/client";
-import { WEB_APP_ORIGIN } from "../auth/AuthContext";
+import { useMobileAuth, WEB_APP_ORIGIN } from "../auth/AuthContext";
+import { useScreenShield } from "../security/nativeScreenShield";
+import { FullScreenOverlayPortal } from "./FullScreenOverlayHost";
 import { theme } from "./RoleScreenScaffold";
 
 export function LiveClassroomModal({
@@ -38,6 +39,7 @@ export function LiveClassroomModal({
   onLeave: () => void;
 }) {
   const insets = useSafeAreaInsets();
+  const { me } = useMobileAuth();
   const webViewRef = useRef<{ postMessage: (msg: string) => void } | null>(null);
   const WebViewAny = WebView as unknown as React.ComponentType<Record<string, unknown>>;
   const [permissionsReady, setPermissionsReady] = useState(false);
@@ -46,6 +48,10 @@ export function LiveClassroomModal({
   const [chatMessages, setChatMessages] = useState<MobileLiveChatMessage[]>([]);
   const [chatDraft, setChatDraft] = useState("");
   const [notice, setNotice] = useState("");
+
+  // Enforce OS-level Android FLAG_SECURE (blocks screen recording, casting & screenshots)
+  // for the entire duration of the live classroom session.
+  useScreenShield(visible, "live-classroom");
 
   useEffect(() => {
     if (!visible) {
@@ -91,6 +97,8 @@ export function LiveClassroomModal({
     return () => clearInterval(hb);
   }, [visible, room, client, refreshChat]);
 
+  const watermarkLabel = me?.user.email ? `Tri-Edu · ${me.user.email}` : "";
+
   const payloadJson =
     room && grant
       ? JSON.stringify({
@@ -101,6 +109,8 @@ export function LiveClassroomModal({
           roomTitle: room.title,
           canPublishAudio: isHost || room.student_mic_allowed,
           canPublishVideo: isHost,
+          protectContent: !isHost,
+          watermarkLabel: !isHost ? watermarkLabel : "",
         })
       : "";
 
@@ -143,7 +153,7 @@ export function LiveClassroomModal({
   };
 
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onLeave}>
+    <FullScreenOverlayPortal id="live-classroom-overlay" visible={visible} onRequestClose={onLeave}>
       <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         {/* Live Studio Top Bar */}
         <View style={styles.topBar}>
@@ -156,7 +166,7 @@ export function LiveClassroomModal({
               {room?.title || "Live Classroom"}
             </Text>
             <Text style={styles.sub} numberOfLines={1}>
-              {room?.subject_name} · {room?.host_teacher_name}
+              {room?.subject_name} · {room?.host_teacher_name} · Recording blocked
             </Text>
           </View>
           <TouchableOpacity onPress={onLeave} style={styles.leavePill}>
@@ -171,7 +181,7 @@ export function LiveClassroomModal({
           </View>
         ) : null}
 
-        {/* Embedded Real WebRTC LiveKit Stage */}
+        {/* Embedded Real WebRTC LiveKit Stage inside FLAG_SECURE Activity Window */}
         <View style={styles.stageWrap}>
           {permissionsReady && room && grant ? (
             <WebViewAny
@@ -268,7 +278,7 @@ export function LiveClassroomModal({
           </TouchableOpacity>
         </View>
       </View>
-    </Modal>
+    </FullScreenOverlayPortal>
   );
 }
 

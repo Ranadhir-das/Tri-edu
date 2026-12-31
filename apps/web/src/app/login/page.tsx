@@ -103,11 +103,11 @@ export default function LoginPage() {
           </Link>
           <div className="flex items-center gap-2">
             <a
-              href="/downloads/tri-edu-student-v1.1.0.apk"
+              href="/downloads/tri-edu-student-v1.1.1.apk"
               className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#D8D7D1] bg-white px-3 text-xs font-semibold text-[#14171A] transition-colors hover:border-[#1B439B] hover:text-[#1B439B]"
             >
               <Download className="h-3.5 w-3.5 text-[#1B439B]" />
-              <span className="hidden sm:inline">Student App (v1.1.0)</span>
+              <span className="hidden sm:inline">Student App (v1.1.1)</span>
               <span className="sm:hidden">Student</span>
             </a>
             <a
