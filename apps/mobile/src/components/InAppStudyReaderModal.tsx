@@ -35,6 +35,51 @@ interface PdfRendererBridge {
 }
 
 const pdfBridge = NativeModules.TriEduPdfRenderer as PdfRendererBridge | undefined;
+const WebViewAny = WebView as unknown as React.ComponentType<Record<string, unknown>>;
+
+function buildInAppPdfJsHtml(pdfBase64: string): string {
+  const safeB64 = JSON.stringify(pdfBase64);
+  return `<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=4,user-scalable=yes" />
+  <style>
+    body { margin: 0; padding: 12px; background: #ECEEF2; font-family: -apple-system, sans-serif; }
+    #status { text-align: center; color: #4B5563; font-size: 13px; padding: 24px 12px; }
+    canvas { display: block; width: 100%; height: auto; margin: 0 auto 12px auto; background: #fff; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <div id="status">Rendering PDF inside Tri - Edu...</div>
+  <div id="pages"></div>
+  <script>
+    (async function() {
+      try {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        var raw = atob(${safeB64});
+        var bytes = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        var pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+        document.getElementById('status').style.display = 'none';
+        var container = document.getElementById('pages');
+        for (var p = 1; p <= Math.min(pdf.numPages, 40); p++) {
+          var page = await pdf.getPage(p);
+          var vp = page.getViewport({ scale: 1.8 });
+          var canvas = document.createElement('canvas');
+          canvas.width = vp.width;
+          canvas.height = vp.height;
+          container.appendChild(canvas);
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        }
+      } catch (err) {
+        document.getElementById('status').innerText = 'Unable to render PDF: ' + (err && err.message ? err.message : err);
+      }
+    })();
+  </script>
+</body>
+</html>`;
+}
 
 export function InAppStudyReaderModal({
   visible,
@@ -54,6 +99,7 @@ export function InAppStudyReaderModal({
   const [error, setError] = useState<string | null>(null);
   const [pages, setPages] = useState<RenderedPdfPage[]>([]);
   const [totalPages, setTotalPages] = useState(0);
+  const [pdfFallbackHtml, setPdfFallbackHtml] = useState<string | null>(null);
   const [imageDataUri, setImageDataUri] = useState<string | null>(null);
   const [zoom, setZoom] = useState<1 | 1.5 | 2>(1);
 
@@ -68,6 +114,7 @@ export function InAppStudyReaderModal({
     if (!visible || !resource) {
       setPages([]);
       setTotalPages(0);
+      setPdfFallbackHtml(null);
       setImageDataUri(null);
       setError(null);
       setZoom(1);
@@ -82,6 +129,7 @@ export function InAppStudyReaderModal({
     setLoading(true);
     setError(null);
     setPages([]);
+    setPdfFallbackHtml(null);
     setImageDataUri(null);
 
     void (async () => {
@@ -108,13 +156,21 @@ export function InAppStudyReaderModal({
         }
 
         if (isPdfFile) {
-          if (!pdfBridge) {
-            throw new Error("In-app PDF renderer is unavailable on this runtime.");
+          if (pdfBridge) {
+            try {
+              const rendered = await pdfBridge.renderPdfBase64(base64Payload, 40);
+              if (!active) return;
+              if (rendered.pages.length > 0) {
+                setPages(rendered.pages);
+                setTotalPages(rendered.pageCount);
+                return;
+              }
+            } catch {
+              // Fall through to in-app WebView PDF.js renderer (never opens external browser)
+            }
           }
-          const rendered = await pdfBridge.renderPdfBase64(base64Payload, 40);
           if (!active) return;
-          setPages(rendered.pages);
-          setTotalPages(rendered.pageCount);
+          setPdfFallbackHtml(buildInAppPdfJsHtml(base64Payload));
         }
       } catch (err) {
         if (active) {
@@ -162,7 +218,7 @@ export function InAppStudyReaderModal({
           ) : null}
         </View>
 
-        {/* Body: Native PDF Pages, Native Image, or In-App WebView */}
+        {/* Body: Strictly In-App Native PDF Pages, Native Image, or In-App WebView */}
         {loading ? (
           <View style={styles.center}>
             <ActivityIndicator size="large" color={theme.primary} />
@@ -217,9 +273,22 @@ export function InAppStudyReaderModal({
               );
             }}
           />
+        ) : pdfFallbackHtml ? (
+          <WebViewAny
+            source={{ html: pdfFallbackHtml }}
+            originWhitelist={["*"]}
+            javaScriptEnabled
+            setSupportMultipleWindows={false}
+            onShouldStartLoadWithRequest={() => true}
+            style={{ flex: 1, backgroundColor: "#ECEEF2" }}
+          />
         ) : externalUrl ? (
-          <WebView
+          <WebViewAny
             source={{ uri: externalUrl }}
+            originWhitelist={["*"]}
+            javaScriptEnabled
+            setSupportMultipleWindows={false}
+            onShouldStartLoadWithRequest={() => true}
             style={{ flex: 1, backgroundColor: theme.bg }}
             startInLoadingState
             renderLoading={() => (

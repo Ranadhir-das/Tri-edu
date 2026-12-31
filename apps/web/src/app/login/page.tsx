@@ -108,12 +108,12 @@ export default function LoginPage() {
             </div>
           </div>
           <a
-            href="/downloads/tri-edu-student.apk"
+            href="/downloads/tri-edu-student-v1.0.4.apk"
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#1D4ED8] hover:bg-[#EFF6FF]"
           >
             <Download className="h-3.5 w-3.5 text-[#1D4ED8]" />
-            <span className="hidden sm:inline">Student Android App (.apk)</span>
-            <span className="sm:hidden">Android App</span>
+            <span className="hidden sm:inline">Student Android App (v1.0.4)</span>
+            <span className="sm:hidden">Android v1.0.4</span>
           </a>
         </div>
       </header>

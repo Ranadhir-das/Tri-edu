@@ -177,6 +177,11 @@ export function LiveClassroomModal({
             <WebViewAny
               ref={webViewRef}
               source={{ uri: `${WEB_APP_ORIGIN}/live-embed` }}
+              originWhitelist={["*"]}
+              setSupportMultipleWindows={false}
+              onShouldStartLoadWithRequest={(req: { url?: string }) =>
+                !req.url || req.url.startsWith(WEB_APP_ORIGIN) || req.url.startsWith("about:")
+              }
               injectedJavaScriptBeforeContentLoaded={injectedBeforeLoad}
               onMessage={(ev: WebViewMessageEvent) => handleWebViewMessage(ev.nativeEvent.data)}
               javaScriptEnabled

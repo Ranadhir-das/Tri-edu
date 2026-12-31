@@ -17,6 +17,89 @@ from modules.tenants.services import (
 )
 
 
+def _build_valid_physics_notes_pdf() -> bytes:
+    """Build a standards-compliant 2-page PDF 1.4 document readable by Android PdfRenderer and all viewers."""
+
+    def esc(s: str) -> str:
+        return s.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+    def build_stream(lines: list[tuple[str, int, int, int, str]]) -> bytes:
+        cmds: list[str] = ["0 0 0 rg"]
+        for font, size, x, y, text in lines:
+            cmds.append(f"BT /{font} {size} Tf 1 0 0 1 {x} {y} Tm ({esc(text)}) Tj ET")
+        return "\n".join(cmds).encode("latin-1")
+
+    page1 = build_stream(
+        [
+            ("F2", 18, 54, 765, "Tri - Edu | Rotational Dynamics Revision Notes"),
+            ("F1", 10, 54, 745, "Course: JEE Main & Advanced  |  Subject: Physics  |  Chapter 7: Rotational Motion"),
+            ("F2", 13, 54, 705, "1. Kinematics of Rotational Motion"),
+            ("F1", 11, 64, 684, "Angular velocity: w = d(theta)/dt   |   Angular acceleration: alpha = dw/dt"),
+            ("F1", 11, 64, 666, "Constant alpha equations:  w = w0 + alpha*t"),
+            ("F1", 11, 64, 648, "theta = w0*t + (1/2)*alpha*t^2   |   w^2 = w0^2 + 2*alpha*theta"),
+            ("F1", 11, 64, 630, "Linear-angular relation: v = w*r,  a_t = alpha*r,  a_c = w^2*r"),
+            ("F2", 13, 54, 592, "2. Moment of Inertia (I = sum m_i * r_i^2)"),
+            ("F1", 11, 64, 571, "- Thin uniform rod (center, perp): I = (1/12) M L^2"),
+            ("F1", 11, 64, 553, "- Thin circular ring (center, perp): I = M R^2"),
+            ("F1", 11, 64, 535, "- Uniform solid disc / cylinder (axis): I = (1/2) M R^2"),
+            ("F1", 11, 64, 517, "- Solid sphere (diameter): I = (2/5) M R^2"),
+            ("F1", 11, 64, 499, "- Hollow spherical shell (diameter): I = (2/3) M R^2"),
+            ("F2", 13, 54, 461, "3. Parallel & Perpendicular Axis Theorems"),
+            ("F1", 11, 64, 440, "Parallel Axis Theorem:  I = I_cm + M * d^2"),
+            ("F1", 11, 64, 422, "Perpendicular Axis Theorem (planar lamina):  I_z = I_x + I_y"),
+            ("F2", 13, 54, 384, "4. Torque & Rotational Dynamics"),
+            ("F1", 11, 64, 363, "Torque: tau = r x F = I * alpha   |   Rotational KE: K = (1/2) I w^2"),
+            ("F1", 11, 64, 345, "Work done by torque: W = integral(tau d(theta))   |   Power: P = tau * w"),
+            ("F1", 9, 54, 56, "Tri - Edu Study Material  |  Page 1 of 2"),
+        ]
+    )
+    page2 = build_stream(
+        [
+            ("F2", 16, 54, 765, "Rotational Dynamics - Conservation & Rolling Motion"),
+            ("F2", 13, 54, 725, "5. Angular Momentum & Conservation"),
+            ("F1", 11, 64, 704, "Angular momentum of a rigid body: L = I * w   |   dL/dt = tau_ext"),
+            ("F1", 11, 64, 686, "If net external torque tau_ext = 0, then L = I1 * w1 = I2 * w2 = constant."),
+            ("F2", 13, 54, 648, "6. Pure Rolling on an Inclined Plane (angle theta)"),
+            ("F1", 11, 64, 627, "No-slip condition: v_cm = w * R   and   a_cm = alpha * R"),
+            ("F1", 11, 64, 609, "Total kinetic energy: K = (1/2) M v_cm^2 * (1 + k^2 / R^2)"),
+            ("F1", 11, 64, 591, "Acceleration down incline: a = (g * sin(theta)) / (1 + k^2 / R^2)"),
+            ("F1", 11, 64, 573, "Minimum friction coeff for pure rolling: mu_min = tan(theta) / (1 + R^2/k^2)"),
+            ("F2", 13, 54, 535, "7. Worked JEE Practice Example"),
+            ("F1", 11, 64, 514, "Problem: A solid sphere (M = 2 kg, R = 0.2 m) rolls without slipping"),
+            ("F1", 11, 64, 496, "at v_cm = 5 m/s. Find its total kinetic energy."),
+            ("F1", 11, 64, 472, "Solution:"),
+            ("F1", 11, 64, 454, "For a solid sphere, I = (2/5) M R^2  =>  k^2 / R^2 = 2/5 = 0.4"),
+            ("F1", 11, 64, 436, "K_total = (1/2) * 2 * (5^2) * (1 + 0.4) = 25 * 1.4 = 35 Joules."),
+            ("F1", 9, 54, 56, "Tri - Edu Study Material  |  Page 2 of 2"),
+        ]
+    )
+
+    objs: list[bytes] = [
+        b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+        b"2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>\nendobj\n",
+        b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 7 0 R >>\nendobj\n",
+        b"4 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 8 0 R >>\nendobj\n",
+        b"5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+        b"6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n",
+        f"7 0 obj\n<< /Length {len(page1)} >>\nstream\n".encode("ascii") + page1 + b"\nendstream\nendobj\n",
+        f"8 0 obj\n<< /Length {len(page2)} >>\nstream\n".encode("ascii") + page2 + b"\nendstream\nendobj\n",
+    ]
+    out = bytearray(b"%PDF-1.4\n")
+    offsets: list[int] = [0]
+    for obj in objs:
+        offsets.append(len(out))
+        out.extend(obj)
+    xref_pos = len(out)
+    out.extend(f"xref\n0 {len(offsets)}\n".encode("ascii"))
+    out.extend(b"0000000000 65535 f \n")
+    for off in offsets[1:]:
+        out.extend(f"{off:010d} 00000 n \n".encode("ascii"))
+    out.extend(
+        f"trailer\n<< /Size {len(offsets)} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode("ascii")
+    )
+    return bytes(out)
+
+
 class Command(BaseCommand):
     help = "Seed strictly fictional synthetic development data (LOCAL DEVELOPMENT ONLY)."
 
@@ -728,10 +811,7 @@ class Command(BaseCommand):
 
         # 1. Clean Dev-Fixture Learning Resource + Pending Quarantine Upload Example
         if not has_resource:
-            sample_pdf = (
-                b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n"
-                b"% [DEMO] Apex Science Academy - Rotational Dynamics Revision Notes\n%%EOF"
-            )
+            sample_pdf = _build_valid_physics_notes_pdf()
             if getattr(settings, "DJANGO_ENV", "") in {"development", "test"}:
                 clean_file = create_dev_fixture_clean_file(
                     ctx=teacher_ctx,

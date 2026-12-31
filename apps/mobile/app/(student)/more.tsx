@@ -177,6 +177,10 @@ export default function StudentMoreScreen() {
           <Ionicons name="chevron-forward" size={16} color={theme.inkMuted} />
         </TouchableOpacity>
       </View>
+
+      <Text style={{ textAlign: "center", fontSize: 11, color: theme.inkMuted, marginTop: 4 }}>
+        Tri - Edu Student App · v1.0.4
+      </Text>
     </MobileScreenShell>
   );
 }

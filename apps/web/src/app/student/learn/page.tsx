@@ -257,11 +257,11 @@ export default function StudentLearnPortalPage() {
                 </div>
               </div>
               <a
-                href="/downloads/tri-edu-student.apk"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#1E40AF]"
+                href="/downloads/tri-edu-student-v1.0.4.apk"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF]"
               >
                 <Download className="h-3.5 w-3.5" />
-                APK
+                APK v1.0.4
               </a>
             </section>
           </div>

@@ -142,7 +142,7 @@ export default function MobileLoginScreen() {
           <View style={styles.footer}>
             <View style={styles.serverRow}>
               <Ionicons name="shield-checkmark" size={13} color={theme.success} />
-              <Text style={styles.serverText}>{hostDisplay}</Text>
+              <Text style={styles.serverText}>{hostDisplay} · v1.0.4</Text>
             </View>
           </View>
         </ScrollView>

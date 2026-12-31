@@ -415,21 +415,27 @@ export default function StudentLearnScreen() {
                   : null;
                 return (
                   <View key={r.id} style={[styles.itemRow, idx > 0 ? styles.rowDivider : null]}>
-                    <View style={styles.itemIcon}>
+                    <TouchableOpacity
+                      activeOpacity={0.7}
+                      onPress={() => handleOpenResource(r)}
+                      style={styles.itemIcon}
+                    >
                       <Ionicons name="document-text" size={18} color={theme.primary} />
-                    </View>
+                    </TouchableOpacity>
                     <View style={styles.itemBody}>
-                      <View style={styles.rowBetween}>
-                        <Text style={styles.subjectLabel}>{r.subject_name}</Text>
-                        {localRec && !localRec.isExpired ? (
-                          <MobileStatusPill label="Saved" tone="success" />
-                        ) : null}
-                      </View>
-                      <Text style={styles.itemTitle}>{r.title}</Text>
-                      <Text style={styles.meta}>
-                        {r.chapter || r.resource_type}
-                        {sizeKb ? ` · ${sizeKb}` : ""}
-                      </Text>
+                      <TouchableOpacity activeOpacity={0.7} onPress={() => handleOpenResource(r)}>
+                        <View style={styles.rowBetween}>
+                          <Text style={styles.subjectLabel}>{r.subject_name}</Text>
+                          {localRec && !localRec.isExpired ? (
+                            <MobileStatusPill label="Saved" tone="success" />
+                          ) : null}
+                        </View>
+                        <Text style={styles.itemTitle}>{r.title}</Text>
+                        <Text style={styles.meta}>
+                          {r.chapter || r.resource_type}
+                          {sizeKb ? ` · ${sizeKb}` : ""}
+                        </Text>
+                      </TouchableOpacity>
 
                       <View style={styles.actionRow}>
                         <MobileActionButton

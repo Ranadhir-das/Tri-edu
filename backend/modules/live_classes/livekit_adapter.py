@@ -203,7 +203,7 @@ def verify_livekit_webhook_signature(auth_header: str, raw_body: bytes) -> dict[
 class LiveKitControlAdapter(Protocol):
     mode: str
 
-    def create_room(self, *, room_name: str, max_participants: int, empty_timeout: int = 1800) -> None: ...
+    def create_room(self, *, room_name: str, max_participants: int, empty_timeout: int = 86400) -> None: ...
 
     def delete_room(self, *, room_name: str) -> None: ...
 
@@ -270,7 +270,7 @@ class HttpLiveKitControlAdapter:
         finally:
             conn.close()
 
-    def create_room(self, *, room_name: str, max_participants: int, empty_timeout: int = 1800) -> None:
+    def create_room(self, *, room_name: str, max_participants: int, empty_timeout: int = 86400) -> None:
         self._twirp_call(
             "CreateRoom",
             {"name": room_name, "max_participants": max_participants, "empty_timeout": empty_timeout},
