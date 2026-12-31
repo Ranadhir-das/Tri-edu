@@ -275,10 +275,10 @@ export function LandingPageClient() {
               role="tablist"
               aria-label="Tri-Edu product surface previews"
             >
-              <div className="flex flex-wrap gap-6">
+              <div className="flex items-center gap-5 overflow-x-auto sm:gap-7">
                 {(
                   [
-                    { id: "erp", label: "Coaching ERP & Faculty" },
+                    { id: "erp", label: "Coaching ERP" },
                     { id: "student", label: "Student App" },
                     { id: "parent", label: "Parent App" },
                   ] as const
@@ -291,7 +291,7 @@ export function LandingPageClient() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setPreviewTab(tab.id)}
-                      className={`-mb-px border-b-2 pb-3 text-[13.5px] font-semibold transition-colors ${
+                      className={`-mb-px shrink-0 whitespace-nowrap border-b-2 pb-3 text-[13.5px] font-semibold transition-colors ${
                         active
                           ? "border-[#111315] text-[#111315]"
                           : "border-transparent text-[#78746D] hover:text-[#111315]"
