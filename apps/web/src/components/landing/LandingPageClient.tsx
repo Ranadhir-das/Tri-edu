@@ -245,7 +245,7 @@ export function LandingPageClient() {
             <TriEduWordmark variant="navy" size="md" subtitle="Teacher · Student · Parent" />
           </Link>
 
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary sections">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary sections">
             <a href="#triad" className="text-[13.5px] font-medium text-[#525866] transition-colors hover:text-[#14171A]">
               The Triad
             </a>
@@ -263,7 +263,7 @@ export function LandingPageClient() {
             </a>
           </nav>
 
-          <div className="hidden items-center gap-2.5 md:flex">
+          <div className="hidden items-center gap-2.5 lg:flex">
             <a
               href="#apps"
               className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#D8D7D1] bg-white px-3.5 text-[13px] font-semibold text-[#14171A] transition-colors hover:border-[#1B439B] hover:text-[#1B439B]"
@@ -280,20 +280,29 @@ export function LandingPageClient() {
             </Link>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6E5E0] bg-[#FBFAF8] text-[#14171A] md:hidden"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <Link
+              href={workspaceHref}
+              className="hidden h-9 items-center gap-1.5 rounded-xl bg-[#1B439B] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#15357A] sm:inline-flex"
+            >
+              {me ? "Workspace" : "Sign In"}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6E5E0] bg-[#FBFAF8] text-[#14171A]"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Menu Panel */}
+        {/* Mobile / Tablet Menu Panel */}
         {mobileMenuOpen ? (
-          <div className="border-t border-[#E6E5E0] bg-white px-4 py-4 md:hidden">
+          <div className="border-t border-[#E6E5E0] bg-white px-4 py-4 lg:hidden">
             <nav className="flex flex-col space-y-1" aria-label="Mobile sections">
               {[
                 { href: "#triad", label: "The Triad" },
@@ -428,7 +437,7 @@ export function LandingPageClient() {
                   {/* Triad Visual Diagram + Active Role Description */}
                   <div className="mt-4 grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
                     <div className="flex justify-center sm:col-span-5">
-                      <TriEduTriadGraphic activeNode={activeRole} className="h-auto w-full max-w-[230px]" />
+                      <TriEduTriadGraphic activeNode={activeRole} className="h-auto w-full max-w-[250px]" />
                     </div>
                     <div className="min-w-0 sm:col-span-7">
                       <span
