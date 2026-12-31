@@ -320,7 +320,7 @@ export default function AcademicsConfigPage() {
               </div>
             )}
             {canManage ? (
-              <form onSubmit={handleCreateYear} className="grid grid-cols-2 gap-2 border-t border-[#E6E5E0] pt-3">
+              <form onSubmit={handleCreateYear} className="grid grid-cols-1 gap-3 sm:grid-cols-2 border-t border-[#E6E5E0] pt-3">
                 <input
                   required
                   value={ayCode}
@@ -379,7 +379,7 @@ export default function AcademicsConfigPage() {
               ))}
             </div>
             {canManage ? (
-              <form onSubmit={handleCreateSubject} className="grid grid-cols-3 gap-2 border-t border-[#E6E5E0] pt-3">
+              <form onSubmit={handleCreateSubject} className="grid grid-cols-1 gap-3 sm:grid-cols-3 border-t border-[#E6E5E0] pt-3">
                 <input
                   required
                   value={subCode}
@@ -432,7 +432,7 @@ export default function AcademicsConfigPage() {
             </div>
             {canManage ? (
               <form onSubmit={handleCreateCourse} className="space-y-2.5 border-t border-[#E6E5E0] pt-3">
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <input
                     required
                     value={crsCode}
@@ -508,7 +508,7 @@ export default function AcademicsConfigPage() {
               </table>
             </div>
             {canManage ? (
-              <form onSubmit={handleCreateRoom} className="grid grid-cols-2 gap-2 border-t border-[#E6E5E0] pt-3">
+              <form onSubmit={handleCreateRoom} className="grid grid-cols-1 gap-3 sm:grid-cols-2 border-t border-[#E6E5E0] pt-3">
                 <select
                   value={roomBranchId}
                   onChange={(e) => setRoomBranchId(e.target.value)}

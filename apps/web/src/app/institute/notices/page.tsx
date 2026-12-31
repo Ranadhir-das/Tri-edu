@@ -305,7 +305,7 @@ export default function NoticesAndNotificationsPage() {
                           <StatusBadge label={n.category} variant="neutral" />
                         </div>
                         <p className="mt-1 text-xs text-[#525866]">{n.body}</p>
-                        <p className="mt-1 font-mono text-[10px] text-[#717680]">
+                        <p className="mt-1 font-mono text-xs text-[#717680]">
                           Push-safe preview: &quot;{n.push_safe_preview}&quot;
                         </p>
                       </div>
@@ -431,7 +431,7 @@ export default function NoticesAndNotificationsPage() {
                   className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}

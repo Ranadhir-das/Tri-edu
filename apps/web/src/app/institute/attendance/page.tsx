@@ -548,7 +548,7 @@ function ClassroomAttendanceInner() {
                 />
               </div>
               <div className="flex gap-2">
-                <button type="submit" disabled={busy} className="rounded bg-[#1B439B] px-3 py-1.5 text-xs font-medium text-white">
+                <button type="submit" disabled={busy} className="rounded-xl bg-[#1B439B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#15357A]">
                   Submit Request
                 </button>
                 <button

@@ -360,7 +360,7 @@ export function LiveKitVideoStage({
                     {t.name.slice(0, 2).toUpperCase()}
                   </div>
                   <span className="text-xs font-medium text-[#E5E2DA]">{t.name}</span>
-                  <span className="text-[10px] text-[#8E8B82]">Camera off</span>
+                  <span className="text-xs text-[#8E8B82]">Camera off</span>
                 </div>
               )}
               <div className="absolute right-2 bottom-2 left-2 flex items-center justify-between gap-2">
@@ -368,7 +368,7 @@ export function LiveKitVideoStage({
                   {t.name} {t.isLocal ? "(You)" : ""}
                 </span>
                 <span
-                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                  className={`rounded-md px-1.5 py-0.5 text-xs font-semibold ${
                     t.micMuted ? "bg-rose-950/85 text-rose-200" : "bg-emerald-950/85 text-emerald-200"
                   }`}
                 >

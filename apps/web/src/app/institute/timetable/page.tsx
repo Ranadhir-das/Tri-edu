@@ -287,7 +287,7 @@ export default function TimetableAndClassesPage() {
                             <p className="mt-0.5 font-medium text-[#14171A]">{slot.subject_name}</p>
                             <p className="text-[11px] text-[#525866]">{slot.batch_code} · {slot.teacher_name}</p>
                             <div className="mt-1 flex items-center justify-between">
-                              <span className="text-[10px] text-[#717680]">{slot.classroom_name || "Online"}</span>
+                              <span className="text-xs text-[#717680]">{slot.classroom_name || "Online"}</span>
                               <StatusBadge label={slot.teaching_mode} />
                             </div>
                           </div>
@@ -444,7 +444,7 @@ export default function TimetableAndClassesPage() {
                     <option key={t.membership_id} value={t.membership_id}>{t.full_name}</option>
                   ))}
                 </select>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <select
                     value={mode}
                     onChange={(e) => setMode(e.target.value)}
@@ -478,7 +478,7 @@ export default function TimetableAndClassesPage() {
                     ))}
                   </select>
                 ) : null}
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <input
                     type="time"
                     value={startTime}

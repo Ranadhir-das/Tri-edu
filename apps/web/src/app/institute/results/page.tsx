@@ -249,7 +249,7 @@ export default function ResultsPublicationPage() {
             </div>
           </div>
           <div className="flex gap-2">
-            <button type="submit" disabled={busy} className="rounded bg-[#92400E] px-3.5 py-1.5 text-xs font-medium text-white">
+            <button type="submit" disabled={busy} className="rounded-xl bg-[#B45309] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#92400E]">
               Commit Audited Amendment
             </button>
             <button

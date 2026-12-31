@@ -590,7 +590,7 @@ export default function QuestionBankPage() {
                     return (
                       <div
                         key={o.id}
-                        className={`rounded-lg border px-2.5 py-1.5 text-xs ${
+                        className={`rounded-lg border px-3 py-2 text-sm ${
                           isCorr
                             ? "border-[#BBF7D0] bg-[#F0FDF4] font-medium text-[#166534]"
                             : "border-[#E6E5E0] bg-[#FBFAF8] text-[#525866]"

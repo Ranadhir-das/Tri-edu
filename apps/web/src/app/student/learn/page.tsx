@@ -231,7 +231,7 @@ export default function StudentLearnPortalPage() {
 
           {/* Horizontal Student Study Strip + Android APK Banner */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <section className="grid grid-cols-3 divide-x divide-[#E6E5E0] overflow-hidden rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] lg:col-span-7">
+            <section className="grid grid-cols-1 divide-y divide-[#E6E5E0] sm:grid-cols-3 sm:divide-x sm:divide-y-0 overflow-hidden rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] lg:col-span-7">
               <div className="p-4 sm:p-5">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#717680]">Examinations</p>
                 <p className="mt-1.5 font-mono text-2xl font-semibold text-[#14171A]">{exams.length}</p>
@@ -363,7 +363,7 @@ export default function StudentLearnPortalPage() {
                           {r.subject_name} {r.chapter ? `· ${r.chapter}` : ""}
                         </p>
                         {r.allow_offline_download ? (
-                          <span className="mt-1.5 inline-block rounded-md border border-[#BBF7D0] bg-[#EEF3FF] px-2 py-0.5 text-[10px] font-medium text-[#1B439B]">
+                          <span className="mt-1.5 inline-block rounded-md border border-[#BBF7D0] bg-[#EEF3FF] px-2 py-0.5 text-xs font-medium text-[#1B439B]">
                             Offline Ready on Android App
                           </span>
                         ) : null}

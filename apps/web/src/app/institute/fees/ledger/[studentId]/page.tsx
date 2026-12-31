@@ -274,7 +274,7 @@ export default function StudentFeeLedgerPage() {
                       <td className="px-4 py-2.5"><StatusBadge label={row.entry_type} variant="neutral" /></td>
                       <td className="px-4 py-2.5 text-[#14171A]">
                         <p>{row.description}</p>
-                        <p className="text-[10px] text-[#717680]">Posted by {row.actor_email}</p>
+                        <p className="text-xs text-[#717680]">Posted by {row.actor_email}</p>
                       </td>
                       <td className="px-4 py-2.5 text-right font-mono text-[#991B1B]">
                         {Number(row.debit_amount) > 0 ? row.debit_amount : "—"}

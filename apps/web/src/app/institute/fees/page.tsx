@@ -602,7 +602,7 @@ export default function FeesAndFinancePage() {
                           </td>
                           <td className="px-4 py-3 text-[#374151]">
                             <p>{p.payment_method.replaceAll("_", " ")} {p.reference_number ? `· ${p.reference_number}` : ""}</p>
-                            <p className="text-[10px] text-[#717680]">Manually Recorded (Not Gateway-Verified)</p>
+                            <p className="text-xs text-[#717680]">Manually Recorded (Not Gateway-Verified)</p>
                           </td>
                           <td className="px-4 py-3 text-right font-mono font-semibold text-[#14171A]">
                             {p.currency} {p.amount}
@@ -717,7 +717,7 @@ export default function FeesAndFinancePage() {
                 <div className="space-y-4">
                   <form onSubmit={handleCreatePlan} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
                     <h2 className="text-sm font-semibold text-[#14171A]">Create Fee Plan</h2>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <input
                         required
                         value={planCode}
@@ -756,7 +756,7 @@ export default function FeesAndFinancePage() {
                         <option key={c.id} value={c.id}>{c.name} ({c.code})</option>
                       ))}
                     </select>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
                         <label className="block text-[11px] text-[#525866]">Admission (INR)</label>
                         <input
@@ -807,7 +807,7 @@ export default function FeesAndFinancePage() {
                         <option key={pl.id} value={pl.id}>{pl.name} ({pl.currency} {pl.total_amount})</option>
                       ))}
                     </select>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <input
                         value={inst1Amt}
                         onChange={(e) => setInst1Amt(e.target.value)}
@@ -1016,7 +1016,7 @@ export default function FeesAndFinancePage() {
                       <option key={a.id} value={a.id}>{a.student_name} ({a.agreement_number})</option>
                     ))}
                   </select>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <select
                       value={concType}
                       onChange={(e) => setConcType(e.target.value)}

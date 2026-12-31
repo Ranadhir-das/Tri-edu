@@ -150,7 +150,7 @@ export default function PlatformPlansPage() {
             onChange={(e) => setName(e.target.value)}
             className="w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
           />
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <input
               type="number"
               min={1}

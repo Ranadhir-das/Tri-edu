@@ -467,7 +467,7 @@ export default function StudentExamAttemptRunnerPage() {
             {/* Question Navigator Sidebar */}
             <aside className="h-fit space-y-4 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-3">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-[#525866]">Question Navigator</h2>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
                 {attempt.questions.map((q, idx) => {
                   const answered = isAnswered(q);
                   const marked = answers[q.version_item_id]?.marked_for_review;

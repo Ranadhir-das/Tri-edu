@@ -734,7 +734,7 @@ export default function LiveRoomHostStudioPage() {
                       <tr key={p.id}>
                         <td className="py-2.5 pr-3">
                           <p className="font-medium text-[#14171A]">{p.display_name}</p>
-                          <p className="font-mono text-[10px] text-[#717680]">{p.participant_identity}</p>
+                          <p className="font-mono text-xs text-[#717680]">{p.participant_identity}</p>
                         </td>
                         <td className="py-2.5 pr-3">
                           <StatusBadge label={p.participant_role} />
@@ -840,7 +840,7 @@ export default function LiveRoomHostStudioPage() {
                       <tr key={rec.enrollment_id}>
                         <td className="py-2.5 pr-3">
                           <p className="font-medium text-[#14171A]">{rec.student_name}</p>
-                          <p className="font-mono text-[10px] text-[#717680]">{rec.admission_number}</p>
+                          <p className="font-mono text-xs text-[#717680]">{rec.admission_number}</p>
                         </td>
                         <td className="py-2.5 pr-3 font-mono text-[#14171A]">
                           {formatDuration(rec.attended_seconds)} ({rec.presence_pct}%)
@@ -976,7 +976,7 @@ export default function LiveRoomHostStudioPage() {
                   <div key={ev.id} className="border-b border-[#E6E5E0] pb-2">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-medium text-[#14171A]">{ev.action_type.replaceAll("_", " ")}</span>
-                      <span className="font-mono text-[10px] text-[#717680]">
+                      <span className="font-mono text-xs text-[#717680]">
                         {new Date(ev.created_at).toLocaleTimeString()}
                       </span>
                     </div>

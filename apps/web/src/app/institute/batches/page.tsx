@@ -527,7 +527,7 @@ export default function BatchesPage() {
 
             <form onSubmit={handleCreateBatch} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#14171A]">Create Batch</h2>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <select
                   value={branchId}
                   onChange={(e) => setBranchId(e.target.value)}
@@ -559,7 +559,7 @@ export default function BatchesPage() {
                   <option key={c.id} value={c.id}>{c.name} ({c.code})</option>
                 ))}
               </select>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <input
                   required
                   value={code}
@@ -577,7 +577,7 @@ export default function BatchesPage() {
                   className="col-span-2 rounded-lg border border-[#D8D7D1] px-2.5 py-2 text-xs"
                 />
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <input
                   type="number"
                   min={1}

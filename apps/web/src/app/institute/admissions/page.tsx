@@ -360,7 +360,7 @@ export default function AdmissionsEnquiriesPage() {
                 className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
               />
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="enq-email" className="block text-xs font-medium text-[#525866]">Student Email</label>
                 <input
@@ -383,7 +383,7 @@ export default function AdmissionsEnquiriesPage() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="enq-gname" className="block text-xs font-medium text-[#525866]">Guardian Name</label>
                 <input
@@ -404,7 +404,7 @@ export default function AdmissionsEnquiriesPage() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="enq-course" className="block text-xs font-medium text-[#525866]">Interested Course</label>
                 <input

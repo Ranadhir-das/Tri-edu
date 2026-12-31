@@ -548,7 +548,7 @@ export default function ReportsAndExportsPage() {
                         ["<35%", academics.marks_distribution["below_35"] ?? 0],
                       ].map(([label, cnt]) => (
                         <div key={String(label)} className="rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-2">
-                          <p className="text-[10px] text-[#717680]">{label}</p>
+                          <p className="text-xs text-[#717680]">{label}</p>
                           <p className="mt-0.5 font-mono text-sm font-semibold text-[#14171A]">{cnt}</p>
                         </div>
                       ))}
