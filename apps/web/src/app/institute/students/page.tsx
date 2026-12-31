@@ -210,7 +210,7 @@ export default function StudentsDirectoryPage() {
           hasPermission("admissions.manage") ? (
             <a
               href="/api/v1/institutes/current/admissions/imports/template"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-medium text-[#111827] hover:border-[#1D4ED8]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D7D1] bg-white px-3.5 py-2 text-xs font-medium text-[#14171A] hover:border-[#1B439B]"
             >
               <Download className="h-3.5 w-3.5" />
               CSV Import Template
@@ -239,13 +239,13 @@ export default function StudentsDirectoryPage() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, admission #, email..."
               aria-label="Search students"
-              className="w-full max-w-xs rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+              className="w-full max-w-xs rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
             />
             <select
               value={branchFilter}
               onChange={(e) => setBranchFilter(e.target.value)}
               aria-label="Filter by branch"
-              className="rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+              className="rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
             >
               <option value="">All Branches</option>
               {branches.map((b) => (
@@ -256,7 +256,7 @@ export default function StudentsDirectoryPage() {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter student status"
-              className="rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+              className="rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
             >
               <option value="">All Statuses</option>
               <option value="ACTIVE">Active</option>
@@ -271,10 +271,10 @@ export default function StudentsDirectoryPage() {
           ) : rows.length === 0 ? (
             <EmptyState title="No students registered" description="Register a student directly or convert an enquiry." />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
-                  <thead className="bg-[#FFFFFF] text-xs uppercase text-[#4B5563]">
+                <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
+                  <thead className="bg-[#FFFFFF] text-xs uppercase text-[#525866]">
                     <tr>
                       <th className="px-4 py-3">Admission #</th>
                       <th className="px-4 py-3">Student</th>
@@ -284,23 +284,23 @@ export default function StudentsDirectoryPage() {
                       <th className="px-4 py-3 text-right">Profile</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5E7EB]">
+                  <tbody className="divide-y divide-[#E6E5E0]">
                     {rows.map((s) => (
                       <tr key={s.id}>
-                        <td className="px-4 py-3 font-mono text-xs font-semibold text-[#111827]">
+                        <td className="px-4 py-3 font-mono text-xs font-semibold text-[#14171A]">
                           {s.admission_number}
                         </td>
                         <td className="px-4 py-3">
-                          <p className="font-medium text-[#111827]">{s.full_name}</p>
-                          <p className="text-xs text-[#6B7280]">{s.contact_email}</p>
+                          <p className="font-medium text-[#14171A]">{s.full_name}</p>
+                          <p className="text-xs text-[#717680]">{s.contact_email}</p>
                         </td>
                         <td className="px-4 py-3 font-mono text-xs text-[#374151]">{s.primary_branch_code}</td>
-                        <td className="px-4 py-3 font-mono text-xs text-[#4B5563]">{s.admission_date}</td>
+                        <td className="px-4 py-3 font-mono text-xs text-[#525866]">{s.admission_date}</td>
                         <td className="px-4 py-3"><StatusBadge label={s.status} /></td>
                         <td className="px-4 py-3 text-right">
                           <Link
                             href={`/institute/students/${s.id}`}
-                            className="rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1 text-xs font-medium text-[#1D4ED8] hover:border-[#1D4ED8]"
+                            className="rounded-lg border border-[#D8D7D1] bg-white px-2.5 py-1 text-xs font-medium text-[#1B439B] hover:border-[#1B439B]"
                           >
                             Open Profile
                           </Link>
@@ -315,19 +315,19 @@ export default function StudentsDirectoryPage() {
         </div>
 
         {hasPermission("admissions.manage") ? (
-          <div className="h-fit rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
-            <div className="flex gap-2 border-b border-[#E5E7EB] pb-2">
+          <div className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <div className="flex gap-2 border-b border-[#E6E5E0] pb-2">
               <button
                 type="button"
                 onClick={() => setTab("register")}
-                className={`rounded px-3 py-1 text-xs font-medium ${tab === "register" ? "bg-[#111827] text-white" : "text-[#4B5563]"}`}
+                className={`rounded px-3 py-1 text-xs font-medium ${tab === "register" ? "bg-[#14171A] text-white" : "text-[#525866]"}`}
               >
                 Direct Admission
               </button>
               <button
                 type="button"
                 onClick={() => setTab("import")}
-                className={`inline-flex items-center gap-1 rounded px-3 py-1 text-xs font-medium ${tab === "import" ? "bg-[#111827] text-white" : "text-[#4B5563]"}`}
+                className={`inline-flex items-center gap-1 rounded px-3 py-1 text-xs font-medium ${tab === "import" ? "bg-[#14171A] text-white" : "text-[#525866]"}`}
               >
                 <Upload className="h-3 w-3" />
                 Bulk CSV Import
@@ -337,12 +337,12 @@ export default function StudentsDirectoryPage() {
             {tab === "register" ? (
               <form onSubmit={handleRegister} className="space-y-3">
                 <div>
-                  <label htmlFor="stu-branch" className="block text-xs font-medium text-[#4B5563]">Primary Branch *</label>
+                  <label htmlFor="stu-branch" className="block text-xs font-medium text-[#525866]">Primary Branch *</label>
                   <select
                     id="stu-branch"
                     value={regBranch}
                     onChange={(e) => setRegBranch(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
                   >
                     {branches.map((b) => (
                       <option key={b.id} value={b.id}>{b.name} ({b.code})</option>
@@ -350,55 +350,55 @@ export default function StudentsDirectoryPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="stu-name" className="block text-xs font-medium text-[#4B5563]">Full Name *</label>
+                  <label htmlFor="stu-name" className="block text-xs font-medium text-[#525866]">Full Name *</label>
                   <input
                     id="stu-name"
                     required
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label htmlFor="stu-email" className="block text-xs font-medium text-[#4B5563]">Email *</label>
+                  <label htmlFor="stu-email" className="block text-xs font-medium text-[#525866]">Email *</label>
                   <input
                     id="stu-email"
                     type="email"
                     required
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label htmlFor="stu-phone" className="block text-xs font-medium text-[#4B5563]">Phone</label>
+                  <label htmlFor="stu-phone" className="block text-xs font-medium text-[#525866]">Phone</label>
                   <input
                     id="stu-phone"
                     value={regPhone}
                     onChange={(e) => setRegPhone(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
                   />
                 </div>
-                <div className="border-t border-[#E5E7EB] pt-2">
-                  <p className="text-xs font-medium text-[#4B5563]">Optional Guardian (Pending Verification)</p>
+                <div className="border-t border-[#E6E5E0] pt-2">
+                  <p className="text-xs font-medium text-[#525866]">Optional Guardian (Pending Verification)</p>
                   <input
                     placeholder="Guardian Name"
                     value={regGuardianName}
                     onChange={(e) => setRegGuardianName(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#D1D5DB] px-3 py-1.5 text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#D8D7D1] px-3 py-1.5 text-sm"
                   />
                   <input
                     type="email"
                     placeholder="Guardian Email"
                     value={regGuardianEmail}
                     onChange={(e) => setRegGuardianEmail(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#D1D5DB] px-3 py-1.5 text-sm"
+                    className="mt-1.5 w-full rounded-lg border border-[#D8D7D1] px-3 py-1.5 text-sm"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={busy || !regBranch}
-                  className="w-full rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white hover:bg-[#1E40AF] disabled:opacity-60"
+                  className="w-full rounded-lg bg-[#1B439B] px-4 py-2 text-sm font-medium text-white hover:bg-[#15357A] disabled:opacity-60"
                 >
                   {busy ? "Admitting..." : "Register Student"}
                 </button>
@@ -406,7 +406,7 @@ export default function StudentsDirectoryPage() {
             ) : (
               <div className="space-y-3">
                 <form onSubmit={handleDryRun} className="space-y-2">
-                  <label htmlFor="csv-box" className="block text-xs font-medium text-[#4B5563]">
+                  <label htmlFor="csv-box" className="block text-xs font-medium text-[#525866]">
                     Paste CSV (Required: full_name, email, branch_code)
                   </label>
                   <textarea
@@ -414,19 +414,19 @@ export default function StudentsDirectoryPage() {
                     rows={5}
                     value={csvText}
                     onChange={(e) => setCsvText(e.target.value)}
-                    className="w-full rounded-lg border border-[#D1D5DB] p-2 font-mono text-xs"
+                    className="w-full rounded-lg border border-[#D8D7D1] p-2 font-mono text-xs"
                   />
                   <button
                     type="submit"
                     disabled={busy}
-                    className="w-full rounded-lg border border-[#1D4ED8] bg-white px-3 py-1.5 text-xs font-medium text-[#1D4ED8]"
+                    className="w-full rounded-lg border border-[#1B439B] bg-white px-3 py-1.5 text-xs font-medium text-[#1B439B]"
                   >
                     Run Dry-Run Validation
                   </button>
                 </form>
                 {dryRun ? (
-                  <div className="rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] p-3 text-xs space-y-2">
-                    <p className="font-medium text-[#111827]">
+                  <div className="rounded-lg border border-[#D8D7D1] bg-[#FBFAF8] p-3 text-xs space-y-2">
+                    <p className="font-medium text-[#14171A]">
                       Preview: {dryRun.job.valid_rows} valid / {dryRun.job.invalid_rows} invalid ({dryRun.job.status})
                     </p>
                     {dryRun.job.invalid_rows > 0 ? (
@@ -442,7 +442,7 @@ export default function StudentsDirectoryPage() {
                         type="button"
                         disabled={busy}
                         onClick={handleCommitImport}
-                        className="w-full rounded bg-[#1D4ED8] px-3 py-1.5 font-medium text-white"
+                        className="w-full rounded bg-[#1B439B] px-3 py-1.5 font-medium text-white"
                       >
                         Confirm &amp; Commit {dryRun.job.valid_rows} Valid Row(s)
                       </button>

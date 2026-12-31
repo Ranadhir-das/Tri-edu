@@ -81,7 +81,7 @@ export default function InstituteAuditPage() {
           me?.active_membership?.all_branches_access ? (
             <a
               href="/api/v1/institutes/current/exports/audit"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-medium text-[#111827] hover:border-[#1D4ED8]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D7D1] bg-white px-3.5 py-2 text-xs font-medium text-[#14171A] hover:border-[#1B439B]"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -93,9 +93,9 @@ export default function InstituteAuditPage() {
       {loading ? (
         <LoadingSkeleton rows={5} />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
-          <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
-            <thead className="bg-[#FFFFFF] uppercase text-[#4B5563]">
+        <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+          <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-xs">
+            <thead className="bg-[#FFFFFF] uppercase text-[#525866]">
               <tr>
                 <th className="px-4 py-2.5">Timestamp (UTC)</th>
                 <th className="px-4 py-2.5">Action</th>
@@ -103,7 +103,7 @@ export default function InstituteAuditPage() {
                 <th className="px-4 py-2.5">Target</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E7EB]">
+            <tbody className="divide-y divide-[#E6E5E0]">
               {rows.map((ev) => (
                 <tr key={ev.id}>
                   <td className="px-4 py-2.5 font-mono tabular-nums">{new Date(ev.created_at).toISOString()}</td>
@@ -111,7 +111,7 @@ export default function InstituteAuditPage() {
                     <StatusBadge label={ev.action} variant="neutral" />
                   </td>
                   <td className="px-4 py-2.5">{ev.actor_email || "system"}</td>
-                  <td className="px-4 py-2.5 font-mono text-[#6B7280]">
+                  <td className="px-4 py-2.5 font-mono text-[#717680]">
                     {ev.target_type} {ev.target_id ? ev.target_id.slice(0, 8) : ""}
                   </td>
                 </tr>

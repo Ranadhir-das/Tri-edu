@@ -278,15 +278,15 @@ export default function StudentLiveClassroomStagePage() {
       ) : null}
 
       {room.status === "ENDED" ? (
-        <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-3">
-          <h2 className="text-base font-semibold text-[#111827]">Live Classroom Ended</h2>
-          <p className="text-sm text-[#4B5563]">
+        <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-3">
+          <h2 className="text-base font-semibold text-[#14171A]">Live Classroom Ended</h2>
+          <p className="text-sm text-[#525866]">
             Final classroom attendance is verified and finalized by your teacher based on sustained presence (≥{" "}
             {room.min_attendance_duration_pct}% threshold).
           </p>
           {mySession ? (
-            <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-4 text-xs space-y-1">
-              <p className="font-mono text-[#111827]">
+            <div className="rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-4 text-xs space-y-1">
+              <p className="font-mono text-[#14171A]">
                 Recorded presence: {Math.floor(mySession.total_duration_seconds / 60)}m{" "}
                 {mySession.total_duration_seconds % 60}s · Reconnects: {mySession.reconnect_count}
               </p>
@@ -294,7 +294,7 @@ export default function StudentLiveClassroomStagePage() {
           ) : null}
           <Link
             href="/student/live-classes"
-            className="inline-block rounded-lg border border-[#D1D5DB] px-3.5 py-2 text-xs font-medium text-[#111827]"
+            className="inline-block rounded-lg border border-[#D8D7D1] px-3.5 py-2 text-xs font-medium text-[#14171A]"
           >
             ← Back to Live Classrooms
           </Link>
@@ -302,11 +302,11 @@ export default function StudentLiveClassroomStagePage() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-3">
           {/* Student Stage / Pre-Join Check */}
-          <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4 lg:col-span-2">
-            <div className="rounded-xl border border-slate-800 bg-[#111827] shadow-sm p-5 text-slate-200 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4 lg:col-span-2">
+            <div className="rounded-xl border border-slate-800 bg-[#14171A] shadow-sm p-5 text-slate-200 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-[#6B7280]">
+                  <p className="text-xs uppercase tracking-wider text-[#717680]">
                     {joined ? "Connected to Classroom" : "Pre-Join Device & Security Check"}
                   </p>
                   <p className="mt-1 text-base font-semibold text-white">{room.title}</p>
@@ -320,7 +320,7 @@ export default function StudentLiveClassroomStagePage() {
                     <ShieldCheck className="h-4 w-4 shrink-0" />
                     Opaque ID: {grant.participant_identity}
                   </span>
-                  <span className="font-mono text-[#6B7280]">
+                  <span className="font-mono text-[#717680]">
                     Token valid until {new Date(grant.expires_at).toLocaleTimeString()}
                   </span>
                 </div>
@@ -359,7 +359,7 @@ export default function StudentLiveClassroomStagePage() {
                     type="button"
                     disabled={busy || room.status !== "LIVE"}
                     onClick={() => handleJoin(false)}
-                    className="ml-auto rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
+                    className="ml-auto rounded-lg bg-[#1B439B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#15357A]"
                   >
                     {busy ? "Joining..." : "Join Live Class"}
                   </button>
@@ -401,16 +401,16 @@ export default function StudentLiveClassroomStagePage() {
 
             {/* Raise Hand */}
             {room.status === "LIVE" ? (
-              <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
-                <Hand className="h-4 w-4 text-[#1D4ED8]" />
+              <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-3">
+                <Hand className="h-4 w-4 text-[#1B439B]" />
                 {myRaisedHand ? (
                   <>
-                    <span className="text-xs font-medium text-[#111827]">Your hand is raised.</span>
+                    <span className="text-xs font-medium text-[#14171A]">Your hand is raised.</span>
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => handleToggleHand(false)}
-                      className="ml-auto rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#111827]"
+                      className="ml-auto rounded-lg border border-[#D8D7D1] bg-white px-3 py-1.5 text-xs font-medium text-[#14171A]"
                     >
                       Lower Hand
                     </button>
@@ -421,13 +421,13 @@ export default function StudentLiveClassroomStagePage() {
                       value={handNote}
                       onChange={(e) => setHandNote(e.target.value)}
                       placeholder="Optional short doubt topic before raising hand..."
-                      className="flex-1 rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs"
+                      className="flex-1 rounded-lg border border-[#D8D7D1] bg-white px-3 py-1.5 text-xs"
                     />
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => handleToggleHand(true)}
-                      className="rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E40AF]"
+                      className="rounded-lg bg-[#1B439B] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#15357A]"
                     >
                       Raise Hand
                     </button>
@@ -438,23 +438,23 @@ export default function StudentLiveClassroomStagePage() {
           </section>
 
           {/* Moderated Classroom Chat */}
-          <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <MessageSquare className="h-4 w-4 text-[#1D4ED8]" />
-                <h2 className="text-sm font-semibold text-[#111827]">Classroom Chat</h2>
+                <MessageSquare className="h-4 w-4 text-[#1B439B]" />
+                <h2 className="text-sm font-semibold text-[#14171A]">Classroom Chat</h2>
               </div>
               <StatusBadge label={room.chat_enabled ? "OPEN" : "PAUSED"} variant={room.chat_enabled ? "success" : "warning"} />
             </div>
 
-            <div className="max-h-72 space-y-2 overflow-y-auto rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+            <div className="max-h-72 space-y-2 overflow-y-auto rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-3">
               {chatMessages.length === 0 ? (
-                <p className="text-xs text-[#6B7280]">No messages yet.</p>
+                <p className="text-xs text-[#717680]">No messages yet.</p>
               ) : (
                 chatMessages.map((m) => (
-                  <div key={m.id} className="rounded-lg border border-[#E5E7EB] bg-white p-2.5">
-                    <p className="text-[11px] font-semibold text-[#111827]">
-                      {m.sender_display_name} <span className="font-normal text-[#6B7280]">({m.sender_role})</span>
+                  <div key={m.id} className="rounded-lg border border-[#E6E5E0] bg-white p-2.5">
+                    <p className="text-[11px] font-semibold text-[#14171A]">
+                      {m.sender_display_name} <span className="font-normal text-[#717680]">({m.sender_role})</span>
                     </p>
                     <p className={`mt-0.5 text-xs ${m.is_deleted ? "italic text-[#9CA3AF]" : "text-[#374151]"}`}>
                       {m.body}
@@ -471,12 +471,12 @@ export default function StudentLiveClassroomStagePage() {
                     value={chatText}
                     onChange={(e) => setChatText(e.target.value)}
                     placeholder="Ask a classroom question..."
-                    className="flex-1 rounded-lg border border-[#D1D5DB] px-3 py-1.5 text-xs"
+                    className="flex-1 rounded-lg border border-[#D8D7D1] px-3 py-1.5 text-xs"
                   />
                   <button
                     type="submit"
                     disabled={busy || !chatText.trim()}
-                    className="rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-medium text-white"
+                    className="rounded-lg bg-[#1B439B] px-3 py-1.5 text-xs font-medium text-white"
                   >
                     Send
                   </button>

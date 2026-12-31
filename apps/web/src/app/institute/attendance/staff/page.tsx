@@ -188,7 +188,7 @@ export default function StaffWorkAttendancePage() {
         action={
           <Link
             href="/institute/attendance"
-            className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-medium text-[#111827] hover:border-[#1D4ED8]"
+            className="rounded-lg border border-[#D8D7D1] bg-white px-3.5 py-2 text-xs font-medium text-[#14171A] hover:border-[#1B439B]"
           >
             Student Attendance Register
           </Link>
@@ -216,9 +216,9 @@ export default function StaffWorkAttendancePage() {
               description="Use the Check-In form on the right to record today's shift."
             />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
-              <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
-                <thead className="bg-[#FFFFFF] text-xs uppercase text-[#4B5563]">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+              <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
+                <thead className="bg-[#FFFFFF] text-xs uppercase text-[#525866]">
                   <tr>
                     <th className="px-4 py-3">Date &amp; Staff</th>
                     <th className="px-4 py-3">Branch</th>
@@ -227,15 +227,15 @@ export default function StaffWorkAttendancePage() {
                     <th className="px-4 py-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E7EB]">
+                <tbody className="divide-y divide-[#E6E5E0]">
                   {records.map((r) => (
                     <tr key={r.id}>
                       <td className="px-4 py-3">
-                        <p className="font-medium text-[#111827]">{r.staff_name}</p>
-                        <p className="font-mono text-xs text-[#6B7280]">{r.work_date}</p>
+                        <p className="font-medium text-[#14171A]">{r.staff_name}</p>
+                        <p className="font-mono text-xs text-[#717680]">{r.work_date}</p>
                       </td>
                       <td className="px-4 py-3 font-mono text-xs text-[#374151]">{r.branch_code}</td>
-                      <td className="px-4 py-3 font-mono text-xs text-[#4B5563]">
+                      <td className="px-4 py-3 font-mono text-xs text-[#525866]">
                         In: {new Date(r.check_in_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                         {" · "}
                         Out:{" "}
@@ -250,12 +250,12 @@ export default function StaffWorkAttendancePage() {
                             type="button"
                             disabled={busy}
                             onClick={() => handleCheckOut(r.id)}
-                            className="rounded-lg border border-[#1D4ED8] bg-white px-2.5 py-1 text-xs font-medium text-[#1D4ED8]"
+                            className="rounded-lg border border-[#1B439B] bg-white px-2.5 py-1 text-xs font-medium text-[#1B439B]"
                           >
                             Check Out
                           </button>
                         ) : (
-                          <span className="text-xs text-[#6B7280]">{r.notes || "—"}</span>
+                          <span className="text-xs text-[#717680]">{r.notes || "—"}</span>
                         )}
                       </td>
                     </tr>
@@ -266,11 +266,11 @@ export default function StaffWorkAttendancePage() {
           )}
 
           {corrections.length > 0 ? (
-            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-              <h2 className="text-sm font-semibold text-[#111827]">Staff Attendance Correction Requests</h2>
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+              <h2 className="text-sm font-semibold text-[#14171A]">Staff Attendance Correction Requests</h2>
               <div className="overflow-x-auto ed-scrollbar">
-                <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
-                  <thead className="bg-[#F9FAFB] text-[#4B5563]">
+                <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-xs">
+                  <thead className="bg-[#FBFAF8] text-[#525866]">
                     <tr>
                       <th className="px-3 py-2">Requested By</th>
                       <th className="px-3 py-2">Status Change</th>
@@ -278,19 +278,19 @@ export default function StaffWorkAttendancePage() {
                       <th className="px-3 py-2">Review</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5E7EB]">
+                  <tbody className="divide-y divide-[#E6E5E0]">
                     {corrections.map((c) => (
                       <tr key={c.id}>
-                        <td className="px-3 py-2 text-[#111827]">{c.requested_by_email}</td>
+                        <td className="px-3 py-2 text-[#14171A]">{c.requested_by_email}</td>
                         <td className="px-3 py-2 font-mono">{c.original_status} → {c.proposed_status}</td>
-                        <td className="px-3 py-2 text-[#4B5563]">{c.reason}</td>
+                        <td className="px-3 py-2 text-[#525866]">{c.reason}</td>
                         <td className="px-3 py-2">
                           {c.review_status === "PENDING" && hasPermission("attendance.correction.approve") ? (
                             <div className="flex gap-1.5">
                               <button
                                 type="button"
                                 onClick={() => handleReview(c.id, true)}
-                                className="rounded bg-[#1D4ED8] px-2 py-0.5 text-[11px] text-white"
+                                className="rounded bg-[#1B439B] px-2 py-0.5 text-[11px] text-white"
                               >
                                 Approve
                               </button>
@@ -315,15 +315,15 @@ export default function StaffWorkAttendancePage() {
           ) : null}
         </div>
 
-        <form onSubmit={handleCheckIn} className="h-fit rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-          <h2 className="text-sm font-semibold text-[#111827]">Record Today&apos;s Check-In</h2>
+        <form onSubmit={handleCheckIn} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <h2 className="text-sm font-semibold text-[#14171A]">Record Today&apos;s Check-In</h2>
           <div>
-            <label htmlFor="sw-branch" className="block text-xs font-medium text-[#4B5563]">Branch *</label>
+            <label htmlFor="sw-branch" className="block text-xs font-medium text-[#525866]">Branch *</label>
             <select
               id="sw-branch"
               value={branchId}
               onChange={(e) => setBranchId(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
             >
               {branches.map((b) => (
                 <option key={b.id} value={b.id}>{b.name} ({b.code})</option>
@@ -331,19 +331,19 @@ export default function StaffWorkAttendancePage() {
             </select>
           </div>
           <div>
-            <label htmlFor="sw-notes" className="block text-xs font-medium text-[#4B5563]">Shift Notes</label>
+            <label htmlFor="sw-notes" className="block text-xs font-medium text-[#525866]">Shift Notes</label>
             <input
               id="sw-notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Morning physics sessions"
-              className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
             />
           </div>
           <button
             type="submit"
             disabled={busy || !branchId}
-            className="w-full rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white hover:bg-[#1E40AF] disabled:opacity-60"
+            className="w-full rounded-lg bg-[#1B439B] px-4 py-2 text-sm font-medium text-white hover:bg-[#15357A] disabled:opacity-60"
           >
             {busy ? "Recording..." : "Check In Now"}
           </button>

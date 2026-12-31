@@ -132,7 +132,7 @@ export default function InstituteBranchesPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search branches by name, code, or city..."
             aria-label="Search branches"
-            className="w-full max-w-sm rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+            className="w-full max-w-sm rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
           />
           {loading ? (
             <LoadingSkeleton rows={4} />
@@ -142,9 +142,9 @@ export default function InstituteBranchesPage() {
               description="Create your institute's first physical or virtual branch to start organizing cohorts."
             />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
-              <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
-                <thead className="bg-[#FFFFFF] text-xs uppercase text-[#4B5563]">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+              <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
+                <thead className="bg-[#FFFFFF] text-xs uppercase text-[#525866]">
                   <tr>
                     <th className="px-4 py-3">Code</th>
                     <th className="px-4 py-3">Branch Name</th>
@@ -152,12 +152,12 @@ export default function InstituteBranchesPage() {
                     <th className="px-4 py-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E7EB]">
+                <tbody className="divide-y divide-[#E6E5E0]">
                   {rows.map((b) => (
                     <tr key={b.id}>
                       <td className="px-4 py-3 font-mono text-xs">{b.code}</td>
-                      <td className="px-4 py-3 font-medium text-[#111827]">{b.name}</td>
-                      <td className="px-4 py-3 text-[#4B5563]">{b.city || "—"}</td>
+                      <td className="px-4 py-3 font-medium text-[#14171A]">{b.name}</td>
+                      <td className="px-4 py-3 text-[#525866]">{b.city || "—"}</td>
                       <td className="px-4 py-3">
                         <StatusBadge label={b.status} />
                       </td>
@@ -170,10 +170,10 @@ export default function InstituteBranchesPage() {
         </div>
 
         {canCreate ? (
-          <form onSubmit={handleCreate} className="h-fit rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-[#111827]">Add New Branch</h2>
+          <form onSubmit={handleCreate} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#14171A]">Add New Branch</h2>
             <div>
-              <label htmlFor="new-br-code" className="block text-xs font-medium text-[#4B5563]">
+              <label htmlFor="new-br-code" className="block text-xs font-medium text-[#525866]">
                 Branch Code *
               </label>
               <input
@@ -183,11 +183,11 @@ export default function InstituteBranchesPage() {
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
                 placeholder="SOUTH"
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 font-mono text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 font-mono text-sm"
               />
             </div>
             <div>
-              <label htmlFor="new-br-name" className="block text-xs font-medium text-[#4B5563]">
+              <label htmlFor="new-br-name" className="block text-xs font-medium text-[#525866]">
                 Branch Name *
               </label>
               <input
@@ -197,11 +197,11 @@ export default function InstituteBranchesPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="South Campus"
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="new-br-city" className="block text-xs font-medium text-[#4B5563]">
+              <label htmlFor="new-br-city" className="block text-xs font-medium text-[#525866]">
                 City
               </label>
               <input
@@ -210,13 +210,13 @@ export default function InstituteBranchesPage() {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="Bengaluru"
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
               />
             </div>
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white hover:bg-[#1E40AF] disabled:opacity-60"
+              className="w-full rounded-lg bg-[#1B439B] px-4 py-2 text-sm font-medium text-white hover:bg-[#15357A] disabled:opacity-60"
             >
               {busy ? "Creating..." : "Create Branch"}
             </button>

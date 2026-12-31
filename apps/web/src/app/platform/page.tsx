@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { apiRequest, ApiClientError, PaginatedResponse } from "@/lib/api";
+import { cleanDisplayName } from "@/lib/formatters";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -117,12 +118,12 @@ export default function PlatformDashboardPage() {
     <AppShell surface="platform">
       <PageHeader
         breadcrumbs={[{ label: "Platform" }, { label: "Overview" }]}
-        title="Platform Operations Overview"
-        description="Tenant provisioning, subscription quotas, and audited support access across Tri - Edu."
+        title="Platform Operations"
+        description="Institute provisioning, SaaS subscription quotas, and audited support access."
         action={
           <Link
             href="/platform/institutes/new"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-[#FAF8F3] transition-colors hover:bg-[#1E40AF]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#181B20] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#2C313A]"
           >
             <Plus className="h-4 w-4" />
             Onboard Institute
@@ -131,103 +132,103 @@ export default function PlatformDashboardPage() {
       />
 
       {error ? (
-        <div className="mb-5">
+        <div className="mb-6">
           <ErrorBanner message={error.message} requestId={error.requestId} onRetry={load} />
         </div>
       ) : null}
 
       {overview ? (
-        <div className="space-y-6">
-          {/* Editorial Horizontal Ledger Strip (Zero Boxy Icon Cards) */}
+        <div className="space-y-7">
           <section
             aria-label="Platform key metrics"
-            className="grid grid-cols-2 divide-y divide-[#E5E7EB] overflow-hidden rounded-xl border border-[#E5E7EB] bg-white sm:grid-cols-3 lg:grid-cols-5 lg:divide-y-0 lg:divide-x"
+            className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
           >
-            <div className="p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Total Institutes</p>
-              <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#111827] tabular-nums">
+            <div className="rounded-2xl border border-[#E6E5E0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+              <p className="text-[12.5px] font-medium text-[#717680]">Total Institutes</p>
+              <p className="mt-2 font-mono text-[26px] font-bold leading-none text-[#14171A] tabular-nums">
                 {overview.total_institutes}
               </p>
-              <p className="mt-1 text-xs text-[#1D4ED8]">{overview.active_institutes} active</p>
+              <p className="mt-2 text-xs font-medium text-[#15803D]">{overview.active_institutes} active</p>
             </div>
-            <div className="p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Suspended</p>
+            <div className="rounded-2xl border border-[#E6E5E0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+              <p className="text-[12.5px] font-medium text-[#717680]">Suspended</p>
               <p
-                className={`mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums ${
-                  overview.suspended_institutes > 0 ? "text-[#9B2226]" : "text-[#111827]"
+                className={`mt-2 font-mono text-[26px] font-bold leading-none tabular-nums ${
+                  overview.suspended_institutes > 0 ? "text-[#B91C1C]" : "text-[#14171A]"
                 }`}
               >
                 {overview.suspended_institutes}
               </p>
-              <p className="mt-1 text-xs text-[#6B7280]">Immediate session lock</p>
+              <p className="mt-2 text-xs text-[#525866]">Sessions locked</p>
             </div>
-            <div className="p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Branches</p>
-              <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#111827] tabular-nums">
+            <div className="rounded-2xl border border-[#E6E5E0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+              <p className="text-[12.5px] font-medium text-[#717680]">Branches</p>
+              <p className="mt-2 font-mono text-[26px] font-bold leading-none text-[#14171A] tabular-nums">
                 {overview.total_branches}
               </p>
-              <p className="mt-1 text-xs text-[#6B7280]">Across all institutes</p>
+              <p className="mt-2 text-xs text-[#525866]">Across all tenants</p>
             </div>
-            <div className="p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">SaaS Plans</p>
-              <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#111827] tabular-nums">
+            <div className="rounded-2xl border border-[#E6E5E0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+              <p className="text-[12.5px] font-medium text-[#717680]">SaaS Plans</p>
+              <p className="mt-2 font-mono text-[26px] font-bold leading-none text-[#14171A] tabular-nums">
                 {overview.active_plans}
               </p>
-              <p className="mt-1 text-xs text-[#6B7280]">Quota tiers configured</p>
+              <p className="mt-2 text-xs text-[#525866]">Quota tiers</p>
             </div>
-            <div className="col-span-2 p-5 sm:col-span-1">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Support Grants</p>
-              <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#111827] tabular-nums">
+            <div className="col-span-2 rounded-2xl border border-[#E6E5E0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.03)] sm:col-span-1">
+              <p className="text-[12.5px] font-medium text-[#717680]">Support Grants</p>
+              <p className="mt-2 font-mono text-[26px] font-bold leading-none text-[#14171A] tabular-nums">
                 {overview.active_support_grants}
               </p>
-              <p className="mt-1 text-xs text-[#6B7280]">Read-only · ≤4h window</p>
+              <p className="mt-2 text-xs text-[#525866]">Read-only ≤4h</p>
             </div>
           </section>
 
-          {/* Two-Column Live Tenant Ledger + Operations Index */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white lg:col-span-8">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] px-5 py-4">
+          <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
+            <section className="overflow-hidden rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] lg:col-span-8">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFEFED] px-6 py-4">
                 <div>
-                  <h2 className="text-sm font-semibold text-[#111827]">Provisioned Coaching Institutes</h2>
-                  <p className="text-xs text-[#6B7280]">Recent tenant workspaces isolated in PostgreSQL.</p>
+                  <h2 className="text-[15px] font-bold text-[#14171A]">Coaching Institutes</h2>
+                  <p className="text-xs text-[#717680]">Tenant workspaces isolated by PostgreSQL RLS</p>
                 </div>
                 <Link
                   href="/platform/institutes"
-                  className="text-xs font-semibold text-[#1D4ED8] hover:underline"
+                  className="text-[13px] font-semibold text-[#1B439B] hover:underline"
                 >
-                  View all directory →
+                  View directory →
                 </Link>
               </div>
               <div className="ed-scrollbar overflow-x-auto">
-                <table className="min-w-full divide-y divide-[#ECE8DF] text-left text-sm">
-                  <thead className="bg-[#F9FAFB] text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+                <table className="min-w-full divide-y divide-[#F1F1ED] text-left text-sm">
+                  <thead className="bg-[#FBFAF8] text-[11.5px] font-semibold text-[#717680]">
                     <tr>
-                      <th className="px-5 py-3">Institute</th>
-                      <th className="px-4 py-3">Slug</th>
-                      <th className="px-4 py-3">Status</th>
-                      <th className="px-5 py-3 text-right">Action</th>
+                      <th className="px-6 py-3.5">Institute</th>
+                      <th className="px-4 py-3.5">Slug</th>
+                      <th className="px-4 py-3.5">Status</th>
+                      <th className="px-6 py-3.5 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECE8DF]">
+                  <tbody className="divide-y divide-[#F1F1ED]">
                     {institutes.length === 0 ? (
                       <tr>
-                        <td colSpan={4} className="px-5 py-8 text-center text-xs text-[#6B7280]">
+                        <td colSpan={4} className="px-6 py-10 text-center text-[13px] text-[#717680]">
                           No institutes provisioned yet.
                         </td>
                       </tr>
                     ) : (
                       institutes.map((inst) => (
-                        <tr key={inst.id} className="transition-colors hover:bg-[#F9FAFB]">
-                          <td className="px-5 py-3.5 font-medium text-[#111827]">{inst.name}</td>
-                          <td className="px-4 py-3.5 font-mono text-xs text-[#4B5563]">{inst.slug}</td>
+                        <tr key={inst.id} className="transition-colors hover:bg-[#FBFAF8]">
+                          <td className="px-6 py-3.5 font-semibold text-[#14171A]">
+                            {cleanDisplayName(inst.name, inst.name)}
+                          </td>
+                          <td className="px-4 py-3.5 font-mono text-xs text-[#525866]">{inst.slug}</td>
                           <td className="px-4 py-3.5">
                             <StatusBadge label={inst.status} />
                           </td>
-                          <td className="px-5 py-3.5 text-right">
+                          <td className="px-6 py-3.5 text-right">
                             <Link
                               href={`/platform/institutes/${inst.id}`}
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D4ED8] hover:underline"
+                              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#1B439B] hover:underline"
                             >
                               Manage
                               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -241,49 +242,51 @@ export default function PlatformDashboardPage() {
               </div>
             </section>
 
-            <aside className="rounded-xl border border-[#E5E7EB] bg-white lg:col-span-4">
-              <div className="border-b border-[#E5E7EB] px-5 py-4">
-                <h2 className="text-sm font-semibold text-[#111827]">Operations Console</h2>
-                <p className="text-xs text-[#6B7280]">Governance &amp; platform controls</p>
+            <aside className="overflow-hidden rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] lg:col-span-4">
+              <div className="border-b border-[#EFEFED] px-5 py-4">
+                <h2 className="text-[15px] font-bold text-[#14171A]">Governance</h2>
+                <p className="text-xs text-[#717680]">Platform administration tools</p>
               </div>
-              <div className="divide-y divide-[#ECE8DF]">
+              <div className="divide-y divide-[#F1F1ED]">
                 {[
                   {
                     href: "/platform/institutes",
                     label: "Institute Directory",
-                    hint: "Inspect quotas, suspend or reactivate tenants",
+                    hint: "Quotas, suspension, and activation",
                   },
                   {
                     href: "/platform/plans",
-                    label: "SaaS Plans & Quotas",
-                    hint: "Branch, student, and staff plan limits",
+                    label: "SaaS Plans & Limits",
+                    hint: "Branch, student, and staff tiers",
                   },
                   {
                     href: "/platform/support-grants",
-                    label: "Audited Support Access",
-                    hint: "Issue ticket-bound read-only windows",
+                    label: "Support Access Grants",
+                    hint: "Time-limited read-only windows",
                   },
                   {
                     href: "/platform/audit",
                     label: "Platform Audit Log",
-                    hint: "Immutable provisioning & security history",
+                    hint: "Immutable provisioning & security trail",
                   },
                   {
                     href: "/platform/health",
                     label: "System Health",
-                    hint: "Database RLS, cache, storage & scanner state",
+                    hint: "Database RLS, storage, scanner & LiveKit",
                   },
                 ].map((row) => (
                   <Link
                     key={row.href}
                     href={row.href}
-                    className="group flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[#F9FAFB]"
+                    className="group flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[#FBFAF8]"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-[#111827] group-hover:text-[#1D4ED8]">{row.label}</p>
-                      <p className="mt-0.5 text-xs text-[#6B7280]">{row.hint}</p>
+                      <p className="text-[13.5px] font-semibold text-[#14171A] group-hover:text-[#1B439B]">
+                        {row.label}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#717680]">{row.hint}</p>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9CA3AF] transition-colors group-hover:text-[#1D4ED8]" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9CA3AF] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1B439B]" />
                   </Link>
                 ))}
               </div>

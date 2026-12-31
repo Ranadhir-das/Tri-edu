@@ -86,15 +86,15 @@ export default function StudentResultDetailPage() {
         <LoadingSkeleton rows={5} />
       ) : (
         <div className="space-y-6">
-          <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-xs text-[#6B7280]">
+                <p className="text-xs text-[#717680]">
                   {result.subject_name} · Publication v{result.publication_version}
                 </p>
-                <p className="mt-1 font-mono text-2xl font-semibold text-[#111827]">
+                <p className="mt-1 font-mono text-2xl font-semibold text-[#14171A]">
                   {result.obtained_marks ?? "—"} / {result.max_marks}{" "}
-                  <span className="text-lg text-[#1D4ED8]">
+                  <span className="text-lg text-[#1B439B]">
                     ({result.percentage ?? "—"}% · Grade {result.grade_label || "—"})
                   </span>
                 </p>
@@ -124,23 +124,23 @@ export default function StudentResultDetailPage() {
           </section>
 
           {result.question_review.length > 0 ? (
-            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-              <h2 className="text-sm font-semibold text-[#111827]">Question-Level Score Breakdown</h2>
-              <div className="divide-y divide-[#E5E7EB]">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+              <h2 className="text-sm font-semibold text-[#14171A]">Question-Level Score Breakdown</h2>
+              <div className="divide-y divide-[#E6E5E0]">
                 {result.question_review.map((q, idx) => (
                   <div key={q.version_item_id} className="py-3 space-y-1">
                     <div className="flex justify-between text-xs">
-                      <span className="font-mono font-semibold text-[#1D4ED8]">
+                      <span className="font-mono font-semibold text-[#1B439B]">
                         Q{idx + 1} · {q.question_type}
                       </span>
-                      <span className="font-mono font-semibold text-[#111827]">
+                      <span className="font-mono font-semibold text-[#14171A]">
                         {q.final_marks_awarded ?? "0.00"} / {q.max_marks}
                       </span>
                     </div>
-                    <p className="text-sm text-[#111827]">{q.prompt_text}</p>
-                    <p className="text-xs text-[#4B5563]">{q.grading_explanation}</p>
+                    <p className="text-sm text-[#14171A]">{q.prompt_text}</p>
+                    <p className="text-xs text-[#525866]">{q.grading_explanation}</p>
                     {q.explanation ? (
-                      <p className="text-xs text-[#1D4ED8]">
+                      <p className="text-xs text-[#1B439B]">
                         <strong>Authorized Solution Note:</strong> {q.explanation}
                       </p>
                     ) : null}

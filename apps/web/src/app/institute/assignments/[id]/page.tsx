@@ -197,12 +197,12 @@ export default function AssignmentGradingDetailPage() {
         <div className="grid gap-6 lg:grid-cols-3">
           {/* Left: Submitted & Missing Rosters */}
           <div className="space-y-4">
-            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-2">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#525866]">
                 Submitted ({queue.submissions.length})
               </h2>
               {queue.submissions.length === 0 ? (
-                <p className="text-xs text-[#6B7280]">No student submissions received yet.</p>
+                <p className="text-xs text-[#717680]">No student submissions received yet.</p>
               ) : (
                 <div className="space-y-1.5">
                   {queue.submissions.map((s) => (
@@ -212,15 +212,15 @@ export default function AssignmentGradingDetailPage() {
                       onClick={() => selectSub(s)}
                       className={`w-full rounded-lg border p-3 text-left transition-colors ${
                         selected?.id === s.id
-                          ? "border-[#1D4ED8] bg-[#EFF6FF]"
-                          : "border-[#E5E7EB] hover:bg-[#F9FAFB]"
+                          ? "border-[#1B439B] bg-[#EEF3FF]"
+                          : "border-[#E6E5E0] hover:bg-[#FBFAF8]"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-medium text-[#111827]">{s.student_name}</p>
+                        <p className="text-sm font-medium text-[#14171A]">{s.student_name}</p>
                         <StatusBadge label={s.status} />
                       </div>
-                      <p className="mt-0.5 font-mono text-[11px] text-[#6B7280]">
+                      <p className="mt-0.5 font-mono text-[11px] text-[#717680]">
                         {s.admission_number} · v{s.current_version_number}
                         {s.is_late ? " · LATE" : ""}
                         {s.marks_obtained !== null ? ` · ${s.marks_obtained}/${queue.assignment.max_marks}` : ""}
@@ -231,18 +231,18 @@ export default function AssignmentGradingDetailPage() {
               )}
             </section>
 
-            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-2">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-2">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-[#92400E]">
                 Not Submitted ({queue.not_submitted_students.length})
               </h2>
               {queue.not_submitted_students.length === 0 ? (
                 <p className="text-xs text-[#166534]">All enrolled batch students have submitted.</p>
               ) : (
-                <ul className="space-y-1 text-xs text-[#4B5563]">
+                <ul className="space-y-1 text-xs text-[#525866]">
                   {queue.not_submitted_students.map((st) => (
                     <li key={st.student_profile_id} className="flex justify-between">
                       <span>{st.full_name}</span>
-                      <span className="font-mono text-[#6B7280]">{st.admission_number}</span>
+                      <span className="font-mono text-[#717680]">{st.admission_number}</span>
                     </li>
                   ))}
                 </ul>
@@ -258,11 +258,11 @@ export default function AssignmentGradingDetailPage() {
                 description="Choose any student on the left to inspect immutable version history, enter exact marks, and publish feedback."
               />
             ) : (
-              <div className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3">
+              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E5E0] pb-3">
                   <div>
-                    <h3 className="text-base font-semibold text-[#111827]">{selected.student_name}</h3>
-                    <p className="font-mono text-xs text-[#6B7280]">
+                    <h3 className="text-base font-semibold text-[#14171A]">{selected.student_name}</h3>
+                    <p className="font-mono text-xs text-[#717680]">
                       {selected.admission_number} · Latest Version v{selected.current_version_number}
                     </p>
                   </div>
@@ -277,26 +277,26 @@ export default function AssignmentGradingDetailPage() {
 
                 {/* Immutable Version History */}
                 <div className="space-y-2.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#525866]">
                     Preserved Submission Versions ({selected.versions.length})
                   </p>
                   {selected.versions.map((v) => (
-                    <div key={v.id} className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3.5">
+                    <div key={v.id} className="rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-3.5">
                       <div className="mb-1.5 flex items-center justify-between text-xs">
-                        <span className="font-mono font-semibold text-[#1D4ED8]">
+                        <span className="font-mono font-semibold text-[#1B439B]">
                           Version {v.version_number} {v.is_late ? "(LATE)" : ""}
                         </span>
-                        <span className="font-mono text-[#6B7280]">
+                        <span className="font-mono text-[#717680]">
                           {new Date(v.submitted_at).toLocaleString()}
                         </span>
                       </div>
-                      <p className="whitespace-pre-wrap text-sm text-[#111827]">{v.answer_text}</p>
+                      <p className="whitespace-pre-wrap text-sm text-[#14171A]">{v.answer_text}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* Teacher Grading Controls */}
-                <form onSubmit={handleGrade} className="space-y-4 border-t border-[#E5E7EB] pt-4">
+                <form onSubmit={handleGrade} className="space-y-4 border-t border-[#E6E5E0] pt-4">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs font-medium text-[#374151]">
@@ -309,7 +309,7 @@ export default function AssignmentGradingDetailPage() {
                         max={queue.assignment.max_marks || undefined}
                         value={marks}
                         onChange={(e) => setMarks(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 font-mono text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 font-mono text-sm"
                       />
                     </div>
                     <div className="flex items-end pb-2">
@@ -332,7 +332,7 @@ export default function AssignmentGradingDetailPage() {
                       rows={2}
                       value={studentFeedback}
                       onChange={(e) => setStudentFeedback(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
                     />
                   </div>
 
@@ -352,7 +352,7 @@ export default function AssignmentGradingDetailPage() {
                     <button
                       type="submit"
                       disabled={busy}
-                      className="rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-medium text-white hover:bg-[#1E40AF]"
+                      className="rounded-lg bg-[#1B439B] px-4 py-2 text-xs font-medium text-white hover:bg-[#15357A]"
                     >
                       Save Grade
                     </button>
@@ -360,7 +360,7 @@ export default function AssignmentGradingDetailPage() {
                       type="button"
                       disabled={busy}
                       onClick={handleReturn}
-                      className="rounded-lg border border-[#D1D5DB] bg-white px-4 py-2 text-xs font-medium text-[#111827] hover:border-[#92400E]"
+                      className="rounded-lg border border-[#D8D7D1] bg-white px-4 py-2 text-xs font-medium text-[#14171A] hover:border-[#92400E]"
                     >
                       Return for Correction
                     </button>

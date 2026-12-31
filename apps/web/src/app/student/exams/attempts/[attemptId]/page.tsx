@@ -222,7 +222,7 @@ export default function StudentExamAttemptRunnerPage() {
 
   if (loading || !attempt) {
     return (
-      <div className="min-h-dvh bg-[#F7F8FA] p-4 sm:p-6">
+      <div className="min-h-dvh bg-[#F6F6F4] p-4 sm:p-6">
         <div className="mx-auto max-w-4xl">
           <LoadingSkeleton rows={6} />
         </div>
@@ -246,46 +246,46 @@ export default function StudentExamAttemptRunnerPage() {
   // Locked Submission Receipt View
   if (receipt) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#F7F8FA] px-4 py-12">
-        <main className="w-full max-w-xl space-y-5 rounded-xl border border-[#E5E7EB] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:p-8">
+      <div className="flex min-h-dvh items-center justify-center bg-[#F6F6F4] px-4 py-12">
+        <main className="w-full max-w-xl space-y-5 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)] sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#1B439B]">
               Locked Submission Receipt
             </p>
             <StatusBadge label={receipt.status} variant="success" />
           </div>
-          <h1 className="text-xl font-semibold text-[#111827]">{attempt.exam_title}</h1>
-          <dl className="space-y-2.5 border-y border-[#E5E7EB] py-4 text-sm">
+          <h1 className="text-xl font-semibold text-[#14171A]">{attempt.exam_title}</h1>
+          <dl className="space-y-2.5 border-y border-[#E6E5E0] py-4 text-sm">
             <div className="flex items-center justify-between gap-2">
-              <dt className="text-[#6B7280]">Receipt Reference</dt>
-              <dd className="font-mono font-semibold text-[#111827]">{receipt.receipt_reference}</dd>
+              <dt className="text-[#717680]">Receipt Reference</dt>
+              <dd className="font-mono font-semibold text-[#14171A]">{receipt.receipt_reference}</dd>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <dt className="text-[#6B7280]">Server Submitted At</dt>
-              <dd className="font-mono text-xs text-[#111827]">
+              <dt className="text-[#717680]">Server Submitted At</dt>
+              <dd className="font-mono text-xs text-[#14171A]">
                 {receipt.submitted_at ? new Date(receipt.submitted_at).toLocaleString() : "Recorded"}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <dt className="text-[#6B7280]">Questions Answered</dt>
-              <dd className="font-mono text-[#111827]">
+              <dt className="text-[#717680]">Questions Answered</dt>
+              <dd className="font-mono text-[#14171A]">
                 {answeredCount} / {attempt.questions.length}
               </dd>
             </div>
           </dl>
-          <p className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3.5 text-xs leading-relaxed text-[#4B5563]">
+          <p className="rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-3.5 text-xs leading-relaxed text-[#525866]">
             {receipt.results_visibility_note}
           </p>
           <div className="flex flex-wrap gap-2.5">
             <Link
               href="/student/learn"
-              className="rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+              className="rounded-lg bg-[#1B439B] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#15357A]"
             >
               Return to Learning Portal
             </Link>
             <Link
               href="/student/results"
-              className="rounded-lg border border-[#D1D5DB] bg-white px-4 py-2 text-xs font-semibold text-[#111827] transition-colors hover:bg-[#F9FAFB]"
+              className="rounded-lg border border-[#D8D7D1] bg-white px-4 py-2 text-xs font-semibold text-[#14171A] transition-colors hover:bg-[#FBFAF8]"
             >
               Check Results Page
             </Link>
@@ -305,15 +305,15 @@ export default function StudentExamAttemptRunnerPage() {
   };
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F7F8FA] text-[#111827]">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F6F6F4] text-[#14171A]">
       {/* Fixed Distraction-Free Timed Exam Header */}
-      <header className="z-20 shrink-0 border-b border-[#E5E7EB] bg-white px-4 py-3 sm:px-6">
+      <header className="z-20 shrink-0 border-b border-[#E6E5E0] bg-white px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs text-[#6B7280]">
+            <p className="text-xs text-[#717680]">
               Attempt #{attempt.attempt_number} · Max {attempt.max_marks} marks
             </p>
-            <h1 className="truncate text-sm font-semibold text-[#111827] sm:text-base">{attempt.exam_title}</h1>
+            <h1 className="truncate text-sm font-semibold text-[#14171A] sm:text-base">{attempt.exam_title}</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span
@@ -325,13 +325,13 @@ export default function StudentExamAttemptRunnerPage() {
             >
               {online ? "Online" : "Offline — Retrying"}
             </span>
-            <span className="hidden rounded-md border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-1 font-mono text-[11px] text-[#4B5563] sm:inline-block">
+            <span className="hidden rounded-md border border-[#E6E5E0] bg-[#FBFAF8] px-2.5 py-1 font-mono text-[11px] text-[#525866] sm:inline-block">
               Autosave: {saveState}
             </span>
             <span
               aria-live="polite"
               className={`rounded-lg px-3 py-1 font-mono text-sm font-semibold tabular-nums ${
-                remainingSec < 300 ? "bg-[#FEF2F2] text-[#991B1B] ring-1 ring-[#FECACA]" : "bg-[#111827] text-white"
+                remainingSec < 300 ? "bg-[#FEF2F2] text-[#991B1B] ring-1 ring-[#FECACA]" : "bg-[#14171A] text-white"
               }`}
             >
               {formatSeconds(remainingSec)}
@@ -339,7 +339,7 @@ export default function StudentExamAttemptRunnerPage() {
             <button
               type="button"
               onClick={() => setShowReviewModal(true)}
-              className="rounded-lg bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+              className="rounded-lg bg-[#1B439B] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#15357A]"
             >
               Review &amp; Submit
             </button>
@@ -358,20 +358,20 @@ export default function StudentExamAttemptRunnerPage() {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Active Question Panel */}
-            <section className="space-y-5 rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-6 lg:col-span-9">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5">
+            <section className="space-y-5 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-6 lg:col-span-9">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E5E0] pb-3.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-sm font-semibold text-[#1D4ED8]">
+                  <span className="font-mono text-sm font-semibold text-[#1B439B]">
                     Question {currentIdx + 1} of {attempt.questions.length}
                   </span>
                   <StatusBadge label={currentQ.question_type} variant="info" />
                 </div>
-                <span className="font-mono text-xs text-[#4B5563]">
+                <span className="font-mono text-xs text-[#525866]">
                   +{currentQ.marks} marks {Number(currentQ.negative_marks) > 0 ? `/ -${currentQ.negative_marks}` : ""}
                 </span>
               </div>
 
-              <p className="text-base leading-relaxed text-[#111827]">{currentQ.prompt_text}</p>
+              <p className="text-base leading-relaxed text-[#14171A]">{currentQ.prompt_text}</p>
 
               {/* Objective Choice Options */}
               {currentQ.question_type === "SINGLE_CHOICE" || currentQ.question_type === "TRUE_FALSE" ? (
@@ -385,13 +385,13 @@ export default function StudentExamAttemptRunnerPage() {
                         onClick={() => updateCurrentAnswer(currentQ.version_item_id, { selected_option_ids: [opt.id] })}
                         className={`flex w-full items-center gap-3 rounded-lg border p-3.5 text-left text-sm transition-colors ${
                           selected
-                            ? "border-[#1D4ED8] bg-[#EFF6FF] font-medium text-[#111827]"
-                            : "border-[#D1D5DB] bg-white hover:bg-[#F9FAFB]"
+                            ? "border-[#1B439B] bg-[#EEF3FF] font-medium text-[#14171A]"
+                            : "border-[#D8D7D1] bg-white hover:bg-[#FBFAF8]"
                         }`}
                       >
                         <span
                           className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                            selected ? "border-[#1D4ED8] bg-[#1D4ED8]" : "border-[#9CA3AF]"
+                            selected ? "border-[#1B439B] bg-[#1B439B]" : "border-[#9CA3AF]"
                           }`}
                         />
                         <span>{opt.text}</span>
@@ -403,7 +403,7 @@ export default function StudentExamAttemptRunnerPage() {
 
               {currentQ.question_type === "MULTI_SELECT" ? (
                 <div className="space-y-2.5">
-                  <p className="text-xs text-[#6B7280]">
+                  <p className="text-xs text-[#717680]">
                     Select all that apply ({currentQ.multi_select_rule || "EXACT_MATCH"}).
                   </p>
                   {currentQ.options.map((opt) => {
@@ -420,8 +420,8 @@ export default function StudentExamAttemptRunnerPage() {
                         }}
                         className={`flex w-full items-center gap-3 rounded-lg border p-3.5 text-left text-sm transition-colors ${
                           selected
-                            ? "border-[#1D4ED8] bg-[#EFF6FF] font-medium text-[#111827]"
-                            : "border-[#D1D5DB] bg-white hover:bg-[#F9FAFB]"
+                            ? "border-[#1B439B] bg-[#EEF3FF] font-medium text-[#14171A]"
+                            : "border-[#D8D7D1] bg-white hover:bg-[#FBFAF8]"
                         }`}
                       >
                         <input type="checkbox" readOnly checked={selected} className="h-4 w-4" />
@@ -443,7 +443,7 @@ export default function StudentExamAttemptRunnerPage() {
                       updateCurrentAnswer(currentQ.version_item_id, { numeric_answer_text: e.target.value })
                     }
                     placeholder="Enter exact numerical value..."
-                    className="mt-1.5 w-full max-w-xs rounded-lg border border-[#D1D5DB] px-3.5 py-2.5 font-mono text-sm focus:border-[#1D4ED8]"
+                    className="mt-1.5 w-full max-w-xs rounded-lg border border-[#D8D7D1] px-3.5 py-2.5 font-mono text-sm focus:border-[#1B439B]"
                   />
                 </div>
               ) : null}
@@ -458,15 +458,15 @@ export default function StudentExamAttemptRunnerPage() {
                       updateCurrentAnswer(currentQ.version_item_id, { descriptive_answer_text: e.target.value })
                     }
                     placeholder="Write your clear step-by-step response..."
-                    className="mt-1.5 w-full rounded-lg border border-[#D1D5DB] px-3.5 py-2.5 text-sm focus:border-[#1D4ED8]"
+                    className="mt-1.5 w-full rounded-lg border border-[#D8D7D1] px-3.5 py-2.5 text-sm focus:border-[#1B439B]"
                   />
                 </div>
               ) : null}
             </section>
 
             {/* Question Navigator Sidebar */}
-            <aside className="h-fit space-y-4 rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-3">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">Question Navigator</h2>
+            <aside className="h-fit space-y-4 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-3">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#525866]">Question Navigator</h2>
               <div className="grid grid-cols-5 gap-2">
                 {attempt.questions.map((q, idx) => {
                   const answered = isAnswered(q);
@@ -480,12 +480,12 @@ export default function StudentExamAttemptRunnerPage() {
                       aria-label={`Question ${idx + 1}`}
                       className={`flex h-9 items-center justify-center rounded-lg border font-mono text-xs font-semibold transition-colors ${
                         active
-                          ? "border-[#111827] bg-[#111827] text-white"
+                          ? "border-[#14171A] bg-[#14171A] text-white"
                           : marked
                             ? "border-[#F59E0B] bg-[#FFFBEB] text-[#92400E]"
                             : answered
-                              ? "border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]"
-                              : "border-[#D1D5DB] bg-white text-[#4B5563] hover:border-[#1D4ED8]"
+                              ? "border-[#1B439B] bg-[#EEF3FF] text-[#1B439B]"
+                              : "border-[#D8D7D1] bg-white text-[#525866] hover:border-[#1B439B]"
                       }`}
                     >
                       {idx + 1}
@@ -493,9 +493,9 @@ export default function StudentExamAttemptRunnerPage() {
                   );
                 })}
               </div>
-              <div className="space-y-1.5 border-t border-[#E5E7EB] pt-3 text-xs text-[#4B5563]">
+              <div className="space-y-1.5 border-t border-[#E6E5E0] pt-3 text-xs text-[#525866]">
                 <p>
-                  Answered: <strong className="font-mono text-[#1D4ED8]">{answeredCount}</strong> /{" "}
+                  Answered: <strong className="font-mono text-[#1B439B]">{answeredCount}</strong> /{" "}
                   {attempt.questions.length}
                 </p>
                 <p>
@@ -511,7 +511,7 @@ export default function StudentExamAttemptRunnerPage() {
       </main>
 
       {/* Fixed Bottom Exam Controls Bar */}
-      <footer className="shrink-0 border-t border-[#E5E7EB] bg-white px-4 py-3 sm:px-6">
+      <footer className="shrink-0 border-t border-[#E6E5E0] bg-white px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2.5">
           <button
             type="button"
@@ -523,7 +523,7 @@ export default function StudentExamAttemptRunnerPage() {
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
               curAns.marked_for_review
                 ? "border-[#F59E0B] bg-[#FFFBEB] text-[#92400E]"
-                : "border-[#D1D5DB] bg-white text-[#4B5563] hover:bg-[#F9FAFB]"
+                : "border-[#D8D7D1] bg-white text-[#525866] hover:bg-[#FBFAF8]"
             }`}
           >
             {curAns.marked_for_review ? "Marked for Review ★" : "Mark for Review"}
@@ -534,7 +534,7 @@ export default function StudentExamAttemptRunnerPage() {
               type="button"
               disabled={currentIdx === 0}
               onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-              className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:bg-[#F9FAFB] disabled:opacity-40"
+              className="rounded-lg border border-[#D8D7D1] bg-white px-3.5 py-1.5 text-xs font-medium text-[#14171A] transition-colors hover:bg-[#FBFAF8] disabled:opacity-40"
             >
               ← Previous
             </button>
@@ -542,7 +542,7 @@ export default function StudentExamAttemptRunnerPage() {
               <button
                 type="button"
                 onClick={() => setCurrentIdx((i) => Math.min(attempt.questions.length - 1, i + 1))}
-                className="rounded-lg bg-[#111827] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1F2937]"
+                className="rounded-lg bg-[#14171A] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1F2937]"
               >
                 Next →
               </button>
@@ -550,7 +550,7 @@ export default function StudentExamAttemptRunnerPage() {
               <button
                 type="button"
                 onClick={() => setShowReviewModal(true)}
-                className="rounded-lg bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1E40AF]"
+                className="rounded-lg bg-[#1B439B] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#15357A]"
               >
                 Review Summary →
               </button>
@@ -562,19 +562,19 @@ export default function StudentExamAttemptRunnerPage() {
       {/* Pre-Submission Review & Lock Confirmation Modal */}
       {showReviewModal ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-[2px]">
-          <div className="w-full max-w-md space-y-4 rounded-xl border border-[#E5E7EB] bg-white p-6 shadow-xl">
-            <h2 className="text-base font-semibold text-[#111827]">Review &amp; Confirm Final Submission</h2>
-            <p className="text-xs leading-relaxed text-[#4B5563]">
+          <div className="w-full max-w-md space-y-4 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-6 shadow-xl">
+            <h2 className="text-base font-semibold text-[#14171A]">Review &amp; Confirm Final Submission</h2>
+            <p className="text-xs leading-relaxed text-[#525866]">
               Once submitted, your answers are locked read-only and cannot be edited. Verify your summary below:
             </p>
-            <dl className="space-y-1.5 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3.5 text-xs">
+            <dl className="space-y-1.5 rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-3.5 text-xs">
               <div className="flex justify-between">
                 <dt>Total Questions</dt>
                 <dd className="font-mono font-semibold">{attempt.questions.length}</dd>
               </div>
               <div className="flex justify-between">
                 <dt>Answered</dt>
-                <dd className="font-mono font-semibold text-[#1D4ED8]">{answeredCount}</dd>
+                <dd className="font-mono font-semibold text-[#1B439B]">{answeredCount}</dd>
               </div>
               <div className="flex justify-between">
                 <dt>Unanswered</dt>
@@ -589,7 +589,7 @@ export default function StudentExamAttemptRunnerPage() {
               <button
                 type="button"
                 onClick={() => setShowReviewModal(false)}
-                className="rounded-lg border border-[#D1D5DB] px-3.5 py-2 text-xs font-medium text-[#374151]"
+                className="rounded-lg border border-[#D8D7D1] px-3.5 py-2 text-xs font-medium text-[#374151]"
               >
                 Continue Reviewing
               </button>
@@ -597,7 +597,7 @@ export default function StudentExamAttemptRunnerPage() {
                 type="button"
                 disabled={submitting}
                 onClick={handleFinalSubmit}
-                className="rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF] disabled:opacity-50"
+                className="rounded-lg bg-[#1B439B] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#15357A] disabled:opacity-50"
               >
                 {submitting ? "Submitting..." : "Confirm Final Submit"}
               </button>

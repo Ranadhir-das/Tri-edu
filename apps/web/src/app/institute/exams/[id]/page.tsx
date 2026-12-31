@@ -124,13 +124,13 @@ export default function ExamDetailPage() {
             <div className="flex gap-2">
               <Link
                 href={`/institute/exams/${exam.id}/grading`}
-                className="rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1E40AF]"
+                className="rounded-lg bg-[#1B439B] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#15357A]"
               >
                 Open Grading Queue
               </Link>
               <Link
                 href="/institute/results"
-                className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-medium text-[#111827]"
+                className="rounded-lg border border-[#D8D7D1] bg-white px-3.5 py-2 text-xs font-medium text-[#14171A]"
               >
                 Result Publication
               </Link>
@@ -150,23 +150,23 @@ export default function ExamDetailPage() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-5">
-            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-[#111827]">
+                <h2 className="text-sm font-semibold text-[#14171A]">
                   Exam Blueprint Items ({exam.draft_items.length})
                 </h2>
                 <StatusBadge label={exam.derived_window_state} />
               </div>
-              <div className="divide-y divide-[#E5E7EB]">
+              <div className="divide-y divide-[#E6E5E0]">
                 {exam.draft_items.map((it, idx) => (
                   <div key={it.id} className="flex items-start justify-between gap-3 py-3">
                     <div>
-                      <p className="text-xs font-mono text-[#1D4ED8]">
+                      <p className="text-xs font-mono text-[#1B439B]">
                         Q{idx + 1} · {it.question_type} · QuestionVersion v{it.version_number}
                       </p>
-                      <p className="mt-0.5 text-sm text-[#111827]">{it.prompt_text}</p>
+                      <p className="mt-0.5 text-sm text-[#14171A]">{it.prompt_text}</p>
                     </div>
-                    <span className="shrink-0 font-mono text-xs text-[#4B5563]">
+                    <span className="shrink-0 font-mono text-xs text-[#525866]">
                       +{it.marks} / -{it.negative_marks}
                     </span>
                   </div>
@@ -174,16 +174,16 @@ export default function ExamDetailPage() {
               </div>
             </section>
 
-            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-              <h2 className="text-sm font-semibold text-[#111827]">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+              <h2 className="text-sm font-semibold text-[#14171A]">
                 Accessibility Extra-Time Accommodations ({accommodations.length})
               </h2>
               {accommodations.length === 0 ? (
-                <p className="text-xs text-[#6B7280]">No per-student extra-time accommodations granted for this exam.</p>
+                <p className="text-xs text-[#717680]">No per-student extra-time accommodations granted for this exam.</p>
               ) : (
                 <div className="overflow-x-auto ed-scrollbar">
-                  <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
-                    <thead className="bg-[#F9FAFB] uppercase text-[#4B5563]">
+                  <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-xs">
+                    <thead className="bg-[#FBFAF8] uppercase text-[#525866]">
                       <tr>
                         <th className="px-3 py-2">Student</th>
                         <th className="px-3 py-2">Admission #</th>
@@ -191,15 +191,15 @@ export default function ExamDetailPage() {
                         <th className="px-3 py-2">Approved Reason</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E5E7EB]">
+                    <tbody className="divide-y divide-[#E6E5E0]">
                       {accommodations.map((a) => (
                         <tr key={a.id}>
-                          <td className="px-3 py-2 font-medium text-[#111827]">{a.student_name}</td>
+                          <td className="px-3 py-2 font-medium text-[#14171A]">{a.student_name}</td>
                           <td className="px-3 py-2 font-mono">{a.admission_number}</td>
-                          <td className="px-3 py-2 text-right font-mono font-semibold text-[#1D4ED8]">
+                          <td className="px-3 py-2 text-right font-mono font-semibold text-[#1B439B]">
                             +{a.extra_minutes} min
                           </td>
-                          <td className="px-3 py-2 text-[#4B5563]">{a.reason}</td>
+                          <td className="px-3 py-2 text-[#525866]">{a.reason}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -210,45 +210,45 @@ export default function ExamDetailPage() {
           </div>
 
           <aside className="space-y-4">
-            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2.5 text-xs">
-              <h2 className="text-sm font-semibold text-[#111827]">Scoring &amp; Policy Rules</h2>
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2.5 text-xs">
+              <h2 className="text-sm font-semibold text-[#14171A]">Scoring &amp; Policy Rules</h2>
               <div className="flex justify-between">
-                <span className="text-[#6B7280]">Subject / Course</span>
-                <span className="font-medium text-[#111827]">{exam.subject_name} · {exam.course_name}</span>
+                <span className="text-[#717680]">Subject / Course</span>
+                <span className="font-medium text-[#14171A]">{exam.subject_name} · {exam.course_name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7280]">Duration</span>
+                <span className="text-[#717680]">Duration</span>
                 <span className="font-mono">{exam.duration_minutes} minutes</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7280]">Max / Pass Marks</span>
+                <span className="text-[#717680]">Max / Pass Marks</span>
                 <span className="font-mono">{exam.max_marks} / {exam.passing_marks}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7280]">Max Attempts</span>
+                <span className="text-[#717680]">Max Attempts</span>
                 <span className="font-mono">{exam.max_attempts}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7280]">Negative Marking</span>
+                <span className="text-[#717680]">Negative Marking</span>
                 <span className="font-mono">{exam.negative_marking_enabled ? "Enabled" : "Disabled"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B7280]">Target Batches</span>
+                <span className="text-[#717680]">Target Batches</span>
                 <span className="font-medium">{exam.target_batches.map((b) => b.batch_name).join(", ")}</span>
               </div>
             </section>
 
-            <section className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2.5">
-              <h2 className="text-sm font-semibold text-[#111827]">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2.5">
+              <h2 className="text-sm font-semibold text-[#14171A]">
                 Immutable Exam Versions ({exam.versions.length})
               </h2>
               {exam.versions.map((v) => (
-                <div key={v.id} className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-xs">
-                  <div className="flex justify-between font-mono font-semibold text-[#1D4ED8]">
+                <div key={v.id} className="rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-3 text-xs">
+                  <div className="flex justify-between font-mono font-semibold text-[#1B439B]">
                     <span>Frozen Version v{v.version_number}</span>
                     <span>{v.item_count} items</span>
                   </div>
-                  <p className="mt-1 text-[#4B5563]">
+                  <p className="mt-1 text-[#525866]">
                     {v.duration_minutes_snapshot}m · {v.max_marks_snapshot} max marks
                   </p>
                 </div>

@@ -67,9 +67,9 @@ export default function InstituteSettingsPage() {
       {loading ? (
         <LoadingSkeleton rows={4} />
       ) : (
-        <form onSubmit={handleSave} className="max-w-xl rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
+        <form onSubmit={handleSave} className="max-w-xl rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
           <div>
-            <label htmlFor="set-name" className="block text-sm font-medium text-[#111827]">
+            <label htmlFor="set-name" className="block text-sm font-medium text-[#14171A]">
               Institute Display Name
             </label>
             <input
@@ -78,12 +78,12 @@ export default function InstituteSettingsPage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
             />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="set-tz" className="block text-sm font-medium text-[#111827]">
+              <label htmlFor="set-tz" className="block text-sm font-medium text-[#14171A]">
                 Timezone
               </label>
               <input
@@ -91,11 +91,11 @@ export default function InstituteSettingsPage() {
                 type="text"
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="set-curr" className="block text-sm font-medium text-[#111827]">
+              <label htmlFor="set-curr" className="block text-sm font-medium text-[#14171A]">
                 Currency
               </label>
               <input
@@ -104,7 +104,7 @@ export default function InstituteSettingsPage() {
                 maxLength={3}
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value.toUpperCase())}
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 font-mono text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 font-mono text-sm"
               />
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function InstituteSettingsPage() {
           </label>
           <button
             type="submit"
-            className="rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white hover:bg-[#1E40AF]"
+            className="rounded-lg bg-[#1B439B] px-4 py-2 text-sm font-medium text-white hover:bg-[#15357A]"
           >
             Save Changes
           </button>

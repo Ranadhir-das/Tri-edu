@@ -85,17 +85,17 @@ export default function PlatformAuditPage() {
           }}
           placeholder="Filter by action (e.g. platform.institute, auth.login)..."
           aria-label="Filter audit action"
-          className="w-full max-w-md rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+          className="w-full max-w-md rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
         />
       </div>
       {error ? <ErrorBanner message={error} onRetry={load} /> : null}
       {loading ? (
         <LoadingSkeleton rows={6} />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+        <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
-              <thead className="bg-[#FFFFFF] uppercase text-[#4B5563]">
+            <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-xs">
+              <thead className="bg-[#FFFFFF] uppercase text-[#525866]">
                 <tr>
                   <th className="px-4 py-2.5">Timestamp (UTC)</th>
                   <th className="px-4 py-2.5">Action</th>
@@ -104,26 +104,26 @@ export default function PlatformAuditPage() {
                   <th className="px-4 py-2.5">Reason</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E7EB]">
+              <tbody className="divide-y divide-[#E6E5E0]">
                 {rows.map((ev) => (
                   <tr key={ev.id}>
-                    <td className="px-4 py-2.5 font-mono tabular-nums text-[#4B5563]">
+                    <td className="px-4 py-2.5 font-mono tabular-nums text-[#525866]">
                       {new Date(ev.created_at).toISOString()}
                     </td>
                     <td className="px-4 py-2.5">
                       <StatusBadge label={ev.action} variant="neutral" />
                     </td>
-                    <td className="px-4 py-2.5 text-[#111827]">{ev.actor_email || "system"}</td>
-                    <td className="px-4 py-2.5 font-mono text-[#6B7280]">
+                    <td className="px-4 py-2.5 text-[#14171A]">{ev.actor_email || "system"}</td>
+                    <td className="px-4 py-2.5 font-mono text-[#717680]">
                       {ev.target_type} {ev.target_id ? ev.target_id.slice(0, 8) : ""}
                     </td>
-                    <td className="px-4 py-2.5 text-[#4B5563]">{ev.reason || "—"}</td>
+                    <td className="px-4 py-2.5 text-[#525866]">{ev.reason || "—"}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <div className="flex items-center justify-between border-t border-[#E5E7EB] bg-[#F9FAFB] px-4 py-2 text-xs">
+          <div className="flex items-center justify-between border-t border-[#E6E5E0] bg-[#FBFAF8] px-4 py-2 text-xs">
             <span>
               Page {page} of {totalPages}
             </span>
@@ -132,7 +132,7 @@ export default function PlatformAuditPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1 disabled:opacity-50"
+                className="rounded-lg border border-[#D8D7D1] bg-white px-2.5 py-1 disabled:opacity-50"
               >
                 Previous
               </button>
@@ -140,7 +140,7 @@ export default function PlatformAuditPage() {
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1 disabled:opacity-50"
+                className="rounded-lg border border-[#D8D7D1] bg-white px-2.5 py-1 disabled:opacity-50"
               >
                 Next
               </button>

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowUpRight, Clock, Radio } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { apiRequest, ApiClientError, PaginatedResponse } from "@/lib/api";
+import { cleanDisplayName } from "@/lib/formatters";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -152,104 +153,126 @@ export default function TeacherDashboardPage() {
   return (
     <AppShell surface="teacher">
       <PageHeader
-        breadcrumbs={[{ label: me.active_membership.institute_name }, { label: "Faculty Workspace" }]}
-        title={`Welcome, ${me.user.full_name}`}
-        description="Assigned classes, live classrooms, attendance registers, and student coursework."
+        breadcrumbs={[{ label: me.active_membership.institute_name }, { label: "Faculty Desk" }]}
+        title={`Hello, ${cleanDisplayName(me.user.full_name, "Teacher")}`}
+        description="Your assigned classes, live classrooms, attendance registers, and student coursework."
         action={
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5">
+            <Link
+              href="/institute/attendance/staff"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#D8D7D1] bg-white px-3.5 text-[13px] font-semibold text-[#14171A] transition-colors hover:bg-[#F6F6F4]"
+            >
+              <Clock className="h-3.5 w-3.5 text-[#525866]" />
+              Shift Check-In
+            </Link>
             <Link
               href="/institute/live-classes"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-[#FAF8F3] transition-colors hover:bg-[#1E40AF]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0F6B61] px-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#0B534B]"
             >
               <Radio className="h-3.5 w-3.5" />
               Live Classrooms
-            </Link>
-            <Link
-              href="/institute/attendance/staff"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-medium text-[#111827] transition-colors hover:border-[#1D4ED8]"
-            >
-              <Clock className="h-3.5 w-3.5 text-[#4B5563]" />
-              Work Check-In / Out
             </Link>
           </div>
         }
       />
 
       {error ? (
-        <div className="mb-5">
+        <div className="mb-6">
           <ErrorBanner message={error} onRetry={loadData} />
         </div>
       ) : null}
       {notice ? (
-        <div className="mb-5 rounded-xl border border-[#C5DDD0] bg-[#EFF6FF] px-4 py-3 text-sm text-[#1D4ED8]">
+        <div className="mb-6 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-[13.5px] font-medium text-[#15803D]">
           {notice}
         </div>
       ) : null}
 
-      <div className="space-y-6">
-        {/* Clean Horizontal Faculty Strip */}
-        <section className="grid grid-cols-3 divide-x divide-[#E5E7EB] overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
-          <div className="p-4 sm:p-5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Assigned Sessions</p>
-            <p className="mt-1.5 font-mono text-2xl font-semibold text-[#111827] tabular-nums">{sessions.length}</p>
+      <div className="space-y-7">
+        {/* Clean 3-Card Faculty Summary */}
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="rounded-2xl border border-[#E6E5E0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+            <p className="text-[12.5px] font-medium text-[#717680]">Assigned Sessions</p>
+            <p className="mt-2 font-mono text-[26px] font-bold leading-none text-[#14171A] tabular-nums">
+              {sessions.length}
+            </p>
+            <p className="mt-2 text-xs text-[#525866]">Scheduled on your timetable</p>
           </div>
-          <div className="p-4 sm:p-5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Active Batches</p>
-            <p className="mt-1.5 font-mono text-2xl font-semibold text-[#111827] tabular-nums">{batches.length}</p>
+          <div className="rounded-2xl border border-[#E6E5E0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+            <p className="text-[12.5px] font-medium text-[#717680]">Active Batches</p>
+            <p className="mt-2 font-mono text-[26px] font-bold leading-none text-[#0F6B61] tabular-nums">
+              {batches.length}
+            </p>
+            <p className="mt-2 text-xs text-[#525866]">Current teaching assignments</p>
           </div>
-          <div className="p-4 sm:p-5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Notices</p>
-            <p className="mt-1.5 font-mono text-2xl font-semibold text-[#111827] tabular-nums">
+          <div className="rounded-2xl border border-[#E6E5E0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+            <p className="text-[12.5px] font-medium text-[#717680]">Notices</p>
+            <p className="mt-2 font-mono text-[26px] font-bold leading-none text-[#14171A] tabular-nums">
               {inbox.length}
               {unreadNotices > 0 ? (
-                <span className="ml-2 font-sans text-xs font-semibold text-[#D97706]">{unreadNotices} unread</span>
+                <span className="ml-2 font-sans text-xs font-semibold text-[#B45309]">
+                  {unreadNotices} unread
+                </span>
               ) : null}
             </p>
+            <p className="mt-2 text-xs text-[#525866]">Institute announcements</p>
           </div>
         </section>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-8">
-            <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] px-5 py-4">
-                <h2 className="text-sm font-semibold text-[#111827]">Assigned Class Sessions ({sessions.length})</h2>
-                <Link href="/institute/attendance" className="text-xs font-semibold text-[#1D4ED8] hover:underline">
-                  Open Attendance Register →
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
+          <div className="space-y-7 lg:col-span-8">
+            <section className="overflow-hidden rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFEFED] px-6 py-4">
+                <div>
+                  <h2 className="text-[15px] font-bold text-[#14171A]">Assigned Class Sessions</h2>
+                  <p className="text-xs text-[#717680]">Start classes or open student attendance registers</p>
+                </div>
+                <Link
+                  href="/institute/attendance"
+                  className="text-[13px] font-semibold text-[#0F6B61] hover:underline"
+                >
+                  Open Registers →
                 </Link>
               </div>
               {sessions.length === 0 ? (
-                <div className="p-5">
+                <div className="p-6">
                   <EmptyState
-                    title="No assigned class sessions scheduled"
-                    description="Once your institute coordinator assigns you to a batch timetable, live scheduled sessions will appear here."
+                    title="No assigned sessions yet"
+                    description="Classes scheduled for your batches will appear here automatically."
                   />
                 </div>
               ) : (
-                <div className="divide-y divide-[#ECE8DF]">
+                <div className="divide-y divide-[#F1F1ED]">
                   {sessions.map((s) => (
                     <div
                       key={s.id}
-                      className="flex flex-col gap-3 px-5 py-3.5 transition-colors hover:bg-[#F9FAFB] sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-3 px-6 py-4 transition-colors hover:bg-[#FBFAF8] sm:flex-row sm:items-center sm:justify-between"
                     >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-sm font-semibold text-[#111827]">
-                            {s.subject_name} — {s.batch_name}
+                      <div className="flex min-w-0 items-center gap-4">
+                        <div className="w-[82px] shrink-0 rounded-xl bg-[#F6F6F4] px-2.5 py-2 text-center">
+                          <p className="text-xs font-bold text-[#14171A]">
+                            {new Date(s.scheduled_start_at).toLocaleTimeString([], {
+                              hour: "numeric",
+                              minute: "2-digit",
+                            })}
                           </p>
-                          <StatusBadge label={s.status} />
-                          <StatusBadge label={s.teaching_mode} />
+                          <p className="text-[11px] text-[#717680]">
+                            {new Date(s.scheduled_start_at).toLocaleDateString([], {
+                              month: "short",
+                              day: "numeric",
+                            })}
+                          </p>
                         </div>
-                        <p className="mt-0.5 font-mono text-xs text-[#6B7280]">
-                          {new Date(s.scheduled_start_at).toLocaleString([], {
-                            weekday: "short",
-                            month: "short",
-                            day: "numeric",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })}
-                          {" · "}
-                          {s.classroom_name || "Online Classroom"}
-                        </p>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="text-[14.5px] font-semibold text-[#14171A]">
+                              {s.subject_name} · {s.batch_name}
+                            </p>
+                            <StatusBadge label={s.status} />
+                          </div>
+                          <p className="mt-0.5 text-xs text-[#525866]">
+                            {s.classroom_name || "Online Classroom"}
+                          </p>
+                        </div>
                       </div>
                       <div className="flex shrink-0 flex-wrap items-center gap-2">
                         {s.status === "SCHEDULED" ? (
@@ -257,7 +280,7 @@ export default function TeacherDashboardPage() {
                             type="button"
                             disabled={busy}
                             onClick={() => handleSessionAction(s.id, "start")}
-                            className="rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E40AF]"
+                            className="rounded-xl bg-[#0F6B61] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0B534B]"
                           >
                             Start Class
                           </button>
@@ -267,14 +290,14 @@ export default function TeacherDashboardPage() {
                             type="button"
                             disabled={busy}
                             onClick={() => handleSessionAction(s.id, "complete")}
-                            className="rounded-lg border border-[#1D4ED8] bg-white px-3 py-1.5 text-xs font-medium text-[#1D4ED8] hover:bg-[#EFF6FF]"
+                            className="rounded-xl border border-[#0F6B61] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F6B61] transition-colors hover:bg-[#EAF7F4]"
                           >
                             Complete
                           </button>
                         ) : null}
                         <Link
                           href={`/institute/attendance?session=${s.id}`}
-                          className="rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] hover:border-[#1D4ED8]"
+                          className="rounded-xl border border-[#D8D7D1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#14171A] transition-colors hover:border-[#0F6B61] hover:text-[#0F6B61]"
                         >
                           Attendance
                         </Link>
@@ -285,30 +308,30 @@ export default function TeacherDashboardPage() {
               )}
             </section>
 
-            <section className="rounded-xl border border-[#E5E7EB] bg-white p-5">
-              <h2 className="mb-4 text-sm font-semibold text-[#111827]">Assigned Batches ({batches.length})</h2>
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white p-6 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+              <h2 className="mb-4 text-[15px] font-bold text-[#14171A]">Assigned Batches</h2>
               {batches.length === 0 ? (
-                <p className="text-xs text-[#6B7280]">No active batch teaching assignments found.</p>
+                <p className="text-[13px] text-[#717680]">No active batch teaching assignments found.</p>
               ) : (
-                <div className="divide-y divide-[#ECE8DF]">
+                <div className="divide-y divide-[#F1F1ED]">
                   {batches.map((b) => {
                     const pct =
                       b.capacity > 0 ? Math.min(100, Math.round((b.active_enrollment_count / b.capacity) * 100)) : 0;
                     return (
-                      <div key={b.id} className="py-3 first:pt-0 last:pb-0">
-                        <div className="flex items-center justify-between gap-2 text-sm">
+                      <div key={b.id} className="py-3.5 first:pt-0 last:pb-0">
+                        <div className="flex items-center justify-between gap-2 text-[14px]">
                           <div className="min-w-0">
-                            <span className="font-semibold text-[#111827]">{b.name}</span>
-                            <span className="ml-2 text-xs text-[#6B7280]">
+                            <span className="font-semibold text-[#14171A]">{b.name}</span>
+                            <span className="ml-2 text-xs text-[#717680]">
                               {b.course_name} ({b.code})
                             </span>
                           </div>
-                          <span className="shrink-0 font-mono text-xs font-semibold text-[#1D4ED8]">
-                            {b.active_enrollment_count}/{b.capacity}
+                          <span className="shrink-0 font-mono text-xs font-semibold text-[#0F6B61]">
+                            {b.active_enrollment_count} / {b.capacity}
                           </span>
                         </div>
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#ECE8DF]">
-                          <div className="h-1.5 rounded-full bg-[#1D4ED8]" style={{ width: `${pct}%` }} />
+                        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#EFEFED]">
+                          <div className="h-2 rounded-full bg-[#0F6B61]" style={{ width: `${pct}%` }} />
                         </div>
                       </div>
                     );
@@ -318,89 +341,72 @@ export default function TeacherDashboardPage() {
             </section>
           </div>
 
-          <div className="space-y-6 lg:col-span-4">
-            <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
-              <div className="border-b border-[#E5E7EB] px-5 py-3.5">
-                <h2 className="text-sm font-semibold text-[#111827]">Coursework &amp; Assessments</h2>
+          <div className="space-y-7 lg:col-span-4">
+            <section className="overflow-hidden rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+              <div className="border-b border-[#EFEFED] px-5 py-4">
+                <h2 className="text-[15px] font-bold text-[#14171A]">Coursework &amp; Exams</h2>
               </div>
-              <div className="divide-y divide-[#ECE8DF]">
+              <div className="divide-y divide-[#F1F1ED]">
                 {[
-                  { href: "/institute/live-classes", label: "Live Interactive Classrooms", hint: "Host video & audio sessions" },
-                  { href: "/institute/resources", label: "Learning Resources", hint: "Upload & publish batch notes" },
-                  { href: "/institute/assignments", label: "Homework & Grading", hint: "Review submissions & marks" },
-                  { href: "/institute/question-bank", label: "Question Bank", hint: "Versioned objective & essay items" },
-                  { href: "/institute/exams", label: "Examinations & Grading", hint: "Create tests & grade papers" },
+                  { href: "/institute/live-classes", label: "Live Classrooms", hint: "Host interactive video & audio classes" },
+                  { href: "/institute/resources", label: "Study Materials", hint: "Upload and publish PDF notes" },
+                  { href: "/institute/assignments", label: "Homework & Grading", hint: "Review submissions and feedback" },
+                  { href: "/institute/question-bank", label: "Question Bank", hint: "Manage versioned exam questions" },
+                  { href: "/institute/exams", label: "Examinations", hint: "Build tests and grade answers" },
                 ].map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="group flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-[#F9FAFB]"
+                    className="group flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[#FBFAF8]"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-[#111827] group-hover:text-[#1D4ED8]">{item.label}</p>
-                      <p className="text-xs text-[#6B7280]">{item.hint}</p>
+                      <p className="text-[13.5px] font-semibold text-[#14171A] group-hover:text-[#0F6B61]">
+                        {item.label}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#717680]">{item.hint}</p>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9CA3AF] group-hover:text-[#1D4ED8]" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9CA3AF] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0F6B61]" />
                   </Link>
                 ))}
               </div>
             </section>
 
-            <section className="rounded-xl border border-[#E5E7EB] bg-white p-5">
-              <h2 className="mb-3 text-sm font-semibold text-[#111827]">Assigned Context</h2>
-              <dl className="space-y-2.5 text-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[#6B7280]">Institute</dt>
-                  <dd className="truncate text-right font-semibold text-[#111827]">
-                    {me.active_membership.institute_name}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[#6B7280]">Role</dt>
-                  <dd>
-                    <StatusBadge label={me.active_membership.role_name} variant="neutral" />
-                  </dd>
-                </div>
-                <div className="border-t border-[#ECE8DF] pt-2.5">
-                  <dt className="text-[#6B7280]">Authorized Branch(es)</dt>
-                  <dd className="mt-2 flex flex-wrap gap-1.5">
-                    {branches.length > 0 ? (
-                      branches.map((b) => (
-                        <span
-                          key={b.id}
-                          className="rounded-md border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-1 font-mono text-[11px] font-medium text-[#111827]"
-                        >
-                          {b.name} ({b.code})
-                        </span>
-                      ))
-                    ) : (
-                      <span className="text-xs text-[#6B7280]">All branches</span>
-                    )}
-                  </dd>
-                </div>
-              </dl>
-            </section>
-
-            <section className="rounded-xl border border-[#E5E7EB] bg-white p-5">
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-[#111827]">Recent Notices ({inbox.length})</h2>
-                <Link href="/institute/notices" className="text-xs font-semibold text-[#1D4ED8] hover:underline">
-                  Inbox
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+              <div className="mb-3.5 flex items-center justify-between gap-2">
+                <h2 className="text-[14.5px] font-bold text-[#14171A]">Recent Notices</h2>
+                <Link href="/institute/notices" className="text-xs font-semibold text-[#0F6B61] hover:underline">
+                  View all
                 </Link>
               </div>
               {inbox.length === 0 ? (
-                <p className="text-xs text-[#6B7280]">No notices in your faculty inbox yet.</p>
+                <p className="text-xs text-[#717680]">No announcements in your inbox yet.</p>
               ) : (
-                <div className="divide-y divide-[#ECE8DF]">
+                <div className="divide-y divide-[#F1F1ED]">
                   {inbox.slice(0, 4).map((n) => (
-                    <div key={n.id} className="py-2.5 first:pt-0 last:pb-0">
-                      <p className="text-xs font-semibold text-[#111827]">{n.title}</p>
-                      <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[#4B5563]">{n.body}</p>
+                    <div key={n.id} className="py-3 first:pt-0 last:pb-0">
+                      <p className="text-[13px] font-semibold text-[#14171A]">{n.title}</p>
+                      <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[#525866]">{n.body}</p>
                     </div>
                   ))}
                 </div>
               )}
             </section>
+
+            {branches.length > 0 ? (
+              <section className="rounded-2xl border border-[#E6E5E0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+                <h2 className="mb-3 text-[14px] font-bold text-[#14171A]">Assigned Branches</h2>
+                <div className="flex flex-wrap gap-2">
+                  {branches.map((b) => (
+                    <span
+                      key={b.id}
+                      className="rounded-lg border border-[#E6E5E0] bg-[#F6F6F4] px-2.5 py-1 text-xs font-medium text-[#14171A]"
+                    >
+                      {b.name}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            ) : null}
           </div>
         </div>
       </div>

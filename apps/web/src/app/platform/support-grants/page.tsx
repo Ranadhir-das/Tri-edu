@@ -121,9 +121,9 @@ export default function PlatformSupportGrantsPage() {
               description="All support grants are recorded in both Platform and Tenant immutable audit trails."
             />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
-              <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
-                <thead className="bg-[#FFFFFF] text-xs uppercase text-[#4B5563]">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+              <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
+                <thead className="bg-[#FFFFFF] text-xs uppercase text-[#525866]">
                   <tr>
                     <th className="px-4 py-3">Institute / Ticket</th>
                     <th className="px-4 py-3">Reason</th>
@@ -132,17 +132,17 @@ export default function PlatformSupportGrantsPage() {
                     <th className="px-4 py-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E7EB]">
+                <tbody className="divide-y divide-[#E6E5E0]">
                   {grants.map((g) => {
                     const expired = new Date(g.expires_at) <= new Date();
                     const statusLabel = g.revoked_at ? "REVOKED" : expired ? "EXPIRED" : "ACTIVE";
                     return (
                       <tr key={g.id}>
                         <td className="px-4 py-3">
-                          <p className="font-medium text-[#111827]">{g.institute_name}</p>
-                          <p className="font-mono text-xs text-[#6B7280]">{g.ticket_reference}</p>
+                          <p className="font-medium text-[#14171A]">{g.institute_name}</p>
+                          <p className="font-mono text-xs text-[#717680]">{g.ticket_reference}</p>
                         </td>
-                        <td className="px-4 py-3 text-xs text-[#4B5563]">{g.reason}</td>
+                        <td className="px-4 py-3 text-xs text-[#525866]">{g.reason}</td>
                         <td className="px-4 py-3 font-mono text-xs tabular-nums">
                           {new Date(g.expires_at).toLocaleString()}
                         </td>
@@ -171,13 +171,13 @@ export default function PlatformSupportGrantsPage() {
           )}
         </div>
 
-        <form onSubmit={handleCreate} className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3 h-fit">
-          <h2 className="text-sm font-semibold text-[#111827]">Issue Read-Only Support Grant</h2>
+        <form onSubmit={handleCreate} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3 h-fit">
+          <h2 className="text-sm font-semibold text-[#14171A]">Issue Read-Only Support Grant</h2>
           <select
             value={instituteId}
             onChange={(e) => setInstituteId(e.target.value)}
             aria-label="Target institute"
-            className="w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
           >
             {institutes.map((i) => (
               <option key={i.id} value={i.id}>
@@ -191,7 +191,7 @@ export default function PlatformSupportGrantsPage() {
             placeholder="Ticket Reference (e.g. SUP-2026-041)"
             value={ticket}
             onChange={(e) => setTicket(e.target.value)}
-            className="w-full rounded-lg border border-[#D1D5DB] px-3 py-2 font-mono text-sm"
+            className="w-full rounded-lg border border-[#D8D7D1] px-3 py-2 font-mono text-sm"
           />
           <textarea
             required
@@ -200,10 +200,10 @@ export default function PlatformSupportGrantsPage() {
             placeholder="Operational justification (min 10 chars)"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
-            className="w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
           />
           <div>
-            <label htmlFor="grant-dur" className="block text-xs font-medium text-[#4B5563]">
+            <label htmlFor="grant-dur" className="block text-xs font-medium text-[#525866]">
               Duration (minutes, max 240)
             </label>
             <input
@@ -213,12 +213,12 @@ export default function PlatformSupportGrantsPage() {
               max={240}
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-1.5 text-sm tabular-nums"
+              className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-1.5 text-sm tabular-nums"
             />
           </div>
           <button
             type="submit"
-            className="w-full rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white hover:bg-[#1E40AF]"
+            className="w-full rounded-lg bg-[#1B439B] px-4 py-2 text-sm font-medium text-white hover:bg-[#15357A]"
           >
             Approve Read-Only Grant
           </button>

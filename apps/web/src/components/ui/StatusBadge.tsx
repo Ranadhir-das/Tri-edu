@@ -1,15 +1,31 @@
 "use client";
 
 import React from "react";
+import { formatFriendlyStatus } from "@/lib/formatters";
 
 type Variant = "success" | "warning" | "danger" | "info" | "neutral";
 
-const STYLES: Record<Variant, string> = {
-  success: "bg-[#EFF6FF] text-[#1D4ED8] border-[#C5DDD0]",
-  warning: "bg-[#FDF6ED] text-[#9A4D10] border-[#F3D6B5]",
-  danger: "bg-[#FDF2F2] text-[#9B2226] border-[#F5C6C7]",
-  info: "bg-[#EFF4FA] text-[#1E3A5F] border-[#C5D7EC]",
-  neutral: "bg-[#F3F1EA] text-[#44403C] border-[#D1D5DB]",
+const STYLES: Record<Variant, { box: string; dot: string }> = {
+  success: {
+    box: "bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]",
+    dot: "bg-[#16A34A]",
+  },
+  warning: {
+    box: "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]",
+    dot: "bg-[#D97706]",
+  },
+  danger: {
+    box: "bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]",
+    dot: "bg-[#DC2626]",
+  },
+  info: {
+    box: "bg-[#EEF3FF] text-[#1B439B] border-[#C7D7FE]",
+    dot: "bg-[#1B439B]",
+  },
+  neutral: {
+    box: "bg-[#F1F0EC] text-[#525866] border-[#E4E3DD]",
+    dot: "bg-[#868C98]",
+  },
 };
 
 export function inferStatusVariant(status: string): Variant {
@@ -34,6 +50,11 @@ export function inferStatusVariant(status: string): Variant {
       "LIVE",
       "LIVEKIT_SERVER",
       "CALLED_ON",
+      "PASSED",
+      "PASS",
+      "CLEAN",
+      "GRADED",
+      "OPEN",
     ].includes(s)
   ) {
     return "success";
@@ -55,6 +76,9 @@ export function inferStatusVariant(status: string): Variant {
       "RETRYING",
       "RAISED",
       "LOCAL_CONTRACT_SIMULATION",
+      "QUARANTINED",
+      "NOT_SUBMITTED",
+      "PENDING_MANUAL_GRADING",
     ].includes(s)
   ) {
     return "warning";
@@ -66,6 +90,7 @@ export function inferStatusVariant(status: string): Variant {
       "DEACTIVATED",
       "REJECTED",
       "FAILED",
+      "FAIL",
       "CANCELLED",
       "ABSENT",
       "REVERSED",
@@ -88,6 +113,7 @@ export function inferStatusVariant(status: string): Variant {
       "PHYSICAL",
       "ONLINE",
       "HYBRID",
+      "UPCOMING",
     ].includes(s)
   ) {
     return "info";
@@ -97,11 +123,13 @@ export function inferStatusVariant(status: string): Variant {
 
 export function StatusBadge({ label, variant }: { label: string; variant?: Variant }) {
   const resolved = variant ?? inferStatusVariant(label);
+  const style = STYLES[resolved];
   return (
     <span
-      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold tracking-wide ${STYLES[resolved]}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium ${style.box}`}
     >
-      {label.replaceAll("_", " ")}
+      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${style.dot}`} aria-hidden="true" />
+      {formatFriendlyStatus(label)}
     </span>
   );
 }

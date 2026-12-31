@@ -187,9 +187,9 @@ export default function ResultsPublicationPage() {
       ) : null}
 
       {/* Exam Publication Controls */}
-      <section className="mb-6 rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-3">
+      <section className="mb-6 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-[#111827]">Examination Publication Status</h2>
+          <h2 className="text-sm font-semibold text-[#14171A]">Examination Publication Status</h2>
           {!canPublish ? (
             <span className="rounded bg-[#FFFBEB] px-2.5 py-1 text-xs font-medium text-[#92400E]">
               Read-only grading review — assessments.result.publish required to publish
@@ -198,10 +198,10 @@ export default function ResultsPublicationPage() {
         </div>
         <div className="flex flex-wrap gap-3">
           {exams.map((ex) => (
-            <div key={ex.id} className="flex items-center gap-3 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-2 text-xs">
+            <div key={ex.id} className="flex items-center gap-3 rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] px-3 py-2 text-xs">
               <div>
-                <p className="font-medium text-[#111827]">{ex.title}</p>
-                <p className="text-[#6B7280]">
+                <p className="font-medium text-[#14171A]">{ex.title}</p>
+                <p className="text-[#717680]">
                   {ex.status} · {ex.pending_manual_grading_count} pending descriptive
                 </p>
               </div>
@@ -210,7 +210,7 @@ export default function ResultsPublicationPage() {
                   type="button"
                   disabled={busy || ex.pending_manual_grading_count > 0}
                   onClick={() => handlePublishExamResults(ex.id)}
-                  className="rounded bg-[#1D4ED8] px-2.5 py-1.5 text-xs font-medium text-white hover:bg-[#1E40AF] disabled:opacity-50"
+                  className="rounded bg-[#1B439B] px-2.5 py-1.5 text-xs font-medium text-white hover:bg-[#15357A] disabled:opacity-50"
                 >
                   {ex.status === "RESULTS_PUBLISHED" ? "Re-Publish" : "Publish Results"}
                 </button>
@@ -234,7 +234,7 @@ export default function ResultsPublicationPage() {
                 min="0"
                 value={revisedMarks}
                 onChange={(e) => setRevisedMarks(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 font-mono text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] bg-white px-3 py-1.5 font-mono text-sm"
               />
             </div>
             <div className="sm:col-span-2">
@@ -244,7 +244,7 @@ export default function ResultsPublicationPage() {
                 value={amendReason}
                 onChange={(e) => setAmendReason(e.target.value)}
                 placeholder="e.g. Re-evaluation granted +1.0 mark on Q4 proof"
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] bg-white px-3 py-1.5 text-sm"
               />
             </div>
           </div>
@@ -255,7 +255,7 @@ export default function ResultsPublicationPage() {
             <button
               type="button"
               onClick={() => setAmendingId(null)}
-              className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-1.5 text-xs"
+              className="rounded-lg border border-[#D8D7D1] bg-white px-3.5 py-1.5 text-xs"
             >
               Cancel
             </button>
@@ -271,9 +271,9 @@ export default function ResultsPublicationPage() {
           description="Submitted attempts generate DRAFT results ready for review and controlled publication."
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
-          <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
-            <thead className="bg-[#F9FAFB] text-xs uppercase text-[#4B5563]">
+        <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+          <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
+            <thead className="bg-[#FBFAF8] text-xs uppercase text-[#525866]">
               <tr>
                 <th className="px-4 py-2.5">Student</th>
                 <th className="px-4 py-2.5">Examination</th>
@@ -283,20 +283,20 @@ export default function ResultsPublicationPage() {
                 <th className="px-4 py-2.5 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E7EB]">
+            <tbody className="divide-y divide-[#E6E5E0]">
               {results.map((r) => (
                 <tr key={r.id}>
                   <td className="px-4 py-3">
-                    <p className="font-medium text-[#111827]">{r.student_name}</p>
-                    <p className="font-mono text-xs text-[#6B7280]">{r.admission_number}</p>
+                    <p className="font-medium text-[#14171A]">{r.student_name}</p>
+                    <p className="font-mono text-xs text-[#717680]">{r.admission_number}</p>
                   </td>
                   <td className="px-4 py-3 text-xs">
-                    <p className="font-medium text-[#111827]">{r.exam_title}</p>
-                    <p className="text-[#6B7280]">{r.subject_name}</p>
+                    <p className="font-medium text-[#14171A]">{r.exam_title}</p>
+                    <p className="text-[#717680]">{r.subject_name}</p>
                   </td>
                   <td className="px-4 py-3 text-right font-mono text-xs">
                     {r.obtained_marks !== null ? `${r.obtained_marks} / ${r.max_marks} (${r.percentage}%)` : "—"}
-                    {r.grade_label ? <span className="ml-1.5 font-semibold text-[#1D4ED8]">{r.grade_label}</span> : null}
+                    {r.grade_label ? <span className="ml-1.5 font-semibold text-[#1B439B]">{r.grade_label}</span> : null}
                   </td>
                   <td className="px-4 py-3">
                     <StatusBadge label={r.outcome} />
@@ -304,7 +304,7 @@ export default function ResultsPublicationPage() {
                   <td className="px-4 py-3 text-xs">
                     <StatusBadge label={r.result_status} />
                     {r.revisions.length > 0 ? (
-                      <div className="mt-1 space-y-0.5 text-[11px] text-[#4B5563]">
+                      <div className="mt-1 space-y-0.5 text-[11px] text-[#525866]">
                         {r.revisions.map((rev) => (
                           <p key={rev.id}>
                             Rev v{rev.revision_version}: {rev.previous_marks} → <strong>{rev.revised_marks}</strong> ({rev.reason})
@@ -322,7 +322,7 @@ export default function ResultsPublicationPage() {
                           setRevisedMarks(r.obtained_marks ?? "");
                           setAmendReason("");
                         }}
-                        className="rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1 text-xs font-medium text-[#111827] hover:border-[#92400E]"
+                        className="rounded-lg border border-[#D8D7D1] bg-white px-2.5 py-1 text-xs font-medium text-[#14171A] hover:border-[#92400E]"
                       >
                         Amend
                       </button>

@@ -265,14 +265,14 @@ export default function QuestionBankPage() {
             <button
               type="button"
               onClick={() => setShowNewBank((s) => !s)}
-              className="rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-xs font-medium text-[#111827] hover:border-[#1D4ED8]"
+              className="rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-xs font-medium text-[#14171A] hover:border-[#1B439B]"
             >
               + New Bank
             </button>
             <button
               type="button"
               onClick={() => setShowNewQuestion((s) => !s)}
-              className="rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1E40AF]"
+              className="rounded-lg bg-[#1B439B] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#15357A]"
             >
               {showNewQuestion ? "Close Question Editor" : "+ Author Question"}
             </button>
@@ -292,14 +292,14 @@ export default function QuestionBankPage() {
       ) : null}
 
       {showNewBank ? (
-        <form onSubmit={handleCreateBank} className="mb-5 flex flex-wrap items-end gap-3 rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+        <form onSubmit={handleCreateBank} className="mb-5 flex flex-wrap items-end gap-3 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
           <div>
             <label className="block text-xs font-medium text-[#374151]">Subject</label>
             <select
               required
               value={bankSubjectId}
               onChange={(e) => setBankSubjectId(e.target.value)}
-              className="mt-1 rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1.5 text-sm"
+              className="mt-1 rounded-lg border border-[#D8D7D1] bg-white px-2.5 py-1.5 text-sm"
             >
               {subjects.map((s) => (
                 <option key={s.id} value={s.id}>{s.name}</option>
@@ -313,13 +313,13 @@ export default function QuestionBankPage() {
               value={bankName}
               onChange={(e) => setBankName(e.target.value)}
               placeholder="e.g. Chemistry — Organic Reaction Mechanisms"
-              className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-1.5 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-1.5 text-sm"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-medium text-white"
+            className="rounded-lg bg-[#1B439B] px-4 py-2 text-xs font-medium text-white"
           >
             Create Bank
           </button>
@@ -330,11 +330,11 @@ export default function QuestionBankPage() {
       {showNewQuestion ? (
         <form
           onSubmit={handleCreateQuestion}
-          className="mb-6 rounded-lg border border-[#1D4ED8]/40 bg-white p-5 space-y-4"
+          className="mb-6 rounded-lg border border-[#1B439B]/40 bg-white p-5 space-y-4"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#111827]">Multi-Type Question Authoring Editor</h2>
-            <span className="text-[11px] font-medium text-[#1D4ED8]">Immutable v1 Snapshot</span>
+            <h2 className="text-sm font-semibold text-[#14171A]">Multi-Type Question Authoring Editor</h2>
+            <span className="text-[11px] font-medium text-[#1B439B]">Immutable v1 Snapshot</span>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
@@ -343,7 +343,7 @@ export default function QuestionBankPage() {
                 required
                 value={qBankId}
                 onChange={(e) => setQBankId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] bg-white px-2.5 py-1.5 text-sm"
               >
                 {banks.map((b) => (
                   <option key={b.id} value={b.id}>{b.name}</option>
@@ -355,7 +355,7 @@ export default function QuestionBankPage() {
               <select
                 value={qType}
                 onChange={(e) => setQType(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] bg-white px-2.5 py-1.5 text-sm"
               >
                 <option value="SINGLE_CHOICE">Single Choice</option>
                 <option value="MULTI_SELECT">Multiple Select</option>
@@ -370,7 +370,7 @@ export default function QuestionBankPage() {
               <select
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] bg-white px-2.5 py-1.5 text-sm"
               >
                 <option value="EASY">Easy</option>
                 <option value="MEDIUM">Medium</option>
@@ -383,7 +383,7 @@ export default function QuestionBankPage() {
                 value={chapter}
                 onChange={(e) => setChapter(e.target.value)}
                 placeholder="e.g. Electrostatics"
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-1.5 text-sm"
               />
             </div>
           </div>
@@ -396,17 +396,17 @@ export default function QuestionBankPage() {
               value={promptText}
               onChange={(e) => setPromptText(e.target.value)}
               placeholder="Write the exact question statement..."
-              className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
             />
           </div>
 
           {qType === "SINGLE_CHOICE" || qType === "MULTI_SELECT" ? (
-            <div className="space-y-3 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-3.5">
+            <div className="space-y-3 rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-3.5">
               <div className="grid gap-2.5 sm:grid-cols-2">
-                <input required placeholder="Option 1" value={opt1} onChange={(e) => setOpt1(e.target.value)} className="rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-sm" />
-                <input required placeholder="Option 2" value={opt2} onChange={(e) => setOpt2(e.target.value)} className="rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-sm" />
-                <input placeholder="Option 3 (optional)" value={opt3} onChange={(e) => setOpt3(e.target.value)} className="rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-sm" />
-                <input placeholder="Option 4 (optional)" value={opt4} onChange={(e) => setOpt4(e.target.value)} className="rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-sm" />
+                <input required placeholder="Option 1" value={opt1} onChange={(e) => setOpt1(e.target.value)} className="rounded-lg border border-[#D8D7D1] bg-white px-3 py-1.5 text-sm" />
+                <input required placeholder="Option 2" value={opt2} onChange={(e) => setOpt2(e.target.value)} className="rounded-lg border border-[#D8D7D1] bg-white px-3 py-1.5 text-sm" />
+                <input placeholder="Option 3 (optional)" value={opt3} onChange={(e) => setOpt3(e.target.value)} className="rounded-lg border border-[#D8D7D1] bg-white px-3 py-1.5 text-sm" />
+                <input placeholder="Option 4 (optional)" value={opt4} onChange={(e) => setOpt4(e.target.value)} className="rounded-lg border border-[#D8D7D1] bg-white px-3 py-1.5 text-sm" />
               </div>
               {qType === "SINGLE_CHOICE" ? (
                 <div className="flex items-center gap-3 text-xs">
@@ -440,7 +440,7 @@ export default function QuestionBankPage() {
                   <select
                     value={multiRule}
                     onChange={(e) => setMultiRule(e.target.value)}
-                    className="rounded-lg border border-[#D1D5DB] bg-white px-2 py-1 text-xs"
+                    className="rounded-lg border border-[#D8D7D1] bg-white px-2 py-1 text-xs"
                   >
                     <option value="EXACT_MATCH">All-or-Nothing Exact Match</option>
                     <option value="PARTIAL_PROPORTIONAL">Proportional Partial Credit</option>
@@ -471,7 +471,7 @@ export default function QuestionBankPage() {
                   value={numericVal}
                   onChange={(e) => setNumericVal(e.target.value)}
                   placeholder="e.g. 9.81"
-                  className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-1.5 font-mono text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-1.5 font-mono text-sm"
                 />
               </div>
               <div>
@@ -479,7 +479,7 @@ export default function QuestionBankPage() {
                 <input
                   value={numericTol}
                   onChange={(e) => setNumericTol(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-1.5 font-mono text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-1.5 font-mono text-sm"
                 />
               </div>
             </div>
@@ -492,7 +492,7 @@ export default function QuestionBankPage() {
                 required
                 value={defaultMarks}
                 onChange={(e) => setDefaultMarks(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-1.5 font-mono text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-1.5 font-mono text-sm"
               />
             </div>
             <div>
@@ -500,7 +500,7 @@ export default function QuestionBankPage() {
               <input
                 value={negMarks}
                 onChange={(e) => setNegMarks(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-1.5 font-mono text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-1.5 font-mono text-sm"
               />
             </div>
             <div className="sm:col-span-2">
@@ -511,7 +511,7 @@ export default function QuestionBankPage() {
                   qType.includes("DESCRIPTIVE") ? setRubric(e.target.value) : setExplanation(e.target.value)
                 }
                 placeholder="Key marking points or solution note..."
-                className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-1.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-1.5 text-sm"
               />
             </div>
           </div>
@@ -519,7 +519,7 @@ export default function QuestionBankPage() {
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-medium text-white hover:bg-[#1E40AF]"
+            className="rounded-lg bg-[#1B439B] px-4 py-2 text-xs font-medium text-white hover:bg-[#15357A]"
           >
             Save Question Version v1
           </button>
@@ -533,8 +533,8 @@ export default function QuestionBankPage() {
           onClick={() => setSelectedBankId("")}
           className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
             selectedBankId === ""
-              ? "border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]"
-              : "border-[#D1D5DB] bg-white text-[#4B5563]"
+              ? "border-[#1B439B] bg-[#EEF3FF] text-[#1B439B]"
+              : "border-[#D8D7D1] bg-white text-[#525866]"
           }`}
         >
           All Banks ({questions.length})
@@ -546,8 +546,8 @@ export default function QuestionBankPage() {
             onClick={() => setSelectedBankId(b.id)}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
               selectedBankId === b.id
-                ? "border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]"
-                : "border-[#D1D5DB] bg-white text-[#4B5563]"
+                ? "border-[#1B439B] bg-[#EEF3FF] text-[#1B439B]"
+                : "border-[#D8D7D1] bg-white text-[#525866]"
             }`}
           >
             {b.name} ({b.question_count})
@@ -565,23 +565,23 @@ export default function QuestionBankPage() {
       ) : (
         <div className="space-y-3">
           {filteredQuestions.map((q) => (
-            <div key={q.id} className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <div key={q.id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge label={q.question_type} variant="info" />
                   <StatusBadge label={q.difficulty} />
-                  <span className="font-mono text-xs text-[#6B7280]">
+                  <span className="font-mono text-xs text-[#717680]">
                     v{q.current_version_number} · {q.subject_name}
                     {q.chapter ? ` · ${q.chapter}` : ""}
                   </span>
                 </div>
                 {q.latest_version ? (
-                  <span className="font-mono text-xs font-semibold text-[#1D4ED8]">
+                  <span className="font-mono text-xs font-semibold text-[#1B439B]">
                     +{q.latest_version.default_marks} / -{q.latest_version.negative_marks} marks
                   </span>
                 ) : null}
               </div>
-              <p className="mt-2 text-sm font-medium text-[#111827]">{q.latest_version?.prompt_text}</p>
+              <p className="mt-2 text-sm font-medium text-[#14171A]">{q.latest_version?.prompt_text}</p>
               {q.latest_version && q.latest_version.options_json.length > 0 ? (
                 <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
                   {q.latest_version.options_json.map((o) => {
@@ -593,7 +593,7 @@ export default function QuestionBankPage() {
                         className={`rounded-lg border px-2.5 py-1.5 text-xs ${
                           isCorr
                             ? "border-[#BBF7D0] bg-[#F0FDF4] font-medium text-[#166534]"
-                            : "border-[#E5E7EB] bg-[#F9FAFB] text-[#4B5563]"
+                            : "border-[#E6E5E0] bg-[#FBFAF8] text-[#525866]"
                         }`}
                       >
                         {o.text} {isCorr ? "✓" : ""}
@@ -603,7 +603,7 @@ export default function QuestionBankPage() {
                 </div>
               ) : null}
               {q.latest_version?.grading_rubric ? (
-                <p className="mt-2 text-xs text-[#4B5563]">
+                <p className="mt-2 text-xs text-[#525866]">
                   <strong>Rubric:</strong> {q.latest_version.grading_rubric}
                 </p>
               ) : null}

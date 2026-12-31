@@ -219,7 +219,7 @@ export default function TeachersDirectoryPage() {
         action={
           <Link
             href="/institute/staff"
-            className="rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2 text-xs font-medium text-[#111827] hover:border-[#1D4ED8]"
+            className="rounded-lg border border-[#D8D7D1] bg-white px-3.5 py-2 text-xs font-medium text-[#14171A] hover:border-[#1B439B]"
           >
             Invite New Teacher
           </Link>
@@ -249,17 +249,17 @@ export default function TeachersDirectoryPage() {
           ) : (
             <div className="space-y-4">
               {teachers.map((t) => (
-                <section key={t.membership_id} className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+                <section key={t.membership_id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h2 className="text-base font-semibold text-[#111827]">{t.full_name}</h2>
+                        <h2 className="text-base font-semibold text-[#14171A]">{t.full_name}</h2>
                         <StatusBadge label={t.role_name} variant="info" />
                         {t.employee_code ? (
-                          <span className="font-mono text-xs text-[#6B7280]">{t.employee_code}</span>
+                          <span className="font-mono text-xs text-[#717680]">{t.employee_code}</span>
                         ) : null}
                       </div>
-                      <p className="text-xs text-[#6B7280]">
+                      <p className="text-xs text-[#717680]">
                         {t.email}
                         {t.qualification ? ` · ${t.qualification}` : ""}
                         {t.specialization ? ` (${t.specialization})` : ""}
@@ -270,13 +270,13 @@ export default function TeachersDirectoryPage() {
                         t.branches.map((b) => (
                           <span
                             key={b.id}
-                            className="rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-2 py-0.5 font-mono text-xs text-[#374151]"
+                            className="rounded-lg border border-[#D8D7D1] bg-[#FBFAF8] px-2 py-0.5 font-mono text-xs text-[#374151]"
                           >
                             {b.code}
                           </span>
                         ))
                       ) : (
-                        <span className="rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-2 py-0.5 text-xs text-[#4B5563]">
+                        <span className="rounded-lg border border-[#D8D7D1] bg-[#FBFAF8] px-2 py-0.5 text-xs text-[#525866]">
                           All Branches
                         </span>
                       )}
@@ -284,15 +284,15 @@ export default function TeachersDirectoryPage() {
                   </div>
 
                   <div>
-                    <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-[#4B5563]">
+                    <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-[#525866]">
                       Active Assignments ({t.active_assignment_count})
                     </p>
                     {t.assignments.length === 0 ? (
-                      <p className="text-xs text-[#6B7280]">No active batch-subject assignments yet.</p>
+                      <p className="text-xs text-[#717680]">No active batch-subject assignments yet.</p>
                     ) : (
-                      <div className="overflow-x-auto rounded-lg border border-[#E5E7EB]">
-                        <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
-                          <thead className="bg-[#F9FAFB] text-[#4B5563]">
+                      <div className="overflow-x-auto rounded-lg border border-[#E6E5E0]">
+                        <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-xs">
+                          <thead className="bg-[#FBFAF8] text-[#525866]">
                             <tr>
                               <th className="px-3 py-2">Batch</th>
                               <th className="px-3 py-2">Subject</th>
@@ -301,11 +301,11 @@ export default function TeachersDirectoryPage() {
                               {canManage ? <th className="px-3 py-2 text-right">Action</th> : null}
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-[#E5E7EB]">
+                          <tbody className="divide-y divide-[#E6E5E0]">
                             {t.assignments.map((a) => (
                               <tr key={a.id}>
-                                <td className="px-3 py-2 font-medium text-[#111827]">
-                                  {a.batch_name} <span className="font-mono text-[#6B7280]">({a.batch_code})</span>
+                                <td className="px-3 py-2 font-medium text-[#14171A]">
+                                  {a.batch_name} <span className="font-mono text-[#717680]">({a.batch_code})</span>
                                 </td>
                                 <td className="px-3 py-2 text-[#374151]">
                                   {a.subject_name} ({a.subject_code})
@@ -313,7 +313,7 @@ export default function TeachersDirectoryPage() {
                                 <td className="px-3 py-2">
                                   <StatusBadge label={a.is_primary ? "PRIMARY" : "SUPPORT"} variant="neutral" />
                                 </td>
-                                <td className="px-3 py-2 font-mono text-[#4B5563]">{a.effective_from}</td>
+                                <td className="px-3 py-2 font-mono text-[#525866]">{a.effective_from}</td>
                                 {canManage ? (
                                   <td className="px-3 py-2 text-right">
                                     <button
@@ -341,18 +341,18 @@ export default function TeachersDirectoryPage() {
 
         {canManage ? (
           <div className="space-y-4">
-            <form onSubmit={handleAssign} className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-              <h2 className="text-sm font-semibold text-[#111827]">Assign Teacher to Batch</h2>
-              <p className="text-xs text-[#6B7280]">
+            <form onSubmit={handleAssign} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+              <h2 className="text-sm font-semibold text-[#14171A]">Assign Teacher to Batch</h2>
+              <p className="text-xs text-[#717680]">
                 Server validates branch authorization and prevents teachers from self-assigning.
               </p>
               <div>
-                <label htmlFor="ta-teacher" className="block text-xs font-medium text-[#4B5563]">Teacher *</label>
+                <label htmlFor="ta-teacher" className="block text-xs font-medium text-[#525866]">Teacher *</label>
                 <select
                   id="ta-teacher"
                   value={teacherId}
                   onChange={(e) => setTeacherId(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
                 >
                   {teachers.map((t) => (
                     <option key={t.membership_id} value={t.membership_id}>
@@ -362,12 +362,12 @@ export default function TeachersDirectoryPage() {
                 </select>
               </div>
               <div>
-                <label htmlFor="ta-batch" className="block text-xs font-medium text-[#4B5563]">Batch *</label>
+                <label htmlFor="ta-batch" className="block text-xs font-medium text-[#525866]">Batch *</label>
                 <select
                   id="ta-batch"
                   value={batchId}
                   onChange={(e) => setBatchId(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
                 >
                   {batches.map((b) => (
                     <option key={b.id} value={b.id}>
@@ -377,12 +377,12 @@ export default function TeachersDirectoryPage() {
                 </select>
               </div>
               <div>
-                <label htmlFor="ta-subj" className="block text-xs font-medium text-[#4B5563]">Subject *</label>
+                <label htmlFor="ta-subj" className="block text-xs font-medium text-[#525866]">Subject *</label>
                 <select
                   id="ta-subj"
                   value={subjectId}
                   onChange={(e) => setSubjectId(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
                 >
                   {subjects.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -402,21 +402,21 @@ export default function TeachersDirectoryPage() {
               <button
                 type="submit"
                 disabled={busy || !teacherId || !batchId || !subjectId}
-                className="w-full rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white hover:bg-[#1E40AF] disabled:opacity-60"
+                className="w-full rounded-lg bg-[#1B439B] px-4 py-2 text-sm font-medium text-white hover:bg-[#15357A] disabled:opacity-60"
               >
                 {busy ? "Assigning..." : "Create Assignment"}
               </button>
             </form>
 
-            <form onSubmit={handleSaveProfile} className="rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
-              <h2 className="text-sm font-semibold text-[#111827]">Update Faculty Profile</h2>
+            <form onSubmit={handleSaveProfile} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+              <h2 className="text-sm font-semibold text-[#14171A]">Update Faculty Profile</h2>
               <div>
-                <label htmlFor="pf-teacher" className="block text-xs font-medium text-[#4B5563]">Faculty Member *</label>
+                <label htmlFor="pf-teacher" className="block text-xs font-medium text-[#525866]">Faculty Member *</label>
                 <select
                   id="pf-teacher"
                   value={profTeacherId}
                   onChange={(e) => setProfTeacherId(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
                 >
                   {teachers.map((t) => (
                     <option key={t.membership_id} value={t.membership_id}>{t.full_name}</option>
@@ -424,39 +424,39 @@ export default function TeachersDirectoryPage() {
                 </select>
               </div>
               <div>
-                <label htmlFor="pf-code" className="block text-xs font-medium text-[#4B5563]">Employee Code</label>
+                <label htmlFor="pf-code" className="block text-xs font-medium text-[#525866]">Employee Code</label>
                 <input
                   id="pf-code"
                   value={empCode}
                   onChange={(e) => setEmpCode(e.target.value)}
                   placeholder="FAC-014"
-                  className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label htmlFor="pf-qual" className="block text-xs font-medium text-[#4B5563]">Qualification</label>
+                <label htmlFor="pf-qual" className="block text-xs font-medium text-[#525866]">Qualification</label>
                 <input
                   id="pf-qual"
                   value={qualification}
                   onChange={(e) => setQualification(e.target.value)}
                   placeholder="M.Sc. Physics, IIT Delhi"
-                  className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label htmlFor="pf-spec" className="block text-xs font-medium text-[#4B5563]">Specialization</label>
+                <label htmlFor="pf-spec" className="block text-xs font-medium text-[#525866]">Specialization</label>
                 <input
                   id="pf-spec"
                   value={specialization}
                   onChange={(e) => setSpecialization(e.target.value)}
                   placeholder="Electromagnetism & Mechanics"
-                  className="mt-1 w-full rounded-lg border border-[#D1D5DB] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
                 />
               </div>
               <button
                 type="submit"
                 disabled={busy || !profTeacherId}
-                className="w-full rounded-lg border border-[#1D4ED8] bg-white px-4 py-2 text-sm font-medium text-[#1D4ED8] hover:bg-[#EFF6FF] disabled:opacity-60"
+                className="w-full rounded-lg border border-[#1B439B] bg-white px-4 py-2 text-sm font-medium text-[#1B439B] hover:bg-[#EEF3FF] disabled:opacity-60"
               >
                 Save Faculty Profile
               </button>

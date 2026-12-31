@@ -11,7 +11,7 @@ describe("Design System UI Components", () => {
     expect(inferStatusVariant("SUSPENDED")).toBe("danger");
     expect(inferStatusVariant("PENDING")).toBe("warning");
     render(<StatusBadge label="PENDING_VERIFICATION" />);
-    expect(document.body.contains(screen.getByText("PENDING VERIFICATION"))).toBe(true);
+    expect(document.body.contains(screen.getByText("Pending review"))).toBe(true);
   });
 
   it("renders accessible ErrorBanner with request ID and retry handler", () => {
