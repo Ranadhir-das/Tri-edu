@@ -135,11 +135,11 @@ export default function StudentProfileDetailPage() {
       {loading ? (
         <LoadingSkeleton rows={5} />
       ) : detail ? (
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="space-y-6 lg:col-span-2">
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="space-y-6 lg:col-span-2 min-w-0">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5">
               <h2 className="text-sm font-semibold text-[#14171A]">Student Details</h2>
-              <dl className="mt-3 grid gap-3 sm:grid-cols-2 text-sm">
+              <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 text-sm">
                 <div>
                   <dt className="text-xs text-[#717680]">Email</dt>
                   <dd className="font-medium text-[#14171A]">{detail.student.contact_email}</dd>
@@ -159,7 +159,7 @@ export default function StudentProfileDetailPage() {
               </dl>
             </section>
 
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-semibold text-[#14171A]">Linked Guardians</h2>
                 <Link href="/institute/guardians" className="text-xs font-medium text-[#1B439B] hover:underline">
@@ -185,7 +185,7 @@ export default function StudentProfileDetailPage() {
               )}
             </section>
 
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5">
               <h2 className="text-sm font-semibold text-[#14171A]">Admission History</h2>
               <ul className="mt-3 space-y-2 text-xs">
                 {detail.history.map((h) => (
@@ -199,7 +199,7 @@ export default function StudentProfileDetailPage() {
           </div>
 
           <div className="space-y-4">
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5">
               <h2 className="text-sm font-semibold text-[#14171A]">Attendance Summary</h2>
               {attSummary ? (
                 <div className="mt-3 space-y-1.5 text-sm">
@@ -216,7 +216,7 @@ export default function StudentProfileDetailPage() {
             </section>
 
             {detail.finance_summary ? (
-              <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2">
+              <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-2">
                 <h2 className="text-sm font-semibold text-[#14171A]">Fee Summary ({detail.finance_summary.currency})</h2>
                 <dl className="space-y-1.5 text-sm">
                   <div className="flex justify-between">

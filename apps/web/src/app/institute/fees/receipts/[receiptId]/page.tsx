@@ -97,7 +97,7 @@ export default function PrintableReceiptPage() {
       ) : loading || !receipt ? (
         <LoadingSkeleton rows={5} />
       ) : (
-        <article className="mx-auto max-w-2xl rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-8 shadow-xs print:border-0 print:shadow-none">
+        <article className="mx-auto max-w-2xl rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-8 shadow-xs print:border-0 print:shadow-none">
           <div className="flex items-start justify-between border-b-2 border-[#14171A] pb-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#1B439B]">
@@ -122,7 +122,7 @@ export default function PrintableReceiptPage() {
             </div>
           </div>
 
-          <div className="mt-5 grid gap-4 border-b border-[#E6E5E0] pb-5 sm:grid-cols-2 text-sm">
+          <div className="mt-5 grid grid-cols-1 gap-4 border-b border-[#E6E5E0] pb-5 sm:grid-cols-2 text-sm">
             <div>
               <p className="text-xs font-semibold uppercase text-[#717680]">Received From</p>
               <p className="mt-1 font-semibold text-[#14171A]">{receipt.student_snapshot.full_name}</p>

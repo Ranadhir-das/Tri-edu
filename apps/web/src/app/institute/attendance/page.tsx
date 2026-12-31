@@ -345,8 +345,8 @@ function ClassroomAttendanceInner() {
         />
       ) : (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
+            <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
               <label htmlFor="att-sess" className="text-xs font-semibold uppercase text-[#525866]">
                 Class Session
               </label>
@@ -358,7 +358,7 @@ function ClassroomAttendanceInner() {
                   setQrTokenInfo(null);
                   void loadRegister(e.target.value);
                 }}
-                className="rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm"
+                className="w-full max-w-full rounded-lg border border-[#D8D7D1] bg-white px-3 py-2 text-sm sm:w-auto"
               >
                 {sessions.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -434,23 +434,23 @@ function ClassroomAttendanceInner() {
           {registerData ? (
             <>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
+                <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-3">
                   <p className="text-[11px] uppercase text-[#717680]">Present</p>
                   <p className="font-mono text-xl font-semibold text-[#166534]">{registerData.summary.present}</p>
                 </div>
-                <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
+                <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-3">
                   <p className="text-[11px] uppercase text-[#717680]">Late</p>
                   <p className="font-mono text-xl font-semibold text-[#92400E]">{registerData.summary.late}</p>
                 </div>
-                <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
+                <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-3">
                   <p className="text-[11px] uppercase text-[#717680]">Absent</p>
                   <p className="font-mono text-xl font-semibold text-[#991B1B]">{registerData.summary.absent}</p>
                 </div>
-                <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
+                <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-3">
                   <p className="text-[11px] uppercase text-[#717680]">Unmarked</p>
                   <p className="font-mono text-xl font-semibold text-[#525866]">{registerData.summary.unmarked}</p>
                 </div>
-                <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-3">
+                <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-3">
                   <p className="text-[11px] uppercase text-[#717680]">Attendance %</p>
                   <p className="font-mono text-xl font-semibold text-[#14171A]">
                     {registerData.summary.attendance_percentage !== null &&
@@ -461,7 +461,7 @@ function ClassroomAttendanceInner() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+              <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar">
                 <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
                   <thead className="bg-[#FFFFFF] text-xs uppercase text-[#525866]">
                     <tr>
@@ -529,7 +529,7 @@ function ClassroomAttendanceInner() {
           {corrRecordId ? (
             <form onSubmit={handleRequestCorrection} className="rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-4 space-y-3">
               <h3 className="text-sm font-semibold text-[#92400E]">Submit Audited Attendance Correction</h3>
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <select
                   value={corrStatus}
                   onChange={(e) => setCorrStatus(e.target.value)}
@@ -563,7 +563,7 @@ function ClassroomAttendanceInner() {
           ) : null}
 
           {corrections.length > 0 ? (
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#14171A]">Audited Attendance Corrections Queue</h2>
               <div className="overflow-x-auto ed-scrollbar">
                 <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-xs">

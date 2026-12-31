@@ -45,6 +45,7 @@
   input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
   select,
   textarea {
+    max-width: 100%;
     border-color: #d8d7d1;
     color: #14171a;
     transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
@@ -58,6 +59,15 @@
   table th,
   table td {
     vertical-align: middle;
+  }
+
+  /* Keep CSS Grid items (such as wide data-table cards) safely bounded within mobile/tablet viewports */
+  main .grid {
+    min-width: 0;
+  }
+
+  main .grid > * {
+    min-width: 0;
   }
 
   input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):focus,

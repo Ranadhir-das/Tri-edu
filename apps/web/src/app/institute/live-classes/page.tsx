@@ -237,7 +237,7 @@ export default function InstituteLiveClassesPage() {
       />
 
       {/* Honest LiveKit Infrastructure Mode Disclosure */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] px-4 py-3 text-xs">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] px-4 py-3 text-xs">
         <div className="flex items-center gap-2 text-[#374151]">
           <ShieldAlert className="h-4 w-4 shrink-0 text-[#1B439B]" />
           <span>
@@ -263,7 +263,7 @@ export default function InstituteLiveClassesPage() {
       {showSchedule ? (
         <form
           onSubmit={handleSchedule}
-          className="mb-6 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4"
+          className="mb-6 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4"
         >
           <div>
             <h2 className="text-sm font-semibold text-[#14171A]">Bind Live Classroom to Scheduled Session</h2>
@@ -280,7 +280,7 @@ export default function InstituteLiveClassesPage() {
               .
             </div>
           ) : (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <label className="space-y-1 text-xs">
                 <span className="font-medium text-[#374151]">Class Session (ONLINE / HYBRID)</span>
                 <select
@@ -393,11 +393,11 @@ export default function InstituteLiveClassesPage() {
           description="Schedule a live classroom bound to an ONLINE or HYBRID class session to open the host studio."
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {rooms.map((r) => (
             <div
               key={r.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4"
+              className="flex flex-col justify-between rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4"
             >
               <div className="space-y-2">
                 <div className="flex flex-wrap items-start justify-between gap-2">

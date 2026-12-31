@@ -292,7 +292,7 @@ export default function QuestionBankPage() {
       ) : null}
 
       {showNewBank ? (
-        <form onSubmit={handleCreateBank} className="mb-5 flex flex-wrap items-end gap-3 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+        <form onSubmit={handleCreateBank} className="mb-5 flex flex-wrap items-end gap-3 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
           <div>
             <label className="block text-xs font-medium text-[#374151]">Subject</label>
             <select
@@ -402,7 +402,7 @@ export default function QuestionBankPage() {
 
           {qType === "SINGLE_CHOICE" || qType === "MULTI_SELECT" ? (
             <div className="space-y-3 rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-3.5">
-              <div className="grid gap-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <input required placeholder="Option 1" value={opt1} onChange={(e) => setOpt1(e.target.value)} className="rounded-lg border border-[#D8D7D1] bg-white px-3 py-1.5 text-sm" />
                 <input required placeholder="Option 2" value={opt2} onChange={(e) => setOpt2(e.target.value)} className="rounded-lg border border-[#D8D7D1] bg-white px-3 py-1.5 text-sm" />
                 <input placeholder="Option 3 (optional)" value={opt3} onChange={(e) => setOpt3(e.target.value)} className="rounded-lg border border-[#D8D7D1] bg-white px-3 py-1.5 text-sm" />
@@ -463,7 +463,7 @@ export default function QuestionBankPage() {
           ) : null}
 
           {qType === "NUMERIC" ? (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className="block text-xs font-medium text-[#374151]">Exact Numeric Answer</label>
                 <input
@@ -565,7 +565,7 @@ export default function QuestionBankPage() {
       ) : (
         <div className="space-y-3">
           {filteredQuestions.map((q) => (
-            <div key={q.id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <div key={q.id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge label={q.question_type} variant="info" />
@@ -583,7 +583,7 @@ export default function QuestionBankPage() {
               </div>
               <p className="mt-2 text-sm font-medium text-[#14171A]">{q.latest_version?.prompt_text}</p>
               {q.latest_version && q.latest_version.options_json.length > 0 ? (
-                <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
+                <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                   {q.latest_version.options_json.map((o) => {
                     const correctList = (q.latest_version?.correct_answer_json?.correct_option_ids as string[]) || [];
                     const isCorr = correctList.includes(o.id);

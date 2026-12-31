@@ -257,7 +257,7 @@ export default function ReportsAndExportsPage() {
       ) : null}
 
       {/* Filters & Audited CSV Exports */}
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
         <div className="flex flex-wrap gap-3">
           <div>
             <label htmlFor="rep-br" className="block text-[11px] font-medium text-[#525866]">Branch Scope</label>
@@ -333,7 +333,7 @@ export default function ReportsAndExportsPage() {
         <div className="space-y-6">
           {/* Enrollment & Conversion */}
           {enrollment ? (
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[#14171A]">Admissions &amp; Student Enrollment</h2>
                 <span className="text-xs text-[#717680]">{enrollment.marks_reports_note}</span>
@@ -396,7 +396,7 @@ export default function ReportsAndExportsPage() {
 
           {/* Attendance & Chronic Absences */}
           {attendance ? (
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
               <h2 className="text-sm font-semibold text-[#14171A]">Attendance &amp; Chronic Absence Indicators</h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-3">
@@ -466,7 +466,7 @@ export default function ReportsAndExportsPage() {
 
           {/* Academic Performance & Assessments (Gate G) */}
           {academics ? (
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[#14171A]">
                   Academic Performance, Marks Distribution &amp; Homework Completion
@@ -513,7 +513,7 @@ export default function ReportsAndExportsPage() {
                 </div>
               </div>
               {academics.subject_performance.length > 0 ? (
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div>
                     <p className="mb-1.5 text-xs font-semibold text-[#525866]">Subject-Wise Published Performance</p>
                     <div className="overflow-x-auto ed-scrollbar">
@@ -560,7 +560,7 @@ export default function ReportsAndExportsPage() {
           ) : null}
 
           {/* Role-Gated Finance Summary */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[#14171A]">Financial Collections, Dues &amp; Reversals</h2>
             {financeDenied ? (
               <p className="rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3 py-2 text-xs text-[#92400E]">

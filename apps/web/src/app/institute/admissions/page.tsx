@@ -227,8 +227,8 @@ export default function AdmissionsEnquiriesPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="space-y-4 lg:col-span-2 min-w-0">
           <div className="flex flex-wrap gap-3">
             <input
               type="search"
@@ -263,7 +263,7 @@ export default function AdmissionsEnquiriesPage() {
               description="Log a walk-in, phone, or referral enquiry on the right to start tracking conversions."
             />
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar">
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-xs">
                   <thead className="bg-[#FFFFFF] uppercase text-[#525866]">
@@ -334,7 +334,7 @@ export default function AdmissionsEnquiriesPage() {
         </div>
 
         {hasPermission("admissions.manage") ? (
-          <form onSubmit={handleCreate} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <form onSubmit={handleCreate} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[#14171A]">Log New Enquiry</h2>
             <div>
               <label htmlFor="enq-branch" className="block text-xs font-medium text-[#525866]">Branch *</label>

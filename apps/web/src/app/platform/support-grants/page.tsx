@@ -111,8 +111,8 @@ export default function PlatformSupportGrantsPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="lg:col-span-2 min-w-0">
           {loading ? (
             <LoadingSkeleton rows={4} />
           ) : grants.length === 0 ? (
@@ -121,7 +121,7 @@ export default function PlatformSupportGrantsPage() {
               description="All support grants are recorded in both Platform and Tenant immutable audit trails."
             />
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar">
               <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
                 <thead className="bg-[#FFFFFF] text-xs uppercase text-[#525866]">
                   <tr>
@@ -171,7 +171,7 @@ export default function PlatformSupportGrantsPage() {
           )}
         </div>
 
-        <form onSubmit={handleCreate} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3 h-fit">
+        <form onSubmit={handleCreate} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3 h-fit">
           <h2 className="text-sm font-semibold text-[#14171A]">Issue Read-Only Support Grant</h2>
           <select
             value={instituteId}

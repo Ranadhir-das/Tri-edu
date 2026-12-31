@@ -514,11 +514,11 @@ export default function LiveRoomHostStudioPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         {/* Main Stage + Moderation + Attendance Reconciliation */}
         <div className="space-y-6 xl:col-span-2">
           {/* Studio Stage & Pre-Flight Controls */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Radio className={`h-4 w-4 ${room.status === "LIVE" ? "text-[#166534]" : "text-[#717680]"}`} />
@@ -567,7 +567,7 @@ export default function LiveRoomHostStudioPage() {
               </div>
 
               {joinToken ? (
-                <div className="grid gap-3 rounded-lg border border-slate-700 bg-slate-900/80 p-3 text-xs sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3 rounded-lg border border-slate-700 bg-slate-900/80 p-3 text-xs sm:grid-cols-3">
                   <div className="min-w-0">
                     <p className="text-[#717680]">Opaque Identity (Zero PII)</p>
                     <p className="truncate font-mono text-emerald-300" title={joinToken.participant_identity}>
@@ -675,7 +675,7 @@ export default function LiveRoomHostStudioPage() {
           </section>
 
           {/* Participants Roster & Moderation */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-[#1B439B]" />
@@ -791,7 +791,7 @@ export default function LiveRoomHostStudioPage() {
 
           {/* Honest Online Attendance Reconciliation */}
           {reconcile ? (
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-sm font-semibold text-[#14171A]">
@@ -862,7 +862,7 @@ export default function LiveRoomHostStudioPage() {
         {/* Right Rail: Raise Hand Queue + Moderated Chat + Audit Log */}
         <div className="space-y-6">
           {/* Raise Hand Queue */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Hand className="h-4 w-4 text-[#1B439B]" />
@@ -907,7 +907,7 @@ export default function LiveRoomHostStudioPage() {
           </section>
 
           {/* Moderated Chat */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <MessageSquare className="h-4 w-4 text-[#1B439B]" />
@@ -966,7 +966,7 @@ export default function LiveRoomHostStudioPage() {
           </section>
 
           {/* Moderation Audit Trail */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2.5">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-2.5">
             <h2 className="text-sm font-semibold text-[#14171A]">Immutable Moderation Log ({modEvents.length})</h2>
             {modEvents.length === 0 ? (
               <p className="text-xs text-[#717680]">No moderation events recorded yet.</p>

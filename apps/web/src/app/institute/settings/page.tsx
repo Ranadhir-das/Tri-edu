@@ -67,7 +67,7 @@ export default function InstituteSettingsPage() {
       {loading ? (
         <LoadingSkeleton rows={4} />
       ) : (
-        <form onSubmit={handleSave} className="max-w-xl rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
+        <form onSubmit={handleSave} className="max-w-xl rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-6 space-y-4">
           <div>
             <label htmlFor="set-name" className="block text-sm font-medium text-[#14171A]">
               Institute Display Name
@@ -81,7 +81,7 @@ export default function InstituteSettingsPage() {
               className="mt-1 w-full rounded-lg border border-[#D8D7D1] px-3 py-2 text-sm"
             />
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="set-tz" className="block text-sm font-medium text-[#14171A]">
                 Timezone

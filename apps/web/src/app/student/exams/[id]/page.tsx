@@ -92,7 +92,7 @@ export default function StudentExamInstructionsPage() {
         <LoadingSkeleton rows={5} />
       ) : (
         <div className="mx-auto max-w-3xl space-y-5">
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E5E0] pb-3">
               <div>
                 <p className="text-xs font-medium text-[#717680]">
@@ -103,7 +103,7 @@ export default function StudentExamInstructionsPage() {
               <StatusBadge label={exam.derived_window_state} />
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-3 text-xs">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs">
               <div className="rounded-lg border border-[#E6E5E0] bg-[#FBFAF8] p-3">
                 <p className="text-[#717680]">Effective Duration</p>
                 <p className="mt-0.5 font-mono text-base font-semibold text-[#14171A]">

@@ -72,8 +72,8 @@ export default function StudentResultsAndProgressPage() {
         <LoadingSkeleton rows={5} />
       ) : (
         <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
               <p className="text-xs text-[#717680]">Published Mean Score</p>
               <p className="mt-1 font-mono text-2xl font-semibold text-[#1B439B]">
                 {progress.average_percentage !== null ? `${progress.average_percentage}%` : "—"}
@@ -82,7 +82,7 @@ export default function StudentResultsAndProgressPage() {
                 Across {progress.assessment_count} scored published exam(s)
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
               <p className="text-xs text-[#717680]">Homework Completion</p>
               <p className="mt-1 font-mono text-2xl font-semibold text-[#14171A]">
                 {progress.homework_summary.submitted} / {progress.homework_summary.total}
@@ -91,7 +91,7 @@ export default function StudentResultsAndProgressPage() {
                 {progress.homework_summary.graded} graded with published feedback
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
               <p className="text-xs text-[#717680]">Subjects Evaluated</p>
               <p className="mt-1 font-mono text-2xl font-semibold text-[#14171A]">
                 {progress.subject_performance.length}
@@ -108,7 +108,7 @@ export default function StudentResultsAndProgressPage() {
               description="Draft grading remains hidden until an authorized institute reviewer publishes results."
             />
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar">
               <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
                 <thead className="bg-[#FBFAF8] text-xs uppercase text-[#525866]">
                   <tr>

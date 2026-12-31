@@ -194,10 +194,10 @@ export default function AssignmentGradingDetailPage() {
       {loading || !queue ? (
         <LoadingSkeleton rows={6} />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Left: Submitted & Missing Rosters */}
           <div className="space-y-4">
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-2">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4 space-y-2">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-[#525866]">
                 Submitted ({queue.submissions.length})
               </h2>
@@ -231,7 +231,7 @@ export default function AssignmentGradingDetailPage() {
               )}
             </section>
 
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-2">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4 space-y-2">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-[#92400E]">
                 Not Submitted ({queue.not_submitted_students.length})
               </h2>
@@ -251,14 +251,14 @@ export default function AssignmentGradingDetailPage() {
           </div>
 
           {/* Right Split-View: Student Submission Versions + Grading Form */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 min-w-0">
             {!selected ? (
               <EmptyState
                 title="Select a submission to grade"
                 description="Choose any student on the left to inspect immutable version history, enter exact marks, and publish feedback."
               />
             ) : (
-              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-5">
+              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E5E0] pb-3">
                   <div>
                     <h3 className="text-base font-semibold text-[#14171A]">{selected.student_name}</h3>
@@ -297,7 +297,7 @@ export default function AssignmentGradingDetailPage() {
 
                 {/* Teacher Grading Controls */}
                 <form onSubmit={handleGrade} className="space-y-4 border-t border-[#E6E5E0] pt-4">
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs font-medium text-[#374151]">
                         Marks Obtained (Max {queue.assignment.max_marks || "N/A"})

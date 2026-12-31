@@ -201,8 +201,8 @@ export default function InstituteStaffPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="space-y-4 lg:col-span-2 min-w-0">
           <input
             type="search"
             value={search}
@@ -215,7 +215,7 @@ export default function InstituteStaffPage() {
           {loading ? (
             <LoadingSkeleton rows={5} />
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar">
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
                   <thead className="bg-[#FFFFFF] text-xs uppercase text-[#525866]">
@@ -264,7 +264,7 @@ export default function InstituteStaffPage() {
         </div>
 
         {hasPermission("tenancy.membership.manage") ? (
-          <form onSubmit={handleInvite} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <form onSubmit={handleInvite} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[#14171A]">Invite Staff / Teacher</h2>
             <div>
               <label htmlFor="inv-name" className="block text-xs font-medium text-[#525866]">

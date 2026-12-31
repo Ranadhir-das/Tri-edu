@@ -352,7 +352,7 @@ export default function ResourceLibraryPage() {
 
       {/* Storage Usage Bar */}
       {storage ? (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] px-4 py-3 text-xs">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] px-4 py-3 text-xs">
           <div className="flex flex-wrap items-center gap-4">
             <span>
               <strong>Backend:</strong> <code className="font-mono">{storage.storage_backend}</code>
@@ -379,7 +379,7 @@ export default function ResourceLibraryPage() {
 
       {/* Upload & Create Resource Panel */}
       {showCreate ? (
-        <div className="mb-6 grid gap-5 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 lg:grid-cols-2">
+        <div className="mb-6 grid grid-cols-1 gap-5 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 lg:grid-cols-2">
           <form onSubmit={handleUpload} className="space-y-3 border-b pb-4 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-5">
             <h2 className="text-sm font-semibold text-[#14171A]">1. Private File Upload (Signature + Quarantine)</h2>
             <p className="text-xs text-[#717680]">
@@ -406,7 +406,7 @@ export default function ResourceLibraryPage() {
 
           <form onSubmit={handleCreateResource} className="space-y-3">
             <h2 className="text-sm font-semibold text-[#14171A]">2. Create Scoped Learning Resource</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label className="block text-xs font-medium text-[#374151]">Resource Title</label>
                 <input
@@ -599,8 +599,8 @@ export default function ResourceLibraryPage() {
           description="Upload a validated PDF or note and associate it with a subject and batch."
         />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2 overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar min-w-0">
             <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
               <thead className="bg-[#FBFAF8] text-xs uppercase text-[#525866]">
                 <tr>
@@ -692,7 +692,7 @@ export default function ResourceLibraryPage() {
           </div>
 
           {/* Resource Detail & Version History Panel */}
-          <aside className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <aside className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
             {selectedResource || filtered[0] ? (
               (() => {
                 const cur = selectedResource || filtered[0];

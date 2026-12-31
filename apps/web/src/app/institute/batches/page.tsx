@@ -294,14 +294,14 @@ export default function BatchesPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="space-y-6 lg:col-span-2 min-w-0">
           {loading ? (
             <LoadingSkeleton rows={5} />
           ) : batches.length === 0 ? (
             <EmptyState title="No batches configured" description="Create your first academic batch on the right." />
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar">
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
                   <thead className="bg-[#FFFFFF] text-xs uppercase text-[#525866]">
@@ -362,7 +362,7 @@ export default function BatchesPage() {
           )}
 
           {selectedRoster ? (
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E5E0] pb-3">
                 <div>
                   <h2 className="text-sm font-semibold text-[#14171A]">
@@ -438,7 +438,7 @@ export default function BatchesPage() {
                     Existing attendance logs and student fee agreements stay attached to their historical records and are
                     never silently altered or transferred. Create a separate fee adjustment if required.
                   </p>
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <select
                       value={transferTargetBatchId}
                       onChange={(e) => setTransferTargetBatchId(e.target.value)}
@@ -484,7 +484,7 @@ export default function BatchesPage() {
 
         {canManage ? (
           <div className="space-y-4">
-            <form onSubmit={handleEnroll} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <form onSubmit={handleEnroll} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#14171A]">Enroll Student in Batch</h2>
               <div>
                 <label htmlFor="enr-stu" className="block text-xs font-medium text-[#525866]">Student *</label>
@@ -525,7 +525,7 @@ export default function BatchesPage() {
               </button>
             </form>
 
-            <form onSubmit={handleCreateBatch} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <form onSubmit={handleCreateBatch} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#14171A]">Create Batch</h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <select

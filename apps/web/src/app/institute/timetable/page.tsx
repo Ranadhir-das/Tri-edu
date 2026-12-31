@@ -260,7 +260,7 @@ export default function TimetableAndClassesPage() {
       ) : (
         <div className="space-y-6">
           {/* Weekly Mon–Sun Timetable Grid */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-[#14171A]">Weekly Recurring Timetable Grid</h2>
               <span className="text-xs text-[#717680]">
@@ -300,9 +300,9 @@ export default function TimetableAndClassesPage() {
             </div>
           </section>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* Concrete Class Sessions */}
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 lg:col-span-2 space-y-4">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 lg:col-span-2 space-y-4 min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[#14171A]">Concrete Class Sessions ({sessions.length})</h2>
                 {canManage ? (
@@ -409,7 +409,7 @@ export default function TimetableAndClassesPage() {
 
             {/* Add Weekly Slot Form */}
             {canManage ? (
-              <form onSubmit={handleCreateSlot} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+              <form onSubmit={handleCreateSlot} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
                 <h2 className="text-sm font-semibold text-[#14171A]">Add Weekly Timetable Slot</h2>
                 <p className="text-xs text-[#717680]">
                   Overlapping teacher, classroom, or batch schedules are blocked transactionally (HTTP 409).

@@ -278,7 +278,7 @@ export default function StudentLiveClassroomStagePage() {
       ) : null}
 
       {room.status === "ENDED" ? (
-        <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-3">
+        <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-6 space-y-3">
           <h2 className="text-base font-semibold text-[#14171A]">Live Classroom Ended</h2>
           <p className="text-sm text-[#525866]">
             Final classroom attendance is verified and finalized by your teacher based on sustained presence (≥{" "}
@@ -300,9 +300,9 @@ export default function StudentLiveClassroomStagePage() {
           </Link>
         </section>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Student Stage / Pre-Join Check */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4 lg:col-span-2">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4 lg:col-span-2 min-w-0">
             <div className="rounded-xl border border-slate-800 bg-[#14171A] shadow-sm p-5 text-slate-200 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -438,7 +438,7 @@ export default function StudentLiveClassroomStagePage() {
           </section>
 
           {/* Moderated Classroom Chat */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <MessageSquare className="h-4 w-4 text-[#1B439B]" />

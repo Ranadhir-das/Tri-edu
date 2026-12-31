@@ -153,9 +153,9 @@ export default function NewInstitutePage() {
         <form onSubmit={handleSubmit} className="max-w-3xl space-y-6">
           {error ? <ErrorBanner message={error.message} /> : null}
 
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
             <h2 className="text-sm font-semibold text-[#14171A]">1. Institute Identity</h2>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="inst-name" className="block text-sm font-medium text-[#14171A]">
                   Institute Name *
@@ -225,9 +225,9 @@ export default function NewInstitutePage() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
             <h2 className="text-sm font-semibold text-[#14171A]">2. Initial Branch &amp; Manual SaaS Plan Quotas</h2>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
                 <label htmlFor="br-code" className="block text-sm font-medium text-[#14171A]">
                   Initial Branch Code *
@@ -337,9 +337,9 @@ export default function NewInstitutePage() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
             <h2 className="text-sm font-semibold text-[#14171A]">3. Invite Institute Owner (Optional)</h2>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="owner-name" className="block text-sm font-medium text-[#14171A]">
                   Owner Full Name

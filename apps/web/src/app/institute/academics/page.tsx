@@ -287,9 +287,9 @@ export default function AcademicsConfigPage() {
       {loading ? (
         <LoadingSkeleton rows={6} />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Academic Years */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
             <h2 className="text-sm font-semibold text-[#14171A]">Academic Years ({years.length})</h2>
             {years.length === 0 ? (
               <EmptyState title="No academic years" description="Create an active academic year to schedule batches." />
@@ -365,7 +365,7 @@ export default function AcademicsConfigPage() {
           </section>
 
           {/* Subjects */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
             <h2 className="text-sm font-semibold text-[#14171A]">Subjects Catalog ({subjects.length})</h2>
             <div className="flex flex-wrap gap-2">
               {subjects.map((s) => (
@@ -408,7 +408,7 @@ export default function AcademicsConfigPage() {
           </section>
 
           {/* Courses */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
             <h2 className="text-sm font-semibold text-[#14171A]">Courses &amp; Subject Mappings ({courses.length})</h2>
             <div className="space-y-2.5">
               {courses.map((c) => (
@@ -481,7 +481,7 @@ export default function AcademicsConfigPage() {
           </section>
 
           {/* Classrooms */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
             <h2 className="text-sm font-semibold text-[#14171A]">Branch Classrooms ({rooms.length})</h2>
             <div className="overflow-x-auto ed-scrollbar">
               <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-xs">

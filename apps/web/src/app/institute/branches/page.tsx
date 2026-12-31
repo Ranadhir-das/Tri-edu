@@ -124,8 +124,8 @@ export default function InstituteBranchesPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="space-y-4 lg:col-span-2 min-w-0">
           <input
             type="search"
             value={search}
@@ -142,7 +142,7 @@ export default function InstituteBranchesPage() {
               description="Create your institute's first physical or virtual branch to start organizing cohorts."
             />
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar">
               <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
                 <thead className="bg-[#FFFFFF] text-xs uppercase text-[#525866]">
                   <tr>
@@ -170,7 +170,7 @@ export default function InstituteBranchesPage() {
         </div>
 
         {canCreate ? (
-          <form onSubmit={handleCreate} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <form onSubmit={handleCreate} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[#14171A]">Add New Branch</h2>
             <div>
               <label htmlFor="new-br-code" className="block text-xs font-medium text-[#525866]">

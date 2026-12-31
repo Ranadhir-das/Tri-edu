@@ -122,12 +122,12 @@ export default function InstituteRolesPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="lg:col-span-2 min-w-0">
           {loading ? (
             <LoadingSkeleton rows={6} />
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar">
               <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
                 <thead className="bg-[#FFFFFF] text-xs uppercase text-[#525866]">
                   <tr>
@@ -161,7 +161,7 @@ export default function InstituteRolesPage() {
         </div>
 
         {hasPermission("tenancy.role.manage") ? (
-          <form onSubmit={handleCreateRole} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+          <form onSubmit={handleCreateRole} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[#14171A]">Create Custom Least-Privilege Role</h2>
             <p className="text-xs text-[#717680]">
               Only delegatable institute permissions that you currently possess are selectable.

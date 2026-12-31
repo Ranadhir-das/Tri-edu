@@ -237,8 +237,8 @@ export default function TeachersDirectoryPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="space-y-4 lg:col-span-2 min-w-0">
           {loading ? (
             <LoadingSkeleton rows={5} />
           ) : teachers.length === 0 ? (
@@ -249,7 +249,7 @@ export default function TeachersDirectoryPage() {
           ) : (
             <div className="space-y-4">
               {teachers.map((t) => (
-                <section key={t.membership_id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+                <section key={t.membership_id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
@@ -341,7 +341,7 @@ export default function TeachersDirectoryPage() {
 
         {canManage ? (
           <div className="space-y-4">
-            <form onSubmit={handleAssign} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <form onSubmit={handleAssign} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#14171A]">Assign Teacher to Batch</h2>
               <p className="text-xs text-[#717680]">
                 Server validates branch authorization and prevents teachers from self-assigning.
@@ -408,7 +408,7 @@ export default function TeachersDirectoryPage() {
               </button>
             </form>
 
-            <form onSubmit={handleSaveProfile} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <form onSubmit={handleSaveProfile} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#14171A]">Update Faculty Profile</h2>
               <div>
                 <label htmlFor="pf-teacher" className="block text-xs font-medium text-[#525866]">Faculty Member *</label>

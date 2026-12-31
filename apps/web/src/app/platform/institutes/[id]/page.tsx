@@ -207,13 +207,13 @@ export default function PlatformInstituteDetailPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5">
           <h2 className="text-sm font-semibold text-[#14171A]">Manual Subscription &amp; Quotas</h2>
           <p className="mt-1 text-xs text-[#717680]">
             Plan: {detail.subscription?.plan_name || "Unassigned"}
           </p>
-          <form onSubmit={handleUpdateQuotas} className="mt-4 grid gap-3 sm:grid-cols-3">
+          <form onSubmit={handleUpdateQuotas} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
               <label htmlFor="q-br" className="block text-xs font-medium text-[#525866]">
                 Max Branches
@@ -264,10 +264,10 @@ export default function PlatformInstituteDetailPage() {
           </form>
         </section>
 
-        <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5">
+        <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5">
           <h2 className="text-sm font-semibold text-[#14171A]">Invite Institute Owner</h2>
           <form onSubmit={handleInviteOwner} className="mt-3 space-y-3">
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <input
                 type="text"
                 required
@@ -300,7 +300,7 @@ export default function PlatformInstituteDetailPage() {
           ) : null}
         </section>
 
-        <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 lg:col-span-2">
+        <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 lg:col-span-2 min-w-0">
           <h2 className="mb-3 text-sm font-semibold text-[#14171A]">
             Branch Summary ({detail.branches.length})
           </h2>

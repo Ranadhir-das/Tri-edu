@@ -187,7 +187,7 @@ export default function ResultsPublicationPage() {
       ) : null}
 
       {/* Exam Publication Controls */}
-      <section className="mb-6 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 space-y-3">
+      <section className="mb-6 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-[#14171A]">Examination Publication Status</h2>
           {!canPublish ? (
@@ -224,7 +224,7 @@ export default function ResultsPublicationPage() {
       {amendingId && canPublish ? (
         <form onSubmit={handleAmend} className="mb-6 rounded-lg border border-[#F59E0B] bg-[#FFFBEB] p-4 space-y-3">
           <h3 className="text-sm font-semibold text-[#92400E]">Audited Result Amendment (Append-Only Revision)</h3>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
               <label className="block text-xs font-medium text-[#374151]">Revised Obtained Marks</label>
               <input
@@ -271,7 +271,7 @@ export default function ResultsPublicationPage() {
           description="Submitted attempts generate DRAFT results ready for review and controlled publication."
         />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+        <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar">
           <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
             <thead className="bg-[#FBFAF8] text-xs uppercase text-[#525866]">
               <tr>

@@ -33,7 +33,7 @@ function PhoneFrame({
       data-testid={id}
       className="flex w-full max-w-[360px] flex-col overflow-hidden rounded-2xl border-2 border-[#111827] bg-[#F7F8FA] shadow-sm"
     >
-      <div className="border-b border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-center text-[10px] font-semibold uppercase tracking-wider text-[#92400E]">
+      <div className="border-b border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-center text-xs font-semibold uppercase tracking-wider text-[#92400E]">
         Web Design Preview — Not Native Android/iOS Runtime Screenshot
       </div>
       <div

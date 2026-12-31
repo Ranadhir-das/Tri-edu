@@ -239,9 +239,9 @@ export default function ExaminationsBuilderPage() {
       ) : null}
 
       {showBuilder ? (
-        <form onSubmit={handleCreateExam} className="mb-6 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+        <form onSubmit={handleCreateExam} className="mb-6 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
           <h2 className="text-sm font-semibold text-[#14171A]">Assemble New Examination Draft</h2>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="sm:col-span-2">
               <label className="block text-xs font-medium text-[#374151]">Examination Title</label>
               <input
@@ -371,7 +371,7 @@ export default function ExaminationsBuilderPage() {
           description="Use Build Examination to assemble questions from your question bank."
         />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+        <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar">
           <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-sm">
             <thead className="bg-[#FBFAF8] text-xs uppercase text-[#525866]">
               <tr>

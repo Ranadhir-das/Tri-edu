@@ -279,10 +279,10 @@ export default function NoticesAndNotificationsPage() {
       {loading ? (
         <LoadingSkeleton rows={5} />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="space-y-6 lg:col-span-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="space-y-6 lg:col-span-2 min-w-0">
             {/* Personal Notification Inbox */}
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-semibold text-[#14171A]">
                   Your Notification Inbox ({unreadCount} unread)
@@ -329,7 +329,7 @@ export default function NoticesAndNotificationsPage() {
             {/* Published & Draft Notices */}
             {canManage ? (
               <>
-                <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+                <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] overflow-hidden">
                   <div className="border-b border-[#E6E5E0] px-4 py-3">
                     <h2 className="text-sm font-semibold text-[#14171A]">Institute Notices ({notices.length})</h2>
                   </div>
@@ -384,7 +384,7 @@ export default function NoticesAndNotificationsPage() {
                   </div>
                 </section>
 
-                <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+                <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
                   <h2 className="text-sm font-semibold text-[#14171A]">
                     Transactional Outbox Delivery Audit ({outbox.length})
                   </h2>
@@ -418,7 +418,7 @@ export default function NoticesAndNotificationsPage() {
           </div>
 
           {canManage ? (
-            <form onSubmit={handleCreateNotice} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <form onSubmit={handleCreateNotice} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#14171A]">Compose Scoped Notice</h2>
               <div>
                 <label htmlFor="nt-title" className="block text-xs font-medium text-[#525866]">Title *</label>

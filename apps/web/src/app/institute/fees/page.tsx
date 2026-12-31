@@ -413,32 +413,32 @@ export default function FeesAndFinancePage() {
         <div className="space-y-6">
           {/* Reconciled Finance KPI Strip */}
           {overview ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
                 <p className="text-xs font-medium text-[#717680]">Total Net Payable</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#14171A]">
                   {overview.currency} {overview.total_payable_fees}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
                 <p className="text-xs font-medium text-[#717680]">Recorded Collections</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#166534]">
                   {overview.currency} {overview.total_recorded_collections}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
                 <p className="text-xs font-medium text-[#717680]">Outstanding Dues</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#92400E]">
                   {overview.currency} {overview.outstanding_dues}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
                 <p className="text-xs font-medium text-[#717680]">Overdue ({overview.overdue_installment_count})</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#991B1B]">
                   {overview.currency} {overview.overdue_amount}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+              <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
                 <p className="text-xs font-medium text-[#717680]">Approved Concessions</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#374151]">
                   {overview.currency} {overview.approved_concessions}
@@ -477,8 +477,8 @@ export default function FeesAndFinancePage() {
           {tab === "overview" ? (
             <div className="space-y-6">
               {overview && (overview.collections_by_branch.length > 0 || overview.collections_by_method.length > 0) ? (
-                <div className="grid gap-4 md:grid-cols-2">
-                  <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
                     <h2 className="mb-2 text-xs font-semibold uppercase text-[#525866]">Collections by Branch</h2>
                     <div className="space-y-1.5 text-xs">
                       {overview.collections_by_branch.map((b) => (
@@ -491,7 +491,7 @@ export default function FeesAndFinancePage() {
                       ))}
                     </div>
                   </section>
-                  <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+                  <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
                     <h2 className="mb-2 text-xs font-semibold uppercase text-[#525866]">Collections by Offline Method</h2>
                     <div className="space-y-1.5 text-xs">
                       {overview.collections_by_method.map((m) => (
@@ -507,7 +507,7 @@ export default function FeesAndFinancePage() {
                 </div>
               ) : null}
 
-              <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+              <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] overflow-hidden">
                 <div className="border-b border-[#E6E5E0] px-4 py-3 flex items-center justify-between">
                   <h2 className="text-sm font-semibold text-[#14171A]">Student Fee Agreements ({agreements.length})</h2>
                   {canManage ? (
@@ -573,7 +573,7 @@ export default function FeesAndFinancePage() {
                 )}
               </section>
 
-              <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+              <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] overflow-hidden">
                 <div className="border-b border-[#E6E5E0] px-4 py-3">
                   <h2 className="text-sm font-semibold text-[#14171A]">Settled &amp; Reversed Payments ({payments.length})</h2>
                 </div>
@@ -677,13 +677,13 @@ export default function FeesAndFinancePage() {
           ) : null}
 
           {tab === "plans" ? (
-            <div className="grid gap-6 lg:grid-cols-3">
-              <div className="space-y-4 lg:col-span-2">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              <div className="space-y-4 lg:col-span-2 min-w-0">
                 {plans.length === 0 ? (
                   <EmptyState title="No fee plans configured" description="Create a structured course fee plan on the right." />
                 ) : (
                   plans.map((pl) => (
-                    <section key={pl.id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+                    <section key={pl.id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
                       <div className="flex items-start justify-between">
                         <div>
                           <h2 className="text-base font-semibold text-[#14171A]">
@@ -700,7 +700,7 @@ export default function FeesAndFinancePage() {
                           <StatusBadge label={pl.status} />
                         </div>
                       </div>
-                      <div className="grid gap-2 sm:grid-cols-2 border-t border-[#E6E5E0] pt-3">
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 border-t border-[#E6E5E0] pt-3">
                         {pl.components.map((c) => (
                           <div key={c.id} className="flex justify-between rounded bg-[#FBFAF8] px-3 py-1.5 text-xs">
                             <span className="text-[#374151]">{c.label}</span>
@@ -715,7 +715,7 @@ export default function FeesAndFinancePage() {
 
               {canManage ? (
                 <div className="space-y-4">
-                  <form onSubmit={handleCreatePlan} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+                  <form onSubmit={handleCreatePlan} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
                     <h2 className="text-sm font-semibold text-[#14171A]">Create Fee Plan</h2>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <input
@@ -785,7 +785,7 @@ export default function FeesAndFinancePage() {
                     </button>
                   </form>
 
-                  <form onSubmit={handleCreateAgreement} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+                  <form onSubmit={handleCreateAgreement} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
                     <h2 className="text-sm font-semibold text-[#14171A]">Assign Student Fee Agreement</h2>
                     <select
                       value={agrStudentId}
@@ -847,7 +847,7 @@ export default function FeesAndFinancePage() {
           ) : null}
 
           {tab === "payment" ? (
-            <div className="mx-auto max-w-2xl rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6 space-y-4">
+            <div className="mx-auto max-w-2xl rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-6 space-y-4">
               <div>
                 <h2 className="text-base font-semibold text-[#14171A]">Record Offline Manual Fee Payment</h2>
                 <p className="mt-0.5 text-xs text-[#717680]">
@@ -871,7 +871,7 @@ export default function FeesAndFinancePage() {
                     ))}
                   </select>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
                     <label htmlFor="pay-amt" className="block text-xs font-medium text-[#525866]">Amount (INR) *</label>
                     <input
@@ -895,7 +895,7 @@ export default function FeesAndFinancePage() {
                     />
                   </div>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
                     <label htmlFor="pay-method" className="block text-xs font-medium text-[#525866]">Offline Payment Method *</label>
                     <select
@@ -944,8 +944,8 @@ export default function FeesAndFinancePage() {
           ) : null}
 
           {tab === "concessions" ? (
-            <div className="grid gap-6 lg:grid-cols-3">
-              <div className="lg:col-span-2 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              <div className="lg:col-span-2 rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] overflow-hidden min-w-0">
                 <div className="border-b border-[#E6E5E0] px-4 py-3">
                   <h2 className="text-sm font-semibold text-[#14171A]">Fee Concession Queue ({concessions.length})</h2>
                 </div>
@@ -1005,7 +1005,7 @@ export default function FeesAndFinancePage() {
               </div>
 
               {canManage ? (
-                <form onSubmit={handleRequestConcession} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+                <form onSubmit={handleRequestConcession} className="h-fit rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
                   <h2 className="text-sm font-semibold text-[#14171A]">Request Fee Concession</h2>
                   <select
                     value={concAgrId}

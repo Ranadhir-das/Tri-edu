@@ -148,9 +148,9 @@ export default function ExamDetailPage() {
       {loading || !exam ? (
         <LoadingSkeleton rows={6} />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-5">
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2 space-y-5 min-w-0">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-semibold text-[#14171A]">
                   Exam Blueprint Items ({exam.draft_items.length})
@@ -174,7 +174,7 @@ export default function ExamDetailPage() {
               </div>
             </section>
 
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#14171A]">
                 Accessibility Extra-Time Accommodations ({accommodations.length})
               </h2>
@@ -210,7 +210,7 @@ export default function ExamDetailPage() {
           </div>
 
           <aside className="space-y-4">
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2.5 text-xs">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-2.5 text-xs">
               <h2 className="text-sm font-semibold text-[#14171A]">Scoring &amp; Policy Rules</h2>
               <div className="flex justify-between">
                 <span className="text-[#717680]">Subject / Course</span>
@@ -238,7 +238,7 @@ export default function ExamDetailPage() {
               </div>
             </section>
 
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-2.5">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-2.5">
               <h2 className="text-sm font-semibold text-[#14171A]">
                 Immutable Exam Versions ({exam.versions.length})
               </h2>

@@ -145,7 +145,7 @@ export default function ExamManualGradingPage() {
       ) : (
         <div className="space-y-5">
           {attempts.map((att) => (
-            <section key={att.id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+            <section key={att.id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E5E0] pb-3">
                 <div>
                   <h2 className="text-base font-semibold text-[#14171A]">
@@ -178,7 +178,7 @@ export default function ExamManualGradingPage() {
                       <p className="text-sm font-medium text-[#14171A]">{ans.prompt_text}</p>
 
                       {isDesc ? (
-                        <div className="grid gap-4 lg:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                           <div className="rounded-lg border border-[#D8D7D1] bg-white p-3">
                             <p className="mb-1 text-[11px] font-semibold uppercase text-[#717680]">
                               Student Written Response
@@ -194,7 +194,7 @@ export default function ExamManualGradingPage() {
                           </div>
 
                           <div className="space-y-2 rounded-lg border border-[#D8D7D1] bg-white p-3">
-                            <div className="grid gap-2 sm:grid-cols-2">
+                            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                               <div>
                                 <label className="block text-[11px] font-medium text-[#374151]">
                                   Marks (0 – {ans.max_marks})

@@ -92,7 +92,7 @@ export default function PlatformAuditPage() {
       {loading ? (
         <LoadingSkeleton rows={6} />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] ed-scrollbar">
+        <div className="overflow-x-auto rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] ed-scrollbar">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-[#E6E5E0] text-left text-xs">
               <thead className="bg-[#FFFFFF] uppercase text-[#525866]">

@@ -86,7 +86,7 @@ export default function StudentResultDetailPage() {
         <LoadingSkeleton rows={5} />
       ) : (
         <div className="space-y-6">
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-4">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs text-[#717680]">
@@ -124,7 +124,7 @@ export default function StudentResultDetailPage() {
           </section>
 
           {result.question_review.length > 0 ? (
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#14171A]">Question-Level Score Breakdown</h2>
               <div className="divide-y divide-[#E6E5E0]">
                 {result.question_review.map((q, idx) => (

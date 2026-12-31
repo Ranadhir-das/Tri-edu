@@ -145,20 +145,20 @@ export default function StudentFeeLedgerPage() {
         <LoadingSkeleton rows={6} />
       ) : (
         <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
               <p className="text-xs text-[#717680]">Total Net Payable</p>
               <p className="mt-1 font-mono text-xl font-semibold text-[#14171A]">
                 {data.summary.currency} {data.summary.total_payable}
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
               <p className="text-xs text-[#717680]">Total Settled Payments</p>
               <p className="mt-1 font-mono text-xl font-semibold text-[#166534]">
                 {data.summary.currency} {data.summary.total_paid}
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4">
+            <div className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-4">
               <p className="text-xs text-[#717680]">Reconciled Outstanding Balance</p>
               <p className="mt-1 font-mono text-xl font-semibold text-[#92400E]">
                 {data.summary.currency} {data.summary.outstanding_balance}
@@ -168,7 +168,7 @@ export default function StudentFeeLedgerPage() {
 
           {/* Agreements & Installment Schedule */}
           {data.agreements.map((agr) => (
-            <section key={agr.id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <section key={agr.id} className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-sm font-semibold text-[#14171A]">
@@ -215,7 +215,7 @@ export default function StudentFeeLedgerPage() {
 
           {/* Receipts */}
           {data.payments.length > 0 ? (
-            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 space-y-3">
+            <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] p-5 space-y-3">
               <h2 className="text-sm font-semibold text-[#14171A]">Manual Payments &amp; Receipts</h2>
               <div className="flex flex-wrap gap-3">
                 {data.payments.map((p) => (
@@ -249,7 +249,7 @@ export default function StudentFeeLedgerPage() {
           ) : null}
 
           {/* Append-only Accounting Journal */}
-          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
+          <section className="rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)] overflow-hidden">
             <div className="border-b border-[#E6E5E0] px-4 py-3">
               <h2 className="text-sm font-semibold text-[#14171A]">Immutable Append-Only Accounting Journal</h2>
             </div>
