@@ -45,6 +45,7 @@ COPY --from=builder --chown=node:node /workspace/packages ./packages
 COPY --from=builder --chown=node:node /workspace/apps/web/package.json ./apps/web/package.json
 COPY --from=builder --chown=node:node /workspace/apps/web/node_modules ./apps/web/node_modules
 COPY --from=builder --chown=node:node /workspace/apps/web/next.config.ts ./apps/web/next.config.ts
+COPY --from=builder --chown=node:node /workspace/apps/web/public ./apps/web/public
 COPY --from=builder --chown=node:node /workspace/apps/web/.next ./apps/web/.next
 
 USER node
