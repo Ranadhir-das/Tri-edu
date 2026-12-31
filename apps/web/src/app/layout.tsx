@@ -16,8 +16,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tri - Edu — Coaching ERP, LMS & Live Classrooms",
-  description: "Commercial multi-tenant coaching operations, LMS, and live interactive classrooms.",
+  title: "Tri-Edu — Multi-Tenant Coaching ERP, LMS & Live Classrooms",
+  description:
+    "One calm platform uniting Teachers, Students, and Parents with multi-branch coaching operations, verified attendance, fee ledgers, exams, live classrooms, and native mobile apps.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

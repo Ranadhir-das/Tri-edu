@@ -7,6 +7,7 @@ import { Download, Lock, ShieldCheck } from "lucide-react";
 import { apiRequest, ApiClientError, setCsrfTokenHint } from "@/lib/api";
 import { useAuth, MePayload } from "@/lib/auth-context";
 import { ErrorBanner } from "@/components/ui/StateViews";
+import { TriEduWordmark } from "@/components/brand/TriEduLogo";
 
 interface LoginResponse {
   data: MePayload & { mfa_required: boolean; csrf_token?: string };
@@ -97,15 +98,9 @@ export default function LoginPage() {
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F6F6F4] text-[#14171A]">
       <header className="shrink-0 border-b border-[#E6E5E0] bg-white px-4 py-3.5 sm:px-6">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1B439B] text-xs font-extrabold tracking-tight text-white">
-              TE
-            </div>
-            <div className="leading-tight">
-              <p className="text-[14px] font-bold tracking-tight text-[#14171A]">Tri - Edu</p>
-              <p className="text-[11px] text-[#717680]">Coaching ERP, LMS &amp; Live Classes</p>
-            </div>
-          </div>
+          <Link href="/" aria-label="Tri-Edu Home" className="min-w-0">
+            <TriEduWordmark variant="navy" size="sm" subtitle="Coaching ERP, LMS & Live Classes" />
+          </Link>
           <div className="flex items-center gap-2">
             <a
               href="/downloads/tri-edu-student-v1.1.0.apk"

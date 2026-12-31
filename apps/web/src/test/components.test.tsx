@@ -4,6 +4,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { StatusBadge, inferStatusVariant } from "@/components/ui/StatusBadge";
 import { EmptyState, ErrorBanner, PermissionDeniedView } from "@/components/ui/StateViews";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { TriEduMark, TriEduWordmark } from "@/components/brand/TriEduLogo";
 
 describe("Design System UI Components", () => {
   it("maps operational status variants accurately", () => {
@@ -49,5 +50,16 @@ describe("Design System UI Components", () => {
     expect(document.body.contains(screen.getByRole("dialog"))).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Confirm Suspension" }));
     expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders the Tri-Edu Trio Logo mark and wordmark cleanly", () => {
+    render(
+      <div>
+        <TriEduMark size={40} variant="navy" decorative={false} />
+        <TriEduWordmark variant="teal" subtitle="Teacher · Student · Parent" />
+      </div>,
+    );
+    expect(screen.getByRole("img", { name: /Tri-Edu logo: Teacher, Student, and Parent triad/i })).toBeTruthy();
+    expect(document.body.contains(screen.getByText(/Teacher · Student · Parent/))).toBe(true);
   });
 });

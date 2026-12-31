@@ -42,6 +42,7 @@ import {
 import { useAuth } from "@/lib/auth-context";
 import { cleanDisplayName } from "@/lib/formatters";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { TriEduWordmark } from "@/components/brand/TriEduLogo";
 
 interface NavItem {
   label: string;
@@ -69,28 +70,28 @@ function getInitials(name?: string | null, email?: string | null): string {
 
 const SURFACE_THEME = {
   institute: {
-    brandBg: "bg-[#1B439B]",
+    logoVariant: "navy" as const,
     activeRow: "bg-[#EEF3FF] text-[#1B439B] font-semibold",
     activeIcon: "text-[#1B439B]",
     avatarBg: "bg-[#EEF3FF] text-[#1B439B] border-[#D5E1FC]",
     subtitle: "Coaching ERP",
   },
   teacher: {
-    brandBg: "bg-[#0F6B61]",
+    logoVariant: "teal" as const,
     activeRow: "bg-[#EAF7F4] text-[#0F6B61] font-semibold",
     activeIcon: "text-[#0F6B61]",
     avatarBg: "bg-[#EAF7F4] text-[#0F6B61] border-[#C5E8DF]",
     subtitle: "Faculty Desk",
   },
   platform: {
-    brandBg: "bg-[#181B20]",
+    logoVariant: "slate" as const,
     activeRow: "bg-[#EFEFED] text-[#14171A] font-semibold",
     activeIcon: "text-[#14171A]",
     avatarBg: "bg-[#EFEFED] text-[#14171A] border-[#DCDCD6]",
     subtitle: "Platform Admin",
   },
   student: {
-    brandBg: "bg-[#1B439B]",
+    logoVariant: "navy" as const,
     activeRow: "bg-[#EEF3FF] text-[#1B439B] font-semibold",
     activeIcon: "text-[#1B439B]",
     avatarBg: "bg-[#EEF3FF] text-[#1B439B] border-[#D5E1FC]",
@@ -302,19 +303,14 @@ export function AppShell({
             compact ? "justify-center px-2" : "justify-between px-4"
           }`}
         >
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold tracking-tight text-white ${palette.brandBg}`}
-            >
-              TE
-            </div>
-            {!compact ? (
-              <div className="min-w-0 leading-tight">
-                <p className="truncate text-[14px] font-bold tracking-tight text-[#14171A]">Tri - Edu</p>
-                <p className="truncate text-[11px] font-medium text-[#717680]">{palette.subtitle}</p>
-              </div>
-            ) : null}
-          </div>
+          <Link href="/" className="min-w-0" onClick={() => setMobileNavOpen(false)} aria-label="Tri-Edu Home">
+            <TriEduWordmark
+              variant={palette.logoVariant}
+              size="sm"
+              subtitle={palette.subtitle}
+              compact={compact}
+            />
+          </Link>
 
           {isMobileDrawer ? (
             <button

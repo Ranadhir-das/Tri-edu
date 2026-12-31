@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { apiRequest, ApiClientError } from "@/lib/api";
 import { ErrorBanner } from "@/components/ui/StateViews";
+import { TriEduWordmark } from "@/components/brand/TriEduLogo";
 
 export default function ResetPasswordPage() {
   const [email, setEmail] = useState("");
@@ -53,11 +54,8 @@ export default function ResetPasswordPage() {
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#F6F6F4] text-[#14171A]">
       <header className="shrink-0 border-b border-[#E6E5E0] bg-white px-4 py-3.5 sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link href="/login" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1B439B] text-xs font-bold text-white">
-              TE
-            </div>
-            <span className="text-sm font-semibold text-[#14171A]">Tri - Edu</span>
+          <Link href="/" aria-label="Tri-Edu Home">
+            <TriEduWordmark variant="navy" size="sm" />
           </Link>
           <Link href="/login" className="text-xs font-medium text-[#1B439B] hover:underline">
             Back to Sign In
