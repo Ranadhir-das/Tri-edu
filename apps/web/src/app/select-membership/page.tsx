@@ -56,7 +56,7 @@ export default function SelectMembershipPage() {
       <header className="shrink-0 border-b border-[#E6E5E0] bg-white px-4 py-3.5 sm:px-6">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
           <Link href="/" aria-label="Tri-Edu Home" className="min-w-0">
-            <TriEduWordmark variant="navy" size="sm" subtitle="Choose Workspace" />
+            <TriEduWordmark variant="color" size="sm" subtitle="Choose Workspace" />
           </Link>
           <button
             type="button"

@@ -2,216 +2,108 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Bell,
-  BookOpen,
-  Building2,
-  CalendarClock,
-  CheckCircle2,
-  ClipboardCheck,
-  Database,
-  Download,
-  FileCheck2,
-  FileSpreadsheet,
-  FolderLock,
-  GraduationCap,
-  IndianRupee,
-  Lock,
-  Menu,
-  ShieldCheck,
-  Smartphone,
-  UserCheck,
-  Users,
-  Video,
-  X,
-} from "lucide-react";
+import { ArrowRight, Download, Menu, X } from "lucide-react";
 import { useAuth, MePayload } from "@/lib/auth-context";
-import { TriEduMark, TriEduTriadGraphic, TriEduWordmark } from "@/components/brand/TriEduLogo";
+import { TriEduMark, TriEduWordmark } from "@/components/brand/TriEduLogo";
 
-type TriadRoleKey = "all" | "teacher" | "student" | "parent";
+type PreviewTab = "erp" | "student" | "parent";
 
-const TRIAD_ROLE_DETAILS: Record<
-  TriadRoleKey,
+const CAPABILITY_ROWS = [
   {
-    label: string;
-    badge: string;
-    accentText: string;
-    accentBg: string;
-    accentBorder: string;
-    headline: string;
-    summary: string;
-    points: string[];
-  }
-> = {
-  all: {
-    label: "All Three",
-    badge: "The Tri-Edu Model",
-    accentText: "text-[#1B439B]",
-    accentBg: "bg-[#EEF3FF]",
-    accentBorder: "border-[#C7D7FE]",
-    headline: "Teacher leads at the apex. Student & Parent stay aligned at the base.",
-    summary:
-      "Every batch schedule, QR attendance verification, study note, exam result, and fee receipt flows from one tenant-isolated system of record—without duplicate spreadsheets or scattered chat groups.",
-    points: [
-      "Server-enforced tenant, branch, and verified guardian isolation on every request",
-      "Role-dedicated browser workspaces for Coaching Centers, Faculty, Students, and Super Admins",
-      "Dedicated Android apps for Students and Parents with SHA-256 verified in-app updates",
-    ],
-  },
-  teacher: {
-    label: "Teacher",
-    badge: "Top Apex · Mentor & Faculty",
-    accentText: "text-[#1B439B]",
-    accentBg: "bg-[#EEF3FF]",
-    accentBorder: "border-[#C7D7FE]",
-    headline: "Run live classrooms, verify attendance, and grade from one calm desk.",
-    summary:
-      "Teachers see only their assigned branches, courses, and batches—keeping daily academic delivery fast, focused, and distraction-free.",
-    points: [
-      "Host live interactive LiveKit sessions with camera, mic, screen share, raise-hand & chat",
-      "Open unmarked registers, rotate zero-PII 90s QR tokens, and verify student attendance",
-      "Upload virus-scanned PDFs, create versioned exams, and publish graded feedback",
-    ],
-  },
-  student: {
-    label: "Student",
-    badge: "Base Left · Learner Experience",
-    accentText: "text-[#1D4ED8]",
-    accentBg: "bg-[#EFF6FF]",
-    accentBorder: "border-[#BFDBFE]",
-    headline: "Join live classes, read study PDFs offline, and take timed exams in-app.",
-    summary:
-      "Students get a focused web desk and native Android app with zero browser-redirect friction—everything opens cleanly right inside the app.",
-    points: [
-      "Join live interactive classrooms directly inside the Student app with one tap",
-      "Open and download authorized PDF notes with an in-app study reader for offline revision",
-      "Attempt timed exams with server-backed autosave and inspect published report cards",
-    ],
-  },
-  parent: {
-    label: "Parent",
-    badge: "Base Right · Verified Guardian",
-    accentText: "text-[#0F6B61]",
-    accentBg: "bg-[#EAF7F4]",
-    accentBorder: "border-[#B7E4D8]",
-    headline: "Clear, verified visibility into attendance, marks, notices, and fees.",
-    summary:
-      "Parents install the dedicated Tri-Edu Parent app side-by-side and link to children strictly through institute verification—never guesswork or unverified claims.",
-    points: [
-      "Switch cleanly across multiple linked wards with read-only privacy boundaries",
-      "Review real-time classroom attendance, homework completion, and published exam marks",
-      "Track fee installment schedules, payment receipts, and institute notices in one place",
-    ],
-  },
-};
-
-const PLATFORM_MODULES = [
-  {
-    icon: UserCheck,
-    title: "Admissions & Student CRM",
+    index: "01",
+    title: "Admissions, Enquiries & Bulk Import",
     description:
-      "Track enquiries through counselling and conversion, assign branches, verify parent links, and run dry-run bulk CSV imports with row-level error reports.",
+      "Track prospective students from first enquiry through counselling and branch enrollment. Import existing rosters via CSV with dry-run validation, duplicate checks, and row-level error downloads before committing a single record.",
+    tags: "Enquiry Pipeline · Branch Assignment · Dry-Run CSV",
   },
   {
-    icon: CalendarClock,
-    title: "Academics, Batches & Timetable",
+    index: "02",
+    title: "Courses, Batches & Conflict-Free Timetables",
     description:
-      "Configure academic years, courses, subjects, classrooms, and row-locked batch capacities with conflict-checked physical, online, and hybrid timetables.",
+      "Organize academic years, subjects, classrooms, and batch capacities under database row locks. Schedule physical, online, or hybrid sessions with server-side teacher, classroom, and batch overlap prevention—and transfer students without losing attendance or fee history.",
+    tags: "Multi-Branch · Capacity Locks · Schedule Checks",
   },
   {
-    icon: ClipboardCheck,
-    title: "Verified Attendance & Rotating QR",
+    index: "03",
+    title: "Classroom & Staff Attendance with Rotating QR",
     description:
-      "Separate teacher work logs and classroom registers. Rotating 90-second zero-PII QR tokens capture check-in evidence while teacher finalization stays mandatory.",
+      "Keep teacher work attendance separate from student classroom registers. Registers open unmarked by default; rotating 90-second zero-PII QR tokens record check-in evidence while teacher verification and audited correction workflows stay mandatory.",
+    tags: "90s Rotating QR · Teacher Verification · Correction Log",
   },
   {
-    icon: IndianRupee,
-    title: "Transactional Fee Ledger",
+    index: "04",
+    title: "Manual INR Fee Ledger & Printable Receipts",
     description:
-      "Define course fee plans, installments, and approved concessions in exact INR decimal precision—with concurrency-safe receipts and approval-gated reversals.",
+      "Configure course fee plans, installments, and approved concessions using exact decimal INR arithmetic. Record cash, manual UPI, bank transfer, or cheque payments with concurrency-safe receipt numbers and approval-gated reversals that preserve settled entries.",
+    tags: "Decimal INR Ledger · Concessions · Audited Reversals",
   },
   {
-    icon: FolderLock,
-    title: "Private Learning Library",
+    index: "05",
+    title: "Private Study Library, Homework & Timed Exams",
     description:
-      "Store subject and chapter materials in private S3 buckets with ClamAV malware quarantine, version history, signed authorization, and offline student caching.",
+      "Publish versioned notes and worksheets backed by private ClamAV-scanned storage. Assign batch homework with teacher grading queues, build immutable question-bank exams with server-authoritative timers and autosave, and publish results with full revision history.",
+    tags: "ClamAV Scanned S3 · Immutable Exams · Autosave",
   },
   {
-    icon: FileCheck2,
-    title: "Homework, Question Bank & Exams",
+    index: "06",
+    title: "Live Interactive Classrooms & Scoped Reports",
     description:
-      "Author immutable question versions and exams with server-authoritative timers, idempotent autosave, objective auto-grading, manual review, and result revisions.",
-  },
-  {
-    icon: Video,
-    title: "Live Interactive Classrooms",
-    description:
-      "Self-hosted LiveKit WebRTC rooms authorized via short-lived backend tokens—supporting teacher host controls, screen sharing, raise hand, and moderated chat.",
-  },
-  {
-    icon: FileSpreadsheet,
-    title: "Notices, Reports & Audit Logs",
-    description:
-      "Deliver institute, branch, batch, or guardian notices through a transactional outbox, export formula-safe CSV reports, and audit every privileged change.",
+      "Launch self-hosted LiveKit classrooms authorized with short-lived server tokens—complete with host controls, screen sharing, raise hand, and moderated chat. Send targeted notices through a transactional outbox and export formula-safe CSV reports.",
+    tags: "LiveKit WebRTC · Outbox Notices · Formula-Safe CSV",
   },
 ];
 
-const WORKSPACES = [
+const WORKSPACE_MATRIX = [
   {
+    eyebrow: "INSTITUTE OPERATIONS",
     title: "Coaching Center ERP",
     roles: "Owner · Institute Admin · Branch Manager · Coordinator · Accountant · Receptionist",
-    variant: "navy" as const,
-    accentBorder: "border-t-[#1B439B]",
-    summary:
-      "Multi-branch operational hub for admissions, student directory, batch transfers, timetable conflicts, staff attendance, manual fee collections, and analytics.",
+    description:
+      "Run admissions, student profiles, guardian verification, batch capacities, timetables, manual fee collections, notices, and branch-scoped operational reports.",
   },
   {
-    title: "Faculty / Teacher Desk",
+    eyebrow: "DAILY TEACHING",
+    title: "Faculty Desk",
     roles: "Teachers · Teaching Assistants",
-    variant: "teal" as const,
-    accentBorder: "border-t-[#0F6B61]",
-    summary:
-      "Scoped strictly to assigned subjects and batches—launch live rooms, finalize classroom registers, upload notes, grade homework, and assemble assessments.",
+    description:
+      "Focused strictly on assigned courses and batches: start live classes, open attendance registers, upload scanned notes, grade submissions, and assemble question banks.",
   },
   {
+    eyebrow: "DESKTOP LEARNING",
     title: "Student Web Desk",
     roles: "Enrolled Students",
-    variant: "light" as const,
-    accentBorder: "border-t-[#2563EB]",
-    summary:
-      "Browser companion to the Student Android app for joining live classes on larger screens, reading course materials, taking timed exams, and viewing marks.",
+    description:
+      "Join live classes from a laptop, read private study notes, submit assignments, complete timed online assessments, and inspect published report cards.",
   },
   {
-    title: "Platform Super Admin",
-    roles: "SaaS Platform Operators",
-    variant: "slate" as const,
-    accentBorder: "border-t-[#181B20]",
-    summary:
-      "Onboard coaching institutes, assign manual SaaS plans and usage quotas, suspend delinquent tenants, and issue time-limited audited support grants.",
+    eyebrow: "SAAS GOVERNANCE",
+    title: "Platform Administration",
+    roles: "Platform Super Admins",
+    description:
+      "Onboard new coaching institutes, manage manual SaaS plans and usage quotas, suspend delinquent tenants, and issue time-limited audited support grants.",
   },
 ];
 
-const SECURITY_PILLARS = [
+const SECURITY_LEDGER = [
   {
-    icon: Database,
-    title: "PostgreSQL 18 Row-Level Security",
-    body: "Defense-in-depth tenant isolation with FORCE ROW LEVEL SECURITY, a non-owner runtime database role, transaction-local tenant context, and composite tenant foreign keys.",
+    num: "01",
+    title: "PostgreSQL Row-Level Security & Branch Scope",
+    body: "Tenant isolation is enforced inside the database using FORCE ROW LEVEL SECURITY, a dedicated non-owner runtime role, transaction-local tenant context, and composite tenant foreign keys.",
   },
   {
-    icon: ShieldCheck,
-    title: "Strict Server-Side RBAC & Guardian Links",
-    body: "Every endpoint enforces active institute membership, branch boundaries, teacher batch assignments, and institute-verified student-guardian relationships.",
+    num: "02",
+    title: "Institute-Verified Parent Relationships",
+    body: "Guardians cannot claim students independently and students cannot self-approve links. Unverified, expired, or revoked relationships grant zero access to attendance, marks, or fees.",
   },
   {
-    icon: Lock,
-    title: "Modern Session & Credential Hygiene",
-    body: "HttpOnly cookies with CSRF protection on web, TOTP multi-factor authentication for privileged staff, and SecureStore rotating refresh tokens with reuse detection on mobile.",
+    num: "03",
+    title: "Private Scanned Files — Zero Public Buckets",
+    body: "Every uploaded PDF or worksheet enters quarantine and passes ClamAV malware scanning before download grants are issued. Active membership and batch entitlement are rechecked on access.",
   },
   {
-    icon: Bell,
-    title: "Private Scanned Files & Audit History",
-    body: "Zero public buckets—every uploaded resource passes ClamAV scanning before download authorization, and sensitive financial or result amendments preserve full audit history.",
+    num: "04",
+    title: "Immutable Ledgers, Exam Snapshots & Audit History",
+    body: "Settled payments use compensating reversals, published exams freeze immutable question versions, result amendments record prior scores, and privileged actions write immutable audit trails.",
   },
 ];
 
@@ -230,52 +122,50 @@ function getWorkspacePath(me: MePayload): string {
 
 export function LandingPageClient() {
   const { me } = useAuth();
-  const [activeRole, setActiveRole] = useState<TriadRoleKey>("all");
+  const [previewTab, setPreviewTab] = useState<PreviewTab>("erp");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const workspaceHref = me ? getWorkspacePath(me) : "/login";
-  const currentRoleDetail = TRIAD_ROLE_DETAILS[activeRole];
 
   return (
-    <div className="min-h-dvh w-full bg-[#F6F6F4] text-[#14171A]">
-      {/* Sticky Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#E6E5E0] bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-[1220px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-dvh w-full bg-[#FAF9F6] text-[#111315]">
+      {/* Clean Minimal Editorial Header */}
+      <header className="sticky top-0 z-40 border-b border-[#E4E0D8] bg-[#FAF9F6]/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link href="/" className="min-w-0 shrink-0" aria-label="Tri-Edu Home">
-            <TriEduWordmark variant="navy" size="md" subtitle="Teacher · Student · Parent" />
+            <TriEduWordmark variant="color" size="md" editorial />
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary sections">
-            <a href="#triad" className="text-[13.5px] font-medium text-[#525866] transition-colors hover:text-[#14171A]">
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
+            <a href="#triad" className="text-[14px] text-[#52504C] transition-colors hover:text-[#111315]">
               The Triad
             </a>
-            <a href="#modules" className="text-[13.5px] font-medium text-[#525866] transition-colors hover:text-[#14171A]">
-              Modules
+            <a href="#platform" className="text-[14px] text-[#52504C] transition-colors hover:text-[#111315]">
+              Platform
             </a>
-            <a href="#workspaces" className="text-[13.5px] font-medium text-[#525866] transition-colors hover:text-[#14171A]">
+            <a href="#workspaces" className="text-[14px] text-[#52504C] transition-colors hover:text-[#111315]">
               Workspaces
             </a>
-            <a href="#apps" className="text-[13.5px] font-medium text-[#525866] transition-colors hover:text-[#14171A]">
+            <a href="#apps" className="text-[14px] text-[#52504C] transition-colors hover:text-[#111315]">
               Mobile Apps
             </a>
-            <a href="#security" className="text-[13.5px] font-medium text-[#525866] transition-colors hover:text-[#14171A]">
+            <a href="#security" className="text-[14px] text-[#52504C] transition-colors hover:text-[#111315]">
               Security
             </a>
           </nav>
 
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden items-center gap-4 lg:flex">
             <a
               href="#apps"
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#D8D7D1] bg-white px-3.5 text-[13px] font-semibold text-[#14171A] transition-colors hover:border-[#1B439B] hover:text-[#1B439B]"
+              className="text-[13.5px] font-medium text-[#52504C] transition-colors hover:text-[#111315]"
             >
-              <Download className="h-3.5 w-3.5 text-[#1B439B]" />
               Android APKs
             </a>
             <Link
               href={workspaceHref}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#1B439B] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#15357A]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#111315] px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-[#26292E]"
             >
-              {me ? "Open Workspace" : "Sign In"}
+              {me ? "Open workspace" : "Sign in"}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -283,16 +173,15 @@ export function LandingPageClient() {
           <div className="flex items-center gap-2 lg:hidden">
             <Link
               href={workspaceHref}
-              className="hidden h-9 items-center gap-1.5 rounded-xl bg-[#1B439B] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#15357A] sm:inline-flex"
+              className="hidden h-9 items-center gap-1.5 rounded-lg bg-[#111315] px-3.5 text-xs font-medium text-white sm:inline-flex"
             >
-              {me ? "Workspace" : "Sign In"}
-              <ArrowRight className="h-3.5 w-3.5" />
+              {me ? "Workspace" : "Sign in"}
             </Link>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6E5E0] bg-[#FBFAF8] text-[#14171A]"
-              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#DDD8CE] bg-white text-[#111315]"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -300,42 +189,41 @@ export function LandingPageClient() {
           </div>
         </div>
 
-        {/* Mobile / Tablet Menu Panel */}
         {mobileMenuOpen ? (
-          <div className="border-t border-[#E6E5E0] bg-white px-4 py-4 lg:hidden">
-            <nav className="flex flex-col space-y-1" aria-label="Mobile sections">
+          <div className="border-t border-[#E4E0D8] bg-[#FAF9F6] px-4 py-4 lg:hidden">
+            <nav className="flex flex-col divide-y divide-[#ECE8E0]" aria-label="Mobile navigation">
               {[
                 { href: "#triad", label: "The Triad" },
-                { href: "#modules", label: "Platform Modules" },
+                { href: "#platform", label: "Platform Capabilities" },
                 { href: "#workspaces", label: "Browser Workspaces" },
-                { href: "#apps", label: "Mobile Apps (v1.1.0)" },
-                { href: "#security", label: "Security & Multi-Tenancy" },
+                { href: "#apps", label: "Android Apps (v1.1.0)" },
+                { href: "#security", label: "Security & Privacy" },
               ].map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#374151] hover:bg-[#F6F6F4] hover:text-[#14171A]"
+                  className="py-3 text-sm font-medium text-[#373532]"
                 >
                   {item.label}
                 </a>
               ))}
             </nav>
-            <div className="mt-3 grid grid-cols-1 gap-2 border-t border-[#E6E5E0] pt-3 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <a
                 href="#apps"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#D8D7D1] bg-white px-4 text-sm font-semibold text-[#14171A]"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[#D4CFC4] bg-white px-4 text-sm font-medium text-[#111315]"
               >
-                <Download className="h-4 w-4 text-[#1B439B]" />
-                Android APKs
+                <Download className="h-4 w-4" />
+                Download APKs
               </a>
               <Link
                 href={workspaceHref}
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#1B439B] px-4 text-sm font-semibold text-white"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#111315] px-4 text-sm font-medium text-white"
               >
-                {me ? "Open Workspace" : "Sign In"}
+                {me ? "Open workspace" : "Sign in"}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -344,553 +232,679 @@ export function LandingPageClient() {
       </header>
 
       <main id="main-content" className="w-full overflow-x-hidden">
-        {/* HERO SECTION */}
-        <section className="border-b border-[#E6E5E0] bg-white">
-          <div className="mx-auto max-w-[1220px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-              {/* Left Narrative Column */}
-              <div className="min-w-0 lg:col-span-6">
-                <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#D5E1FC] bg-[#EEF3FF] px-3.5 py-1.5 text-xs font-semibold text-[#1B439B]">
-                  <span className="h-2 w-2 rounded-full bg-[#0F6B61]" />
-                  Multi-Tenant Coaching ERP · LMS · Live Classrooms
-                </div>
-
-                <h1 className="mt-5 font-editorial text-[32px] font-bold leading-[1.14] tracking-[-0.03em] text-[#14171A] sm:text-[40px] lg:text-[44px]">
-                  One calm platform uniting{" "}
-                  <span className="text-[#1B439B]">Teachers</span>,{" "}
-                  <span className="text-[#2554B8]">Students</span>, and{" "}
-                  <span className="text-[#0F6B61]">Parents</span>.
-                </h1>
-
-                <p className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-[#525866]">
-                  <strong className="font-semibold text-[#14171A]">Tri-Edu</strong> brings multi-branch coaching
-                  operations, live interactive classrooms, QR-verified attendance, manual INR fee ledgers, versioned
-                  exams, and native Android apps into a single tenant-isolated platform.
-                </p>
-
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <Link
-                    href={workspaceHref}
-                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#1B439B] px-6 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,23,26,0.08)] transition-colors hover:bg-[#15357A]"
-                  >
-                    {me ? "Open Your Workspace" : "Sign In to Workspace"}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <a
-                    href="#apps"
-                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#D8D7D1] bg-[#FBFAF8] px-5 text-sm font-semibold text-[#14171A] transition-colors hover:border-[#1B439B] hover:bg-white hover:text-[#1B439B]"
-                  >
-                    <Smartphone className="h-4 w-4 text-[#0F6B61]" />
-                    Download Student &amp; Parent Apps
-                  </a>
-                </div>
-
-                {/* Honest Engineering Capability Strip */}
-                <div className="mt-9 grid grid-cols-2 gap-3 border-t border-[#ECEBE6] pt-6 sm:grid-cols-4">
-                  {[
-                    { label: "Architecture", value: "Multi-Branch" },
-                    { label: "Live Rooms", value: "LiveKit WebRTC" },
-                    { label: "Tenant Isolation", value: "Postgres RLS" },
-                    { label: "Mobile APKs", value: "v1.1.0 Live" },
-                  ].map((item) => (
-                    <div key={item.label} className="min-w-0">
-                      <p className="text-xs font-medium text-[#717680]">{item.label}</p>
-                      <p className="mt-0.5 font-mono text-[13px] font-semibold text-[#14171A]">{item.value}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Right Interactive Triad Showcase Card */}
-              <div className="min-w-0 lg:col-span-6">
-                <div className="rounded-2xl border border-[#E6E5E0] bg-[#FBFAF8] p-5 shadow-[0_2px_12px_rgba(20,23,26,0.04)] sm:p-6">
-                  {/* Role Switcher Pills */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E5E0] pb-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#717680]">
-                      Explore the Triad
-                    </span>
-                    <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Tri-Edu roles">
-                      {(["all", "teacher", "student", "parent"] as const).map((key) => {
-                        const selected = activeRole === key;
-                        return (
-                          <button
-                            key={key}
-                            type="button"
-                            role="tab"
-                            aria-selected={selected}
-                            onClick={() => setActiveRole(key)}
-                            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                              selected
-                                ? key === "parent"
-                                  ? "bg-[#0F6B61] text-white"
-                                  : "bg-[#1B439B] text-white"
-                                : "border border-[#E6E5E0] bg-white text-[#525866] hover:border-[#D4D3CC] hover:text-[#14171A]"
-                            }`}
-                          >
-                            {TRIAD_ROLE_DETAILS[key].label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Triad Visual Diagram + Active Role Description */}
-                  <div className="mt-4 grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
-                    <div className="flex justify-center sm:col-span-5">
-                      <TriEduTriadGraphic activeNode={activeRole} className="h-auto w-full max-w-[250px]" />
-                    </div>
-                    <div className="min-w-0 sm:col-span-7">
-                      <span
-                        className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${currentRoleDetail.accentBg} ${currentRoleDetail.accentBorder} ${currentRoleDetail.accentText}`}
-                      >
-                        {currentRoleDetail.badge}
-                      </span>
-                      <h2 className="mt-3 font-editorial text-[17px] font-bold leading-snug text-[#14171A]">
-                        {currentRoleDetail.headline}
-                      </h2>
-                      <p className="mt-2 text-[13px] leading-relaxed text-[#525866]">
-                        {currentRoleDetail.summary}
-                      </p>
-                      <ul className="mt-3.5 space-y-2">
-                        {currentRoleDetail.points.map((pt) => (
-                          <li key={pt} className="flex items-start gap-2 text-[12.5px] leading-snug text-[#374151]">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0F6B61]" />
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 1 — THE MEANING BEHIND TRI-EDU */}
-        <section id="triad" className="mx-auto max-w-[1220px] px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F6B61]">
-                Why It Is Named Tri-Edu
-              </p>
-              <h2 className="mt-2 font-editorial text-[26px] font-bold tracking-[-0.025em] text-[#14171A] sm:text-[30px]">
-                Built around the three people who make learning work
-              </h2>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#525866]">
-                Our geometric crest places the <strong className="text-[#14171A]">Teacher</strong> at the guiding
-                apex above the <strong className="text-[#14171A]">Student</strong> and{" "}
-                <strong className="text-[#14171A]">Parent</strong>, linked around an open book of shared academic
-                progress.
-              </p>
-            </div>
-            <div className="flex items-center gap-3 self-start rounded-2xl border border-[#E6E5E0] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(20,23,26,0.03)] md:self-auto">
-              <TriEduMark size={44} variant="navy" decorative={false} />
-              <div className="leading-snug">
-                <p className="text-[13px] font-bold text-[#14171A]">The Tri-Edu Crest</p>
-                <p className="text-xs text-[#717680]">Top: Teacher · Base: Student &amp; Parent</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {[
-              {
-                role: "Top Apex · Teachers & Coaching Staff",
-                title: "Teach, schedule, and administer without spreadsheet chaos",
-                accent: "bg-[#1B439B]",
-                pillBg: "bg-[#EEF3FF] text-[#1B439B]",
-                icon: Users,
-                items: [
-                  "Dedicated Faculty Desk scoped strictly to assigned batches & subjects",
-                  "One-click LiveKit classroom hosting with attendance & participation tracking",
-                  "Rotating 90s QR check-in verification, assignment grading, and exam authoring",
-                ],
-              },
-              {
-                role: "Foundation Left · Students",
-                title: "Study cleanly across live classrooms, notes, and assessments",
-                accent: "bg-[#2554B8]",
-                pillBg: "bg-[#EFF6FF] text-[#1D4ED8]",
-                icon: GraduationCap,
-                items: [
-                  "In-app live classrooms & built-in PDF study reader—never bounced to a browser",
-                  "Offline downloads for authorized PDF notes and chapter worksheets",
-                  "Timed exams with server-backed autosave, reconnection recovery & report cards",
-                ],
-              },
-              {
-                role: "Foundation Right · Parents & Guardians",
-                title: "Verified, calm visibility into every child's academic & fee record",
-                accent: "bg-[#0F6B61]",
-                pillBg: "bg-[#EAF7F4] text-[#0F6B61]",
-                icon: ShieldCheck,
-                items: [
-                  "Institute-verified guardian links—unverified or revoked links grant zero access",
-                  "Separate Tri-Edu Parent Android app with multi-child ward switching",
-                  "Read-only attendance logs, published marks, homework status, receipts & notices",
-                ],
-              },
-            ].map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <article
-                  key={pillar.role}
-                  className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E6E5E0] bg-white shadow-[0_1px_2px_rgba(20,23,26,0.03)]"
-                >
-                  <div className={`h-1.5 w-full ${pillar.accent}`} />
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${pillar.pillBg}`}>
-                        {pillar.role}
-                      </span>
-                      <Icon className="h-5 w-5 shrink-0 text-[#717680]" />
-                    </div>
-                    <h3 className="mt-4 font-editorial text-[18px] font-bold leading-snug text-[#14171A]">
-                      {pillar.title}
-                    </h3>
-                    <ul className="mt-4 space-y-2.5 text-[13.5px] leading-relaxed text-[#525866]">
-                      {pillar.items.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0F6B61]" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* SECTION 2 — ALL 8 COMPLETE PLATFORM MODULES */}
-        <section id="modules" className="border-y border-[#E6E5E0] bg-white">
-          <div className="mx-auto max-w-[1220px] px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#1B439B]">
-                End-to-End Platform Capabilities
-              </p>
-              <h2 className="mt-2 font-editorial text-[26px] font-bold tracking-[-0.025em] text-[#14171A] sm:text-[30px]">
-                Every operational and academic workflow built in
-              </h2>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#525866]">
-                Tri-Edu is engineered as a modular Django 5.2 + PostgreSQL 18 + Next.js + React Native system where
-                admissions, academics, finances, learning resources, and live classes share one consistent database.
-              </p>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {PLATFORM_MODULES.map((mod) => {
-                const Icon = mod.icon;
-                return (
-                  <div
-                    key={mod.title}
-                    className="flex min-w-0 flex-col rounded-2xl border border-[#E6E5E0] bg-[#FBFAF8] p-5 transition-colors hover:border-[#D4D3CC] hover:bg-white"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6E5E0] bg-white text-[#1B439B]">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="mt-4 font-editorial text-[15.5px] font-bold text-[#14171A]">{mod.title}</h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[#525866]">{mod.description}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 3 — ROLE-DEDICATED BROWSER WORKSPACES */}
-        <section id="workspaces" className="mx-auto max-w-[1220px] px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F6B61]">
-                Role-Aware Web Panels
-              </p>
-              <h2 className="mt-2 font-editorial text-[26px] font-bold tracking-[-0.025em] text-[#14171A] sm:text-[30px]">
-                Four focused browser workspaces—zero clutter
-              </h2>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#525866]">
-                A single login identity can hold memberships across multiple institutes and switch cleanly between
-                authorized workspaces while backend permissions enforce every route.
-              </p>
-            </div>
-            <Link
-              href={workspaceHref}
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 self-start rounded-xl border border-[#D8D7D1] bg-white px-4 text-xs font-semibold text-[#14171A] transition-colors hover:border-[#1B439B] hover:text-[#1B439B] sm:self-auto"
-            >
-              {me ? "Go to Workspace" : "Open Login Portal"}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {WORKSPACES.map((ws) => (
-              <div
-                key={ws.title}
-                className={`flex min-w-0 flex-col rounded-2xl border border-[#E6E5E0] border-t-[3px] ${ws.accentBorder} bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.03)]`}
+        {/* EDITORIAL HERO */}
+        <section className="mx-auto max-w-[1180px] px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8 lg:pt-20">
+          <div className="max-w-[780px]">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#78746D]">
+              Coaching ERP · Learning Management · Live Classrooms
+            </p>
+            <h1 className="mt-4 font-serif-editorial text-[34px] font-medium leading-[1.09] tracking-[-0.025em] text-[#111315] sm:text-[48px] lg:text-[56px]">
+              One system of record for your coaching institute —{" "}
+              <em className="font-normal italic text-[#183B8C]">
+                uniting teachers, students, and parents.
+              </em>
+            </h1>
+            <p className="mt-5 max-w-[640px] text-[16px] leading-[1.65] text-[#52504C] sm:text-[17px]">
+              Run admissions, multi-branch batches, QR-verified attendance, manual fee receipts, study notes, timed
+              exams, and live classrooms from one structured workspace — paired with separate Android apps for students
+              and parents.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link
+                href={workspaceHref}
+                className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#111315] px-6 text-[14.5px] font-medium text-white transition-colors hover:bg-[#26292E]"
               >
-                <div className="flex items-center gap-3">
-                  <TriEduMark size={34} variant={ws.variant} className="shrink-0" />
-                  <h3 className="font-editorial text-[16px] font-bold text-[#14171A]">{ws.title}</h3>
-                </div>
-                <p className="mt-3 text-xs font-semibold text-[#1B439B]">{ws.roles}</p>
-                <p className="mt-2.5 text-[13px] leading-relaxed text-[#525866]">{ws.summary}</p>
-              </div>
-            ))}
+                {me ? "Open your workspace" : "Sign in to workspace"}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href="#apps"
+                className="inline-flex h-12 items-center gap-2 rounded-lg border border-[#D4CFC4] bg-white px-5 text-[14.5px] font-medium text-[#111315] transition-colors hover:border-[#111315]"
+              >
+                <Download className="h-4 w-4 text-[#52504C]" />
+                Get Android apps (v1.1.0)
+              </a>
+            </div>
           </div>
-        </section>
 
-        {/* SECTION 4 — NATIVE ANDROID APPS (STUDENT & PARENT v1.1.0) */}
-        <section id="apps" className="border-y border-[#E6E5E0] bg-white">
-          <div className="mx-auto max-w-[1220px] px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#1B439B]">
-                Installable Native Mobile Apps
-              </p>
-              <h2 className="mt-2 font-editorial text-[26px] font-bold tracking-[-0.025em] text-[#14171A] sm:text-[30px]">
-                Separate Android apps for Students and Parents
-              </h2>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#525866]">
-                Designed to install cleanly side-by-side on the same family device, with dedicated permissions, warm
-                readable typography, and a built-in SHA-256 verified in-app updater for seamless future releases.
-              </p>
+          {/* AUTHENTIC INTERACTIVE PRODUCT WORKSPACE PREVIEW */}
+          <div className="mt-12 sm:mt-14">
+            {/* Underlined Surface Switcher */}
+            <div
+              className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E0D8]"
+              role="tablist"
+              aria-label="Tri-Edu product surface previews"
+            >
+              <div className="flex flex-wrap gap-6">
+                {(
+                  [
+                    { id: "erp", label: "Coaching ERP & Faculty" },
+                    { id: "student", label: "Student App" },
+                    { id: "parent", label: "Parent App" },
+                  ] as const
+                ).map((tab) => {
+                  const active = previewTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setPreviewTab(tab.id)}
+                      className={`-mb-px border-b-2 pb-3 text-[13.5px] font-semibold transition-colors ${
+                        active
+                          ? "border-[#111315] text-[#111315]"
+                          : "border-transparent text-[#78746D] hover:text-[#111315]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="hidden pb-3 font-mono text-xs text-[#78746D] md:inline">
+                Illustrative coaching center layout
+              </span>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-              {/* Student App Card */}
-              <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-[#D5E1FC] bg-[#FBFAF8] p-6 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
-                <div>
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <TriEduMark size={44} variant="navy" />
+            {/* Clean Architectural Browser / App Frame */}
+            <div className="mt-5 overflow-hidden rounded-xl border border-[#DFDBD2] bg-white shadow-[0_14px_40px_rgba(17,19,21,0.05)]">
+              {previewTab === "erp" ? (
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                  {/* Miniature Sidebar Chrome */}
+                  <div className="hidden border-r border-[#ECE8E0] bg-[#FAF9F6] p-5 lg:col-span-3 lg:block">
+                    <div className="flex items-center gap-2 pb-4 border-b border-[#ECE8E0]">
+                      <TriEduMark size={24} variant="color" />
+                      <span className="text-[13.5px] font-bold text-[#111315]">Tri-Edu</span>
+                      <span className="ml-auto font-mono text-xs text-[#78746D]">ERP</span>
+                    </div>
+                    <div className="mt-4 space-y-1 text-[13px]">
+                      {[
+                        { name: "Overview", active: false },
+                        { name: "Admissions & Enquiries", active: false },
+                        { name: "Batches & Timetable", active: true },
+                        { name: "QR Attendance Register", active: false },
+                        { name: "Manual Fee Ledger", active: false },
+                        { name: "Study Library & Exams", active: false },
+                        { name: "Live Classrooms", active: false },
+                      ].map((row) => (
+                        <div
+                          key={row.name}
+                          className={`rounded-md px-2.5 py-2 ${
+                            row.active ? "bg-[#EEF2FB] font-semibold text-[#183B8C]" : "text-[#52504C]"
+                          }`}
+                        >
+                          {row.name}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Main Operational Preview */}
+                  <div className="min-w-0 p-5 sm:p-7 lg:col-span-9">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#ECE8E0] pb-4">
                       <div>
-                        <h3 className="font-editorial text-[19px] font-bold text-[#14171A]">Tri-Edu Student App</h3>
-                        <p className="font-mono text-xs text-[#525866]">com.triedu.student · v1.1.0 · 45.7 MB</p>
+                        <p className="font-mono text-xs text-[#78746D]">MAIN CAMPUS · ACADEMIC YEAR 2026–27</p>
+                        <h2 className="mt-1 font-editorial text-[19px] font-bold text-[#111315]">
+                          Today&apos;s Scheduled Batches &amp; Registers
+                        </h2>
+                      </div>
+                      <span className="rounded-md border border-[#E4E0D8] bg-[#FAF9F6] px-2.5 py-1 font-mono text-xs text-[#52504C]">
+                        Conflict-checked timetable
+                      </span>
+                    </div>
+
+                    <div className="mt-4 overflow-x-auto">
+                      <table className="min-w-full divide-y divide-[#ECE8E0] text-left text-[13.5px]">
+                        <thead className="text-xs text-[#78746D]">
+                          <tr>
+                            <th className="py-2.5 pr-4 font-medium">Batch</th>
+                            <th className="py-2.5 pr-4 font-medium">Subject &amp; Faculty</th>
+                            <th className="py-2.5 pr-4 font-medium">Format</th>
+                            <th className="py-2.5 text-right font-medium">Attendance</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#F2EFE9]">
+                          <tr>
+                            <td className="py-3 pr-4 font-mono text-xs font-semibold text-[#111315]">JEE-PHY-M1</td>
+                            <td className="py-3 pr-4 text-[#111315]">
+                              Electrostatics · <span className="text-[#52504C]">Prof. R. Verma</span>
+                            </td>
+                            <td className="py-3 pr-4 text-xs text-[#183B8C]">Hybrid · LiveKit</td>
+                            <td className="py-3 text-right font-mono text-xs text-[#125C52]">QR verified</td>
+                          </tr>
+                          <tr>
+                            <td className="py-3 pr-4 font-mono text-xs font-semibold text-[#111315]">NEET-BIO-E2</td>
+                            <td className="py-3 pr-4 text-[#111315]">
+                              Human Physiology · <span className="text-[#52504C]">Dr. M. Nair</span>
+                            </td>
+                            <td className="py-3 pr-4 text-xs text-[#52504C]">Classroom · Room 204</td>
+                            <td className="py-3 text-right font-mono text-xs text-[#111315]">Register open</td>
+                          </tr>
+                          <tr>
+                            <td className="py-3 pr-4 font-mono text-xs font-semibold text-[#111315]">FND-MTH-A1</td>
+                            <td className="py-3 pr-4 text-[#111315]">
+                              Quadratic Equations · <span className="text-[#52504C]">S. Kulkarni</span>
+                            </td>
+                            <td className="py-3 pr-4 text-xs text-[#183B8C]">Online · LiveKit</td>
+                            <td className="py-3 text-right font-mono text-xs text-[#78746D]">Scheduled</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div className="mt-5 grid grid-cols-1 gap-3 border-t border-[#ECE8E0] pt-4 sm:grid-cols-3">
+                      <div className="min-w-0">
+                        <p className="text-xs text-[#78746D]">Fee Ledger</p>
+                        <p className="mt-0.5 text-[13px] font-semibold text-[#111315]">
+                          INR receipts &amp; approval-gated reversals
+                        </p>
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs text-[#78746D]">Study Files</p>
+                        <p className="mt-0.5 text-[13px] font-semibold text-[#111315]">
+                          Private S3 with ClamAV quarantine
+                        </p>
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs text-[#78746D]">Guardian Scope</p>
+                        <p className="mt-0.5 text-[13px] font-semibold text-[#111315]">
+                          Institute-verified parent linking
+                        </p>
                       </div>
                     </div>
-                    <span className="rounded-full border border-[#C7D7FE] bg-[#EEF3FF] px-3 py-1 text-xs font-semibold text-[#1B439B]">
-                      Android APK
-                    </span>
+                  </div>
+                </div>
+              ) : previewTab === "student" ? (
+                <div className="grid grid-cols-1 items-center gap-8 p-6 sm:p-8 lg:grid-cols-12">
+                  {/* Sleek Minimal Student Device Mockup */}
+                  <div className="mx-auto w-full max-w-[320px] rounded-2xl border border-[#DFDBD2] bg-[#FAF9F6] p-4 lg:col-span-5">
+                    <div className="flex items-center justify-between border-b border-[#E4E0D8] pb-3">
+                      <div className="flex items-center gap-2">
+                        <TriEduMark size={20} variant="color" />
+                        <span className="text-xs font-bold text-[#111315]">Tri-Edu Student</span>
+                      </div>
+                      <span className="font-mono text-xs text-[#78746D]">v1.1.0</span>
+                    </div>
+                    <div className="mt-3.5 space-y-2.5">
+                      <div className="rounded-lg border border-[#D5E1FC] bg-[#EEF2FB] p-3">
+                        <p className="font-mono text-xs text-[#183B8C]">LIVE IN APP</p>
+                        <p className="mt-0.5 text-[13.5px] font-semibold text-[#111315]">
+                          Physics — Electrostatics Lecture
+                        </p>
+                        <p className="mt-1 text-xs text-[#52504C]">Opens directly inside LiveKit classroom</p>
+                      </div>
+                      <div className="rounded-lg border border-[#E4E0D8] bg-white p-3">
+                        <p className="font-mono text-xs text-[#C2592B]">STUDY PDF · OFFLINE READY</p>
+                        <p className="mt-0.5 text-[13.5px] font-semibold text-[#111315]">
+                          Chapter 04 — Formula &amp; Problem Sheet
+                        </p>
+                        <p className="mt-1 text-xs text-[#52504C]">Opens inside built-in PDF study reader</p>
+                      </div>
+                      <div className="rounded-lg border border-[#E4E0D8] bg-white p-3">
+                        <p className="font-mono text-xs text-[#52504C]">TIMED ASSESSMENT</p>
+                        <p className="mt-0.5 text-[13.5px] font-semibold text-[#111315]">
+                          Weekly Unit Test · Server Autosave
+                        </p>
+                      </div>
+                    </div>
                   </div>
 
-                  <ul className="mt-5 space-y-2.5 text-[13.5px] text-[#374151]">
-                    <li className="flex items-start gap-2.5">
-                      <Video className="mt-0.5 h-4 w-4 shrink-0 text-[#1B439B]" />
-                      <span>One-tap in-app LiveKit classrooms (audio, video, screen share, raise hand &amp; chat)</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-[#1B439B]" />
-                      <span>In-app PDF study reader with offline caching for authorized course materials</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1B439B]" />
-                      <span>Homework submissions, timed exams with autosave, attendance &amp; published results</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <Download className="mt-0.5 h-4 w-4 shrink-0 text-[#1B439B]" />
-                      <span>Built-in SHA-256 verified in-app update downloader and installer</span>
-                    </li>
-                  </ul>
+                  <div className="min-w-0 lg:col-span-7">
+                    <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#C2592B]">
+                      ANDROID · COM.TRIEDU.STUDENT
+                    </p>
+                    <h2 className="mt-2 font-serif-editorial text-[26px] font-medium leading-snug text-[#111315] sm:text-[30px]">
+                      Live classes and study notes open right inside the app.
+                    </h2>
+                    <p className="mt-3 text-[15px] leading-relaxed text-[#52504C]">
+                      No browser redirects when joining a class or opening a chapter PDF. Students save authorized
+                      study materials for offline revision, take server-timed assessments with automatic answer saving,
+                      and receive built-in SHA-256 verified updates automatically.
+                    </p>
+                    <div className="mt-6">
+                      <a
+                        href="/downloads/tri-edu-student-v1.1.0.apk"
+                        className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#183B8C] px-5 text-sm font-medium text-white transition-colors hover:bg-[#132E6E]"
+                      >
+                        <Download className="h-4 w-4" />
+                        Download Student APK (45.7 MB)
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 items-center gap-8 p-6 sm:p-8 lg:grid-cols-12">
+                  {/* Sleek Minimal Parent Device Mockup */}
+                  <div className="mx-auto w-full max-w-[320px] rounded-2xl border border-[#DFDBD2] bg-[#FAF9F6] p-4 lg:col-span-5">
+                    <div className="flex items-center justify-between border-b border-[#E4E0D8] pb-3">
+                      <div className="flex items-center gap-2">
+                        <TriEduMark size={20} variant="color" />
+                        <span className="text-xs font-bold text-[#111315]">Tri-Edu Parent</span>
+                      </div>
+                      <span className="font-mono text-xs text-[#125C52]">Verified</span>
+                    </div>
+                    <div className="mt-3.5 space-y-2.5">
+                      <div className="rounded-lg border border-[#C6E5DD] bg-[#EAF6F3] p-3">
+                        <p className="font-mono text-xs text-[#125C52]">LINKED WARD</p>
+                        <p className="mt-0.5 text-[13.5px] font-semibold text-[#111315]">
+                          Aarav Sharma · Class 12 Science
+                        </p>
+                        <p className="mt-1 text-xs text-[#52504C]">Verified by institute · Read-only access</p>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <div className="rounded-lg border border-[#E4E0D8] bg-white p-3">
+                          <p className="text-xs text-[#78746D]">Attendance</p>
+                          <p className="mt-1 text-sm font-semibold text-[#111315]">Session log</p>
+                        </div>
+                        <div className="rounded-lg border border-[#E4E0D8] bg-white p-3">
+                          <p className="text-xs text-[#78746D]">Results</p>
+                          <p className="mt-1 text-sm font-semibold text-[#111315]">Published marks</p>
+                        </div>
+                      </div>
+                      <div className="rounded-lg border border-[#E4E0D8] bg-white p-3">
+                        <p className="font-mono text-xs text-[#52504C]">FEES &amp; NOTICES</p>
+                        <p className="mt-0.5 text-[13px] font-medium text-[#111315]">
+                          Installment schedule, receipts &amp; circulars
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="min-w-0 lg:col-span-7">
+                    <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#125C52]">
+                      ANDROID · COM.TRIEDU.PARENT
+                    </p>
+                    <h2 className="mt-2 font-serif-editorial text-[26px] font-medium leading-snug text-[#111315] sm:text-[30px]">
+                      A quieter, separate app built purely for parents.
+                    </h2>
+                    <p className="mt-3 text-[15px] leading-relaxed text-[#52504C]">
+                      Installs side-by-side next to the Student app with zero camera or microphone permissions. Parents
+                      switch seamlessly between verified children to check attendance logs, upcoming exam schedules,
+                      published report cards, institute notices, and fee receipts.
+                    </p>
+                    <div className="mt-6">
+                      <a
+                        href="/downloads/tri-edu-parent-v1.1.0.apk"
+                        className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#125C52] px-5 text-sm font-medium text-white transition-colors hover:bg-[#0D463E]"
+                      >
+                        <Download className="h-4 w-4" />
+                        Download Parent APK (45.8 MB)
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2 — THE MEANING OF TRI-EDU (SWISS ARCHITECTURAL HAIRLINE GRID) */}
+        <section id="triad" className="border-t border-[#E4E0D8] bg-white">
+          <div className="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+              <div className="max-w-[640px]">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#78746D]">
+                  Why It Is Called Tri-Edu
+                </p>
+                <h2 className="mt-3 font-serif-editorial text-[30px] font-medium leading-[1.15] text-[#111315] sm:text-[38px]">
+                  Three roles locked into one balanced triangle.
+                </h2>
+                <p className="mt-3 text-[15.5px] leading-relaxed text-[#52504C]">
+                  Our emblem reflects how real coaching works: the teacher guides from the apex while the student and
+                  parent form the foundation below — each given an interface tailored to their exact job.
+                </p>
+              </div>
+
+              {/* Clean Bare Architectural Emblem Showcase */}
+              <div className="flex shrink-0 items-center gap-5 self-start border-l border-[#E4E0D8] pl-5 md:self-auto md:pl-7">
+                <TriEduMark size={84} variant="color" decorative={false} className="shrink-0" />
+                <div className="space-y-1.5 text-xs">
+                  <p className="flex items-center gap-2 font-medium text-[#111315]">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#183B8C]" />
+                    Top Apex — Teacher
+                  </p>
+                  <p className="flex items-center gap-2 font-medium text-[#111315]">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#C2592B]" />
+                    Base Left — Student
+                  </p>
+                  <p className="flex items-center gap-2 font-medium text-[#111315]">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#125C52]" />
+                    Base Right — Parent
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* 3 Hairline-Separated Columns (NO Floating Rounded Cards!) */}
+            <div className="mt-12 grid grid-cols-1 divide-y divide-[#E4E0D8] border-t border-[#E4E0D8] md:grid-cols-3 md:divide-x md:divide-y-0">
+              <div className="min-w-0 py-7 md:py-8 md:pr-8">
+                <p className="font-mono text-xs font-semibold text-[#183B8C]">01 · TEACHER &amp; INSTITUTE</p>
+                <h3 className="mt-3 font-editorial text-[19px] font-bold text-[#111315]">
+                  Lead classes without chasing spreadsheets
+                </h3>
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#52504C]">
+                  Manage multi-branch timetables, verify QR attendance registers, host live interactive sessions,
+                  publish scanned PDF notes, and grade exams from a focused browser desk scoped strictly to your
+                  assigned batches.
+                </p>
+              </div>
+
+              <div className="min-w-0 py-7 md:px-8 md:py-8">
+                <p className="font-mono text-xs font-semibold text-[#C2592B]">02 · STUDENT</p>
+                <h3 className="mt-3 font-editorial text-[19px] font-bold text-[#111315]">
+                  Focus on learning — online or offline
+                </h3>
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#52504C]">
+                  Join live classes right inside the app, read downloaded PDF notes offline without external browser
+                  detours, submit homework, attempt server-timed tests with autosave, and inspect published results.
+                </p>
+              </div>
+
+              <div className="min-w-0 py-7 md:py-8 md:pl-8">
+                <p className="font-mono text-xs font-semibold text-[#125C52]">03 · PARENT &amp; GUARDIAN</p>
+                <h3 className="mt-3 font-editorial text-[19px] font-bold text-[#111315]">
+                  Verified clarity on progress and fees
+                </h3>
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#52504C]">
+                  Stay updated through institute-verified ward links in a dedicated Parent Android app — reviewing
+                  classroom attendance, upcoming tests, published marks, notices, and fee receipts in read-only calm.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3 — COMPLETE CAPABILITIES LEDGER (EDITORIAL SPLIT INDEX) */}
+        <section id="platform" className="border-t border-[#E4E0D8] bg-[#FAF9F6]">
+          <div className="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="min-w-0 lg:col-span-4">
+                <div className="lg:sticky lg:top-24">
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#78746D]">
+                    Complete Platform Scope
+                  </p>
+                  <h2 className="mt-3 font-serif-editorial text-[30px] font-medium leading-[1.15] text-[#111315] sm:text-[36px]">
+                    Built for everyday coaching operations.
+                  </h2>
+                  <p className="mt-3.5 text-[14.5px] leading-relaxed text-[#52504C]">
+                    Admissions, academics, attendance, fee accounting, study resources, assessments, and live classes
+                    share one transactional system of record — so branches never fall out of sync.
+                  </p>
+                </div>
+              </div>
+
+              <div className="min-w-0 divide-y divide-[#E4E0D8] border-t border-b border-[#E4E0D8] lg:col-span-8">
+                {CAPABILITY_ROWS.map((row) => (
+                  <div
+                    key={row.index}
+                    className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-6 sm:py-7"
+                  >
+                    <div className="min-w-0 sm:col-span-4">
+                      <span className="font-mono text-xs text-[#78746D]">{row.index}</span>
+                      <h3 className="mt-1 font-editorial text-[17px] font-bold leading-snug text-[#111315]">
+                        {row.title}
+                      </h3>
+                    </div>
+                    <div className="min-w-0 sm:col-span-8">
+                      <p className="text-[14.5px] leading-relaxed text-[#52504C]">{row.description}</p>
+                      <p className="mt-2.5 font-mono text-xs text-[#78746D]">{row.tags}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 4 — ROLE-SPECIFIC BROWSER WORKSPACES (SINGLE ARCHITECTURAL 2×2 FRAME) */}
+        <section id="workspaces" className="border-t border-[#E4E0D8] bg-white">
+          <div className="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="max-w-[620px]">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#78746D]">
+                  Browser Workspaces
+                </p>
+                <h2 className="mt-3 font-serif-editorial text-[30px] font-medium leading-[1.15] text-[#111315] sm:text-[36px]">
+                  Every role sees only what belongs to their work.
+                </h2>
+              </div>
+              <Link
+                href={workspaceHref}
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#183B8C] hover:underline"
+              >
+                {me ? "Open your workspace" : "Go to sign in"}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-10 overflow-hidden rounded-xl border border-[#E4E0D8] bg-[#FAF9F6]">
+              <div className="grid grid-cols-1 divide-y divide-[#E4E0D8] md:grid-cols-2 md:divide-y-0">
+                {WORKSPACE_MATRIX.map((ws, idx) => (
+                  <div
+                    key={ws.title}
+                    className={`min-w-0 bg-white p-6 sm:p-8 ${
+                      idx >= 2 ? "md:border-t md:border-[#E4E0D8]" : ""
+                    } ${idx % 2 === 1 ? "md:border-l md:border-[#E4E0D8]" : ""}`}
+                  >
+                    <p className="font-mono text-xs tracking-[0.08em] text-[#78746D]">{ws.eyebrow}</p>
+                    <h3 className="mt-2 font-editorial text-[20px] font-bold text-[#111315]">{ws.title}</h3>
+                    <p className="mt-1.5 text-xs font-medium text-[#183B8C]">{ws.roles}</p>
+                    <p className="mt-3 text-[14.5px] leading-relaxed text-[#52504C]">{ws.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 5 — NATIVE ANDROID APPS (WARM STONE BAND) */}
+        <section id="apps" className="border-t border-[#E4E0D8] bg-[#F2EFE9]">
+          <div className="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="max-w-[660px]">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#78746D]">
+                Native Android Releases · v1.1.0
+              </p>
+              <h2 className="mt-3 font-serif-editorial text-[30px] font-medium leading-[1.15] text-[#111315] sm:text-[36px]">
+                Two dedicated Android apps — built to install side by side.
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#52504C]">
+                Students and parents have completely different habits and privacy needs. Both signed APKs include a
+                built-in SHA-256 verified in-app updater so future releases install seamlessly without re-visiting the
+                website.
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {/* Student APK Panel */}
+              <div className="flex min-w-0 flex-col justify-between rounded-xl border border-[#DFDBD2] bg-white p-6 sm:p-8">
+                <div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#ECE8E0] pb-4">
+                    <div>
+                      <p className="font-mono text-xs font-semibold text-[#C2592B]">STUDENT APP</p>
+                      <h3 className="mt-1 font-editorial text-[22px] font-bold text-[#111315]">Tri-Edu Student</h3>
+                    </div>
+                    <span className="font-mono text-xs text-[#52504C]">v1.1.0 · 45.7 MB</span>
+                  </div>
+                  <p className="mt-4 text-[14.5px] leading-relaxed text-[#52504C]">
+                    Join LiveKit interactive classes right inside the app, open and cache authorized PDF notes for
+                    offline study, submit assignments, attempt server-timed exams, and view published report cards.
+                  </p>
+                  <p className="mt-4 font-mono text-xs text-[#78746D]">
+                    Package: com.triedu.student · Android 8.0+ · Built-in SHA-256 updater
+                  </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E5E0] pt-5">
+                <div className="mt-6 border-t border-[#ECE8E0] pt-5">
                   <a
                     href="/downloads/tri-edu-student-v1.1.0.apk"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#1B439B] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#15357A]"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#183B8C] px-5 text-sm font-medium text-white transition-colors hover:bg-[#132E6E] sm:w-auto"
                   >
                     <Download className="h-4 w-4" />
-                    Download Student APK (v1.1.0)
+                    Download Student APK
                   </a>
-                  <span className="text-xs text-[#717680]">Android 8.0+ · Signed release build</span>
                 </div>
               </div>
 
-              {/* Parent App Card */}
-              <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-[#C5E8DF] bg-[#FBFAF8] p-6 shadow-[0_1px_2px_rgba(20,23,26,0.03)]">
+              {/* Parent APK Panel */}
+              <div className="flex min-w-0 flex-col justify-between rounded-xl border border-[#DFDBD2] bg-white p-6 sm:p-8">
                 <div>
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <TriEduMark size={44} variant="teal" />
-                      <div>
-                        <h3 className="font-editorial text-[19px] font-bold text-[#14171A]">Tri-Edu Parent App</h3>
-                        <p className="font-mono text-xs text-[#525866]">com.triedu.parent · v1.1.0 · 45.8 MB</p>
-                      </div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#ECE8E0] pb-4">
+                    <div>
+                      <p className="font-mono text-xs font-semibold text-[#125C52]">PARENT APP</p>
+                      <h3 className="mt-1 font-editorial text-[22px] font-bold text-[#111315]">Tri-Edu Parent</h3>
                     </div>
-                    <span className="rounded-full border border-[#B7E4D8] bg-[#EAF7F4] px-3 py-1 text-xs font-semibold text-[#0F6B61]">
-                      Android APK
-                    </span>
+                    <span className="font-mono text-xs text-[#52504C]">v1.1.0 · 45.8 MB</span>
                   </div>
-
-                  <ul className="mt-5 space-y-2.5 text-[13.5px] text-[#374151]">
-                    <li className="flex items-start gap-2.5">
-                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0F6B61]" />
-                      <span>Zero camera or microphone permissions—privacy-focused read-only guardian design</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#0F6B61]" />
-                      <span>Synced ward switcher for families with multiple verified children across branches</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <ClipboardCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0F6B61]" />
-                      <span>Interactive attendance history, exam schedules, published marks, notices &amp; fee receipts</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <Download className="mt-0.5 h-4 w-4 shrink-0 text-[#0F6B61]" />
-                      <span>Installs side-by-side with the Student app + built-in SHA-256 in-app updater</span>
-                    </li>
-                  </ul>
+                  <p className="mt-4 text-[14.5px] leading-relaxed text-[#52504C]">
+                    Installs cleanly alongside the Student app with zero camera or microphone permissions. Switch
+                    between verified wards to review classroom attendance, exam schedules, published marks, notices,
+                    and fee receipts.
+                  </p>
+                  <p className="mt-4 font-mono text-xs text-[#78746D]">
+                    Package: com.triedu.parent · Android 8.0+ · Built-in SHA-256 updater
+                  </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E5E0] pt-5">
+                <div className="mt-6 border-t border-[#ECE8E0] pt-5">
                   <a
                     href="/downloads/tri-edu-parent-v1.1.0.apk"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0F6B61] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#0B534B]"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#125C52] px-5 text-sm font-medium text-white transition-colors hover:bg-[#0D463E] sm:w-auto"
                   >
                     <Download className="h-4 w-4" />
-                    Download Parent APK (v1.1.0)
+                    Download Parent APK
                   </a>
-                  <span className="text-xs text-[#717680]">Android 8.0+ · Side-by-side install</span>
                 </div>
               </div>
             </div>
 
-            <p className="mt-5 text-xs leading-relaxed text-[#717680]">
-              Note: Android APKs are signed release builds ready for direct installation. Future updates notify you
-              inside the app automatically. The shared React Native codebase also maintains iOS native compatibility for
-              Apple distribution.
+            <p className="mt-5 text-xs leading-relaxed text-[#6E6A63]">
+              Direct signed Android release builds. The shared React Native codebase also maintains iOS native SDK
+              compatibility for future Apple distribution.
             </p>
           </div>
         </section>
 
-        {/* SECTION 5 — SECURITY & MULTI-TENANT FOUNDATION */}
-        <section id="security" className="bg-[#14171A] text-white">
-          <div className="mx-auto max-w-[1220px] px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#5EEAD4]">
-                Security &amp; Multi-Tenant Engineering
-              </p>
-              <h2 className="mt-2 font-editorial text-[26px] font-bold tracking-[-0.025em] text-white sm:text-[30px]">
-                Tenant isolation enforced from the database up
-              </h2>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#B4BAC4]">
-                Coaching institutes trust Tri-Edu with student records, attendance registers, exams, and fee ledgers.
-                Authorization is verified server-side on every call—never trusted from client inputs.
-              </p>
-            </div>
+        {/* SECTION 6 — SECURITY & TENANT ISOLATION (CALM MATTE CHARCOAL LEDGER) */}
+        <section id="security" className="bg-[#141619] text-[#F5F4F0]">
+          <div className="mx-auto max-w-[1180px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="min-w-0 lg:col-span-5">
+                <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#9E9B93]">
+                  Security &amp; Multi-Tenancy
+                </p>
+                <h2 className="mt-3 font-serif-editorial text-[30px] font-medium leading-[1.15] text-white sm:text-[38px]">
+                  Private by architecture, verified on every request.
+                </h2>
+                <p className="mt-4 text-[15px] leading-relaxed text-[#B5B2AA]">
+                  Every coaching institute&apos;s student directory, attendance history, exam paper, and fee ledger is
+                  strictly isolated at the application and database layers — never trusting client-supplied IDs.
+                </p>
+              </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-              {SECURITY_PILLARS.map((sec) => {
-                const Icon = sec.icon;
-                return (
-                  <div
-                    key={sec.title}
-                    className="min-w-0 rounded-2xl border border-[#262B33] bg-[#1B1F25] p-6"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#252B34] text-[#5EEAD4]">
-                      <Icon className="h-5 w-5" />
+              <div className="min-w-0 divide-y divide-white/12 border-t border-b border-white/12 lg:col-span-7">
+                {SECURITY_LEDGER.map((item) => (
+                  <div key={item.num} className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-5">
+                    <div className="font-mono text-xs text-[#9E9B93] sm:col-span-2 sm:pt-1">{item.num}</div>
+                    <div className="min-w-0 sm:col-span-10">
+                      <h3 className="font-editorial text-[16.5px] font-semibold text-white">{item.title}</h3>
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-[#B5B2AA]">{item.body}</p>
                     </div>
-                    <h3 className="mt-4 font-editorial text-[16.5px] font-bold text-white">{sec.title}</h3>
-                    <p className="mt-2 text-[13.5px] leading-relaxed text-[#B4BAC4]">{sec.body}</p>
                   </div>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* SECTION 6 — CLOSING CTA */}
-        <section className="mx-auto max-w-[1220px] px-4 py-14 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#E6E5E0] bg-white p-7 shadow-[0_2px_10px_rgba(20,23,26,0.03)] sm:p-9 lg:flex-row lg:items-center">
-            <div className="flex items-start gap-4">
-              <TriEduMark size={48} variant="navy" className="hidden shrink-0 sm:block" />
-              <div>
-                <h2 className="font-editorial text-[22px] font-bold tracking-[-0.025em] text-[#14171A] sm:text-[26px]">
-                  Ready to open your Tri-Edu workspace?
-                </h2>
-                <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-[#525866]">
-                  Sign in with your institute credentials to open the Coaching ERP, Faculty Desk, Student Web Desk, or
-                  Platform Admin console.
-                </p>
-              </div>
+        {/* SECTION 7 — QUIET EDITORIAL CLOSING CTA */}
+        <section className="border-b border-[#E4E0D8] bg-[#FAF9F6]">
+          <div className="mx-auto flex max-w-[1180px] flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+            <div>
+              <h2 className="font-serif-editorial text-[28px] font-medium text-[#111315] sm:text-[34px]">
+                Ready to open your Tri-Edu workspace?
+              </h2>
+              <p className="mt-1.5 text-[15px] text-[#52504C]">
+                Sign in with your institute account for Coaching ERP, Faculty Desk, Student Web Desk, or Platform Admin.
+              </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={workspaceHref}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#1B439B] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#15357A]"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#111315] px-5 text-sm font-medium text-white transition-colors hover:bg-[#26292E]"
               >
-                {me ? "Open Workspace" : "Sign In"}
+                {me ? "Open workspace" : "Sign in"}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/reset-password"
-                className="inline-flex h-11 items-center justify-center rounded-xl border border-[#D8D7D1] bg-[#FBFAF8] px-4 text-sm font-semibold text-[#374151] transition-colors hover:border-[#1B439B] hover:bg-white hover:text-[#1B439B]"
+                className="inline-flex h-11 items-center rounded-lg border border-[#D4CFC4] bg-white px-4 text-sm font-medium text-[#111315] transition-colors hover:border-[#111315]"
               >
-                Reset Password
+                Reset password
               </Link>
             </div>
           </div>
         </section>
       </main>
 
-      {/* STRUCTURED COMMERCIAL FOOTER */}
-      <footer className="border-t border-[#E6E5E0] bg-white">
-        <div className="mx-auto max-w-[1220px] px-4 py-10 sm:px-6 lg:px-8">
+      {/* MINIMAL STRUCTURED FOOTER */}
+      <footer className="bg-white">
+        <div className="mx-auto max-w-[1180px] px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div className="min-w-0 sm:col-span-2">
-              <TriEduWordmark variant="navy" size="md" subtitle="Coaching ERP · LMS · Live Classrooms" />
-              <p className="mt-3 max-w-md text-[13px] leading-relaxed text-[#525866]">
-                Tri-Edu connects Teachers, Students, and Parents on a single multi-tenant platform engineered for
-                reliability, tenant isolation, and calm everyday academic workflows.
+              <TriEduWordmark variant="color" size="md" editorial />
+              <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-[#52504C]">
+                Multi-tenant coaching operations, learning management, and live interactive classrooms — built around
+                teachers, students, and parents.
               </p>
             </div>
 
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#717680]">Platform</p>
-              <ul className="mt-3 space-y-2 text-[13px] text-[#525866]">
+              <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#78746D]">Overview</p>
+              <ul className="mt-3 space-y-2 text-[13.5px] text-[#52504C]">
                 <li>
-                  <a href="#triad" className="hover:text-[#14171A]">
-                    The Tri-Edu Triad
+                  <a href="#triad" className="hover:text-[#111315]">
+                    The Triad
                   </a>
                 </li>
                 <li>
-                  <a href="#modules" className="hover:text-[#14171A]">
-                    Core Modules
+                  <a href="#platform" className="hover:text-[#111315]">
+                    Platform Modules
                   </a>
                 </li>
                 <li>
-                  <a href="#workspaces" className="hover:text-[#14171A]">
+                  <a href="#workspaces" className="hover:text-[#111315]">
                     Browser Workspaces
                   </a>
                 </li>
                 <li>
-                  <a href="#security" className="hover:text-[#14171A]">
-                    Security &amp; RLS
+                  <a href="#security" className="hover:text-[#111315]">
+                    Security &amp; Privacy
                   </a>
                 </li>
               </ul>
             </div>
 
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#717680]">Access &amp; Apps</p>
-              <ul className="mt-3 space-y-2 text-[13px] text-[#525866]">
+              <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#78746D]">Access &amp; Downloads</p>
+              <ul className="mt-3 space-y-2 text-[13.5px] text-[#52504C]">
                 <li>
-                  <Link href="/login" className="hover:text-[#14171A]">
+                  <Link href="/login" className="hover:text-[#111315]">
                     Workspace Sign In
                   </Link>
                 </li>
                 <li>
-                  <Link href="/reset-password" className="hover:text-[#14171A]">
+                  <Link href="/reset-password" className="hover:text-[#111315]">
                     Password Recovery
                   </Link>
                 </li>
                 <li>
-                  <a href="/downloads/tri-edu-student-v1.1.0.apk" className="hover:text-[#1B439B]">
+                  <a href="/downloads/tri-edu-student-v1.1.0.apk" className="hover:text-[#183B8C]">
                     Student Android APK (v1.1.0)
                   </a>
                 </li>
                 <li>
-                  <a href="/downloads/tri-edu-parent-v1.1.0.apk" className="hover:text-[#0F6B61]">
+                  <a href="/downloads/tri-edu-parent-v1.1.0.apk" className="hover:text-[#125C52]">
                     Parent Android APK (v1.1.0)
                   </a>
                 </li>
@@ -898,12 +912,9 @@ export function LandingPageClient() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#ECEBE6] pt-6 text-xs text-[#717680]">
-            <p className="flex items-center gap-1.5">
-              <Building2 className="h-3.5 w-3.5" />
-              <span>Tri-Edu Multi-Tenant Coaching Platform</span>
-            </p>
-            <p>Teacher · Student · Parent — Built on Django, PostgreSQL RLS, Next.js, LiveKit &amp; React Native</p>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#ECE8E0] pt-6 text-xs text-[#78746D]">
+            <p>Tri-Edu · Multi-Tenant Coaching Platform</p>
+            <p>Teacher · Student · Parent</p>
           </div>
         </div>
       </footer>

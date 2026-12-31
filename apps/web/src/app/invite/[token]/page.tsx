@@ -73,7 +73,7 @@ export default function AcceptInvitationPage() {
       <header className="shrink-0 border-b border-[#E6E5E0] bg-white px-4 py-3.5 sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <Link href="/" aria-label="Tri-Edu Home">
-            <TriEduWordmark variant="navy" size="sm" />
+            <TriEduWordmark variant="color" size="sm" />
           </Link>
           <Link href="/login" className="text-xs font-medium text-[#1B439B] hover:underline">
             Sign In

@@ -305,7 +305,7 @@ export function AppShell({
         >
           <Link href="/" className="min-w-0" onClick={() => setMobileNavOpen(false)} aria-label="Tri-Edu Home">
             <TriEduWordmark
-              variant={palette.logoVariant}
+              variant="color"
               size="sm"
               subtitle={palette.subtitle}
               compact={compact}
